@@ -1,4 +1,4 @@
-<p align="center"><img src="brand/icon-1024.png" width="128" alt="SacShark"></p>
+<p align="center"><img src="brand/logo-1024.png" width="140" alt="SacShark"></p>
 
 <h1 align="center">SacShark</h1>
 
