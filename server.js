@@ -991,6 +991,7 @@ export const AUTO_ASK_RE = new RegExp([
   'deletefile', 'deletedirectory', 'sendtorecyclebin', 'movefile', 'movedirectory', 'renamefile', 'renamedirectory',
   '\\.delete\\(\\s*\\)', '\\.moveto\\(', 'invokeverb', 'rename-item', '\\bren\\s', '\\brename\\s',
   'os\\.rename', 'os\\.replace', 'shutil\\.move', 'send2trash', 'rmsync', 'renamesync', '\\bfs\\.(promises\\.)?(rm|rename)\\b',
+  'osascript[\\s\\S]*\\b(delete|move|empty)\\b', '(^|[;&|(]\\s*)(/usr/bin/)?trash\\s',   // Mac：访达移到废纸篓、trash 命令
   'robocopy[^\\n]*\\s/(mir|move|purge)\\b', '\\]::\\s*(delete|move|replace)\\s*\\(',
 ].join('|'), 'i');
 // 这一步在自动模式下也要问吗？返回原因（要问）或空字符串
@@ -1312,6 +1313,18 @@ function createFastModel(system, { idle = 20 * 60e3, turnsMax = 40 } = {}) {
   return { ask, warm, close };
 }
 
+// 删除默认先进回收站（2026-12-15 用户定的）：同一句"删掉重复的"，模型有时放回收站、有时永久删除，这里统一
+function binSection() {
+  const how = IS_WIN
+    ? "`Add-Type -AssemblyName Microsoft.VisualBasic; [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($path,'OnlyErrorDialogs','SendToRecycleBin')`" + tr('（文件夹用 DeleteDirectory）', ' (use DeleteDirectory for folders)')
+    : "`osascript -e 'tell application \"Finder\" to delete POSIX file \"/full/path\"'`";
+  const bin = IS_WIN ? tr('回收站', 'Recycle Bin') : tr('废纸篓', 'Trash');
+  return tr(`- 删除用户的文件或文件夹时，一律先移到${bin}，不要永久删除，除非用户明确说要永久删除 / 彻底删除。做法：${how}。做完告诉用户放在${bin}里、还能找回来。
+  U 盘、网络盘上的文件没有${bin}：先告诉用户那里删了就找不回来，用户同意再删。移到${bin}失败时也不要改成永久删除，先问用户。你自己生成的临时文件、能重新生成的缓存和构建产物可以直接删。`,
+  `- When deleting the user's files or folders, always move them to the ${bin}. Never delete permanently unless the user explicitly asks for permanent deletion. How: ${how}. Afterwards, tell the user the files are in the ${bin} and can be restored.
+  USB and network drives have no ${bin}: tell the user deletion there can't be undone, and delete only if they agree. If moving to the ${bin} fails, don't fall back to permanent deletion; ask first. Temporary files you created, and caches or build output that can be regenerated, can be deleted directly.`);
+}
+
 function pythonSection(py) {
   const libs = 'pandas openpyxl python-docx pdfplumber python-pptx';
   if (lang() === 'en') {
@@ -1349,6 +1362,7 @@ You're running inside a graphical app. The user can't see a terminal or the comm
 - When handling Excel / Word / PDF / PPT files, unless the user asks you to change the original file, save the result as a new, clearly named file in the working folder (name it in the user's language).
 - Put temporary scripts and intermediate files in ${SCRATCH_DIR}, not in the user's folder.
 ${pythonSection(py)}
+${binSection()}
 ${engine === 'claude' ? '- When calling Bash or PowerShell, write the description parameter as a short phrase in the user\'s language (e.g. "Read the headers of the three spreadsheets") — it is shown to the user.\n' : ''}- When done, summarize in two or three sentences what you did, which file the result is in, and anything to watch out for.
 `.trim();
   return `
@@ -1361,6 +1375,7 @@ ${engine === 'claude' ? '- When calling Bash or PowerShell, write the descriptio
 - 处理 Excel / Word / PDF / PPT 时，除非用户要求直接改原文件，否则把结果另存为名字清楚的中文新文件，保存在工作文件夹里。
 - 临时脚本和中间文件放在 ${SCRATCH_DIR}，不要放进用户的文件夹。
 ${pythonSection(py)}
+${binSection()}
 ${engine === 'claude' ? '- 调用 Bash 或 PowerShell 时，description 参数用简短的中文写（例如"读取三个表格的表头"），它会显示给用户看。\n' : ''}- 做完后用两三句话总结做了什么、结果在哪个文件、有没有要注意的地方。
 `.trim();
 }
@@ -1368,7 +1383,7 @@ ${engine === 'claude' ? '- 调用 Bash 或 PowerShell 时，description 参数�
 function instructionsFor(t, py, engine) {
   if (t.kind !== 'assistant') return systemAppend(t.folder, py, engine);
   return assistant.instructions(loadConfig().character, {
-    scratchDir: SCRATCH_DIR, pythonLine: pythonSection(py), engine,
+    scratchDir: SCRATCH_DIR, pythonLine: pythonSection(py), binLine: binSection(), engine,
     uiDir: ui.uiDir, histDir: ui.histDir, appDir: __dirname, port: PORT, core: !!process.env.AGENT_DESK_CORE, inbox: files.inboxNow(), officeHist: officeKeep.state().enabled ? officeKeep.indexFile : '',
   });
 }
