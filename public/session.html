@@ -236,9 +236,14 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
   .homehead img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
   .homehead .hn { font-weight: 600; line-height: 1.2; }
   .homehead .hs { font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .backhome { display: flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--text-2); font-size: 14px; padding: 6px 10px 9px 4px; border-radius: 8px; flex: none; }
-  .backhome:hover { color: var(--text); }
-  .backhome img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+  .backhome { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--bg-soft); color: var(--text); font-size: 15px; font-weight: 600; padding: 4px 14px 4px 8px; margin: 0 6px 6px 0; border-radius: 999px; flex: none; cursor: pointer; }
+  .backhome > span:first-child { font-size: 20px; line-height: 1; color: var(--text-2); margin-top: -2px; }
+  .backhome:hover { border-color: var(--text-2); }
+  .backhome img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .tohome { margin-top: 28px; display: flex; justify-content: center; }
+  .projwrap .tohome { justify-content: flex-start; }
+  .tohome .btn { display: inline-flex; align-items: center; gap: 8px; }
+  .tohome img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
   .barbtn .badge { display: inline-block; min-width: 17px; padding: 0 5px; margin-left: 4px; border-radius: 9px; background: #3b82f6; color: #fff; font-size: 11px; line-height: 17px; text-align: center; }
   .strip { display: flex; gap: 8px; padding: 8px 16px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
   .strip::-webkit-scrollbar { display: none; }
@@ -546,6 +551,13 @@ function projView() {
   document.querySelectorAll('#tabs .tab.active').forEach(x => x.classList.remove('active'));
   return v.querySelector('.projwrap');
 }
+// 项目页下方的「返回主界面」：没有任何文件夹时做成显眼的大按钮，有文件夹时是普通按钮，一直在列表下面
+function homeEntry(big) {
+  const av = $('backAv'), nm = $('backName').textContent;
+  const b = el(`<div class="tohome"><button class="btn ${big ? 'big' : ''}">‹ ${av && !av.hidden && av.src ? `<img src="${esc(av.src)}" alt="">` : ''}${nm ? L(`返回${esc(nm)}主界面`, `Back to ${esc(nm)}`) : L('返回主界面', 'Back to home')}</button></div>`);
+  b.querySelector('button').onclick = () => { location.href = '/'; };
+  return b;
+}
 function closeProjects() { projOpen = false; projCur = null; clearTimeout(projT); $('projView')?.remove(); }
 async function showProjects() {
   projCur = null;
@@ -576,6 +588,7 @@ async function showProjects() {
     c.onclick = () => showProject(p);
     grid.append(c);
   }
+  box.append(homeEntry(empty));
   if (empty) setTimeout(() => inp.focus(), 50);
 }
 async function showProject(p) {
@@ -596,13 +609,14 @@ async function showProject(p) {
   if (d.archived.length) { lst.append(el(`<h3>${L('以前的会话', 'Earlier sessions')}</h3>`)); for (const s of d.archived) lst.append(row(s.title, esc(ago(s.at)) + (s.otherAi ? ' · ' + L('用别的 AI 服务提供商做的：记录能看，AI 从新对话开始', 'made with another AI provider: history is shown, the AI starts fresh') : ''), L('继续', 'Resume'), () => resume({ id: s.id }))); }
   if (d.disk.length) { lst.append(el(`<h3>${L('Claude Code 里的会话', 'Sessions in Claude Code')}</h3>`)); for (const s of d.disk) lst.append(row(s.title, esc(ago(s.at)) + ' · ' + L('之前的内容这里不显示，AI 记得', 'earlier messages are not shown here; the AI remembers them'), L('继续', 'Resume'), () => resume({ sessionId: s.sessionId }))); }
   if (!lst.children.length) lst.innerHTML = `<p class="sub">${L('这个项目还没有会话。点上面的「新建会话」开始。', 'No sessions yet. Click "New session" above to start.')}</p>`;
+  box.append(homeEntry(false));
 }
 function showWelcome() {
   if ($('welcome')) return;
   const w = el(`<div class="thread" id="welcome"><div class="empty"><h1>${L('暂无会话', 'No sessions yet')}</h1>
     <p>${L('选择文件夹以新建会话。AI 将在该文件夹中执行任务，完成后主界面会通知你。', 'Choose a folder to start a session. The AI works inside it, and the home screen notifies you when it\'s done.')}</p>
-    <button class="btn primary big" id="bigPick">${L('选择文件夹', 'Choose folder')}</button>
-    <p style="margin-top:18px"><a href="/" style="color:inherit">${L('‹ 返回主界面', '‹ Back to home')}</a></p></div></div>`);
+    <button class="btn primary big" id="bigPick">${L('选择文件夹', 'Choose folder')}</button></div></div>`);
+  w.querySelector('.empty').append(homeEntry(true));
   scroller.append(w);
   w.querySelector('#bigPick').onclick = newTab;
 }
