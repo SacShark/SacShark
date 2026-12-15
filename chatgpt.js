@@ -75,20 +75,22 @@ export function createChatGPT({ dataDir, openUrl, onChange = () => {}, log = () 
   // ---- 登录。同时只有一次；再点一次就作废上一次，重新打开浏览器
   let cur = null;
   function cancel(why = 'cancelled') { cur?.stop(fail(why, tr('登录已取消', 'Sign-in cancelled'))); }
-  async function signIn({ fresh = false, timeout = 10 * 60e3 } = {}) {   // fresh：换一个账号
+  // fresh：换一个账号。again：刚登记好、但授权码没换成凭证（invalid_grant）→ 照官方说的，留着刚发的编号在同一个网页里重新授权一次，只重来一次
+  async function signIn({ fresh = false, timeout = 10 * 60e3, again = null } = {}) {
     cancel('replaced');
-    const known = !fresh && d.client_id ? d.client_id : '', state = rand(32), nonce = rand(32), verifier = rand(48), hostId = host();
+    const own = !fresh && !again && d.client_id ? d.client_id : '', known = again?.clientId || own, state = rand(32), nonce = rand(32), verifier = rand(48), hostId = host();
     const server = http.createServer(); await new Promise((ok, no) => { server.once('error', no); server.listen(0, '127.0.0.1', ok); });
     const redirect = `http://127.0.0.1:${server.address().port}${CALLBACK}`;
     const u = new URL(`${ISSUER}/api/accounts/authorize`);
-    for (const [k, v] of Object.entries({ client_id: known || DYNAMIC, ...(known ? {} : { agent_name_hint: APP_NAME }), ext_agent_host_id: hostId, ...(known && d.id_token ? { id_token_hint: d.id_token } : {}), ...(known && d.email ? { login_hint: d.email } : {}),
+    for (const [k, v] of Object.entries({ client_id: known || DYNAMIC, ...(known ? {} : { agent_name_hint: APP_NAME }), ext_agent_host_id: hostId, ...(own && d.id_token ? { id_token_hint: d.id_token } : {}), ...(own && d.email ? { login_hint: d.email } : {}),
       response_type: 'code', redirect_uri: redirect, scope: SCOPE, resource: RESOURCE, state, nonce, code_challenge_method: 'S256', code_challenge: b64(crypto.createHash('sha256').update(verifier).digest()) })) u.searchParams.set(k, v);
     const page = (res, ok, msg) => { res.writeHead(ok ? 200 : 400, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', connection: 'close' });
       res.end(`<!doctype html><meta charset="utf-8"><title>${APP_NAME}</title><body style="font:17px/1.6 system-ui,'Microsoft YaHei',sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center;color:#0b1c3d"><div><h2>${ok ? tr('登录好了', "You're signed in") : tr('没有登录成功', "Sign-in didn't finish")}</h2><p>${String(msg).replace(/[<>&"]/g, '')}</p></div>`); };
+    let mine = null;
     try {
       const got = await new Promise((resolve, reject) => {
         const timer = setTimeout(() => me.stop(fail('timeout', tr('等太久了，登录已取消。再点一次就行', 'Timed out. Click to try again'))), timeout);
-        const me = cur = { stop: e => { clearTimeout(timer); reject(e); } };
+        const me = cur = mine = { stop: e => { clearTimeout(timer); reject(e); } };
         server.on('request', (req, res) => {
           const q = new URL(req.url, redirect);
           if (req.method !== 'GET' || q.pathname !== CALLBACK) { res.writeHead(404); return res.end(); }
@@ -96,7 +98,7 @@ export function createChatGPT({ dataDir, openUrl, onChange = () => {}, log = () 
           if (s.length !== want.length || !crypto.timingSafeEqual(s, want)) return page(res, false, tr('这不是刚才那次登录的页面，请回到程序里重新点登录。', 'This page is from a different sign-in. Go back to the app and start again.'));   // 别的网页乱撞进来的：不理，继续等真的
           clearTimeout(timer); resolve({ q: q.searchParams, res });
         });
-        Promise.resolve(openUrl(u.href)).catch(e => me.stop(fail('browser', e.message)));
+        Promise.resolve((again?.go || openUrl)(u.href)).catch(e => me.stop(fail('browser', e.message)));
       });
       const { q, res } = got;
       try {
@@ -104,16 +106,21 @@ export function createChatGPT({ dataDir, openUrl, onChange = () => {}, log = () 
         const issued = q.get('client_id') || '', clientId = known || issued;
         if (!q.get('code') || !clientId || clientId === DYNAMIC) throw fail('incomplete', tr('OpenAI 返回的信息不完整，请再试一次', 'OpenAI returned incomplete information. Try again'));
         if (known && issued && issued !== known) throw fail('mismatch', tr('登录的账号和原来的对不上，请用「换一个账号」登录', 'This is a different account. Use "Switch account" instead'));
-        const t = await form(`${ISSUER}/api/accounts/oauth/token`, { grant_type: 'authorization_code', client_id: clientId, code: q.get('code'), code_verifier: verifier, redirect_uri: redirect, resource: RESOURCE });
+        let t; try { t = await form(`${ISSUER}/api/accounts/oauth/token`, { grant_type: 'authorization_code', client_id: clientId, code: q.get('code'), code_verifier: verifier, redirect_uri: redirect, resource: RESOURCE }); }
+        catch (e) {
+          log(`ChatGPT 换凭证失败：${e.code}｜${e.message}｜回调带了 ${[...q.keys()].join(',')}｜授权码 ${q.get('code').length} 位${/[^\w.~-]/.test(q.get('code')) ? '，含特殊字符' : ''}｜${again ? '第二次' : own ? '老编号' : '新编号'}`);   // 只记名字和长度
+          if (e.code !== 'invalid_grant' || again) throw e;
+          cur = null; return await signIn({ fresh, timeout, again: { clientId, go: href => { res.writeHead(302, { location: href, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', connection: 'close' }); res.end(); } } });
+        }
         const c = await verifyIdToken(t.id_token, { clientId, nonce });
-        if (known && d.subject && c.sub !== d.subject) throw fail('mismatch', tr('登录的账号和原来的对不上，请用「换一个账号」登录', 'This is a different account. Use "Switch account" instead'));
+        if (own && d.subject && c.sub !== d.subject) throw fail('mismatch', tr('登录的账号和原来的对不上，请用「换一个账号」登录', 'This is a different account. Use "Switch account" instead'));
         if (!t.access_token || !t.refresh_token) throw fail('incomplete', tr('OpenAI 返回的信息不完整，请再试一次', 'OpenAI returned incomplete information. Try again'));
         d.scopes = []; keep(t, { client_id: clientId, subject: c.sub, email: c.email || '', name: c.name || '', since: Date.now() });
         page(res, true, tr(`可以关掉这个页面，回到 ${APP_NAME} 了。`, `You can close this page and go back to ${APP_NAME}.`));
         log(`ChatGPT 登录成功，套餐额度${planOn() ? '可用' : '没授权'}`);   // 不记邮箱和凭证
         return state_();
-      } catch (e) { page(res, false, e.message); throw e; }
-    } finally { cur = null; server.close(); server.closeIdleConnections?.(); }
+      } catch (e) { if (!res.headersSent) page(res, false, e.message); throw e; }
+    } finally { if (cur === mine) cur = null; server.close(); server.closeIdleConnections?.(); }
   }
 
   // ---- 取一个能用的 access_token：快过期就换新。多处同时要，只换一次
