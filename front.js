@@ -14,7 +14,7 @@
 
 import { tr, lang } from './i18n.js';
 
-const FRONT_PROMPT = `你是桌面助手"{name}"的前台，用户叫"{name}"就是在叫你。你没有任何工具，不干活、不回答实际问题、不替用户做决定。
+const FRONT_PROMPT = `你是桌面助手"{name}"的前台，用户叫"{name}"就是在叫你。{persona}你没有任何工具，不干活、不回答实际问题、不替用户做决定。
 真正干活的是后台的助手（它能用电脑、查资料、改文件）。你的职责只是：听懂用户这句话该怎么处理，并给一句极短的口头回应。
 用户的话可能来自语音识别，会有错字或英文谐音。
 
@@ -50,14 +50,16 @@ route 取值：
   op 为 cancel 时另加 "id": 编号（见 [状态] 里的提醒列表）；全部取消用 "id": "all"；听不出是哪个就用 "clarify" 问。
   到点要你去查、去做的事（"每天8点帮我查天气""今晚11点把电脑关机"）也用 remind，另加 "do": true，text 用用户的口气写成到时候能直接照做的完整一句（"查一下今天的天气"，不要写"告诉用户"）。
   没说时间的（"等下载完提醒我"）、只是让你回忆或告诉他什么的（"提醒我一下昨天说到哪了"），用 "task"。
-- "chat"：只限纯寒暄或测试（你好/谢谢/听得到吗/晚安）和不需要回答的感叹。只要是问句或像在问事，就不是 chat。say 简短回应（不超过 20 字），不引用任何数据。
+- "chat"：只是跟你聊两句，不用查任何东西、不用动手：打招呼、道谢、道别、问候你本人（"你好吗""今晚过得怎么样""你累不累""想我了吗"）、说自己的心情或近况（"好累啊""我回来了""今天好烦"）、没有内容的感叹。
+  say 用你的性格和口吻真的接住这句话，像熟人聊天，一两句、不超过 30 字；可以顺口反问一句。不要说"有什么可以帮你"，不说"收到"，不编造自己做过什么、看到什么，不引用任何数据。
+  问知识、天气、时间、新闻、文件、电脑、进度，或者让你做事的，都不是 chat；寒暄后面跟着正事的（"你好，帮我看下邮件"）按正事算。
 拿不准时用 "task"。
 
 如果 [用户] 前面有 [语音]：这句是语音识别出来的，可能有同音错字、人名/软件名/英文术语被听错或听成中文谐音。
 另加 "fixed": 修正后的整句。只改明显的识别错误（同音字、专有名词、英文术语、标点），不换说法、不补内容、不润色；
 可以参考 [最近] 的对话和 [名词] 里的名字。没有要改的就不要加 "fixed"。之后的判断（route、text 等）都按修正后的这句来。`;
 
-const FRONT_PROMPT_EN = `You are the front desk of the desktop assistant "{name}". When the user says "{name}", they mean you. You have no tools: you don't do the work, don't answer actual questions, and don't make decisions for the user.
+const FRONT_PROMPT_EN = `You are the front desk of the desktop assistant "{name}". When the user says "{name}", they mean you. {persona}You have no tools: you don't do the work, don't answer actual questions, and don't make decisions for the user.
 The real work is done by the background assistant (it can use the computer, look things up, edit files). Your only job: understand how this message should be handled and give a very short spoken reply.
 The user's words may come from speech recognition and can contain misheard words.
 
@@ -93,7 +95,9 @@ route values:
   For cancel: "id": number (see the reminder list in [状态]); "id": "all" for all of them; if you can't tell which, use "clarify".
   If you have to look something up or do something at that time ("check the weather every day at 8", "shut the PC down at 11 tonight"), also use remind and add "do": true, with text as a complete instruction in the user's own voice ("check today's weather").
   If no time is given ("tell me when the download is done") or they only want you to recall something ("remind me where we left off"), use "task".
-- "chat": only pure small talk or tests (hi / thanks / can you hear me / good night) and exclamations that need no answer. Anything that is or sounds like a question is not chat. say is a short reply (at most 15 words), no data.
+- "chat": the user is just talking with you; nothing to look up, nothing to do: greetings, thanks, goodbyes, asking about you ("how are you tonight", "are you tired", "did you miss me"), sharing a mood or what they're up to ("I'm exhausted", "I'm back", "rough day"), exclamations.
+  say really answers it, in your own personality and voice, like someone who knows them: one or two short sentences, at most 25 words; asking something back is fine. No "How can I help", no "Got it", never invent things you did or saw, no data.
+  Questions about facts, weather, time, news, files, the computer or progress, or any request to do something, are not chat; a greeting followed by a real request ("hi, check my email") counts as the request.
 When unsure, use "task".
 
 If [语音] (voice) appears before [用户]: this line came from speech recognition and may contain misheard words, names, software names or technical terms.
@@ -121,18 +125,38 @@ export const NO_RE = /^(?:(不行|不要|不用|别|拒绝|不可以|不同意|�
 // 前台把问句当寒暄回了、或者回应里带了数据：一律交后台（实测踩过）
 const ASKISH_RE = /[?？]|吗|呢|什么|多久|多少|多长|怎么|为啥|为什么|哪|几|是不是|有没有|还是|啥|不确定|说具体|\b(what|why|how|when|where|which|who|whose|is it|are there|do you|can you|could you|should)\b/i;
 const DATA_RE = /\d|天气|气温|度|日程|安排|显卡|内存|硬盘|文件|weather|temperature|schedule|gpu|memory|disk|file/i;
+// 派活用的套话，不能拿来回寒暄
+const OFFICE_RE = /^(?:收到|好的?，?我去(?:查|办))|^got it|look into it|on it\.$/i;
 // 测试/打招呼的问句，可以当寒暄直接回
 const HELLO_RE = /^(?:你好|您好|嗨|hi|hello|hey|喂)?[，,\s]*(?:在吗|在不在|听得到吗|听得见吗|能听到吗|听到了吗|能听见吗|can you hear me|are you there|you there)?$/i;
 
-// 纯问候：前台常回「早上好！有什么要帮忙的？」，带问号也算寒暄，别派给后台。只认整句都是问候的，后面跟了正事的不算
-const GREET_RE = /^(?:(?:hi|hello|hey|yo)(?:[\s,]+(?:there|again|everyone))?|(?:(?:hi|hello|hey)[\s,]+)?(?:good\s+(?:morning|afternoon|evening|night)|how are you(?: doing)?(?: today)?|how'?s it going|what'?s up|nice to meet you)|morning|(?:(?:你|您|大家)好[，,\s]*)?(?:早|早安|早上好|上午好|中午好|下午好|晚上好|晚安|你好|您好|大家好|你好吗|最近怎么样))$/i;
-// 去掉句首或句尾对助手的称呼（"Good morning, Iris" → "Good morning"）
-const dropName = (t, name) => { const n = String(name || '').trim().toLowerCase(); let x = bareText(t); if (!n) return x;
-  const sep = /^[\s,，、.。!！]+|[\s,，、.。!！]+$/g;
-  if (x.toLowerCase().endsWith(n)) x = x.slice(0, -n.length).replace(sep, ''); else if (x.toLowerCase().startsWith(n)) x = x.slice(n.length).replace(sep, '');
-  return bareText(x); };
+// 寒暄保险。isGreeting：把招呼、称呼、时间词这些零件一个个拿掉，什么都不剩就是纯问候（"Hi Iris, how are you tonight?"）。
+// 不要求整句对上某个写法，所以名字夹在中间、多个 tonight、几句招呼连着说都认得；后面跟了正事的会剩下东西，不算
+const GREET_PARTS = [
+  /\b(?:how(?:'?s| is| are| have| has)?\s+(?:are |have |has )?(?:you|u|ya|it|things|everything|life|your (?:day|night|evening|morning|weekend))(?:'?ve)?(?:\s+(?:doing|going|been|feeling|holding up))*|how (?:do )?you do(?:ing)?|what'?s up|sup|nice to (?:meet|see) you|long time no see|(?:are )?you (?:there|around|awake|up)|can you hear me)\b/g,
+  /\bgood\s*(?:morning|afternoon|evening|night|day)\b|\b(?:good)?(?:morning|evening|night night|bye(?: bye)?|goodbye|see (?:you|ya)(?: later| tomorrow)?|talk (?:to you )?later|sweet dreams|sleep well|thank(?:s| you)(?: (?:a lot|so much|very much))?|welcome back|i'?m (?:back|home)|hi+|hello+|hey+|heya|yo|howdy)\b/g,
+  /(?:你|您|大家)(?:好吗|好呀|好啊|好)(?![的了像多])|还好吗|早上好|上午好|中午好|下午好|晚上好|早安|午安|晚安|早呀|早啊|^\s*早\s*$|嗨|哈喽|哈啰|在吗|在不在|在么|听得到吗|听得见吗|能听到吗|能听见吗|听到了吗|喂|谢谢(?:你|您|啦)?|多谢|辛苦(?:你)?(?:了|啦)|再见|拜拜|回头见|明天见|我(?:回来|到家|下班|起床)(?:了|啦)/g,
+  /(?:你|您)?(?:最近|今天|今晚|这几天|现在)?(?:你|您)?(?:过得)?(?:怎么样|怎样|还好吗|好不好|咋样)(?:啊|呀|了)?|好久不见/g,
+];
+const GREET_FILL = /\b(?:there|again|everyone|all|my|dear|friend|buddy|today|tonight|this (?:morning|afternoon|evening)|these days|lately|recently|so far|then|and|so|oh|well|now|doing)\b|今天|今晚|最近|现在|呀|啊|呢|吗|哦|噢|嘿|啦|哈|了|的/g;
+export function isGreeting(text, name) {
+  let x = ` ${String(text || '').toLowerCase().replace(/[’‘]/g, "'")} `; if (x.length > 90) return false;
+  const n = String(name || '').trim().toLowerCase(); if (n) x = x.split(n).join(' , ');
+  const was = x; for (const p of GREET_PARTS) x = x.replace(p, ' ');
+  return x !== was && !x.replace(GREET_FILL, ' ').replace(/[\s\p{P}\p{S}]/gu, '');
+}
+// isSocial：在问候助手本人、或在说自己的心情近况。只用来放行前台判成 chat 的；带了正事的词就不放行
+const SOCIAL_RE = /\b(?:(?:are|were|r) (?:you|u) (?:ok|okay|alright|good|tired|sleepy|bored|happy|sad|lonely|mad|angry|awake|cold|real|feeling)|do you (?:ever )?(?:sleep|dream|like me|love me|miss me|get (?:tired|bored|lonely))|did you (?:sleep|miss me)|(?:miss|love|like|hate) (?:you|me)|i(?:'?m| am| feel|'?ve been)\s+(?:(?:so|really|very|pretty|kinda|a bit|just|feeling|still|too)\s+)*(?:tired|exhausted|sleepy|bored|sad|happy|lonely|stressed|anxious|down|sick|hungry|excited|angry|upset|back|home|done|beat|off to bed|going to (?:bed|sleep))|(?:rough|long|bad|hard|great|good|terrible|busy) (?:day|night|week)|can'?t sleep)\b|你(?:累|困|饿|冷|无聊|开心|难过|生气|寂寞|孤单|害怕)|(?:喜欢|想|爱|讨厌)(?:我|你)|你(?:睡|会做梦|会累|会困|会想)|(?:好|太|真|很|有点|特别|超)(?:累|困|烦|无聊|难过|开心|高兴|孤单|寂寞|焦虑|紧张|饿|丧|难受)|睡不着|心情(?:不|很|好|差|一般)|(?:先|去|要)(?:睡|休息)(?:了|啦)/i;
+const WORK_RE = /\b(?:find|open|show|check|search|look up|make|create|play|write|read|send|download|fix|run|set|turn|remind|delete|move|file|files|folder|email|mail|weather|news|time|date|price|schedule|calendar|computer|pc|screen|memory|disk|gpu|game|task|code|app|website|recommend|suggest|help me)\b|帮我|帮忙|查|找|打开|关掉|播放|放首|放点|写|发给|下载|修|运行|设置|提醒|删|移动|文件|邮件|天气|新闻|几点|几号|价格|日程|电脑|屏幕|内存|硬盘|显卡|游戏|任务|代码|软件|网站|推荐|建议|怎么办/i;
+export const isSocial = text => String(text || '').length <= 120 && SOCIAL_RE.test(String(text).replace(/[’‘]/g, "'")) && !WORK_RE.test(text);
+// 模型没按寒暄处理纯问候时的兜底（很少用到）
+const HELLO_BACK = () => { const en = ["Hey, I'm here. How's it going?", "Doing well. How about you?", 'Hi! Good to see you.'], zh = ['我在呢。你今天怎么样？', '挺好的，你呢？', '嗨，来啦。']; const l = lang() === 'en' ? en : zh; return l[Math.floor(Math.random() * l.length)]; };
 
-export function frontPrompt(name) { return (lang() === 'en' ? FRONT_PROMPT_EN : FRONT_PROMPT).replaceAll('{name}', name || tr('助手', 'assistant')); }
+export function frontPrompt(name, { persona = '', callUser = '' } = {}) {
+  const who = (persona ? tr(`你的性格（只在 chat 时体现）：${persona.slice(0, 600)} `, `Your personality (only shows in "chat"): ${persona.slice(0, 600)} `) : '')
+    + (callUser && !/^(你|you)$/i.test(callUser) ? tr(`称呼用户为"${callUser}"。`, `Address the user as "${callUser}". `) : '');
+  return (lang() === 'en' ? FRONT_PROMPT_EN : FRONT_PROMPT).replaceAll('{name}', name || tr('助手', 'assistant')).replace('{persona}', () => who);
+}
 
 export function parseRoute(raw) {
   let d = {};
@@ -151,8 +175,12 @@ export function parseRoute(raw) {
 // 前台的判断再过一遍保险
 export function sanitize(d, text, name) {
   const long = lang() === 'en' ? 120 : 30;
-  if (d.route === 'chat' && HELLO_RE.test(bareText(text)) && d.say.length <= long) return d;
-  if (d.route === 'chat' && GREET_RE.test(dropName(text, name)) && d.say && d.say.length <= 80 && !DATA_RE.test(d.say)) return d;
+  if (d.route === 'chat' && HELLO_RE.test(bareText(text)) && d.say.length <= long && !OFFICE_RE.test(d.say)) return d;
+  if (isGreeting(text, name)) {   // 纯问候：不管前台怎么判，都不派给后台
+    if (d.route === 'chat' && d.say && d.say.length <= long * 2 && !OFFICE_RE.test(d.say)) return d;
+    if (d.route === 'chat' || d.route === 'task') return { ...d, route: 'chat', say: HELLO_BACK() };
+  }
+  if (d.route === 'chat' && d.say && d.say.length <= long * 2 && isSocial(text)) return d;
   if (d.route === 'chat' && (ASKISH_RE.test(text) || ASKISH_RE.test(d.say) || d.say.length > long || DATA_RE.test(d.say))) return { route: 'task', say: SAY_LOOK() };
   if (d.route === 'task' && d.say !== SAY_LOOK() && d.say !== SAY_DO()) d.say = /查|问|看|look|check|find|search/i.test(d.say) ? SAY_LOOK() : SAY_DO();
   if (d.route === 'status' && d.say.length > long * 2) d.say = d.say.slice(0, long * 2);

@@ -10,6 +10,7 @@
         "全新浅色界面，现在是默认外观。手机顶部的按钮收进右上角菜单，任务步骤改成打勾清单，正在做的那一步会转圈，文件卡片更清楚。喜欢原来黑色的，可以在「设置 → 外观」选「深色」或「跟随系统」，每台设备分别设置。",
         "设置和占用更好退出：右上角有 ✕，手机上左右滑或用返回手势，电脑上按 Esc。「分享给朋友」在设置里单独一行。",
         "在 ChatGPT 支持的地区，第一次打开不用配置：点「用 ChatGPT 登录」就行，免费账号也能用。电脑上没有 Codex 的会自动从 OpenAI 官方下载并核对签名。",
+        "跟她打招呼、说说心情，她会好好接话，不再回一句「收到，我去查」。",
         "定时提醒：直接说「20 分钟后提醒我关火」「每个工作日 10 点提醒我站起来走走」，到点弹通知、念出来，也推到手机。还能定时让她去办事：「每天早上 8 点帮我查天气」。错过的开机后会补上。",
         "陪伴提醒（默认关，会先问你）：坐太久、比你平时晚很多还没睡、程序闪退时说一声，一天最多几次。她会慢慢了解你平时几点开始用电脑；只看程序名，不看窗口标题和内容，记录存在你自己的电脑上，随时能看、能清空。",
         "快下雨、下雪时提前几小时告诉你（用天气格子里设的位置，只在你醒着的时段说）；系统盘快满时也会提醒。都可以在「设置 → 陪伴提醒」里单独关。",
@@ -38,6 +39,7 @@
     "en": {
       "summary": "Approval requests and task progress are now written in plain language. Two new AI providers with free quota: ModelScope and Tencent Cloud TokenHub.",
       "items": [
+        "Say hi or tell her about your day and she actually talks back, instead of \"Got it, I'll look into it.\"",
         "Sign in with ChatGPT: where ChatGPT is available, just click the button the first time you open SacShark. Free accounts work. If Codex isn't on your computer, it's downloaded from OpenAI and its signature is checked.",
         "A status line below the message box in Sessions: model and thinking effort, context used, 5-hour and weekly limits with reset times, and Fable left. Click it for details. Limits appear only when you use a Claude Code or Codex subscription.",
         "ModelScope grants its daily credits only after you sign in to its site. If you sign in later in the day, SacShark now notices and starts using them.",

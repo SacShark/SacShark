@@ -364,6 +364,7 @@ function applyConfig(before, next) {
     if (t.running) t.restartAfterTurn = true; else stopQuery(t);
   }
   pushLimits(); limitsTried = 0; setTimeout(limitsIfStale, 500);
+  if (isReady(next) && next.front !== false) front.warm();   // 刚选好 / 刚登录：主页早就开着，前台要在这里先准备好，第一句才快
 }
 
 // 给界面用的后端列表（含本机 Claude Code 的检测结果）
@@ -2251,7 +2252,7 @@ const officeKeep = createOfficeKeep({ dataDir: DATA_DIR, loadConfig, log: s => c
 // 手机或页面传来的文件，默认存到助手的工作目录下（用户说要放别处的，助手再挪过去）
 const files = createFiles({ dataDir: DATA_DIR, isSensitive: p => SENSITIVE_RE.test(p), log: s => console.log(`[文件] ${s}`) });
 const skills = createSkills({ dataDir: DATA_DIR, logFile: HISTORY_FILE, oneShot, log: s => console.log(`[快捷指令] ${s}`) });
-const front = createFastModel(() => frontPrompt(assistant.getPack(loadConfig().character).name));
+const front = createFastModel(() => { const c = assistant.persona(loadConfig().character); return frontPrompt(c.name, c); });
 const explainer = createFastModel(explainPrompt, { idle: 5 * 60e3, turnsMax: 12 });   // 批准卡片的说明（见 explain.js）
 const carer = createFastModel(() => carePrompt(assistant.persona(loadConfig().character), memoryLines()), { idle: 30e3, turnsMax: 1 });   // 陪伴提醒那句话的口吻（见 care.js）；很少用，说完就关
 function memoryLines() { return assistant.loadMemory().filter(m => m.status !== 'replaced').slice(-25).map(m => `- ${m.text}`).join('\n').slice(0, 2500); }
