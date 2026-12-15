@@ -112,13 +112,24 @@ export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, o
     saveConfig(cfg); log(`[接力] ${c.id} ${PROVIDERS[c.id].dailyCredit ? '今天的额度' : c.model} 用完了`);
   }
   // 魔搭太快和额度用完都报 429：查一下余额才知道是哪种。查不到就当太快
-  async function creditGone(c) {
-    const u = PROVIDERS[c.id].creditUrl; if (!u) return false;
+  async function balance(id) {
+    const u = PROVIDERS[id].creditUrl; if (!u) return NaN;
     try {
-      const r = await fetch(u, { headers: authHeaders(providerState(loadConfig(), c.id)), signal: AbortSignal.timeout(6000) });
-      const n = Number((await r.json())?.data?.available_balance);
-      return Number.isFinite(n) && n < 2;
-    } catch { return false; }
+      const r = await fetch(u, { headers: authHeaders(providerState(loadConfig(), id)), signal: AbortSignal.timeout(6000) });
+      return Number((await r.json())?.data?.available_balance ?? NaN);
+    } catch { return NaN; }
+  }
+  const creditGone = async c => (await balance(c.id)) < 2;
+  // 魔搭的额度要当天登录过网页才发：标了「今天用完」以后，用户可能刚去登录领了。每 5 分钟最多查一次，有了就接着用
+  const looked = new Map();
+  async function recheck() {
+    const cfg = loadConfig();
+    for (const id of members(cfg)) {
+      if (!PROVIDERS[id].dailyCredit || !((cfg.providers[id].outUntil || 0) > Date.now()) || Date.now() - (looked.get(id) || 0) < 5 * 60e3) continue;
+      looked.set(id, Date.now());
+      if (!((await balance(id)) >= 20)) continue;   // 只剩零头就算了，免得来回换
+      const now = loadConfig(); delete now.providers[id].outUntil; saveConfig(now); log(`[接力] ${id} 又有额度了`);
+    }
   }
 
   async function send1(c, body, headers, signal) {
@@ -208,7 +219,10 @@ export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, o
     const pass = () => { res.writeHead(fail.status, { 'content-type': fail.headers?.get?.('content-type') || 'application/json' }); res.end(fail.text); return true; };
 
     const cfg = loadConfig();
-    let list = (kind ? checkerCandidates(cfg, family(last.get(tab)?.model)) : candidates(cfg, body.model, fast, tier)).filter(c => !isOut(cfg, c.id, c.model));
+    const pickList = () => (kind ? checkerCandidates(cfg, family(last.get(tab)?.model)) : candidates(cfg, body.model, fast, tier)).filter(c => !isOut(loadConfig(), c.id, c.model));
+    const again = recheck().catch(() => {});
+    let list = pickList();
+    if (!list.length) { await again; list = pickList(); }
     const p = last.get(slot);
     if (!fast && p && p.want === want && Date.now() - p.at < 600e3) { const k = list.findIndex(c => c.id === p.id && c.model === p.model); if (k > 0) list.unshift(list.splice(k, 1)[0]); }
     const ready = list.filter(c => !cooling(c));

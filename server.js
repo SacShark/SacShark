@@ -428,8 +428,9 @@ async function providerList() {
       return o;
     }),
   };
-  // 中文界面：送免费额度的几家排在 Kimi 前面
-  if (lang() === 'zh') for (const id of ['bailian', 'modelscope', 'tokenhub']) { const k = out.list.findIndex(p => p.id === 'kimi'), b = out.list.findIndex(p => p.id === id); if (k >= 0 && b > k) out.list.splice(k, 0, out.list.splice(b, 1)[0]); }
+  // 中文界面：送免费额度的几家排在 Kimi 前面。名次（和 providers.js 的 badge 对应，2026-12-15 定）：
+  // 魔搭每天都送、能一直用；腾讯云实测效果最好，但是一次性的；百炼 90 天过期，而且用完不会自动停
+  if (lang() === 'zh') for (const id of ['modelscope', 'tokenhub', 'bailian']) { const k = out.list.findIndex(p => p.id === 'kimi'), b = out.list.findIndex(p => p.id === id); if (k >= 0 && b > k) out.list.splice(k, 0, out.list.splice(b, 1)[0]); }
   // 排序：Claude 订阅 > Codex > 各家 API。本机 Claude Code 若是 API Key / 中转站登录的，排到 Codex 后面
   if (!cc.subscription) {
     const i = out.list.findIndex(p => p.id === 'claude-code'), j = out.list.findIndex(p => p.id === 'codex');
@@ -738,7 +739,7 @@ const switchboard = createSwitchboard({
     pushMeta(t);
     if (!from) { if (why === 'paid') emit(t, { type: 'notice', text: tr(`免费额度都用完了，现在用 ${pn(to)} 继续（按量收费）。`, `Free quota is used up. Continuing with ${pn(to)} (paid).`) }); return; }
     const fm = from.model.split('/').pop(), tm = to.model.split('/').pop(), same = from.id !== to.id && family(from.model) === family(to.model);
-    const reason = why === 'out' ? (PROVIDERS[from.id].dailyCredit ? tr(`${pn(from)}今天的免费额度用完了`, `Today's free credits on ${pn(from)} are used up`) : tr(`${fm} 在${pn(from)}的免费额度用完了`, `${fm} is out of free quota on ${pn(from)}`))
+    const reason = why === 'out' ? (PROVIDERS[from.id].dailyCredit ? tr(`${pn(from)}今天没有免费额度了（${PROVIDERS[from.id].dailyHint}）`, `No free credits left on ${pn(from)} today (${PROVIDERS[from.id].dailyHint})`) : tr(`${fm} 在${pn(from)}的免费额度用完了`, `${fm} is out of free quota on ${pn(from)}`))
       : why === 'key' ? tr(`${pn(from)}的 Key 不能用了，请到设置里检查`, `The ${pn(from)} key no longer works; check it in Settings`)
       : why === 'missing' ? tr(`${pn(from)}现在没有 ${fm}`, `${pn(from)} doesn't offer ${fm} right now`)
       : tr(`${pn(from)}的 ${fm} 现在太忙`, `${fm} on ${pn(from)} is busy right now`);
