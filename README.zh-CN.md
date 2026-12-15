@@ -127,6 +127,7 @@ npm run dist:mac   # 构建 macOS dmg（需在 Mac 上运行）
 | 文件 | 作用 |
 |---|---|
 | `server.js` | 本地服务（仅监听 127.0.0.1）：驱动 Claude Code / Codex、权限控制、备份与撤销 |
+| `claims.js` | 多任务并行：登记谁在改哪个文件、排队等待、分清改动归属（撤销用） |
 | `home.js` / `front.js` / `assistant.js` | 主界面助手：前台快速回应、后台任务分派、提示词 |
 | `providers.js` | AI 服务接入：登录检测、Key 配置、启动参数 |
 | `voice.js` | 语音识别与语音合成 |

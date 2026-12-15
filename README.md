@@ -127,6 +127,7 @@ npm run dist:mac   # build the macOS dmg (run on a Mac)
 | File | Purpose |
 |---|---|
 | `server.js` | Local server (127.0.0.1 only): drives Claude Code / Codex, permissions, backup and undo |
+| `claims.js` | Parallel tasks: which task is editing which file, waiting, and telling their changes apart for undo |
 | `home.js` / `front.js` / `assistant.js` | Main assistant: fast front-line replies, background task dispatch, prompts |
 | `providers.js` | AI provider integrations: sign-in detection, keys, launch options |
 | `voice.js` | Speech recognition and text-to-speech |

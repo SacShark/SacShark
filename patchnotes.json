@@ -10,11 +10,14 @@
         "免费额度可以接力：把百炼、魔搭、腾讯云的 Key 都存上，一家用完或太忙时自动换下一家，优先用同款模型，正在做的任务不会中断。全部用完会先问你，同意后才用付费平台。",
         "使用这三家时，可以选「自动选模型」：按任务难度挑合适的模型。会话里会显示实际在用的平台和模型。",
         "可以用旗舰模型 Fable 了：对助手说「用 Fable 做……」，只管那一件事，做完自动换回；也可以在会话的模型菜单里选。运行时界面会变成金色。它更耗额度，所以助手不会自己用。",
+        "多件事同时做时，不会再改到同一个文件：一件正在改，另一件会等它改完，或先做别的部分。",
+        "撤销只退回这一步自己改过的文件，不再影响同时进行的其他任务；如果文件后来又被改过，会先询问。",
         "需要你批准时，改用一句话说清要做什么、影响哪些文件，例如「新建收据汇总表，并把 3 个重复文件移到回收站」。原始命令仍可在「详情」中查看。",
         "助手删除文件时默认移到回收站（Mac 为废纸篓），可以找回；只有你明确要求时才会永久删除。",
         "任务进行中会逐步显示正在做的事；连续读取多个文件合并为一行，点按可展开。",
         "设置的「角色」一栏新增当前角色的头像。",
         "修复对助手说「早上好」「你好吗」等问候时，被当成任务去查的问题，现在会直接回应。",
+        "修复英文界面下，任务步骤偶尔显示为中文的问题。",
         "修复工作文件夹为空时，自动备份失败的问题。"
       ]
     },
@@ -26,11 +29,14 @@
         "Free quota can now be combined: save keys for Model Studio, ModelScope and TokenHub, and when one runs out or is busy the next takes over, using the same model where possible, without interrupting your task. When all of it is used up, you're asked before a paid provider is used.",
         "With these three providers you can choose \"Automatic\", which picks a model by task difficulty. Sessions show the provider and model actually in use.",
         "You can now use the flagship model Fable: tell the assistant \"use Fable to…\" and it's used for that one task only, or pick it in a session's model menu. The interface turns gold while it runs. It uses your limits faster, so the assistant never uses it on its own.",
+        "Tasks running at the same time no longer edit the same file at once: one waits for the other to finish, or works on something else first.",
+        "Undo now restores only the files that step changed, leaving other running tasks alone. If a file was changed again later, you're asked first.",
         "Approval requests now say in one sentence what will happen and which files are affected, such as \"Create a receipts summary and move 3 duplicate files to the Recycle Bin\". The original command is still under Details.",
         "The assistant now moves deleted files to the Recycle Bin (Trash on Mac) so you can restore them, and deletes permanently only when you ask for it.",
         "While a task runs, each step now says what it is doing. Reading many files in a row is shown as one line; tap it to see them all.",
         "The Character row in Settings now shows your current character's picture.",
         "Fixed greetings like \"Good morning\" or \"How are you?\" being treated as a task to look into. The assistant now just answers.",
+        "Fixed task steps sometimes appearing in Chinese when you use the app in English.",
         "Fixed automatic backup failing when the working folder is empty."
       ]
     }
