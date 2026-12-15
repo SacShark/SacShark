@@ -5,6 +5,7 @@
     "zh": {
       "summary": "批准提示和任务进度改用一句话说明；新增两家有免费额度的 AI 提供商：魔搭和腾讯云。",
       "items": [
+        "会话页输入框下面新增状态行：模型和思考强度、上下文占用、5 小时和每周额度（含重置时间）、Fable 剩余额度，点一下看文字说明。额度只有用 Claude Code 或 Codex 订阅时才有。",
         "全新浅色界面，现在是默认外观。手机顶部的按钮收进右上角菜单，任务步骤改成打勾清单，正在做的那一步会转圈，文件卡片更清楚。喜欢原来黑色的，可以在「设置 → 外观」选「深色」或「跟随系统」，每台设备分别设置。",
         "设置和占用更好退出：右上角有 ✕，手机上左右滑或用返回手势，电脑上按 Esc。「分享给朋友」在设置里单独一行。",
         "iPhone、iPad 从主屏幕打开时，从最上面往下拉就能刷新。连点按钮不再放大页面。",
@@ -30,6 +31,7 @@
     "en": {
       "summary": "Approval requests and task progress are now written in plain language. Two new AI providers with free quota: ModelScope and Tencent Cloud TokenHub.",
       "items": [
+        "A status line below the message box in Sessions: model and thinking effort, context used, 5-hour and weekly limits with reset times, and Fable left. Click it for details. Limits appear only when you use a Claude Code or Codex subscription.",
         "A new light look, now the default. On phones the top buttons move into a menu at the top right, task steps are now a checklist with a spinner on the current one, and file cards are easier to read. Prefer the dark look? Choose Dark or Match system in Settings → Appearance, separately on each device.",
         "Settings and Usage are easier to leave: a ✕ at the top right, a sideways swipe or the back gesture on phones, or Esc on a computer. Share with a friend now has its own row in Settings.",
         "On iPhone and iPad, pull down from the top to refresh when you open it from the Home Screen. Tapping a button quickly no longer zooms the page.",

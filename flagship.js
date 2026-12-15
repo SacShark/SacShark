@@ -24,19 +24,12 @@ export function dropFlagship(text) {
 // 订阅里 Fable 单独的每周额度（Claude Code 的 /usage 用的同一份数据）。接口标着实验性，拿不到就当没有
 let use = null;   // { pct, resetsAt, at }
 export const flagshipUse = () => use;
-export async function refreshFlagshipUse(q) {
-  const f = q?.usage_EXPERIMENTAL_MAY_CHANGE_DO_NOT_RELY_ON_THIS_API_YET;
-  if (!f) return null;
-  try {
-    const u = await Promise.race([f.call(q), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 8000))]);
-    const rl = u?.rate_limits;
-    const row = (rl?.model_scoped || []).find(x => isFlagship(x.display_name));
-    const alt = (rl?.limits || []).find(x => isFlagship(x?.scope?.model?.display_name));
-    const pct = row?.utilization ?? alt?.percent;
-    if (pct == null) return null;
-    use = { pct: Math.round(pct), resetsAt: row?.resets_at || alt?.resets_at || null, at: Date.now() };
-    return use;
-  } catch { return null; }
+export function takeFlagshipUse(rl) {   // 由 limits.js 查到后交过来
+  const row = (rl?.model_scoped || []).find(x => isFlagship(x.display_name));
+  const alt = (rl?.limits || []).find(x => isFlagship(x?.scope?.model?.display_name));
+  const pct = row?.utilization ?? alt?.percent;
+  if (pct == null) return null;
+  return (use = { pct: Math.round(pct), resetsAt: row?.resets_at || alt?.resets_at || null, at: Date.now() });
 }
 export function flagshipUseText(u = use) {
   if (!u) return '';

@@ -177,17 +177,24 @@ if(EN) document.title='{{APP}} · Session';</script>
   @keyframes flagIn { 0% { box-shadow: 0 0 0 0 #f2c14e00; } 30% { box-shadow: 0 0 0 4px #f2c14e88, 0 0 46px #f2c14e88; } 100% { box-shadow: 0 0 0 1px #d9a52b55, 0 2px 18px #d9a52b33; } }
   .composer.flagin { animation: flagIn 1.1s ease-out; }
   @media (prefers-reduced-motion: reduce) { .composer.flagin { animation: none; } }
-  .via { font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
   .pool { display: flex; gap: 6px; align-items: flex-start; margin-top: 6px; font-size: 13px; cursor: pointer; }
   .popt .pool input { margin-top: 3px; }
-  .flaguse { font-size: 12px; color: #b5820f; white-space: nowrap; }
   select.danger { color: var(--danger); border-color: var(--danger); }
-  .ctx { font-size: 12px; color: var(--text-3); white-space: nowrap; display: flex; align-items: center; gap: 6px; }
-  .ctx .meter { width: 46px; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
-  .ctx .meter i { display: block; height: 100%; background: var(--text-3); }
-  .ctx.high { color: var(--err-text); }
-  .ctx.high .meter i { background: var(--err-text); }
-  .ctx .tip-long { color: var(--text-2); }
+  /* 状态行：模型、上下文、订阅额度。点一下看每一项的文字说明 */
+  .stat { max-width: 800px; margin: 7px auto 0; padding: 3px 8px; display: flex; align-items: center; flex-wrap: wrap; gap: 3px 16px; width: 100%;
+    font-size: 12px; line-height: 1.6; color: var(--text-3); font-variant-numeric: tabular-nums; background: none; border: 0; border-radius: 9px; text-align: left; }
+  .stat:hover { background: var(--bg-soft); }
+  .stat .si { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .stat .sm { color: var(--text-2); font-weight: 500; }
+  .stat .ef { font-size: 11px; font-weight: 600; } .ef.L { color: var(--text-3); } .ef.M { color: #3b7de0; } .ef.H { color: #12909f; } .ef.XH { color: #9453cf; } .ef.MAX { color: var(--danger); }
+  .stat .mt, .statpop .mt { display: inline-block; width: 60px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .mt i { display: block; height: 100%; border-radius: 3px; background: currentColor; }
+  .lv0 { color: #2f9a58; } .lv1 { color: #c07f10; } .lv2 { color: #d0342c; }
+  :root[data-theme="dark"] .lv0 { color: #6fcf8e; } :root[data-theme="dark"] .lv1 { color: #f0bd4f; } :root[data-theme="dark"] .lv2 { color: #ff8a80; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lv0 { color: #6fcf8e; } :root:not([data-theme="light"]) .lv1 { color: #f0bd4f; } :root:not([data-theme="light"]) .lv2 { color: #ff8a80; } }
+  .stat .rd2 { margin-left: auto; }
+  .statpop { max-width: 800px; margin: 6px auto 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-soft); padding: 10px 14px; font-size: 13px; line-height: 1.7; color: var(--text-2); }
+  .statpop div { display: flex; gap: 10px; } .statpop b { flex: none; width: 7.5em; font-weight: 500; color: var(--text); }
   .send { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-text); display: grid; place-items: center; font-size: 17px; flex: none; }
   .send.stop { font-size: 12px; }
 
@@ -311,6 +318,7 @@ if(EN) document.title='{{APP}} · Session';</script>
     .barbtn { padding-left: 6px; padding-right: 6px; }
     .subbar .path { display: none; }
     footer { padding: 0 10px 12px; }
+    .composer-bar { flex-wrap: nowrap; } .composer-bar select { flex: 1 1 0; min-width: 0; text-overflow: ellipsis; } .composer-bar .spacer { display: none; }
     .subbar { padding: 6px 10px; }
   }
 /* 角色窗口里的头像光环演示（和主界面首次设置那份一样） */
@@ -357,8 +365,6 @@ if(EN) document.title='{{APP}} · Session';</script>
     <textarea id="input" rows="1" placeholder="输入任务（Enter 发送，Shift+Enter 换行）" data-en-ph="Describe a task (Enter to send, Shift+Enter for a new line)"></textarea>
     <div class="composer-bar">
       <select id="modelSel" title="模型" data-en-title="Model"></select>
-      <span class="flaguse" id="flagUse" hidden></span>
-      <span class="via" id="viaUse" title="免费额度接力：现在实际在用的平台和模型" data-en-title="Free-quota relay: the provider and model actually in use" hidden></span>
       <select id="modeSel" title="权限模式" data-en-title="Permission mode">
         <option value="auto" data-en="🤖 Auto (recommended)">🤖 自动（推荐）</option>
         <option value="default" data-en="✋ Ask before each step">✋ 每步确认</option>
@@ -366,13 +372,12 @@ if(EN) document.title='{{APP}} · Session';</script>
         <option value="bypassPermissions" data-en="⚠️ Allow everything, never ask">⚠️ 全部放行，不再确认</option>
       </select>
       <div class="spacer"></div>
-      <div class="ctx" id="ctx" title="上下文用量。接近上限时，较早的对话会自动压缩；也可以「清空对话」重新开始。" data-en-title="Context usage. Near the limit, earlier messages are condensed automatically. You can also use &quot;Clear chat&quot; to start over." hidden>
-        <span id="ctxRounds"></span><span id="ctxText"></span><span class="meter"><i id="ctxBar"></i></span>
-      </div>
       <button class="stopbtn" id="stopBtn" title="停止" data-en-title="Stop" hidden>■</button>
       <button class="send" id="sendBtn" title="发送" data-en-title="Send">↑</button>
     </div>
   </div>
+  <button class="stat" id="stat" aria-expanded="false" title="点击查看说明" data-en-title="Click for details" hidden></button>
+  <div class="statpop" id="statPop" hidden></div>
 </footer>
 
 <dialog id="settings">
@@ -669,9 +674,7 @@ function updateControls() {
   $('openFolderBtn').textContent = isA ? L('助手文件夹', 'Assistant folder') : L('打开文件夹', 'Open folder');
   $('charBtn').hidden = $('memBtn').hidden = !isA;
   fillModels(m.model);
-  { const f = isFlag(m.model); modelSel.classList.toggle('flag', f); document.querySelector('.composer').classList.toggle('flag', f);
-    const u = $('flagUse'); u.hidden = !(f && m.flagUse); u.textContent = f ? m.flagUse || '' : ''; }
-  { const u = $('viaUse'); u.hidden = !m.via; u.textContent = m.via ? L('实际在用：', 'In use: ') + m.via : ''; }
+  { const f = isFlag(m.model); modelSel.classList.toggle('flag', f); document.querySelector('.composer').classList.toggle('flag', f); }
   modeSel.value = m.mode;
   modeSel.classList.toggle('danger', m.mode === 'bypassPermissions');
   $('stopBtn').hidden = !m.busy;
@@ -679,24 +682,59 @@ function updateControls() {
   input.placeholder = m.busy ? L('运行中，新消息将加入队列…', 'Running. New messages will be queued…') : (isA ? L(`发消息给${m.character?.name || '助手'}…`, `Message ${m.character?.name || 'your assistant'}…`) : L('输入任务（Enter 发送，Shift+Enter 换行）', 'Describe a task (Enter to send, Shift+Enter for a new line)'));
   renderQueue(m);
   $('clearBtn').disabled = m.busy;
-  const c = $('ctx');
-  const rounds = m.rounds || 0;
-  c.hidden = m.contextPct == null && !rounds;
-  // 轮数：聊了 20 轮以上提示换话题可以清空（按轮数判断，复杂任务一条就很长也不会误提示）
-  $('ctxRounds').innerHTML = rounds
-    ? (rounds >= 20 ? `<span class="tip-long">${L(`已进行 ${rounds} 轮，切换话题建议「清空对话」`, `${rounds} rounds. For a new topic, use "Clear chat"`)}</span> · ` : L(`第 ${rounds} 轮 · `, `Round ${rounds} · `))
-    : '';
-  $('ctxText').textContent = m.contextPct == null ? '' : L(`上下文 ${m.contextPct}%`, `Context ${m.contextPct}%`);
-  $('ctxBar').parentElement.hidden = m.contextPct == null;
-  $('ctxBar').style.width = Math.min(100, m.contextPct || 0) + '%';
-  c.classList.toggle('high', (m.contextPct || 0) >= 80);
+  renderStat(m);
 }
+// 模型名写成好认的样子：claude-opus-5-5 → Opus 5.5。别家的原样，只去掉前面的机构名
+const niceModel = id => { const s = String(id || ''), x = s.match(/^claude-(opus|sonnet|haiku|fable)-(\d+)(?:-(\d{1,2}))?(?!\d)/i);
+  if (/^(opus|sonnet|haiku|fable)$/i.test(s)) return s[0].toUpperCase() + s.slice(1);
+  return x ? `${x[1][0].toUpperCase()}${x[1].slice(1)} ${x[2]}${x[3] ? '.' + x[3] : ''}` : s.replace(/^.*\//, '').replace(/\[1m\]$/, ''); };
+let limits = null, statOpen = false;   // 订阅额度 { windows: [{ mins, pct, reset }], fable: { pct, reset }, at }
+const CLOCKS = ['🕛🕐🕑🕒🕓🕔🕕🕖🕗🕘🕙🕚', '🕧🕜🕝🕞🕟🕠🕡🕢🕣🕤🕥🕦'].map(s => [...s]);
+const EFFORT = { low: ['L', '低', 'low'], medium: ['M', '中', 'medium'], high: ['H', '高', 'high'], xhigh: ['XH', '很高', 'extra high'], max: ['MAX', '最高', 'max'] };
+function resetText(t, day) {   // 当天的只写时间，更久的带上星期或日期
+  const d = new Date(t), far = t - Date.now() > 6.9 * 864e5, time = d.toLocaleTimeString(EN ? 'en-US' : 'zh-CN', { hour: EN ? 'numeric' : '2-digit', minute: '2-digit', hour12: EN });
+  if (!day) return time;
+  return (far ? d.toLocaleDateString(EN ? 'en-US' : 'zh-CN', { month: 'short', day: 'numeric' }) : d.toLocaleDateString(EN ? 'en-US' : 'zh-CN', { weekday: 'short' })) + ' ' + time;
+}
+function statItems(m) {
+  const out = [], hue = p => (p < 50 ? 0 : p < 80 ? 1 : 2), bar = p => `<span class="mt"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></span>`;
+  const name = m.via || (m.model === 'sacshark-auto' ? L('自动选模型', 'Automatic') : niceModel(m.modelNow || m.model)), ef = EFFORT[m.effort];
+  if (name) out.push({ html: `<span class="sm">${esc(name)}</span>${ef ? `<span class="ef ${ef[0]}">[${ef[0]}]</span>` : ''}`, k: L('模型', 'Model'), v: name + (ef ? L(`，思考强度：${ef[1]}`, `, thinking effort: ${ef[2]}`) : '') });
+  if (m.contextPct != null) out.push({ html: `<span class="lv${hue(m.contextPct)}">${bar(m.contextPct)}</span><span>${m.contextPct}%</span>`, k: L('上下文', 'Context'),
+    v: L(`这次对话已占用 ${m.contextPct}%。快满时，较早的内容会自动压缩；也可以「清空对话」重新开始。`, `This conversation uses ${m.contextPct}%. Near the limit, earlier messages are condensed automatically. You can also use "Clear chat" to start over.`) });
+  for (const w of limits?.windows || []) {
+    const over = w.reset && w.reset <= Date.now(), pct = over ? 0 : w.pct, reset = over ? null : w.reset, long = w.mins >= 1440;
+    const gone = long && reset ? Math.max(0, Math.min(100, Math.floor((w.mins * 6e4 - (reset - Date.now())) / (w.mins * 600)))) : null;   // 这段时间过去了百分之几
+    const ahead = gone == null ? 0 : pct - gone, lv = long ? (pct >= 98 || ahead > 50 ? 2 : pct >= 80 || ahead > 20 ? 1 : 0) : hue(pct);
+    const d = reset ? new Date(reset) : null, icon = long ? '📅' : d ? CLOCKS[d.getMinutes() >= 30 ? 1 : 0][d.getHours() % 12] : '🕛';
+    const label = w.mins === 10080 ? L('每周额度', 'Weekly limit') : w.mins >= 40000 ? L('每月额度', 'Monthly limit') : long ? L(`${Math.round(w.mins / 1440)} 天额度`, `${Math.round(w.mins / 1440)}-day limit`) : L(`${Math.round(w.mins / 60)} 小时额度`, `${Math.round(w.mins / 60)}-hour limit`);
+    const rt = reset ? resetText(reset, long) : '';
+    out.push({ html: `<span>${icon}</span><span class="lv${lv}">${bar(pct)}</span><span><span class="lv${lv}">${pct}%</span>${gone == null ? '' : `/${gone}%`}</span>${rt ? `<span>→${esc(rt)}</span>` : ''}`, k: `${icon} ${label}`,
+      v: L(`已用 ${pct}%`, `${pct}% used`) + (gone == null ? '' : L(`，时间过了 ${gone}%${ahead > 20 ? '，用得偏快' : ''}`, `, ${gone}% of the period has passed${ahead > 20 ? ' (using it faster than time passes)' : ''}`)) + (rt ? L(`，${rt} 重置`, `, resets ${rt}`) : '') + L('。', '.') });
+  }
+  const f = limits?.fable;
+  if (f) { const over = f.reset && f.reset <= Date.now(), used = over ? 0 : f.pct, left = Math.max(0, 100 - used), lv = hue(used);
+    out.push({ html: `<span>⚡</span><span class="lv${lv}">${bar(left)}</span><span class="lv${lv}">${left}%</span>`, k: L('⚡ Fable 额度', '⚡ Fable limit'), v: L(`本周还剩 ${left}%`, `${left}% left this week`) + (f.reset && !over ? L(`，${resetText(f.reset, true)} 重置`, `, resets ${resetText(f.reset, true)}`) : '') + L('。', '.') }); }
+  return out;
+}
+function renderStat(m = T.get(active)?.meta) {
+  const s = $('stat'); if (!m) { s.hidden = true; return; }
+  const items = statItems(m), rounds = m.rounds || 0;
+  s.hidden = !items.length;
+  // 聊了 20 轮以上提示换话题可以清空（按轮数判断，复杂任务一条就很长也不会误提示）
+  s.innerHTML = items.map(i => `<span class="si">${i.html}</span>`).join('') + (rounds >= 20 ? `<span class="si rd2">${L(`已进行 ${rounds} 轮，换话题建议「清空对话」`, `${rounds} rounds. For a new topic, use "Clear chat"`)}</span>` : '');
+  s.setAttribute('aria-expanded', statOpen);
+  const p = $('statPop'); p.hidden = !statOpen || s.hidden;
+  if (!p.hidden) p.innerHTML = items.map(i => `<div><b>${i.k}</b><span>${esc(i.v)}</span></div>`).join('') + (rounds ? `<div><b>${L('轮数', 'Rounds')}</b><span>${rounds}</span></div>` : '');
+}
+$('stat').onclick = () => { statOpen = !statOpen; renderStat(); };
+setInterval(() => { if (!document.hidden) renderStat(); }, 60e3);   // 时间进度和重置后的归零
 let modelOn = {};   // 免费额度接力：模型 → { on: [有这个模型的平台], out: 都用完了 }
 const onText = m => { const x = modelOn[m]; return !x ? '' : `（${x.on.join(L('、', ', '))}${x.out ? L('，免费额度已用完', ', free quota used up') : ''}）`; };
 const isFlag = m => /fable/i.test(m || '');
 function fillModels(current) {
   const list = [...new Set([current, ...models].filter(Boolean))];
-  modelSel.innerHTML = list.map(m => `<option value="${esc(m)}">${m === 'sacshark-auto' ? L('自动选模型（按难度）', 'Automatic (by difficulty)') : esc(m)}${isFlag(m) ? L(' ✦ 旗舰，更耗额度', ' ✦ flagship, uses limits faster') : ''}${esc(onText(m))}</option>`).join('') + '<option value="__custom">' + L('其他模型…', 'Other model…') + '</option>';
+  modelSel.innerHTML = list.map(m => `<option value="${esc(m)}">${m === 'sacshark-auto' ? L('自动选模型（按难度）', 'Automatic (by difficulty)') : esc(niceModel(m)) + (/^claude.*\[1m\]$/.test(m) ? ' 1M' : '')}${isFlag(m) ? L(' ✦ 旗舰，更耗额度', ' ✦ flagship, uses limits faster') : ''}${esc(onText(m))}</option>`).join('') + '<option value="__custom">' + L('其他模型…', 'Other model…') + '</option>';
   modelSel.value = current;
 }
 async function newTab() {
@@ -761,7 +799,9 @@ function addStep(s, text) {
 }
 
 function handle(ev, replay = false) {
+  if (ev.type === 'limits') { limits = ev.limits; renderStat(); return; }
   if (ev.type === 'hello') {
+    limits = ev.limits || null;
     for (const s of T.values()) s.el.remove();
     T.clear();
     for (const meta of ev.tabs) {

@@ -162,6 +162,7 @@ export async function startCodex(opts, hooks) {
       case 'turn/started':
         if (p.turn?.id) { turnId = p.turn.id; if (interruptPending) doInterrupt(); }
         break;
+      case 'account/rateLimits/updated': hooks.onLimits?.(p.rateLimits); break;
       case 'thread/tokenUsage/updated': {
         const u = p.tokenUsage || {};
         const used = u.last?.inputTokens != null ? (u.last.inputTokens + (u.last.outputTokens || 0)) : null;
@@ -227,6 +228,8 @@ export async function startCodex(opts, hooks) {
   if (!threadId) r = await req('thread/start', threadParams());
   if (r?.thread?.id && r.thread.id !== opts.threadId) { threadId = r.thread.id; hooks.onThreadId(threadId); }
   if (r?.model) model = r.model;
+
+  req('account/rateLimits/read', {}).then(x => hooks.onLimits?.(x?.rateLimits), () => {});   // 订阅额度；旧版没有这个接口就算了
 
   async function startTurn(text, effort) {
     running = true;
