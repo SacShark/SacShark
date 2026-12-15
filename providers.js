@@ -110,8 +110,8 @@ export const PROVIDERS = {
     usageLink: 'https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota',   // 「管理」按钮：用量 / 余额页
     engine: 'claude',
     get label() { return tr('通义千问（阿里云百炼）', 'Qwen (Alibaba Cloud Model Studio)'); },
-    get desc() { return tr('国内直连，使用百炼的按量付费 API Key。', 'Uses an Alibaba Cloud Model Studio pay-as-you-go API key.'); },
-    get free() { return tr('实名认证后每个模型约有 100 万 Token 免费额度，有效期 90 天；不是每个模型都有。建议在控制台开启「免费额度用完即停」，避免超额扣费（2026-12 官网）', ''); },
+    get desc() { return tr('国内直连，有千问、GLM、DeepSeek、Kimi 等模型。每个模型约送 100 万 Token，90 天内有效。', 'Uses an Alibaba Cloud Model Studio pay-as-you-go API key.'); },
+    get free() { return tr('不是每个模型都送（2026-12 官网）', ''); },
     get warn() { return tr('需先完成阿里云实名认证（账号中心按提示操作，几分钟），否则调用会失败，也领不到免费额度。', 'Complete Alibaba Cloud real-name verification first (a few minutes in the account center); unverified accounts can\'t call models and get no free quota.'); },
     get keyHow() { return tr('获取 Key：\n① 点上面的「获取 Key」，打开百炼控制台并登录（还没实名认证的，先按页面提示完成实名认证）\n② 左上角选「模型」\n③ 点右上角的齿轮，在下拉菜单里选「API Key」，创建一个 Key，复制后粘贴到下面\n防止扣费：点这一项右上角的「管理」打开免费额度页，给要用的模型打开「免费额度用完即停」。', 'Get a key:\n1. Click "Get a key" above to open the Model Studio console and sign in\n2. Choose "Models" at the top left\n3. Click the gear icon at the top right, choose "API Key" in the menu, create a key, then copy and paste it below\nTo avoid charges: click "Manage" on this option to open the free-quota page and turn on "Stop when free quota runs out" for the models you use.'); },
     needsKey: true,
@@ -136,20 +136,20 @@ export const PROVIDERS = {
     smallModel: 'qwen3.8-flash',
     frontModel: 'qwen3.8-flash',
     testModel: 'qwen3.8-flash',
-    get badge() { return tr('免费用户首选', 'Free quota'); },   // 中文界面：注册实名后每个模型各送 100 万 token
+    get badge() { return tr('免费第 3 · 注意扣费', 'Free quota'); },   // 用完不会自动停，要用户自己在控制台开
     frontSec: '1~2',
   },
   // 魔搭社区 API-Inference（阿里）：每天发 250 魔粒，按「次」扣（轻量 0.5 / 主流 1 / 旗舰 2），不按 token。
   // Anthropic 兼容接口，官方标注 beta（modelscope.cn/docs/model-service/API-Inference/intro，2026-12-15 核对）
   modelscope: {
-    pool: true, dailyCredit: true, oneAtATime: true, creditUrl: 'https://modelscope.cn/openapi/v1/magicubes/balance', get short() { return tr('魔搭', 'ModelScope'); },
+    pool: true, dailyCredit: true, get dailyHint() { return tr('当天登录过魔搭网页才会发', 'granted only after you sign in to its site that day'); }, oneAtATime: true, creditUrl: 'https://modelscope.cn/openapi/v1/magicubes/balance', get short() { return tr('魔搭', 'ModelScope'); },
     noWebSearch: true,
     usageLink: 'https://modelscope.cn/magicube/usage',   // 「管理」按钮：魔粒余额
     engine: 'claude',
     get label() { return tr('魔搭社区（ModelScope）', 'ModelScope'); },
-    get desc() { return tr('国内直连，用每天送的魔粒调用开源模型，按次数扣，不按字数。', 'Open models paid for with free daily credits, charged per request.'); },
-    get free() { return tr('每天登录送 200 魔粒，绑定阿里云账号再送 50，当天有效；主流模型每次 1 魔粒，旗舰 2 魔粒（2026-12 官网）。官方说明：仅供个人体验，高峰期可能限流', ''); },
-    get warn() { return tr('需先绑定已实名的阿里云账号，并在账号设置里验证邮箱，否则调用会失败。', 'Link a real-name-verified Alibaba Cloud account and verify your email first, or calls will fail.'); },
+    get desc() { return tr('国内直连。每天送 250 魔粒，按调用次数扣、不按字数，适合长期用。整理一份表格约用 7～18 魔粒。', 'Open models paid for with free daily credits, charged per request.'); },
+    get free() { return tr('每次调用扣 1～2 魔粒。官方说明：供个人体验，高峰期可能限流（2026-12 官网）', ''); },
+    get warn() { return tr('额度要每天登录一次魔搭网页才会发，当天有效。第一次用还要绑定已实名的阿里云账号，并验证邮箱。', 'Daily credits are granted only after you sign in to the ModelScope site that day, and expire the same day. First-time setup also requires a real-name-verified Alibaba Cloud account and a verified email.'); },
     get keyHow() { return tr('获取 Key：\n① 点上面的「获取 Key」，登录魔搭，新建并复制「访问令牌」（ms- 开头），粘贴到下面\n② 在「账号设置」里绑定已实名的阿里云账号，授权时全部勾选\n③ 在「账号设置」里填写并验证邮箱，否则不能使用魔粒', 'Get a key:\n1. Click "Get a key" above, sign in to ModelScope, create an access token (starts with ms-) and paste it below\n2. In account settings, link a real-name-verified Alibaba Cloud account\n3. Verify your email in account settings; credits can\'t be used without it'); },
     needsKey: true,
     baseUrl: 'https://api-inference.modelscope.cn',
@@ -169,7 +169,7 @@ export const PROVIDERS = {
     frontModel: 'Qwen/Qwen4-35B-A3B',
     testModel: 'Qwen/Qwen4-35B-A3B',
     frontSec: '1~2',
-    get badge() { return tr('每天送额度', 'Daily free credits'); },
+    get badge() { return tr('免费第 1 · 每天都送', 'Daily free credits'); },
   },
   // 腾讯云 TokenHub：每个语言模型送 100 万 token、领取起 1 年；没开后付费时用完就停（cloud.tencent.com/document/product/1823/130053，2026-12-07 版）
   tokenhub: {
@@ -178,9 +178,9 @@ export const PROVIDERS = {
     usageLink: 'https://console.cloud.tencent.com/tokenhub/models',
     engine: 'claude',
     get label() { return tr('腾讯云 TokenHub', 'Tencent Cloud TokenHub'); },
-    get desc() { return tr('国内直连，一个 Key 调用 DeepSeek、MiniMax、Kimi、GLM 等模型。', 'One key for DeepSeek, MiniMax, Kimi, GLM and more.'); },
-    get free() { return tr('每个语言模型各送 100 万 Token，用完一个会自动换下一个；领取后 1 年有效；活动到 2026 年 12 月 31 日，之后以官网为准。没有开启「后付费」时用完就停，不会扣费', ''); },
-    get warn() { return tr('需先完成腾讯云实名认证并开通 TokenHub。只想用免费额度的话，不要开启「后付费」。', 'Complete Tencent Cloud real-name verification and activate TokenHub first. To stay on the free quota, don\'t turn on pay-as-you-go.'); },
+    get desc() { return tr('国内直连，免费模型里效果最好。十来个模型各送 100 万 Token，约够做几十件中等的事，用完就没有了。', 'One key for DeepSeek, MiniMax, Kimi, GLM and more.'); },
+    get free() { return tr('领取后 1 年有效，用完一个模型自动换下一个。领取活动到 2026 年 12 月 31 日，之后以官网为准', ''); },
+    get warn() { return tr('需先完成腾讯云实名认证并开通 TokenHub。不要开启「后付费」，这样用完就停，不会扣费。', 'Complete Tencent Cloud real-name verification and activate TokenHub first. To stay on the free quota, don\'t turn on pay-as-you-go.'); },
     get keyHow() { return tr('获取 Key：\n① 点上面的「获取 Key」，登录腾讯云，按提示实名认证并开通 TokenHub\n② 新建一个 API Key，「可访问范围」选全部模型，复制后粘贴到下面\n③ 在「模型广场」右上角点「新用户福利免费体验」领取额度（不领的话，第一次调用时会自动领取）', 'Get a key:\n1. Click "Get a key" above, sign in to Tencent Cloud, verify your identity and activate TokenHub\n2. Create an API key with access to all models and paste it below\n3. Claim the free quota from the model marketplace (or it\'s claimed automatically on first use)'); },
     needsKey: true,
     baseUrl: 'https://tokenhub.tencentmaas.com',
@@ -201,7 +201,7 @@ export const PROVIDERS = {
     frontModel: 'step-5',
     testModel: 'step-5',
     frontSec: '1~2',
-    get badge() { return tr('每个模型送 100 万 Token', 'Free quota'); },
+    get badge() { return tr('免费第 2 · 效果最好', 'Free quota'); },
   },
   // 智谱官方给 Claude Code 的接法（Anthropic 兼容接口，docs.bigmodel.cn，2026-12 核对）。
   // 2026-12-15 用新注册（没充值）的 Key 实测：glm-4-flash 免费可用，前台判断 1.4~3.7 秒、全对；
