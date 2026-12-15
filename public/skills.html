@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>快捷指令</title>
+<link rel="stylesheet" href="/fonts/sc.css">
+<style>
+:root{--bg:#0e1116;--card:#171b22;--fg:#e6e8eb;--dim:#8b93a1;--acc:#4da3ff;--ok:#3fb950;--bad:#f85149;--new:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","SacSans SC","Microsoft YaHei",sans-serif}
+header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222;position:sticky;top:0;background:var(--bg);gap:8px}
+header b{font-size:17px} header a{color:var(--acc);text-decoration:none;font-size:14px}
+#list{padding:12px 16px;display:flex;flex-direction:column;gap:10px;max-width:760px;margin:0 auto}
+h3{font-size:13px;color:var(--dim);margin:10px 0 0;font-weight:normal}
+.s{background:var(--card);border-radius:10px;padding:10px 12px;border-left:3px solid transparent}
+.s.new{border-left-color:var(--new)} .s.active{border-left-color:var(--ok)} .s.rejected{opacity:.45}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.name{font-weight:600}
+.tag{font-size:11px;padding:0 6px;border-radius:8px;background:#2a2f38;color:var(--dim)}
+.tag.risky{background:#4a1d1b;color:#ffb4ae}
+.ex{margin:4px 0;font-size:14px}
+.meta{font-size:12px;color:var(--dim);word-break:break-word}
+code{display:block;background:#0b0d11;border-radius:6px;padding:6px 8px;font-size:12px;white-space:pre-wrap;word-break:break-all;margin-top:4px;color:#c9d1d9}
+.btns{display:flex;gap:8px;margin-top:8px}
+button{border:0;border-radius:8px;padding:5px 12px;font-size:13px;color:#fff;cursor:pointer;background:#2a2f38}
+button.keep{background:var(--ok)} button.rej{background:#5a1f1d}
+#empty{color:var(--dim);text-align:center;padding:40px 0}
+header .tabs{display:flex;gap:4px}header .tabs a{color:var(--dim);font-size:16px;padding:3px 10px;border-radius:8px}header .tabs a.on{color:var(--fg);background:#222832;font-weight:600}
+.intro{max-width:760px;margin:10px auto 0;padding:0 16px;font-size:13px;color:var(--dim)}
+</style>
+</head>
+<body>
+<header><nav class="tabs"><a href="/memory" data-en="Memory">记住的事</a><a class="on" href="/skills" data-en="Shortcuts">快捷指令</a></nav><span><button id="mine" data-en="Scan now">立即整理</button> <a href="/" data-en="Back">返回</a></span></header>
+<div id="list"></div>
+<script>
+const EN=document.documentElement.dataset.lang==='en', L=(zh,en)=>EN&&en!=null?en:zh;
+function i18nDom(r=document){ if(!EN) return; r.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en); r.querySelectorAll('[data-en-title]').forEach(e=>e.title=e.dataset.enTitle); r.querySelectorAll('[data-en-ph]').forEach(e=>e.placeholder=e.dataset.enPh); r.querySelectorAll('[data-en-html]').forEach(e=>e.innerHTML=e.dataset.enHtml) } i18nDom();
+if(EN) document.title='Shortcuts';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>{const d=new Date(t*1000);return `${d.getMonth()+1}-${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const ST=EN?{new:'Suggested',active:'Enabled',rejected:'Dismissed'}:{new:'候选',active:'已启用',rejected:'已忽略'};
+async function post(body){const r=await fetch('/api/skills',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});render((await r.json()).items)}
+function card(s){return `
+ <div class="s ${s.status}" data-id="${s.id}">
+  <div class="top"><span class="name">#${s.id} ${esc(s.name)}</span><span class="tag">${ST[s.status]||s.status}</span>
+   <span class="tag">${s.kind==='query'?L('查询','Lookup'):L('操作','Action')}</span>${s.risky?'<span class="tag risky">'+L('包含修改操作，请核对命令','Makes changes; review the command')+'</span>':''}
+   ${s.status==='active'?`<span class="tag">${L(`已使用 ${s.uses||0} 次`,`Used ${s.uses||0}×`)}${s.last_used?L(' · 最近使用 ',' · last used ')+fmt(s.last_used):''}</span>`:''}</div>
+  <div class="ex">${L('说法：','Phrases: ')}${s.examples.map(e=>L('「'+esc(e)+'」','"'+esc(e)+'"')).join(' ')}</div>
+  <div class="meta">${L('依据：','Why: ')}${esc(s.why)}${L('　回复：',' · Reply: ')}${esc(s.reply)}</div>
+  <code>${esc(s.command)}</code>
+  <div class="btns">${s.status!=='active'?'<button class="keep">'+L('保留','Keep')+'</button>':''}${s.status!=='rejected'?'<button class="rej">'+L('忽略','Dismiss')+'</button>':''}<button class="del">${L('删除','Delete')}</button></div>
+ </div>`}
+function render(items){
+  const el=document.getElementById('list');
+  if(!items.length){el.innerHTML='<div id="empty">'+L('暂无候选。空闲时，助手会根据你在主界面多次提出的相同请求自动整理；也可点击右上角「立即整理」。<br>启用后，再次提出相同请求时会直接运行已经写好的脚本，不再经过 AI，响应更快，也更省额度。','No suggestions yet. When you\'re idle, the assistant builds suggestions from requests you\'ve repeated on the home screen. You can also tap "Scan now" at the top right.<br>Once enabled, the same request runs the saved script directly instead of going through the AI, which is faster and uses less of your quota.')+'</div>';return}
+  const g=st=>items.filter(s=>s.status===st).reverse();
+  el.innerHTML=[['new',L('新候选','New suggestions')],['active',L('已启用','Enabled')],['rejected',L('已忽略','Dismissed')]].map(([st,t])=>g(st).length?`<h3>${t}</h3>`+g(st).map(card).join(''):'').join('');
+}
+document.getElementById('list').addEventListener('click',e=>{
+  const c=e.target.closest('.s'); if(!c) return; const id=+c.dataset.id;
+  if(e.target.classList.contains('keep')) post({op:'keep',id});
+  else if(e.target.classList.contains('rej')) post({op:'reject',id});
+  else if(e.target.classList.contains('del')) post({op:'delete',id});
+});
+document.getElementById('mine').onclick=async e=>{e.target.textContent=L('整理中…（约 1–2 分钟，完成后主界面会提示）','Scanning… (1–2 min; the home screen will notify you when done)');e.target.disabled=true;await post({op:'mine'})};
+fetch('/api/skills').then(r=>r.json()).then(d=>render(d.items));
+</script>
+</body>
+</html>

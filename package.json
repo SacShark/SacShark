@@ -1,0 +1,109 @@
+{
+  "name": "sacshark",
+  "version": "0.2.2",
+  "updateRepo": "SacShark/SacShark",
+  "description": "装在口袋里的 AI 助手：一秒左右先回话，再接管 Claude Code / Codex 去干活",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "node core.js",
+    "server": "node server.js",
+    "app": "electron .",
+    "check:public": "node scripts/check-public.mjs",
+    "predist:win": "node scripts/check-public.mjs",
+    "dist:win": "electron-builder --win --x64",
+    "predist:mac": "node scripts/check-public.mjs",
+    "dist:mac": "electron-builder --mac"
+  },
+  "author": "Miles Liu <hi@sacshark.com>",
+  "homepage": "https://sacshark.com",
+  "bugs": {
+    "url": "https://github.com/SacShark/SacShark/issues",
+    "email": "feedback@sacshark.com"
+  },
+  "license": "PolyForm-Perimeter-1.0.0",
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.317",
+    "dompurify": "^3.4.17",
+    "marked": "^18.1.3",
+    "msedge-tts": "^2.1.1",
+    "qrcode-generator": "^1.5.2",
+    "sherpa-onnx-node": "^2.0.4",
+    "ws": "^8.22.1"
+  },
+  "type": "module",
+  "devDependencies": {
+    "electron": "^38.8.6",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "SacShark",
+  "build": {
+    "appId": "app.prekassa.desktop",
+    "asar": false,
+    "files": [
+      "main.cjs",
+      "LICENSE",
+      "README.md",
+      "server.js",
+      "providers.js",
+      "region.js",
+      "assistant.js",
+      "home.js",
+      "ui.js",
+      "core.js",
+      "voice.js",
+      "voice_asr_worker.js",
+      "system.js",
+      "skills.js",
+      "front.js",
+      "watch.js",
+      "island.js",
+      "ptt.js",
+      "push.js",
+      "webpush.js",
+      "tunnel.js",
+      "brand.js",
+      "update.js",
+      "migrate.js",
+      "fsx.js",
+      "files.js",
+      "officekeep.js",
+      "i18n.js",
+      "islands/*.js",
+      "tools/*.ps1",
+      "engines/**",
+      "characters/**",
+      "fonts/**",
+      "build/icon.png",
+      "public/**",
+      "package.json",
+      "node_modules/**",
+      "!node_modules/electron{,-builder}/**",
+      "!node_modules/app-builder-*/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "include": "build/installer.nsh",
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    }
+  }
+}

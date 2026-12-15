@@ -1,0 +1,2399 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>{{APP}}</title>
+<link rel="icon" href="/home/avatar">
+<link rel="apple-touch-icon" href="/home/avatar">
+<link rel="stylesheet" href="/fonts/sc.css">
+<style>
+:root{--bg:#000;--card:#111114;--line:#1d1d22;--fg:#ececf1;--dim:#8a8a96;--acc:#4da3ff;--ok:#3fb950;--bad:#f85149;--ask:#d29922}
+*{box-sizing:border-box}
+/* ---- 产品自己加的 ---- */
+[hidden]{display:none!important}
+#apps:empty{display:none}
+.memory{color:var(--dim);font-size:12px;background:none;padding:0 4px}
+#sessone{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--dim);text-decoration:none;white-space:nowrap;max-width:46vw;overflow:hidden}
+#sessone .sn{color:var(--fg);overflow:hidden;text-overflow:ellipsis}
+#sessone i{width:7px;height:7px;border-radius:50%;background:var(--dim);flex:none}
+#sessone i.run{background:var(--ok);animation:sdp 1.2s infinite}#sessone i.wait{background:var(--ask);animation:sdp 1s infinite}#sessone i.unread{background:var(--acc)}
+@keyframes sdp{50%{opacity:.3}}
+/* ---- 菜单行里的状态格子（等确认 / 在干活 / 占用提醒 / 天气等小组件）：和菜单格子同一个样式，排在最前面 ---- */
+#isl{display:contents}
+.tno{display:inline-block;font-size:11px;padding:0 6px;margin-right:6px;border-radius:6px;background:#4da3ff22;color:var(--acc);vertical-align:1px}
+#apps a.isl{cursor:pointer}
+#apps a.isl .st{max-width:30ch;overflow:hidden;text-overflow:ellipsis}
+#apps a.isl .nm{display:block;max-width:20ch;overflow:hidden;text-overflow:ellipsis}
+#apps .appw.tone-ask,#apps a.isl.tone-ask{border-color:#d2992288;box-shadow:0 0 14px #d2992226}
+#apps .appw.tone-warn,#apps a.isl.tone-warn{border-color:#f8514988;box-shadow:0 0 14px #f8514922}
+#apps a.isl .ipr{position:absolute;left:0;bottom:0;height:2px;background:var(--acc)}
+#apps a.isl{position:relative;overflow:hidden}
+.ispin{display:inline-block;width:18px;height:18px;border:2px solid #4da3ff44;border-top-color:var(--acc);border-radius:50%;animation:ispin .9s linear infinite}
+@keyframes ispin{to{transform:rotate(360deg)}}
+#ipanel{position:fixed;width:min(380px,94vw);max-height:70vh;overflow:auto;z-index:60;
+  background:#0d0d12f5;border:1px solid #26262e;border-radius:18px;padding:8px;box-shadow:0 12px 40px #000c;backdrop-filter:blur(10px);animation:ipop .3s ease-out}
+.icard{padding:10px 12px;border-radius:12px}
+.icard+.icard{border-top:1px solid #1d1d22}
+.icard .ih{display:flex;align-items:center;gap:8px}
+.icard .ih b{flex:1;min-width:0;font-weight:600}
+.icard .ic{color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+.icard .is2{color:var(--fg);opacity:.85;font-size:13px;margin-top:4px}
+.icard .id{color:var(--dim);font-size:12px;margin-top:3px}
+.icard .ipb{height:3px;border-radius:2px;background:#ffffff14;margin-top:8px;overflow:hidden}.icard .ipb i{display:block;height:100%;background:var(--acc)}
+.icard .ia{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.icard .ia:empty{display:none}
+.icard .ia input{flex:1;min-width:120px;background:#000;border:1px solid #2a2a33;border-radius:8px;color:var(--fg);padding:5px 8px;font:inherit;font-size:13px}
+.icard .imsg{font-size:12px;color:var(--dim);margin-top:6px}
+.icard .ihtml{font-size:13.5px;line-height:1.6;margin-top:6px}.icard .ihtml .tb{margin-top:8px}.icard .ihtml .dim{color:var(--dim);font-size:12px;margin-top:6px}
+.icard .ihtml ul.tl{margin:4px 0;padding-left:18px}
+.ev.heard.live{opacity:.5;font-style:italic}.ev.heard.live::after{content:' …'}.ev.heard.live.wait::after{content:' ⋯ 识别中'}
+.ev.heard.fixed::after{content:' ✎';opacity:.45;font-size:.85em}
+.icard .tqr{margin:12px auto 4px;width:190px;background:#fff;border-radius:10px;padding:6px}.icard .tqr svg{display:block;width:100%;height:auto}.icard .ihtml ul.tl li{margin:2px 0}
+#apps a.isl.leaving{border-color:#4da3ff88}#apps a.isl.leaving .st{color:#9cc9ff}
+#apps a.isl .icd{position:absolute;left:0;bottom:0;height:3px;background:var(--acc);transition:width .25s linear}
+#apps a.isl.gone{opacity:0;transform:scale(.92);transition:opacity .3s,transform .3s}
+.icard .ifr{display:block;width:100%;height:240px;border:0;border-radius:10px;margin-top:10px;background:#0b0d12}.icard .ifr[hidden]{display:none}
+.icard .ia button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.icard.tone-ask .ih b{color:#f0c060}.icard.tone-warn .ih b{color:#ff8a80}
+@media (max-width:640px){ #ipanel{left:3vw!important;right:3vw;width:auto} }
+.ev.session{border-left:3px solid var(--acc);white-space:normal}.ev.session.perm{border-left-color:var(--ask)}.ev.session.error{border-left-color:var(--bad)}
+.ev.session .sh{display:flex;gap:8px;align-items:center;font-weight:600}.ev.session .rs{margin-left:auto;font-weight:400;font-size:12px;color:var(--dim)}
+.ev.session .sb{margin:4px 0 6px;color:var(--fg)}.ev.session a.go{display:inline-block;font-size:12px;color:var(--acc);text-decoration:none;border:1px solid var(--acc);border-radius:8px;padding:2px 10px}
+#pagebar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:50;background:var(--card);border:1px solid var(--acc);border-radius:10px;padding:6px 12px;font-size:13px;display:none}
+#pagebar.on{display:block}#pagebar button{margin-left:8px}
+.ev.shot img{display:block;max-width:100%;max-height:60vh;border-radius:8px;margin-top:4px;border:1px solid var(--line)}
+.ev.notice{color:var(--fg);border-left:3px solid var(--acc);white-space:pre-line}.ev.notice button{margin-left:8px}
+.ev.notice .nbtns{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}.ev.notice .nbtns button{margin-left:0}
+.ev.notice .nupd{color:var(--dim);font-size:12px;margin-left:6px}
+.ev.notice .iprocs{margin-top:8px;white-space:normal}.ev.notice .iprocs .ptot{color:var(--dim);font-size:12.5px;margin-bottom:4px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","SacSans SC","Microsoft YaHei",sans-serif;
+  display:flex;flex-direction:column;height:100dvh}
+body.safetop header{padding-top:calc(14px + env(safe-area-inset-top))}   /* 12-11 主屏幕 App 状态栏挡住页头：任务里的开关打开后让出状态栏高度 */
+#safeprobe{position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none}
+header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0b0b10,#000)}
+header b{font-size:19px;font-weight:700;letter-spacing:.06em;background:linear-gradient(90deg,#fff,#b9c4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header .avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;margin-right:0;flex:none;border:2px solid #000;box-shadow:0 0 0 2px #4da3ff88,0 0 18px #4da3ff40}
+
+/* 12-11 自动模式：双击头像开关，头像外一圈 AUTO 慢慢转；干活时头像和外圈一起转 */
+.avwrap{position:relative;display:inline-flex;flex:none;margin-right:12px;transition:margin-right .09s ease-in;cursor:default;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.autoring text{transition:fill .35s ease-out}.autoring circle{transition:stroke .35s ease-out}
+/* 12-11 用户：干活时外环按档位变色——低档蓝、中档蒂芙尼蓝、高档深亮红 #DC0012（不发光）。
+   颜色由脚本设 --rc：开着自动模式时，档位颜色先染上头像描边，再像波纹一样扩散到外环，描边退回蓝色 */
+.autowave{position:absolute;box-sizing:border-box;border-radius:50%;border:3px solid #dc0012;opacity:0;pointer-events:none;will-change:transform,opacity}
+.autoring .ringsvg{display:block;width:100%;height:100%;overflow:visible;will-change:transform}
+.autoring{display:block;position:absolute;left:-11px;top:-11px;width:64px;height:64px;pointer-events:none;opacity:0;transform:scale(.9);transition:opacity .09s ease-in,transform .09s ease-in;overflow:visible}
+.autoring text{fill:var(--rc,#4da3ff);font:800 11.5px system-ui,-apple-system,sans-serif;letter-spacing:3.2px}
+.autoring circle{fill:none;stroke:var(--rcl,#4da3ff55);stroke-width:1}
+/* 12-11 用户：头像平时像呼吸一样一明一暗地发光；自动模式时不呼吸（有 AUTO 外环了） */
+/* （呼吸由脚本控制：开自动模式时把这一口气呼完再停，关掉 3 秒后再开始新的呼吸） */
+body.auto .avwrap{margin-right:22px;transition:margin-right .15s ease-out}   /* 开自动模式时头像和设备标签往右让一点，节奏和外环一致 */
+body.auto .autoring{opacity:1;transform:scale(1);transition:opacity .15s ease-out,transform .15s ease-out}   /* 12-11 用户：收回太慢，收 0.09 秒、出 0.15 秒 */
+/* 转动由脚本按帧算角度（12-11 用户要求：外环在后台一直转，开关只是显示/隐藏，别每次都从同一个位置开始） */
+@media (max-width:700px){.avwrap{margin-right:6px}body.auto .avwrap{margin-right:15px}.autoring{left:-10px;top:-10px;width:56px;height:56px}
+  /* 12-11 用户：手机上下面那行按钮平时就往下让一点，给外环留空间（不再开关时上下动）；头像平时靠左一点，开自动模式往右挪，和电脑一样 */
+  header .hbtns{margin-top:9px}}
+#apps{display:flex;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+#apps::-webkit-scrollbar{display:none}
+#apps a{flex:none;display:flex;align-items:center;gap:10px;min-width:150px;padding:10px 14px;border-radius:14px;background:linear-gradient(160deg,#16161c,#0c0c10);color:var(--fg);text-decoration:none;border:1px solid var(--line);white-space:nowrap;transition:border-color .2s,transform .2s}
+#apps a:hover{border-color:#4da3ff66;transform:translateY(-1px)}
+#apps a .ic{font-size:22px;line-height:1}
+#apps a .tx{display:flex;flex-direction:column;line-height:1.25}
+#apps a .nm{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+#apps a .st{font-size:11.5px;color:var(--dim)}
+#apps a .st.busy{color:var(--ask)}#apps a .st.run{color:#7ee2a8}
+#apps a i{width:7px;height:7px;border-radius:50%;background:#444;font-style:normal;flex:none}
+#apps a.info{cursor:default}#apps a.info:hover{transform:none;border-color:var(--line)}#apps a i[hidden]{display:none}
+#apps a i.up{background:var(--ok);box-shadow:0 0 6px var(--ok)}#apps a i.down{background:var(--bad)}
+#state{color:var(--dim);font-size:12px;padding:6px 18px;border-bottom:1px solid var(--line)}
+#devs{flex:1;display:flex;gap:6px;flex-wrap:wrap;margin:0 10px}
+.dev{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--card);color:var(--dim)}
+.dev.on{color:var(--ok)}.dev.busy{color:var(--ask)}
+button.small{padding:5px 12px;font-size:13px;background:#1a1a20;border:1px solid #26262e}
+#join{padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;display:flex;flex-direction:column;gap:6px}
+#join[hidden]{display:none}
+#tasks{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
+#pushbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 14px 12px}#pushbox[hidden]{display:none}
+#pushbox input{flex:1;min-width:220px;background:#000;border:1px solid var(--line);border-radius:10px;color:var(--fg);padding:6px 10px;font:inherit;font-size:13px}
+#pushmsg{color:var(--dim);font-size:12px;flex-basis:100%}
+#wpst{color:var(--dim);font-size:12px}#barkd{flex-basis:100%;color:var(--dim);font-size:12px}#barkd summary{cursor:pointer}#barkd[open]{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#barkd[open] summary{flex-basis:100%}
+#tasks select.small{background:#16161c;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;max-width:280px}
+#tasks[hidden]{display:none}
+/* 设置（右上角齿轮）和第一次打开时的语言选择 */
+#setbox{padding:16px;border-bottom:1px solid var(--line);font-size:14px;max-height:calc(100vh - 140px);overflow:auto}
+#setbox[hidden]{display:none}
+#pickov{position:fixed;inset:0;z-index:80}#pickov[hidden]{display:none}#pickov iframe{width:100%;height:100%;border:0;background:transparent;color-scheme:dark}
+.setp{max-width:620px;margin:0 auto;display:flex;flex-direction:column}
+.setp .sh{font-size:12px;color:var(--dim);margin:18px 6px 6px}.setp .sh:first-child{margin-top:0}
+.sgrp{background:#111116;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.srow{display:flex;align-items:center;gap:14px;padding:12px 14px;border-top:1px solid var(--line)}.srow:first-child{border-top:0}.srow[hidden]{display:none}
+.srow .sl{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.srow .sl b{font-weight:500}
+.srow .sl small{color:var(--dim);font-size:12px;line-height:1.55}
+.srow .sl small a,#officebox a{color:#7fb2ff;text-decoration:none;margin:0 2px}#officebox a:hover{text-decoration:underline}
+.srow select{background:#16161c;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;max-width:240px}
+.srow .sl select{margin-top:6px;align-self:flex-start;max-width:100%}
+.setp .lm:empty{display:none}
+.srow>button,.srow>select,.srow>.sc{flex:none}
+#officebox{color:var(--dim);font-size:12px;line-height:1.55}#officebox:empty{display:none}
+.sw{position:relative;width:44px;height:26px;border-radius:13px;border:0;background:#3a3a44;cursor:pointer;padding:0;transition:background .15s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw[data-on="1"]{background:var(--acc)}.sw[data-on="1"]::after{transform:translateX(18px)}.sw:disabled{opacity:.5;cursor:default}
+#setfoot .sgrp .srow{flex-wrap:wrap}
+.langf label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.langf label>span{min-width:9em;color:var(--dim)}
+.langf select{background:#16161c;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit;font-size:14px;max-width:100%}
+.langf .lm{color:var(--dim);font-size:12px;min-height:1.2em}
+#langdlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+#langdlg[hidden]{display:none}
+#langdlg .card{background:#0d0d12;border:1px solid var(--line);border-radius:16px;padding:20px 22px;width:min(440px,100%)}
+#langdlg h2{margin:0 0 4px;font-size:18px}
+#langdlg .sub{color:var(--dim);font-size:13px;margin-bottom:10px}
+#langdlg .card.wide{width:min(580px,100%);max-height:calc(100dvh - 40px);overflow-y:auto}
+/* 首次设置第二步：选择助手（自带的角色 / 自己创建）+ 头像光环演示 */
+.chgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 10px}
+.chopt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 12px;border:1px solid var(--line);border-radius:14px;background:#111117;color:var(--fg);cursor:pointer;font:inherit;transition:border-color .15s,background .15s}
+.chopt:hover{border-color:#4da3ff66}
+.chopt.sel{border-color:var(--acc);background:#0f1a26;box-shadow:0 0 0 1px var(--acc) inset}
+.chopt img,.chopt .ph{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.chopt .ph{display:flex;align-items:center;justify-content:center;border:1.5px dashed #555;font-size:28px;color:var(--dim);box-sizing:border-box}
+.chopt .nm{font-weight:600;font-size:14px}
+.chopt .gr{font-size:11.5px;color:var(--dim);line-height:1.45;text-align:center}
+.chcustom{display:flex;gap:12px;align-items:center;margin:0 0 6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0b0b10}
+.chcustom[hidden]{display:none}
+.chcustom .up{flex:none;width:56px;height:56px;border-radius:50%;border:1.5px dashed #666;background:#15151b center/cover no-repeat;color:var(--dim);font-size:11px;cursor:pointer;padding:0}
+.chcustom input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#15151b;color:var(--fg);font:inherit}
+.ringdemo{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:16px 0 4px;text-align:center}
+.rd{display:flex;flex-direction:column;align-items:center;font-size:12.5px;line-height:1.35}
+.rd .av{position:relative;width:42px;height:42px;margin:14px 0 16px}
+.rd .av img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #000;box-shadow:0 0 0 2px #4da3ff88,0 0 14px #4da3ff40;display:block}
+.rd .rg{position:absolute;left:-11px;top:-11px;width:64px;height:64px;transform-origin:50% 50%;overflow:visible;animation:rdspin var(--sp) linear infinite}
+.rd .rg text{fill:var(--rc);font:800 11.5px system-ui,-apple-system,sans-serif;letter-spacing:3.2px}
+.rd .rg circle{fill:none;stroke:var(--rc);stroke-opacity:.4;stroke-width:1}
+.rd.off .av img{animation:rdbreath 4.2s ease-in-out infinite}
+.rd small{color:var(--dim);font-size:11.5px}
+@keyframes rdspin{to{transform:rotate(360deg)}}
+@keyframes rdbreath{50%{box-shadow:0 0 0 2px #7cc0ffcc,0 0 22px #4da3ff88,0 0 38px #9b7bff33}}
+.rdnote{font-size:12.5px;color:var(--dim);line-height:1.6;margin-top:4px}
+#langdlg button.go2{margin-top:12px;width:100%;padding:11px;font-size:15px;border:0;border-radius:12px;background:var(--acc);color:#000;font-weight:600}
+#tasks button{padding:8px 14px;font-size:14px}
+.dot{display:inline-block;min-width:16px;height:16px;line-height:16px;padding:0 4px;margin-left:5px;border-radius:999px;
+  background:var(--bad);color:#fff;font-size:11px;text-align:center;vertical-align:1px}
+.dot[hidden]{display:none}
+.dot:empty{min-width:8px;width:8px;height:8px;padding:0;vertical-align:2px}
+#profpanel{padding:12px 16px 14px;border-bottom:1px solid var(--line);font-size:13.5px;max-height:60vh;overflow-y:auto}
+#profpanel[hidden]{display:none}
+#profpanel .pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+#profpanel .pbar b{font-size:14px;color:#fff;margin-right:auto}
+#profpanel .pbar button.on{border-color:var(--acc);color:#fff}
+#profpanel .pmsg{color:var(--dim);font-size:12.5px;margin:6px 0}
+#profpanel .pmsg.ok{color:#fff;background:rgba(60,180,110,.18);border:1px solid rgba(60,180,110,.5);border-radius:8px;padding:8px 10px;font-size:13.5px}
+#profpanel .pmsg.bad{color:#fff;background:rgba(220,70,70,.18);border:1px solid rgba(220,70,70,.5);border-radius:8px;padding:8px 10px;font-size:13.5px}
+#join code{background:var(--card);padding:8px;border-radius:6px;word-break:break-all;font-size:12px}
+#log{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+/* 会话浮窗：最后看过的会话在干活 / 等确认 / 有新回复时出现在右下角 */
+#sfloat{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;max-width:min(340px,calc(100vw - 32px));
+  padding:10px 34px 10px 12px;border:1px solid var(--line);border-radius:14px;background:#111118f2;box-shadow:0 8px 28px #000a;cursor:pointer;backdrop-filter:blur(8px);animation:sfIn .2s ease-out}
+#sfloat[hidden]{display:none}
+#sfloat .sd{width:9px;height:9px;border-radius:50%;flex:none;background:#4da3ff;box-shadow:0 0 0 3px #4da3ff33}
+#sfloat .sd.run{animation:sfPulse 1.4s ease-in-out infinite}#sfloat .sd.wait{background:#f5a524;box-shadow:0 0 0 3px #f5a52433}#sfloat .sd.unread{background:#3ecf8e;box-shadow:0 0 0 3px #3ecf8e33}
+#sfloat .st{min-width:0}#sfloat .sn{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sfloat .ss{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sfloat .sx{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--dim);font-size:16px;line-height:1;padding:4px 6px;border-radius:8px;cursor:pointer}
+#sfloat .sx:hover{color:var(--fg);background:#ffffff14}
+#sfloat .sx.arm{color:#fff;background:#dc0012;font-size:12px;padding:4px 8px;right:4px}
+#sfloat.bye{cursor:default;padding-right:12px;font-size:13px;color:var(--dim)}
+@keyframes sfIn{from{opacity:0;transform:translateY(8px)}}@keyframes sfPulse{50%{box-shadow:0 0 0 6px #4da3ff22}}
+/* 会话面板：宽屏分屏在右边，窄屏是盖住主界面的竖向卡片 */
+#spanel{position:fixed;z-index:45;display:flex;flex-direction:column;background:var(--bg);border-left:1px solid var(--line)}
+#spanel[hidden]{display:none}
+#spanel .sph{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:#0b0b10}
+#spanel .sph b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+#spanel iframe{flex:1;border:0;width:100%;background:var(--bg)}
+body.split{padding-right:var(--spw)}
+body.split #spanel{top:0;right:0;bottom:0;width:var(--spw)}
+#spanel.card{top:10px;left:10px;right:10px;bottom:10px;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px #000c}
+.ev{padding:8px 12px;border-radius:10px;background:var(--card);max-width:90%;white-space:pre-wrap;word-break:break-word}
+.heard{align-self:flex-end;background:linear-gradient(135deg,#1d4ed8,#2563eb)}
+/* 点一下消息看发送时间：助手的显示在右边，自己的（靠右）显示在左边 */
+.ev{position:relative}
+.ev > .evt{position:absolute;bottom:4px;left:calc(100% + 8px);color:var(--dim);font-size:11.5px;white-space:nowrap;font-style:normal;font-variant-numeric:tabular-nums;pointer-events:none;animation:evtIn .15s ease-out}
+.ev.heard > .evt{left:auto;right:calc(100% + 8px)}
+@keyframes evtIn{from{opacity:0}to{opacity:1}}
+.ack{color:var(--dim)}.progress{color:var(--dim);font-size:12px;background:none;padding:0 4px}
+/* 12-07 干活步骤：连续的进度合成一条时间线；"自动放行"并到上一步上，显示成绿色小标签 + 中文说明 */
+.steps{align-self:flex-start;max-width:90%;display:flex;flex-direction:column;gap:4px;margin:2px 0 2px 4px;padding:1px 0 1px 10px;
+  border-left:2px solid var(--line);font-size:12px;color:var(--dim);line-height:1.5}
+.step{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.step .dv{font-size:10.5px;padding:0 6px;border-radius:999px;background:#1d2a3a;color:var(--acc);flex:none}
+.step .tl{color:#c9d1d9;flex:none}
+.step .tx{min-width:0;word-break:break-word}
+.step .okt{font-size:10.5px;padding:0 6px;border-radius:999px;background:rgba(60,180,110,.15);color:var(--ok);flex:none}
+.done{border-left:3px solid var(--ok)}
+button.copy{display:inline-flex;align-items:center;gap:4px;color:var(--dim);-webkit-tap-highlight-color:transparent}
+button.small.copy{margin:6px 0 0 6px;padding:3px 9px;font-size:12px;background:transparent;border-color:#2a2a33}
+.ev > button.small.copy{float:right}
+.ev.result:not(.askall) > details:not([open]) ~ button.copy{display:none}   /* 12-11 「完整回复」收起时只占一行，展开才出现复制 */
+button.copy.ok{color:var(--ok);border-color:var(--ok)}.error{border-left:3px solid var(--bad)}
+.ask{border-left:3px solid var(--ask)}
+.chatter{border-left:3px solid #a371f7;color:#d2c4f5}
+.device{font-size:12px;color:var(--dim);background:none;padding:0 4px;align-self:center}
+.result{font-size:13px;color:#c9d1d9}
+/* 问问大家：汇总单独一张卡片，markdown 渲染；下面每家一个按钮，点开看原话 */
+.ev.askall{white-space:normal;max-width:min(760px,94%);width:100%;padding:14px 16px;border:1px solid var(--line);
+  background:linear-gradient(160deg,#121217,#0c0c10);font-size:14px;color:var(--fg)}
+.askall .aqh{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);margin-bottom:8px}
+.askall .aqh b{color:var(--fg);font-size:15px;font-weight:600}
+.askall .wr{margin-left:auto;font-size:11.5px;color:var(--dim);flex:none;animation:wrp 1.2s ease-in-out infinite}
+@keyframes wrp{50%{opacity:.35}}
+#hist{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#hist[hidden]{display:none}
+#hist .hbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+#hist .hbar b{font-size:15px;color:#fff}
+#hist .hbar input{flex:1;min-width:150px;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:#0f0f13;color:var(--fg);font-size:14px;outline:none}
+#hist .hbar input:focus{border-color:var(--acc)}
+#hist .hbar button.on{border-color:var(--acc);color:#fff}
+#hbody{flex:1;overflow-y:auto;padding:10px 14px calc(18px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+#hbody .hmsg{color:var(--dim);font-size:12.5px;margin:4px 2px 10px}
+.hitem{display:block;width:100%;text-align:left;padding:10px 12px;margin:0 0 8px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.hitem.on{border-color:var(--acc)}
+.hitem .hq{font-size:14.5px;font-weight:600}
+.hitem .hs{font-size:12.5px;color:var(--dim);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hitem .hm{font-size:11.5px;color:var(--dim);margin-top:5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hitem .hm i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:3px;vertical-align:1px}
+.hitem .hm i.bad{background:var(--bad)}
+#hbody .ev.askall{margin:0 0 14px;max-width:100%}
+#hbody table.st{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0 14px}
+#hbody table.st th,#hbody table.st td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:right;white-space:nowrap}
+#hbody table.st th:first-child,#hbody table.st td:first-child{text-align:left}
+#hbody table.st th{color:var(--dim);font-weight:500;font-size:12px}
+#hbody table.st td.warn{color:var(--ask)}
+#hbody .stn{font-size:13px;margin:0 0 12px}
+#hbody .stn summary{cursor:pointer;color:var(--fg)}
+#hbody .stn li{margin:5px 0;color:var(--dim)}
+#hbody .stn li b{color:var(--fg);font-weight:500}
+.askall .tag{font-size:11px;padding:1px 7px;border-radius:999px;background:#1d2a3a;color:var(--acc);flex:none}
+.md{line-height:1.65}
+.md>*:first-child{margin-top:0}.md>*:last-child{margin-bottom:0}
+.md h1,.md h2,.md h3,.md h4{font-size:15px;margin:14px 0 6px;color:#fff}
+.md h1{font-size:17px}.md h2{padding-bottom:4px;border-bottom:1px solid var(--line)}
+.md p{margin:6px 0}
+.md ul,.md ol{margin:4px 0;padding-left:22px}
+.md li{margin:2px 0}
+.md strong{color:#fff}
+.md code{background:#1d1d24;border-radius:4px;padding:1px 5px;font-size:12.5px}
+.md pre{background:#141419;border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:pre}
+.md pre code{background:none;padding:0}
+.md blockquote{margin:6px 0;padding-left:10px;border-left:3px solid #33333d;color:var(--dim)}
+.md hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.md a{color:var(--acc)}
+.md table{border-collapse:collapse;margin:6px 0;font-size:13px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid var(--line);padding:4px 8px;text-align:left}
+.md th{background:#16161c}
+.md details.fold{margin:10px 0 4px;border-top:1px solid var(--line);padding-top:6px}
+.md details.fold>summary{cursor:pointer;color:var(--dim);font-size:13px;list-style:none;user-select:none}
+.md details.fold>summary::-webkit-details-marker{display:none}
+.md details.fold>summary::before{content:'▸';display:inline-block;width:1em;transition:transform .2s}
+.md details.fold[open]>summary::before{transform:rotate(90deg)}
+.md details.fold[open]>summary{color:var(--fg);margin-bottom:4px}
+.askall .srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.askall .src{display:flex;align-items:center;gap:6px;padding:4px 11px;font-size:12.5px;border-radius:999px;background:#16161c;
+  border:1px solid #26262e;color:var(--fg)}
+.askall .src i{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+.askall .src.bad{color:var(--dim)}
+.askall .src.bad i{background:var(--bad)}
+.askall .src.regather{color:var(--acc);border-style:dashed}
+.askall .src.regather:disabled{color:var(--dim);white-space:normal;text-align:left}
+.askall .src em{font-style:normal;color:var(--dim);font-size:11.5px}
+.askall .src.on{border-color:var(--acc);background:#132033}
+.askall .src{-webkit-tap-highlight-color:transparent}   /* 12-10：iOS 点按钮时整块灰一下，像在刷新 */
+.askall .srcview.pop{animation:srcPop .2s ease-out}
+@keyframes srcPop{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
+.askall .src.bad.on{border-color:var(--bad);background:#2a1416}
+.askall .srcview{margin-top:10px;padding:10px 12px;border-radius:10px;background:#0f0f13;border:1px solid var(--line);font-size:13.5px}
+.askall .srcview .err{color:var(--bad)}
+.ask .btns{margin-top:8px;display:flex;gap:8px}
+/* 12-11 批完的确认并进干活步骤的时间线，和「终端 ✓ 只读」同一种样子；点一下看详情 */
+.step.asked{cursor:pointer}
+.step .okt.no{background:rgba(248,81,73,.15);color:var(--bad)}
+.step .okt.gone{background:#1b1b20;color:var(--dim)}
+.step .ad{flex-basis:100%;white-space:pre-wrap;word-break:break-word;font-size:11.5px}
+button{border:0;border-radius:8px;padding:8px 14px;font-size:15px;color:#fff;cursor:pointer}
+.yes{background:var(--ok)}.no{background:var(--bad)}
+details{font-size:12px;color:var(--dim)}
+.media{width:90%}.media audio,.media video{width:100%;margin-top:6px;border-radius:8px}
+.media .btns{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+a.app{background:var(--acc);color:#fff;text-decoration:none;border-radius:8px;padding:8px 14px;font-size:15px}
+footer{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;background:#000;align-items:flex-end}
+#plus{flex:0 0 auto;width:48px;padding:0;font-size:24px;line-height:1;background:var(--card);border:1px solid #26262e;align-self:stretch}
+#atts{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+#atts .att{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 6px 5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13px}
+#atts .att .an{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}#atts .att .am{color:var(--dim);font-size:12px;white-space:nowrap}
+#atts .att.err{border-color:var(--bad)}#atts .att button{background:none;border:0;color:var(--dim);padding:2px 6px;font-size:13px;min-width:0}
+body.dragging footer{outline:2px dashed var(--acc);outline-offset:-6px}
+body.dragging footer::after{content:attr(data-drop);flex-basis:100%;text-align:center;color:var(--acc);font-size:13px}
+#txt.live{color:var(--dim)}
+.ev.heard .hfiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:4px}.ev.heard .hfiles span{font-size:13px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.12)}
+.ev.heard .hfiles i{font-style:normal;opacity:.7;margin-left:4px}
+.ev.file .fc{display:flex;gap:10px;align-items:center;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);max-width:520px}
+.ev.file .fi{font-size:26px;flex:none}.ev.file .fn{font-weight:600;word-break:break-all}.ev.file .fm{font-size:12px;color:var(--dim)}
+.ev.file .fb{display:flex;gap:6px;margin-left:auto;flex:none}.ev.file .fb a{color:var(--fg);text-decoration:none;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:8px}
+.ev.file img.fp{display:block;max-width:min(100%,520px);max-height:45vh;border-radius:8px;margin-top:6px;border:1px solid var(--line)}
+.ev.file.up{text-align:right}.ev.file.up .fc{margin-left:auto}
+#talk{flex:0 0 auto;min-width:96px;background:var(--acc);padding:14px 18px;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
+#talk.rec{background:var(--bad)}
+#talk.prep{background:#6e7681}
+#talk.warn{background:var(--ask);color:#000}
+#talk.send{background:var(--acc)}
+#cover{position:fixed;inset:0;background:rgba(14,17,22,.92);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:17px;z-index:9}
+#cover[hidden]{display:none}
+#cover button{background:var(--acc);font-size:18px;padding:16px 28px}
+#procs{padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;max-height:55vh;overflow-y:auto}
+#procs[hidden]{display:none}
+/* 负载趋势图（占用面板、内存提醒卡片里）：各程序内存 / 显存随时间的折线，悬停看某一刻的数值；可切成表格 */
+.lchart{position:relative;margin:4px 0 10px;white-space:normal}
+.lchart .lcbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-size:12px;color:var(--dim)}
+.lchart .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lchart .seg button{background:none;border:0;color:var(--dim);font:inherit;font-size:12px;padding:3px 9px;margin:0;cursor:pointer;border-radius:0}
+.lchart .seg button.on{background:#1d2633;color:var(--fg)}
+.lchart .lg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;margin:2px 0 4px}
+.lchart .lg span{white-space:nowrap}.lchart .lg i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.lchart svg{display:block;width:100%;height:170px;overflow:visible;touch-action:pan-y}
+.lchart svg text{fill:var(--dim);font-size:10.5px}
+.lchart .tip{position:absolute;pointer-events:none;background:#0d0d12f2;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;line-height:1.55;white-space:nowrap;z-index:3}
+.lchart .tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.lchart .tip b{font-weight:600;margin-left:8px;font-variant-numeric:tabular-nums}
+.lchart table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.lchart th,.lchart td{padding:4px 6px;border-top:1px solid #1d222a;text-align:right}.lchart th:first-child,.lchart td:first-child{text-align:left}
+.lchart th{color:var(--dim);font-weight:500}
+.lchart .empty{color:var(--dim);font-size:12.5px;padding:18px 0;text-align:center}
+#procs .ptabs{display:flex;gap:4px;margin:0 0 8px;border-bottom:1px solid var(--line)}
+#procs .ptabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--dim);font:inherit;font-size:13px;padding:5px 12px;margin:0 0 -1px;border-radius:0;cursor:pointer}
+#procs .ptabs button.on{color:var(--fg);border-bottom-color:var(--acc)}
+.hwcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:2px 0 10px}
+.hwc{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#0b0b10}
+.hwc .hl{color:var(--dim);font-size:11.5px}.hwc .hv{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}.hwc .hs{color:var(--dim);font-size:10.5px;line-height:1.35}
+.hwt{color:var(--dim);font-size:12px;margin:8px 0 0}
+#procs .ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;color:var(--dim)}
+.prow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #1d222a}
+.prow .pn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .pv{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.prow .pv b{color:var(--fg);font-weight:500}
+.prow button{background:#3a2226;color:#ff9b94;padding:4px 10px;font-size:13px}
+.bar{height:4px;border-radius:2px;background:#222;margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+/* 思考动画：鲨鱼鳍绕着水面游（FinOrb） */
+#thinking{display:none;align-items:center;gap:10px;padding:4px 4px;margin:14px 0;color:var(--dim);font-size:13px}
+#thinking.on{display:flex;animation:thinkIn .3s ease-out}
+@keyframes thinkIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#thinking span{transition:opacity .22s}#thinking.fading span{opacity:0}
+#thinking canvas{width:20px;height:20px}
+/* 「思考中…」的扫光：字色冷灰，遮罩平时 60% 不透明，一道亮带从左往右扫（遮罩宽 2×字宽，1 秒一轮）；字长时 shimmerFit 把遮罩宽封顶在 12 个字 → 一行两道 */
+#thinking span,#askwait .aw{color:#9aa3ad;
+  -webkit-mask-image:linear-gradient(90deg,#0009 0% 25%,#000 60%,#0009 75% 100%);mask-image:linear-gradient(90deg,#0009 0% 25%,#000 60%,#0009 75% 100%);
+  -webkit-mask-size:var(--gt,200%) 100%;mask-size:var(--gt,200%) 100%;animation:shimmer var(--gd,1s) linear infinite}
+@keyframes shimmer{from{-webkit-mask-position:var(--gx,200%) 0;mask-position:var(--gx,200%) 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+/* 问问大家的思考条：「Claude Gemini ChatGPT Grok DeepSeek 正在思考」，谁答完就从名单里淡出去 */
+#askwait{display:flex;align-items:center;gap:10px;padding:4px;margin:14px 0;font-size:13px;animation:thinkIn .3s ease-out;transition:opacity .3s}
+#askwait canvas{width:20px;height:20px;flex:none}
+#askwait .nm{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:bottom;max-width:90px;margin-right:.35em;transition:max-width .35s ease,opacity .3s,margin .35s}
+#askwait .nm.gone{max-width:0;opacity:0;margin-right:0}
+#askwait.bye{opacity:0}
+body.asking #thinking{display:none!important}
+header .hcube{width:18px;height:18px;margin-left:8px;display:none}
+header .hcube.on{display:inline-block}
+#txt{flex:1;min-width:0;background:var(--card);color:var(--fg);border:1px solid #26262e;border-radius:8px;padding:12px;font-size:16px;
+  font-family:inherit;line-height:22px;min-height:48px;max-height:160px;resize:none;overflow-y:hidden;box-sizing:border-box;display:block}   /* 12-07 多行：随内容长高，最多约 6 行，再多就在框里滚动 */
+
+/* 12-06 手机界面整理 */
+header b{display:inline-block;white-space:nowrap;-webkit-text-fill-color:transparent}
+.dev,header button,header a{white-space:nowrap}
+.hbtns{display:flex;align-items:center;gap:8px;flex:none}
+.vol{display:flex;align-items:center;gap:7px;height:28px;padding:0 10px 0 8px;border-radius:999px;background:#1a1a20;border:1px solid #26262e;color:var(--dim);transition:color .2s,border-color .2s}
+.vol:hover{color:var(--fg);border-color:#33333d}
+.vol .vico{cursor:pointer;flex:none}
+.vol .vico path{transition:opacity .2s}
+.vol .vico .mx{display:none}
+.vol.muted .vico .w1,.vol.muted .vico .w2{display:none}
+.vol.muted .vico .mx{display:inline}
+.vol.muted{color:var(--bad)}
+.vol.muted input{opacity:.35}
+.vol input{-webkit-appearance:none;appearance:none;width:72px;height:3px;border-radius:2px;margin:0;cursor:pointer;
+  background:linear-gradient(to right,var(--acc) 0 var(--p,100%),#34343e var(--p,100%) 100%)}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(77,163,255,.18);transition:transform .15s}
+.vol input:active::-webkit-slider-thumb{transform:scale(1.25)}
+.vol input::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:#fff}
+a.hl{color:var(--dim);font-size:13px;text-decoration:none;padding:5px 12px;border-radius:8px;border:1px solid #26262e;background:#1a1a20;line-height:1.5}
+/* 12-11 用户：顶栏「快捷指令」「记忆」是链接、其他是按钮，字色/字体/高度不一样 → 统一成同一种样子 */
+header .hbtns button.small,header .hbtns a.hl{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 12px;
+  font-family:inherit;font-size:13px;line-height:1;color:#fff;text-decoration:none;border-radius:8px;border:1px solid #26262e;background:#1a1a20}
+button:disabled{opacity:.55;cursor:default}
+#state{cursor:pointer}
+/* 训练卡片右侧的暂停/继续 */
+#apps .appw{flex:none;display:flex;align-items:stretch;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,#16161c,#0c0c10);overflow:hidden}
+#apps .appw a{border:0;border-radius:0;background:none}
+#apps .appw a:hover{transform:none}
+#apps .tgl{flex:none;border-left:1px solid var(--line);border-radius:0;background:none;padding:0 12px;min-width:66px;font-size:12px;color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2}
+#apps .tgl .k{font-size:17px}
+#apps .tgl.go{color:#7ee2a8}
+#apps .tgl.arm{background:#4a1717;color:#ffb4ab}
+#apps .tgl[hidden]{display:none}
+/* 专注阅读：手机上双击聊天区隐藏所有菜单，再双击恢复 */
+#log{touch-action:manipulation}
+body.zen header,body.zen #apps,body.zen #state,body.zen #join,body.zen footer{display:none!important}
+/* 隐藏时改成整页滚动（不是聊天区内部滚动），Safari 上下栏才会跟着滚动自己收起来 */
+body.zen{display:block;height:auto;min-height:100dvh}
+body.zen #log{overflow:visible;padding-top:env(safe-area-inset-top);padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+#zenTip{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:6px 14px;border-radius:999px;
+  background:#1d1d24ee;color:var(--dim);font-size:12.5px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:50}
+#zenTip.on{opacity:1}
+@media (max-width:640px){
+  header{flex-wrap:wrap;row-gap:8px;padding:10px 14px}
+  body.safetop header{padding-top:calc(10px + env(safe-area-inset-top))}
+  header .avatar{width:36px;height:36px;margin-right:10px}
+  header b{font-size:17px}
+  #devs{justify-content:flex-end;margin:0 0 0 8px}
+  .hbtns{width:100%;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+  .hbtns::-webkit-scrollbar{display:none}
+  .hbtns>*{flex:none}
+  #apps{padding:10px 14px;gap:8px}
+  #apps a{min-width:0;padding:9px 12px}
+  #apps .tgl{min-width:58px;padding:0 10px}
+  #apps .appw{order:-1}   /* 手机上训练卡片排第一个，暂停按钮不用横滑就能点到 */
+  #state{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 14px}
+  #state.full{white-space:normal}
+  #log{padding:10px 12px}
+  .ev{max-width:94%}
+  footer{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  #talk{min-width:88px;padding:12px 14px}
+  #txt{min-height:44px;padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<script>var EN=document.documentElement.dataset.lang==='en', L=function(zh,en){return EN&&en!=null?en:zh};
+var HM={hour:'2-digit',minute:'2-digit',hourCycle:EN?'h12':'h23'};   // 时间格式：中文 24 小时制（15:08）
+function i18nDom(r){ if(!EN) return; r=r||document; r.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset.en}); r.querySelectorAll('[data-en-title]').forEach(function(e){e.title=e.dataset.enTitle}); r.querySelectorAll('[data-en-ph]').forEach(function(e){e.placeholder=e.dataset.enPh}) }
+</script><div id="safeprobe"></div>
+<header><img class="avatar" src="/home/avatar" alt=""><b id="cname"></b><canvas class="hcube" id="hcube"></canvas><span id="devs"></span><a id="sessone" href="/session" title="会话：打开后可直接向此文件夹下达指令" data-en-title="Session: open to give instructions for this folder" hidden><i></i><span class="sn"></span><span class="ss"></span></a><div class="hbtns"><label class="vol" title="音量（也可语音调节，如「音量调到50」「声音大一点」）" data-en-title="Volume (you can also say &quot;volume 50&quot; or &quot;louder&quot;)"><svg class="vico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/><path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.3 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="mx" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><input type="range" id="volr" min="5" max="100" step="5" value="100"></label><button id="voicebtn" class="small" title="朗读回复。关闭后将同时停止角色语音服务，释放显存" data-en-title="Read replies aloud. Turning this off also stops the voice service and frees VRAM">语音</button><a href="/memory" class="small hl" id="memlink" data-en="Memory">记忆</a><button id="procbtn" class="small" title="查看占用内存和显存的程序，并可选择结束" data-en-title="See which programs use memory and VRAM, and end them" data-en="Usage">占用</button><button id="taskbtn" class="small" data-en="Tasks">任务</button><button id="setbtn" class="small" title="设置：语言" data-en-title="Settings: language" aria-label="设置">⚙</button></div></header>
+<nav id="apps"><div id="isl"></div></nav><div id="ipanel" hidden><div class="icard" id="icard"><div id="ictop"></div><div id="ifrbox"></div><div class="ia"></div></div></div>
+<script>
+(() => {   // 其他服务的入口；手机走 Tailscale https 端口，电脑走本机端口
+  const ts = location.hostname.endsWith(".ts.net");
+  const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+  // 菜单项在 web/apps.json（中枢每次打开页面现读，改完刷新就生效）。字段：ic 图标 n 名字 id 状态用 port 电脑端口 tsPort 手机端口
+  // sfx 网址后缀 path 本站路径 sub/subTs 小字 onlyLocal 只在电脑上显示 hidden 隐藏
+  // 12-11：菜单不刷新就更新。中枢盯着 apps.json，改了就推 {kind:"ui",op:"apps"}；带 src 的格子定时取数推 op:"vals"。
+  // 这里按 key 对比：没变的卡片原样留着（不闪），变了的才重建，再按新顺序排好。tile 字段 = web/tiles/名字.js 自定义模块。
+  const nav = document.getElementById("apps");
+  const keyOf = a => String(a.key || a.id || a.n);
+  let ITEMS = {}, TILES = {}, VALS = {};
+  const NODES = new Map();   // key -> {node, el, sig, probe}
+  const MODS = {};           // 模块名@版本 -> Promise(module)
+  const urlOf = a => a.path ? a.path
+    : !a.port && !a.tsPort ? ""
+    : ts && a.tsPort ? `https://${location.hostname}:${a.tsPort}/${a.sfx || ""}`
+    : `${location.protocol}//${location.hostname}:${a.port}/${a.sfx || ""}`;
+  function build(a) {
+    const url = urlOf(a);
+    const el = document.createElement("a");
+    if (url) { el.href = url; el.target = "_blank"; el.rel = "noopener" } else el.className = "info";
+    el.innerHTML = `<span class="ic">${a.ic || ""}</span><span class="tx"><span class="nm"><i></i>${a.n}</span><span class="st">${(ts && a.subTs) || a.sub || ""}</span></span>`;
+    if (a.id) el.id = "app_" + a.id;
+    el.dataset.key = keyOf(a);
+    let node = el, probe = null;
+    const dot = el.querySelector("i");
+    if (!url) dot.hidden = true;
+    else if (a.path) dot.className = "up";
+    else {
+      const p = () => fetch(url, { mode: "no-cors", cache: "no-store", signal: AbortSignal.timeout(4000) })
+        .then(() => dot.className = "up", () => dot.className = "down");
+      p(); probe = setInterval(p, 30000);
+    }
+    return { node, el, probe };
+  }
+  function renderApps(list) {
+    list = (list || []).filter(a => !a.hidden && !(a.onlyLocal && !local));
+    const keep = new Set();
+    ITEMS = {};
+    for (const a of list) {
+      const k = keyOf(a), sig = JSON.stringify(a) + "@" + (a.tile ? TILES[a.tile] : "");
+      ITEMS[k] = a; keep.add(k);
+      let n = NODES.get(k);
+      if (n && n.sig !== sig) { clearInterval(n.probe); n.node.remove(); n = null }
+      if (!n) { n = { ...build(a), sig }; NODES.set(k, n); if (k in VALS) paint(k) }
+      nav.appendChild(n.node);   // 已在页面上的节点只是挪位置，不重建
+    }
+    for (const [k, n] of NODES) if (!keep.has(k)) { clearInterval(n.probe); n.node.remove(); NODES.delete(k) }
+  }
+  function loadTile(name) {
+    const id = name + "@" + (TILES[name] || 0);
+    return MODS[id] || (MODS[id] = import(`/tiles/${encodeURIComponent(name)}.js?v=${TILES[name] || 0}`).then(m => {
+      document.querySelectorAll(`style[data-tile="${name}"]`).forEach(x => x.remove());
+      if (m.css) { const st = document.createElement("style"); st.dataset.tile = name; st.textContent = m.css; document.head.appendChild(st) }
+      return m;
+    }));
+  }
+  function paint(k) {
+    const n = NODES.get(k), a = ITEMS[k], v = VALS[k];
+    if (!n || !a) return;
+    const st = n.el.querySelector(".st");
+    const fallback = () => {
+      if (v && typeof v === "object" && v.err) { st.textContent = L("无法获取数据","No data"); st.className = "st busy"; st.title = v.err; return }
+      st.title = "";
+      if (v && typeof v === "object") { st.textContent = v.text != null ? v.text : JSON.stringify(v); st.className = "st " + (v.cls || "") }
+      else { st.textContent = v == null ? "" : String(v); st.className = "st" }
+    };
+    if (!a.tile) return fallback();
+    loadTile(a.tile).then(m => { try { (m.render || m.default)(n.el, v, a) } catch (e) { st.textContent = L("模块出错","Tile error"); st.className = "st busy"; st.title = String(e) } },
+      e => { st.textContent = L("模块加载失败","Tile failed to load"); st.className = "st busy"; st.title = String(e) });
+  }
+  function applyVals(vals) { Object.assign(VALS, vals || {}); for (const k of Object.keys(vals || {})) paint(k) }
+  window.AppUI = {
+    msg(d) {
+      if (d.op === "apps") { TILES = d.tiles || {}; renderApps(d.apps); status() }
+      else if (d.op === "vals") applyVals(d.vals);
+    },
+    full(r) { if (!r || !r.apps) return; TILES = r.tiles || {}; renderApps(r.apps); VALS = {}; applyVals(r.vals); status() },
+  };
+  renderApps(/*APPS_JSON*/[]);
+  fetch("/api/ui", { cache: "no-store" }).then(r => r.json()).then(AppUI.full, () => {});
+  function status() {}   // 应用卡片的状态行：产品里不写死某个应用（个人的状态以后由数据文件夹里的格子提供）
+})();
+</script>
+<div id="setbox" hidden><div class="setp">
+<div id="setdyn"></div>
+<div class="sh" data-en="Voice and notifications">语音与通知</div>
+<div class="sgrp" id="setmore">
+  <div class="srow" id="r_ptt" hidden><div class="sl"><b id="t_ptt_l">电脑上按住按键说话</b><small id="t_ptt_s" data-en="Hold the key on the PC to talk; replies play from the PC speakers, no need to open this page">按住这个键说话，回复从电脑音箱播放，不用打开网页</small><select class="small" id="t_mic" hidden title="电脑按键说话使用的麦克风" data-en-title="Microphone for push-to-talk on the PC"></select></div><button class="sw" id="t_ptt" role="switch" aria-labelledby="t_ptt_l"></button></div>
+  <div class="srow"><div class="sl"><b id="t_vfix_l" data-en="Voice auto-correct">语音纠错</b><small data-en="Fixes misheard words, names and app names using the recent conversation, with no added wait">参考最近的对话，自动改正同音错字、人名和软件名，不增加等待时间</small></div><button class="sw" id="t_vfix" role="switch" aria-labelledby="t_vfix_l"></button></div>
+  <div class="srow"><div class="sl"><b data-en="Phone notifications">手机推送</b><small data-en="When you're away from the PC, task completions, approval requests and errors are sent to your phone">离开电脑时，把任务完成、待确认和出错的通知推送到手机</small></div><button class="small" id="t_push"></button></div>
+  <div id="pushbox" hidden><button class="small" id="wpbtn">📱 在此设备接收通知</button><span id="wpst"></span><button class="small" id="pushtest" data-en="Send a test">发送测试通知</button><button class="small" id="pushoff"></button>
+    <details id="barkd"><summary data-en="Or use the Bark app (iPhone)">或使用 Bark App（iPhone）</summary><input id="pushkey" placeholder="粘贴 Bark App 首页中的网址：https://api.day.app/…" autocomplete="off"><button class="small" id="pushsave" data-en="Save">保存</button></details><span id="pushmsg"></span></div>
+</div>
+<div class="sh" data-en="Files">文件</div>
+<div class="sgrp"><div class="srow"><div class="sl"><b id="t_office_l" data-en="Office auto-archive">Office 自动存档</b><small data-en="While Word, Excel or PowerPoint is open, every save is also kept as a history version, so mistakes can be undone">Word、Excel、PowerPoint 开着时，每次保存都另存一份历史版本，误删、存错时可以找回</small><div id="officebox"></div></div><button class="sw" id="t_office" role="switch" aria-labelledby="t_office_l"></button></div></div>
+<div id="setfoot"></div>
+</div></div>
+<div id="langdlg" hidden><div class="card"></div></div>
+<div id="pickov" hidden></div>
+<div id="procs" hidden>
+  <div class="ptop"><span id="ptotal" data-en="Loading…">加载中…</span><button class="small" id="prefresh" data-en="Refresh">刷新</button></div>
+  <div class="ptabs"><button type="button" class="on" data-t="apps" data-en="Apps">程序</button><button type="button" data-t="hw" data-en="Hardware">硬件</button></div>
+  <div id="papps"><div class="lchart" id="pchart"></div><div id="plist"></div></div>
+  <div id="phw" class="lchart" hidden></div>
+</div>
+<div id="tasks" hidden>
+  <button class="small" onclick="location.href='/session'" data-en="🗂 All sessions">🗂 所有会话</button>
+  <button class="small" id="t_shot" hidden data-en="📸 Screenshot">📸 截屏</button>
+  <button class="small" id="t_lock" hidden data-en="🔒 Lock screen">🔒 锁屏</button>
+  <button class="small" id="t_sleep" hidden data-en="💤 Sleep">💤 睡眠</button>
+  <button class="small" id="t_screen" data-en="🖥 Turn off display">🖥 关闭显示器</button>
+  <button class="small" id="t_tun" title="扫描二维码，用手机远程控制，无需安装其他应用" data-en-title="Scan a QR code to control it from your phone. No app to install" data-en="📱 Phone access">📱 手机访问</button>
+  <button class="small" id="addbtn" hidden data-en="＋ Add device">＋ 添加设备</button>
+  <button class="small" id="t_prof" hidden>🧭 画像更新<span class="dot" id="profdot" hidden></span></button>
+  <button class="small" id="t_hist" hidden data-en="🔎 Past questions">🔎 问过的问题</button>
+  <button class="small" id="t_reload" hidden data-en="🔄 Reload page">🔄 刷新页面</button>
+</div>
+<div id="profpanel" hidden>
+  <div class="pbar"><b>习惯画像</b>
+    <button class="small" id="pv_pend">待确认的更新</button><button class="small" id="pv_cur">现在的画像</button></div>
+  <div class="pmsg" id="pmsg"></div>
+  <div class="md" id="pbody"></div>
+  <div class="pbar" id="pact" hidden style="margin:12px 0 0">
+    <button class="small" id="p_apply">✓ 确认更新</button><button class="small" id="p_discard">✕ 不要这次的</button></div>
+</div>
+<div id="join" hidden>
+  <div data-en="Paste and run this in Terminal on the Mac you want to add (the device name is the last word, mac, and can be changed):">在要添加的 Mac 上打开终端，粘贴并运行以下命令（设备名为末尾的 mac，可修改）：</div>
+  <code id="joincmd"></code>
+  <button class="small" id="copybtn" data-en="Copy">复制</button>
+</div>
+<div id="state" data-en="Connecting…">连接中…</div>
+<div id="log"></div>
+<div id="cover" hidden></div>
+<div id="zenTip"></div>
+<div id="hist" hidden>
+  <div class="hbar"><b data-en="Ask everyone">问问大家</b>
+    <button class="small" id="h_list" data-en="History">历史</button><button class="small" id="h_stat" data-en="Per-AI stats">各家表现</button>
+    <input id="hq" type="search" placeholder="搜问题或回答里的词，多个词用空格隔开" data-en-ph="Search questions and answers (space-separated words)" autocomplete="off">
+    <button class="small" id="h_close" data-en="✕ Close">✕ 关闭</button></div>
+  <div id="hbody"></div>
+</div>
+<footer>
+  <div id="atts" hidden></div>
+  <textarea id="txt" rows="1" placeholder="或输入文字，按回车发送" data-en-ph="Or type a message and press Enter" enterkeyhint="send"></textarea>
+  <button id="talk">按住说话</button>
+  <button id="plus" title="添加照片或文件（也可以直接拖进页面）" data-en-title="Add photos or files (or drag them onto the page)" aria-label="添加文件">＋</button><input id="attachf" type="file" multiple hidden>
+</footer>
+<script>
+i18nDom();
+if(EN) document.getElementById('talk').textContent='Hold to talk';
+const CID = (()=>{try{let c=localStorage.getItem('client_id');if(!c||!c.startsWith('web-')){c='web-'+Math.random().toString(36).slice(2,8);localStorage.setItem('client_id',c)}return c}catch(e){return 'web-'+Math.random().toString(36).slice(2,8)}})();
+const log=document.getElementById('log'), stateEl=document.getElementById('state');
+let AUTO_LOCAL=0;   // 本页最近一次点自动模式开关的时间
+// 12-07：只有本来就在底部（或自己刚说话/发消息）时才跟到底；往上翻着看旧消息时，新消息、思考条更新都不拽人
+function nearBottom(){return log.scrollHeight-log.scrollTop-log.clientHeight<120}
+stateEl.onclick=()=>stateEl.classList.toggle('full');
+let stateOpen=localStorage.getItem('stateOpen')==='1';
+document.getElementById('devs').addEventListener('click',()=>{
+  stateOpen=!stateOpen; localStorage.setItem('stateOpen',stateOpen?'1':'0');
+  stateEl.style.display=stateOpen?'':'none'; if(stateOpen) stateEl.classList.add('full') });
+stateEl.style.display=stateOpen?'':'none';
+// 12-11 自动模式：双击（手机双点）头像开关。用 pointerup 计时，电脑鼠标和手机都管用
+(() => {
+  const av=document.querySelector('header .avatar'); if(!av) return;
+  const w=document.createElement('span'); w.className='avwrap'; w.title=L('双击开启或关闭自动模式。开启后，需确认的步骤将自动执行，删除和涉及密码的操作仍需确认','Double-click to turn Auto mode on or off. When on, steps that need approval run automatically; deleting and password-related actions still ask');
+  av.before(w); w.appendChild(av);
+  w.insertAdjacentHTML('beforeend','<span class="autoring" aria-hidden="true"><svg class="ringsvg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/>'+
+    '<g class="spin"><path id="autoarc" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" fill="none"/>'+
+    '<text><textPath href="#autoarc" textLength="248" lengthAdjust="spacing">AUTO · AUTO · AUTO · </textPath></text></g></svg></span>');
+  let last=0, quiet=0, autoSeq=0;   // 开关后 0.25 秒内的点不算（连点三四下会来回开关）
+  w.addEventListener('pointerup',async e=>{
+    const now=Date.now(); if(now<quiet) return; if(now-last>350){ last=now; return } last=0; quiet=now+250; e.preventDefault();
+    const on=!document.body.classList.contains('auto'); document.body.classList.toggle('auto',on);
+    AUTO_LOCAL=Date.now(); const my=++autoSeq;   // 连点时几个请求的回包顺序可能乱：只认最后一次点的
+    try{ const r=await fetch('/api/auto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({on})});
+         const j=await r.json(); if(my===autoSeq) document.body.classList.toggle('auto',!!j.on) }
+    catch(_){ if(my===autoSeq) document.body.classList.toggle('auto',!on) }
+  });
+  w.addEventListener('dblclick',e=>e.preventDefault());
+  // 外环旋转交给浏览器合成层（12-11 用户：脚本每帧改角度卡卡的）：一个无限循环、9 秒一圈的动画一直在转（隐藏时也转），
+  // 换档只改播放倍速，角度接着走不会跳；倍速在 0.6 秒里分几步渐变。每圈：空闲 12 秒（12-11 用户：9 秒偏快、15 秒偏慢；动画基准仍是 9 秒，靠倍速换算），低/中/高档 4/3/2.4 秒；头像不转
+  const ring=w.querySelector('.ringsvg'), SEC={idle:12,low:4,medium:3,high:2.4};   // 12-11 用户：高档太快→用原来中档的 2 秒，低/中相应放慢
+  const spinAnim=ring.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:9000,iterations:Infinity});
+  spinAnim.currentTime=Math.random()*9000;
+  let rate=1, ramp=null;
+  const setRate=r=>{ if(spinAnim.updatePlaybackRate) spinAnim.updatePlaybackRate(r); else spinAnim.playbackRate=r };
+  // 档位颜色"蜕变"：描边染色 → 波纹扩散到外环 → 外环换色、描边退回蓝色；回到蓝色时反过来收回
+  const BLUE='#4da3ff', COL={low:BLUE,medium:'#81d8d0',high:'#dc0012'}, ringEl=w.querySelector('.autoring');
+  const wave=document.createElement('span'); wave.className='autowave'; w.appendChild(wave);
+  let curCol=BLUE, wasOn=document.body.classList.contains('auto'), morphT=[];
+  const setRing=c=>{ ringEl.style.setProperty('--rc',c); ringEl.style.setProperty('--rcl',c+'66') };
+  const morph=c=>{ const from=curCol; curCol=c; morphT.forEach(clearTimeout); morphT=[];
+    if(!document.body.classList.contains('auto')){ morphT.push(setTimeout(()=>setRing(c),150)); return }   // 外环藏着就直接换（等 0.09 秒的收起动画做完再换，免得收起时闪一下蓝）
+    const d=av.offsetWidth; Object.assign(wave.style,{width:d+'px',height:d+'px',left:av.offsetLeft+'px',top:av.offsetTop+'px'});
+    const k=0.88*ringEl.offsetWidth/d, dim=`0 0 0 2px ${BLUE}55,0 0 8px ${BLUE}22`;
+    if(c!==BLUE){
+      av.animate([{boxShadow:dim},{boxShadow:`0 0 0 2.5px ${c},0 0 14px ${c}99`,offset:.22},{boxShadow:`0 0 0 2.5px ${c},0 0 14px ${c}99`,offset:.56},{boxShadow:dim}],{duration:1080,easing:'ease-in-out'});
+      morphT.push(setTimeout(()=>{ wave.style.borderColor=c;
+        wave.animate([{transform:'scale(1)',opacity:1,borderWidth:'3px'},{transform:`scale(${k*.96})`,opacity:.9,borderWidth:'2px',offset:.75},{transform:`scale(${k})`,opacity:0,borderWidth:'1px'}],{duration:560,easing:'cubic-bezier(.3,.7,.3,1)'}) },240));
+      morphT.push(setTimeout(()=>setRing(c),620));
+    } else {
+      setRing(BLUE); wave.style.borderColor=from;
+      wave.animate([{transform:`scale(${k})`,opacity:0},{transform:`scale(${(k+1)/2})`,opacity:.7,offset:.4},{transform:'scale(1)',opacity:0}],{duration:520,easing:'ease-in'});
+    } };
+  const retarget=()=>{ const b=document.body, on=b.classList.contains('auto'), working=on&&b.classList.contains('working');
+    const tc=working?(COL[b.dataset.effort]||BLUE):BLUE;
+    if(on&&!wasOn&&tc!==BLUE){ setRing(BLUE); curCol=BLUE; morphT.push(setTimeout(()=>morph(tc),160)) }   // 刚打开自动模式：外环先蓝着出来再蜕变
+    else if(tc!==curCol) morph(tc);
+    wasOn=on;
+    const target=9/(working?(SEC[b.dataset.effort]||SEC.low):SEC.idle); if(Math.abs(target-rate)<1e-3) return;
+    clearInterval(ramp); const from=rate, steps=8; let k=0;
+    ramp=setInterval(()=>{ k++; const e=k/steps; rate=from+(target-from)*(1-(1-e)*(1-e)); setRate(rate); if(k>=steps) clearInterval(ramp) },75) };
+  new MutationObserver(retarget).observe(document.body,{attributes:true,attributeFilter:['class','data-effort']});
+  retarget();
+  // 呼吸光效（12-11）：平时一明一暗；开自动模式时不打断，把正在呼的这一口呼完再停；关掉自动模式 3 秒后再开始新的呼吸
+  const DIM='0 0 0 2px #4da3ff55,0 0 8px #4da3ff22,0 0 0 0 #9b7bff00', BRIGHT='0 0 0 2px #7cc0ffcc,0 0 22px #4da3ff88,0 0 38px #9b7bff33';
+  let breath=null, wake=null;
+  const startBreath=()=>{ if(breath) breath.cancel();
+    breath=av.animate([{boxShadow:DIM,easing:'ease-in-out'},{boxShadow:BRIGHT,offset:.5,easing:'ease-in-out'},{boxShadow:DIM}],
+                      {duration:4200,iterations:Infinity,fill:'forwards'}) };
+  const finishBreath=()=>{ if(!breath||breath.playState!=='running') return;
+    const it=breath.effect.getComputedTiming().currentIteration||0; breath.effect.updateTiming({iterations:it+1}) };   // 到这一口的末尾（最暗处）自然停下
+  let wasAuto=document.body.classList.contains('auto');
+  if(!wasAuto) startBreath();
+  new MutationObserver(()=>{ const on=document.body.classList.contains('auto'); if(on===wasAuto) return; wasAuto=on;
+    clearTimeout(wake);
+    if(on) finishBreath();
+    else wake=setTimeout(()=>{ if(!document.body.classList.contains('auto')) startBreath() },3000);
+  }).observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
+// 手机双击聊天区：隐藏/恢复所有菜单（看长内容用）。点在按钮、链接、输入框上不算
+(()=>{let lt=0,lx=0,ly=0,tipT,lastZen=0;
+  const tip=document.getElementById('zenTip');
+  const NOT='a,button,input,textarea,summary,select,label';
+  log.addEventListener('touchend',e=>{
+    if(e.changedTouches.length!==1||e.target.closest(NOT)) { lt=0; return }
+    const t=e.changedTouches[0], now=Date.now();
+    if(now-lt<320 && Math.abs(t.clientX-lx)<30 && Math.abs(t.clientY-ly)<30){
+      e.preventDefault(); lt=0; zen(t.clientY);
+    } else { lt=now; lx=t.clientX; ly=t.clientY }
+  },{passive:false});
+  // iPad 接鼠标/触控板双击也算（12-07）；电脑上双击是选词，只在有触屏的设备上生效
+  if(navigator.maxTouchPoints>0) log.addEventListener('dblclick',e=>{
+    if(e.target.closest(NOT)||Date.now()-lastZen<700) return;   // 手指双击已经切过了就别再切一次
+    const sel=window.getSelection&&window.getSelection(); if(sel) sel.removeAllRanges();
+    zen(e.clientY);
+  });
+  function zen(fy){
+      lastZen=Date.now();
+      // 双击前后屏幕上的字不动：取手指附近那条消息，记下它在屏幕上的 y，切换后滚回同一个 y
+      const kids=[...log.children];
+      const anc=kids.find(k=>{const r=k.getBoundingClientRect();return r.bottom>=fy})||kids[kids.length-1];
+      const y0=anc?anc.getBoundingClientRect().top:0;
+      const on=document.body.classList.toggle('zen');
+      const fix=()=>{ if(!anc) return; const dy=anc.getBoundingClientRect().top-y0;
+        if(on) window.scrollBy(0,dy); else log.scrollTop+=dy };
+      if(!on) window.scrollTo(0,0);
+      fix(); requestAnimationFrame(fix); setTimeout(fix,350);   // Safari 收放工具栏会再挪一下，补两次
+      tip.textContent=on?L('已隐藏菜单，双击恢复','Menus hidden, double-tap to restore'):L('已显示菜单','Menus shown');
+      tip.classList.add('on'); clearTimeout(tipT); tipT=setTimeout(()=>tip.classList.remove('on'),1400);
+  }
+})();
+const seen=new Set(); const player=new Audio();
+// 问问大家的汇总草稿（12-08）：中枢边写边发 askdraft，先显示出来；正式结果到了在原位置换掉它
+let ADRAFT=null, ADRAFT_T=0; const DRAFT_DONE=new Set();   // 正式结果已经到了的草稿号：再到的同号草稿不显示（12-08 曾多出一张卡在"正在写…"的卡片）
+function askDraft(ev){
+  if(ev.end){ if(ADRAFT){ ADRAFT.remove(); ADRAFT=null } return }
+  if(DRAFT_DONE.has(ev.draft)) return;
+  if(Date.now()/1000-(ev.t||0)>120) return;
+  if(!ADRAFT||ADRAFT.dataset.draft!==ev.draft){
+    if(ADRAFT) ADRAFT.remove();
+    const d=document.createElement('div'); d.className='ev result askall'; d.dataset.draft=ev.draft;
+    d.innerHTML='<div class="aqh"><span class="tag">问问大家</span><b></b><span class="wr">正在写…</span></div><div class="md"></div>';
+    d.querySelector('b').textContent=ev.q||'';
+    const stick=nearBottom(), aw=document.getElementById('askwait');
+    if(aw&&aw.parentNode===log) log.insertBefore(d,aw); else log.appendChild(d);
+    ADRAFT=d;
+    if(stick) log.scrollTop=log.scrollHeight;   // 只在出现时滚一次；之后内容往下长，不跟着滚，方便从头读
+  }
+  const box=ADRAFT.querySelector('.md'); box.innerHTML=md(ev.text||'');
+  foldSections(box, /出处|来源|参考资料|没答上/);
+  clearTimeout(ADRAFT_T); ADRAFT_T=setTimeout(()=>{ if(ADRAFT){ ADRAFT.remove(); ADRAFT=null } }, 90000);   // 中枢中途重启等：草稿别一直挂着
+}
+// 音量：存在中枢，所有设备共用；滑块拖动或说「音量调到50」都会同步
+const volr=document.getElementById('volr');
+const vico=document.querySelector('.vol .vico');
+function paintVol(v){   // 滑条填色 + 喇叭的声波格数跟着音量变
+  volr.style.setProperty('--p', ((v-5)/95*100)+'%');
+  vico.querySelector('.w1').style.opacity = v>=10 ? 1 : .25;
+  vico.querySelector('.w2').style.opacity = v>=55 ? 1 : .25;
+}
+let MUTED=false;
+function setVol(v, mute){ v=Math.max(0,Math.min(100,+v||100)); MUTED=!!mute; player.volume=v/100; player.muted=MUTED; volr.value=v; paintVol(v);
+  volr.parentElement.classList.toggle('muted', MUTED); vico.setAttribute('aria-label', MUTED?L('已静音，点按取消静音','Muted, tap to unmute'):L('静音','Mute')) }
+// 点喇叭：静音 / 取消静音（所有设备一起）
+vico.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); setVol(+volr.value, !MUTED);
+  fetch('/api/volume',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mute:MUTED})}) });
+fetch('/api/volume').then(r=>r.json()).then(j=>setVol(j.vol, j.mute)).catch(()=>{});
+volr.oninput=()=>{ if(MUTED) setVol(+volr.value, false); player.volume=volr.value/100; paintVol(+volr.value) };
+volr.onchange=()=>fetch('/api/volume',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({vol:+volr.value})});
+function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+// 语音排队播放（长回复按句陆续到达）
+const aq=[]; let playing=false;
+let pendingMedia=null;   // 推过来的音频/视频：等助手说完再自动播
+function playNext(){
+  if(!aq.length){ playing=false; if(pendingMedia){ const m=pendingMedia; pendingMedia=null; m.play().catch(()=>{}) } return }
+  playing=true; const id=aq.shift(); player.src=id.startsWith('/')?id:'/audio/'+id;
+  player.play().catch(err=>{ playing=false; if(err.name==='NotAllowedError'){ aq.unshift(id); askTap() } })
+}
+// 网页是快捷指令打开的、还没被点过：iOS 默认不让它自己出声（Safari 网站设置里"自动播放"改成"全部允许"就不会出现）
+function askTap(){
+  const cv=document.getElementById('cover'); if(!cv.hidden) return;
+  cv.innerHTML='<button>'+L('播放回复','Play reply')+'</button>'; cv.hidden=false;
+  cv.querySelector('button').onclick=()=>{ cv.hidden=true; playNext() };
+}
+player.onended=playNext;
+function enqueue(id){ aq.push(id); if(!playing) playNext() }
+// ▶ 重听：播报存盘的 mp3（留 7 天），打断正在播的，从头按句播
+// 12-10 回答加复制按钮（手机上长按选字不好选全）
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true }catch(_){}
+  const ta=document.createElement('textarea'); ta.value=t; ta.readOnly=true;   // http 下没有 clipboard API：老办法；readonly 免得手机弹键盘
+  ta.style.cssText='position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta);
+  ta.select(); ta.setSelectionRange(0,t.length); let ok=false; try{ ok=document.execCommand('copy') }catch(_){}
+  ta.remove(); return ok
+}
+function copyBtn(d, getText, cls){
+  if(d.querySelector(':scope > .copy')) return;
+  const b=document.createElement('button'); b.className=cls||'small copy'; b.type='button'; b.title=L('复制','Copy');
+  b.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>'+L('复制','Copy')+'</span>';
+  b.onclick=async e=>{ e.stopPropagation(); const ok=await copyText(getText()||''); const sp=b.querySelector('span');
+    sp.textContent=ok?L('已复制','Copied'):L('复制失败','Copy failed'); b.classList.toggle('ok',ok); setTimeout(()=>{ sp.textContent=L('复制','Copy'); b.classList.remove('ok') },1500) };
+  d.appendChild(b); return b
+}
+function replayBtn(d, files){
+  if(!files||!files.length||d.querySelector('.replay')) return;
+  const b=document.createElement('button'); b.className='small replay'; b.textContent='▶';
+  b.onclick=()=>{ aq.length=0; player.pause(); files.forEach(f=>aq.push('/replay/'+f)); playNext() };
+  d.appendChild(b);
+}
+const TOOLN=EN?{PowerShell:'Terminal',Bash:'Terminal',Read:'Read file',Write:'Write file',Edit:'Edit file',Grep:'Search text',Glob:'Find files',
+  WebSearch:'Web search',WebFetch:'Read web page',Agent:'Subtask',Task:'Subtask',TodoWrite:'To-do',NotebookEdit:'Edit notebook'}:{PowerShell:'终端',Bash:'终端',Read:'读文件',Write:'写文件',Edit:'改文件',Grep:'搜内容',Glob:'找文件',
+  WebSearch:'搜网页',WebFetch:'看网页',Agent:'子任务',Task:'子任务',TodoWrite:'记待办',NotebookEdit:'改笔记本'};
+function renderStep(ev, live){
+  const t=(ev.text||'').trim(), stick=!live||nearBottom();
+  let last=log.lastElementChild;
+  while(last&&(last.id==='thinking'||last.id==='askwait')) last=last.previousElementSibling;
+  let box=last&&last.classList.contains('steps')?last:null;
+  const a=t.match(/^自动放行(?:\(([^)]*)\))?\s*[：:]?\s*([\s\S]*)$/);
+  if(a&&box){   // 中枢判定只读/放行：并到这台设备最近一步上
+    const r=box.lastElementChild, dv=ev.device||'';   // 只有终端命令会触发放行：只并到紧挨着的、还没标过的终端那一步
+    if(r&&!r.classList.contains('auto')&&/^(PowerShell|Bash)$/.test(r.dataset.tool||'')&&(!dv||!r.dataset.dv||r.dataset.dv===dv)){ r.classList.add('auto');
+      const k=document.createElement('span'); k.className='okt'; k.textContent='✓ '+(a[1]||'自动放行').replace(/^只读$/,'只读');
+      r.insertBefore(k, r.querySelector('.tx'));
+      if(a[2]){ const tx=r.querySelector('.tx'); tx.title=tx.textContent; tx.textContent=a[2] }
+      if(stick) log.scrollTop=log.scrollHeight; return }
+  }
+  if(!box){ box=document.createElement('div'); box.className='steps'; box.dataset.id=ev.id;
+    if(last&&last.nextSibling) log.insertBefore(box,last.nextSibling); else log.appendChild(box) }
+  const row=document.createElement('div'); row.className='step';
+  const m=t.match(/^(?:\[([^\]]+)\]\s*)?([A-Za-z_.\u4e00-\u9fff]+):\s*([\s\S]*)$/);
+  const dv=(m&&m[1])||'';
+  if(dv){ row.dataset.dv=dv; row.innerHTML+=`<span class="dv">${esc(dv)}</span>` }
+  if(a){ row.classList.add('auto'); row.innerHTML+=`<span class="okt">✓ ${esc(a[1]||'自动放行')}</span><span class="tx">${esc(a[2]||'')}</span>` }
+  else if(m){ const tn=m[2].replace(/^桌面\./,'桌面·'); row.dataset.tool=m[2]; row.innerHTML+=`<span class="tl" title="${esc(m[2])}">${esc(TOOLN[tn]||tn)}</span><span class="tx">${esc(m[3])}</span>` }
+  else row.innerHTML+=`<span class="tx">${esc(t)}</span>`;
+  box.appendChild(row); if(stick) log.scrollTop=log.scrollHeight;
+}
+// 12-11 需要批准的卡片：处理完变成时间线里的一步「win 需要批准 ✅ 已批准 说明」。结果由中枢的 asked 事件给（语音批的也算）；旧记录没有这个事件，只标"已处理"
+const VERDICT={}, VTXT=EN?{yes:'✅ Approved',no:'❌ Denied',expired:'⌛ Timed out',gone:'Handled'}:{yes:'✅ 已批准',no:'❌ 已拒绝',expired:'⌛ 超时未批',gone:'已处理'};
+function settleAsk(pid, v){
+  if(v!=='gone') VERDICT[pid]=v;
+  const d=log.querySelector(`[data-pid="${pid}"]`); if(!d) return;
+  const tag=k=>{ k.className='okt'+(v==='yes'?'':v==='gone'?' gone':' no'); k.textContent=VTXT[v]||VTXT.gone };
+  if(d.classList.contains('step')){ if(v!=='gone') tag(d.querySelector('.okt')); return }
+  const stick=nearBottom(), ev=d._ask, dv=ev.device||'';
+  const row=document.createElement('div'); row.className='step asked auto'; row.dataset.pid=pid; if(dv) row.dataset.dv=dv;
+  const tx=(ev.text||'').replace(/^.{0,20}?(需要确认|Needs your OK)[：:]\s*/,'').replace(/[。.]?\s*(可以吗？|Allow\?)$/,'');
+  row.innerHTML=`${dv?`<span class="dv">${esc(dv)}</span>`:''}<span class="tl">${L('需要批准','Needs approval')}</span><span class="okt"></span><span class="tx">${esc(tx)}</span><div class="ad" hidden>${esc(ev.detail)}</div>`;
+  tag(row.querySelector('.okt')); row.title=L('点按查看详情','Tap for details');
+  row.onclick=e=>{ if(!e.target.closest('.ad')){ const a=row.querySelector('.ad'); a.hidden=!a.hidden } };
+  const pre=d.previousElementSibling, nxt=d.nextElementSibling;   // 前后都是步骤就接成一条线
+  let box=pre&&pre.classList.contains('steps')?pre:null;
+  if(box) d.remove(); else { box=document.createElement('div'); box.className='steps'; box.dataset.id=ev.id; d.replaceWith(box) }
+  box.appendChild(row);
+  if(nxt&&nxt.classList.contains('steps')){ while(nxt.firstChild) box.appendChild(nxt.firstChild); nxt.remove() }
+  if(stick) log.scrollTop=log.scrollHeight;
+}
+// 每条消息渲染完马上给新加的气泡记上它的时间（不能等 MutationObserver：那是异步的，历史消息一口气渲染完才回调，会全记成最后一条的时间）
+function render(ev, live){
+  render_(ev, live);
+  const t=String(ev.t||Date.now()/1000);
+  for(const e of log.querySelectorAll(':scope > .ev:not([data-t])')) e.dataset.t=t;
+}
+function render_(ev, live){
+  if(seen.has(ev.id))return; seen.add(ev.id);
+  if(ev.kind==='audio_end') return;
+  if(ev.kind==='ack'&&/^(已(批准|拒绝)|Approved|Denied)$/.test(ev.text||'')) return;   // 点按钮的回执：时间线那一步已经标了，不再单独冒一条
+  if(ev.kind==='asked'){ settleAsk(ev.pending_id, ev.verdict); return }
+  if(ev.kind==='askwait'){ askWait(ev); return }
+  if(ev.kind==='askdraft'){ if(live) askDraft(ev); return }
+  if(ev.kind==='profile'){ if(typeof profLoad==='function') profLoad(); return }
+  if(ev.kind==='result'&&/^\[问问大家\]/.test(ev.text||'')) askWait({end:true});
+  if(ev.kind==='volume'){ if(live) setVol(ev.vol, ev.mute); return }
+  if(ev.kind==='replay'){ const d=log.querySelector(`[data-id="${ev.ref}"]`); if(d) replayBtn(d, ev.files); return }
+  if(ev.kind==='audio'){ if(live&&(ev.target===CID||ev.target==='*')) enqueue(ev.audio); return }
+  if(ev.kind==='media'){ renderMedia(ev, live); return }
+  if(ev.kind==='progress'){ renderStep(ev, live); return }
+  if(ev.kind==='auto'){   // 12-11：自动模式开关只用来同步各个页面的开关状态，聊天记录里不显示（用户：说明不要了）
+    if(live&&Date.now()-AUTO_LOCAL>2000) document.body.classList.toggle('auto',!!ev.on);
+    return }
+  if(ev.kind==='device'){
+    const txt=(ev.text||'').replace(/（[^）]*）/,' ').replace(/\s+/g,' ').trim(), nm=txt.split(' ')[0];
+    let last=log.lastElementChild; if(last&&last.id==='thinking') last=last.previousElementSibling;
+    if(last&&last.classList.contains('device')&&last.dataset.devs){
+      const m=JSON.parse(last.dataset.devs); delete m[nm]; m[nm]=txt;
+      last.dataset.devs=JSON.stringify(m); last.textContent=Object.values(m).join(' · '); return }
+    const d=document.createElement('div'); d.className='ev device'; d.dataset.id=ev.id;
+    d.dataset.devs=JSON.stringify({[nm]:txt}); d.textContent=txt;
+    if(last&&last.nextSibling) log.insertBefore(d,last.nextSibling); else log.appendChild(d);
+    return }
+  if(ev.kind==='heardfix'){   // 前台把语音识别错的字改了：换掉那句，鼠标放上去看原文
+    const el=log.querySelector(`.ev.heard[data-id="${CSS.escape(ev.ref||'')}"]`);
+    if(el){ el.textContent=ev.text; el.title=L('语音识别原文：','Recognized as: ')+(ev.orig||''); el.classList.add('fixed') }
+    return }
+  if(ev.kind==='heard'&&live&&LIVE){ LIVE.el&&LIVE.el.remove(); LIVE.el=null; if(LIVE.dead) LIVE=null }
+  if(ev.kind==='session'){ renderSession(ev, live); return }
+  if(ev.kind==='shot'){ renderShot(ev, live); return }
+  if(ev.kind==='file'){ renderFile(ev, live); return }
+  if(ev.kind==='folder'){ renderFolder(ev, live); return }
+  if(ev.kind==='notice'){ renderNotice(ev, live); return }
+  const d=document.createElement('div'); d.className='ev '+ev.kind;
+  let h=(ev.task?`<span class="tno">${/^\d+$/.test(String(ev.task))?L('任务','Task ')+ev.task:'📁 '+esc(ev.task)}</span>`:'')+esc(ev.text);
+  if(ev.kind==='ask'&&ev.pending_id){
+    h+=`<details><summary>${L('详情','Details')}</summary>${esc(ev.detail)}</details><div class="btns">
+      <button class="yes" onclick="approve('${ev.pending_id}',true,this)">${L('批准','Approve')}</button>
+      <button class="no" onclick="approve('${ev.pending_id}',false,this)">${L('拒绝','Deny')}</button></div>`;
+  }
+  const AQ=ev.kind==='result'?parseAskall(ev.text||''):null;
+  if(ev.kind==='result') h=`<details><summary>${L('完整回复','Full reply')}</summary>${esc(ev.text)}</details>`;
+  if(ev.kind==='heard'&&ev.files&&ev.files.length) h+=`<div class="hfiles">${ev.files.map(f=>`<span>📎 ${esc(f.name)}<i>${esc(f.sizeText||'')}</i></span>`).join('')}</div>`;
+  const stick=!live||ev.kind==='heard'||nearBottom();
+  d.innerHTML=h; if(AQ) renderAskall(d, AQ); d.dataset.id=ev.id; replayBtn(d, ev.replay);
+  if(!AQ&&['done','chatter','result'].includes(ev.kind)&&(ev.text||'').trim().length>=30) copyBtn(d, ()=>ev.text);
+  if(AQ&&ev.draft) DRAFT_DONE.add(ev.draft);
+  if(AQ&&ADRAFT&&ADRAFT.parentNode===log&&(!ev.draft||ADRAFT.dataset.draft===ev.draft)){ ADRAFT.replaceWith(d); ADRAFT=null; clearTimeout(ADRAFT_T) }
+  else if(AQ&&ev.draft&&ADRAFT&&ADRAFT.dataset.draft===ev.draft){ ADRAFT.remove(); ADRAFT=null; log.appendChild(d); if(stick) log.scrollTop=log.scrollHeight }   // 换掉草稿，位置不动、不滚屏
+  else { log.appendChild(d); if(stick) log.scrollTop=log.scrollHeight }
+  if(ev.kind==='ask'&&ev.pending_id){ d.dataset.pid=ev.pending_id; d._ask=ev; if(VERDICT[ev.pending_id]) settleAsk(ev.pending_id, VERDICT[ev.pending_id]) }
+  if(live&&ev.audio&&(ev.target===CID||ev.target==='*')) enqueue(ev.audio);
+  if(live&&typeof THINK!=='undefined'){ if(ev.kind==='heard') THINK.pend=Date.now(); else if(!['progress','device'].includes(ev.kind)) THINK.pend=0; thinkUpdate() }
+}
+// ---------------------------------------------------------------- 问问大家的卡片
+// 中枢发的 result 文本格式：「[问问大家] 问题\n\n汇总\n\n---- 各家原话 ----\n\n### ChatGPT（7 秒）\n原话…\n\n### Grok\n没答上：原因」
+const AI_NAMES='ChatGPT|Grok|Gemini|DeepSeek|Claude';
+function parseAskall(t){
+  const m=t.match(/^\[问问大家\]\s*(.*)\n([\s\S]*)$/); if(!m) return null;
+  const q=m[1].trim(); let body=m[2], raw='';
+  const k=body.indexOf('---- 各家原话 ----'); if(k>=0){ raw=body.slice(k+'---- 各家原话 ----'.length); body=body.slice(0,k) }
+  const sites=[], re=new RegExp('^### ('+AI_NAMES+')(?:（([^）]*?) ?秒）)?\\s*$','gm');
+  const hits=[...raw.matchAll(re)];
+  hits.forEach((h,i)=>{
+    const txt=raw.slice(h.index+h[0].length, i+1<hits.length?hits[i+1].index:raw.length).trim();
+    const bad=/^没答上[：:]/.test(txt)||/Free tier limit reached|请完成真人验证|Sign up to continue/i.test(txt.slice(0,200));   // 旧记录里把额度页当成了回答
+    sites.push({name:h[1], secs:/^\d+$/.test(h[2]||'')?h[2]:'', ok:!bad, text:bad?txt.replace(/^没答上[：:]\s*/,''):txt});
+  });
+  return {q, detail:body.trim(), sites};
+}
+function mdInline(s){
+  return s.replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/__([^_]+)__/g,'<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(（])(https?:\/\/[^\s<)）]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+}
+function md(src){   // 够用的 markdown：标题/列表(可嵌套)/表格/引用/代码块/分隔线/粗体/链接
+  const L=esc(src||'').replace(/\r/g,'').split('\n'); let out='', i=0;
+  const listRe=/^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+  while(i<L.length){
+    let l=L[i];
+    if(/^\s*```/.test(l)){ let c=[]; i++; while(i<L.length&&!/^\s*```/.test(L[i])) c.push(L[i++]); i++; out+='<pre><code>'+c.join('\n')+'</code></pre>'; continue }
+    if(!l.trim()){ i++; continue }
+    let h=l.match(/^(#{1,6})\s+(.*)$/); if(h){ const n=Math.min(h[1].length,4); out+=`<h${n}>${mdInline(h[2])}</h${n}>`; i++; continue }
+    if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)){ out+='<hr>'; i++; continue }
+    if(/^\s*&gt;/.test(l)){ let c=[]; while(i<L.length&&/^\s*&gt;/.test(L[i])) c.push(L[i++].replace(/^\s*&gt;\s?/,'')); out+='<blockquote>'+md(c.join('\n').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'))+'</blockquote>'; continue }
+    if(/^\s*\|.*\|\s*$/.test(l)&&i+1<L.length&&/^\s*\|?\s*:?-{2,}/.test(L[i+1])){
+      const row=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>mdInline(c.trim()));
+      out+='<table><tr>'+row(l).map(c=>`<th>${c}</th>`).join('')+'</tr>'; i+=2;
+      while(i<L.length&&/^\s*\|.*\|\s*$/.test(L[i])) out+='<tr>'+row(L[i++]).map(c=>`<td>${c}</td>`).join('')+'</tr>';
+      out+='</table>'; continue }
+    if(listRe.test(l)){   // 列表：按缩进嵌套
+      const stack=[];
+      while(i<L.length&&(listRe.test(L[i])||(L[i].trim()&&/^\s{2,}/.test(L[i])&&stack.length))){
+        const m=L[i].match(listRe);
+        if(!m){ out+=' '+mdInline(L[i].trim()); i++; continue }
+        const ind=m[1].replace(/\t/g,'  ').length, tag=/\d/.test(m[2])?'ol':'ul';
+        while(stack.length&&ind<stack[stack.length-1].ind){ out+='</li></'+stack.pop().tag+'>' }
+        if(!stack.length||ind>stack[stack.length-1].ind){ stack.push({ind,tag}); out+='<'+tag+'><li>' }
+        else out+='</li><li>';
+        out+=mdInline(m[3]); i++;
+      }
+      while(stack.length) out+='</li></'+stack.pop().tag+'>';
+      continue }
+    let p=[]; while(i<L.length&&L[i].trim()&&!/^(#{1,6}\s|\s*```|\s*&gt;)/.test(L[i])&&!listRe.test(L[i])&&!/^\s*\|.*\|\s*$/.test(L[i])) p.push(mdInline(L[i++].trim()));
+    out+='<p>'+p.join('<br>')+'</p>';
+  }
+  return out;
+}
+function foldSections(box, re){   // 把"标题 + 到下一个同级标题之前的内容"包进 <details>
+  [...box.querySelectorAll(':scope>h2,:scope>h3')].forEach(h=>{
+    const tx=h.textContent.trim(); if(tx.length>12||!re.test(tx)) return;   // 只折短标题，免得"结论（附出处）"这种也被折
+    const det=document.createElement('details'); det.className='fold';
+    const sum=document.createElement('summary'); sum.innerHTML=h.innerHTML; det.appendChild(sum);
+    let n=h.nextElementSibling;
+    while(n&&!/^H[1-3]$/.test(n.tagName)){const nx=n.nextElementSibling;det.appendChild(n);n=nx}
+    h.replaceWith(det);
+  });
+}
+function renderAskall(d, a){
+  d.classList.add('askall');
+  const okN=a.sites.filter(s=>s.ok).length;
+  d.innerHTML=`<div class="aqh"><span class="tag">问问大家</span><b></b></div><div class="md"></div>
+    <div class="srcs"></div><div class="srcview md" hidden></div>`;
+  d.querySelector('.aqh b').textContent=a.q;
+  d.querySelector('.md').innerHTML=md(a.detail||'（没有汇总，点下面看各家原话）');
+  foldSections(d.querySelector('.md'), /出处|来源|参考资料|没答上/);   // 12-06 用户：出处、没答上默认折起来
+  const box=d.querySelector('.srcs'), view=d.querySelector('.srcview');
+  a.sites.forEach(s=>{
+    const b=document.createElement('button'); b.className='src'+(s.ok?'':' bad');
+    b.title=s.ok?'点开看原话':'没答上：'+s.text;
+    b.innerHTML=`<i></i>${s.name}${s.ok&&s.secs?`<em>${s.secs}s</em>`:''}`;
+    b.onclick=()=>{
+      // 12-10：以前换内容时页面高度突变、按钮跟着跳，看着像"闪一下/刷新"→ 按钮在屏幕上的位置保持不动，内容淡入弹出
+      const y0=b.getBoundingClientRect().top, on=b.classList.contains('on');
+      box.querySelectorAll('.src').forEach(x=>x.classList.remove('on'));
+      if(on) view.hidden=true;
+      else{
+        b.classList.add('on'); view.hidden=false;
+        view.innerHTML=s.ok?md(s.text):`<span class="err">没答上：${esc(s.text)}</span>`;
+        view.classList.remove('pop'); void view.offsetWidth; view.classList.add('pop');
+      }
+      const dy=b.getBoundingClientRect().top-y0;
+      if(dy){ if(document.body.classList.contains('zen')) window.scrollBy(0,dy); else log.scrollTop+=dy }
+    };
+    box.appendChild(b);
+  });
+  // 12-10 复制：没点开哪家就复制汇总；点开了哪家就复制那家的原话
+  copyBtn(box, ()=>{ const on=box.querySelector('.src.on'); const s=on&&a.sites.find(x=>on.textContent.startsWith(x.name)); return s&&s.ok?s.text:a.detail }, 'src copy');
+  if(!a.sites.length) box.remove();
+  box.dataset.ok=okN;
+  // 12-08：网页那几家有没拿到的：去页面上把回答读回来再汇总一次（不重新提问）
+  if(a.sites.some(s=>!s.ok&&['ChatGPT','Grok','Gemini'].includes(s.name))){   // 12-10：Claude、DeepSeek 走 API，没有网页可读
+    const rb=document.createElement('button'); rb.className='src regather'; rb.textContent=L('↻ 去页面上补回来','↻ Fetch the missing ones');
+    rb.title=L('答好了但当时没拿到的几家：去页面上读回来，再汇总一次（不会重新提问）','Read the answers that were missed from their pages and summarize again (no new question)');
+    rb.onclick=async()=>{ if(rb.disabled) return; rb.disabled=true; rb.textContent=L('去读了…','Reading…');
+      try{ const r=await (await fetch('/api/askall/regather',{method:'POST',headers:{'Content-Type':'application/json'},
+             body:JSON.stringify({id:d.dataset.id||'',client:CID})})).json(); rb.textContent=r.say||L('好','OK') }
+      catch(e){ rb.textContent=L('没连上中枢','Not connected'); rb.disabled=false } };
+    box.appendChild(rb);
+  }
+}
+function renderMedia(ev, live){
+  const d=document.createElement('div'); d.className='ev media';
+  const abs=location.origin+ev.url, mine=ev.to===CID||ev.to==='*';
+  d.innerHTML=`<div class="mname">${ev.mkind==='audio'?'🎵':'🎬'} ${esc(ev.text)}</div>`;
+  if(ev.mkind==='video_ext'){   // mkv 等 Safari 播不了：交给 VLC，原画质、HDR、全景声、特效字幕都保留
+    const u=encodeURIComponent(abs);
+    d.innerHTML+=`<div class="btns"><a class="app" href="vlc-x-callback://x-callback-url/stream?url=${u}">${L('用 VLC 打开','Open in VLC')}</a>
+      <a class="app" href="infuse://x-callback-url/play?url=${u}">${L('用 Infuse 打开','Open in Infuse')}</a>
+      <button class="small" onclick="navigator.clipboard.writeText('${abs}').then(()=>this.textContent='${L('已复制','Copied')}')">${L('复制链接','Copy link')}</button></div>`;
+  }else{
+    const m=document.createElement(ev.mkind==='audio'?'audio':'video');
+    m.controls=true; m.preload='metadata'; m.playsInline=true; m.src=ev.url; d.appendChild(m);
+    if(live&&mine){ if(playing) pendingMedia=m; else m.play().catch(()=>{}) }
+  }
+  const stick=!live||nearBottom(); log.appendChild(d); if(stick) log.scrollTop=log.scrollHeight;
+}
+async function approve(id,ok,btn){
+  btn.parentElement.querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{ const r=await (await fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,ok})})).json();
+    settleAsk(id, r.ok?(ok?'yes':'no'):(VERDICT[id]||'gone')) }
+  catch(e){ btn.parentElement.querySelectorAll('button').forEach(b=>b.disabled=false) }   // 没连上：按钮放开，可以再点
+}
+function showState(s){
+  stateEl.textContent=s.state;
+  if(s.sessions) paintSess(s.sessions);
+  if(s.island&&window.paintIsland) paintIsland(s.island);
+  // 12-11 用户要求：状态行默认收起，点左上角的 win/mac 标签才展开（标签本身样子不变，不做成按钮）
+  stateEl.style.display=stateOpen?'':'none';
+  if(typeof THINK!=='undefined'){ THINK.busy=(s.devices||[]).some(d=>d.online&&d.busy); thinkUpdate() }
+  if(Date.now()-AUTO_LOCAL>2000) document.body.classList.toggle('auto',!!s.auto);   // 刚在本页点过就以本页为准，免得旧状态盖回来
+  // 有任务在跑就标 working；转速按在跑的任务里最高的档位（12-11 用户：高档位转最快）
+  const RANK={low:1,medium:2,high:3}, effs=(s.devices||[]).filter(d=>d.online).flatMap(d=>(d.tasks||[]).map(t=>t.effort||'low'));
+  if(s.askall) effs.push(s.askall);   // 12-11 用户：问问大家时也按档位转（Claude 那路是 medium）
+  document.body.classList.toggle('working',(s.devices||[]).some(d=>d.online&&d.busy)||!!s.askall);
+  document.body.dataset.effort=effs.sort((a,b)=>RANK[b]-RANK[a])[0]||'low';
+  if(typeof FinOrb!=='undefined') FinOrb.speed=document.body.classList.contains('working')?({low:.8,medium:1,high:1.2}[document.body.dataset.effort]||1):1;   // 12-11 用户：思考小球也按档位整体变速
+  document.getElementById('devs').innerHTML=(s.devices||[]).map(d=>
+    `<span class="dev ${d.online?(d.busy?'busy':'on'):''}">${esc(d.name)} · ${d.online?(d.busy?L('忙','busy'):L('在线','online')):L('离线','offline')}</span>`).join('');
+}
+async function refresh(catchup){
+  const r=await fetch('/api/state'); const s=await r.json();
+  showState(s); const now=Date.now()/1000;
+  s.events.forEach(e=>{
+    const missed=catchup&&!seen.has(e.id)&&e.target===CID&&now-e.t<120;
+    render(e,false);
+    if(missed) (e.audios||(e.audio?[e.audio]:[])).forEach(enqueue);
+  });
+  const open=new Set((s.pending||[]).map(p=>p.id));   // 已经不在等的确认（旧记录、中枢重启过）也收起来
+  s.events.forEach(e=>{ if(e.kind==='ask'&&e.pending_id&&!open.has(e.pending_id)&&!VERDICT[e.pending_id]) settleAsk(e.pending_id,'gone') });
+}
+// 关语音按钮（11-10）：关掉 GPT-SoVITS 让出显存，之后只有主动说话才会再拉起
+const vbtn=document.getElementById('voicebtn');
+async function voiceState(){try{const r=await (await fetch('/api/voice')).json(); vbtn.textContent=r.voice?L('🔊 语音开','🔊 Voice on'):L('🔇 语音关','🔇 Voice off'); vbtn.disabled=false}catch(e){}}
+vbtn.onclick=async()=>{vbtn.disabled=true;
+  try{await fetch('/api/voice_toggle',{method:'POST'})}catch(e){} await voiceState()};
+voiceState(); setInterval(voiceState,15000);
+// 占用面板（11-13）：占内存/显存的程序，点「结束」先确认再关。开着时每 10 秒刷新
+const pbox=document.getElementById('procs'), plist=document.getElementById('plist'), ptotal=document.getElementById('ptotal');
+let ptimer=null, prows=[];
+const G=b=>(b/2**30).toFixed(1);
+const procBoxes=new Set();   // 聊天里展开的占用列表（内存快满卡片下面）
+// ---- 负载趋势图：后台每分钟记一次各程序的内存 / 显存，留 24 小时（/api/procs/history） ----
+const LC_COL=['#338ced','#e76624','#00a888','#d28e05','#e24d8b'], LC_OTHER='#77778a', lcSlot=new Map();   // 深色背景上校验过的 5 色；颜色跟着程序走，不跟排名
+function lcColors(keys){
+  const used=new Set(), out={};
+  for(const k of keys) if(lcSlot.has(k)&&!used.has(lcSlot.get(k))){ out[k]=lcSlot.get(k); used.add(out[k]) }
+  for(const k of keys) if(out[k]==null){ const f=LC_COL.findIndex((_,i)=>!used.has(i)); out[k]=f<0?0:f; used.add(out[k]); lcSlot.set(k,out[k]) }
+  return out;
+}
+// 通用折线图：t=时间点，ser=[{label,vals,color}]，fmt 格式化数值，step/top 纵轴刻度。图例 + 悬停十字线和数值
+function lineChart(box,{t,ser,fmt,step,top,h=170}){
+  const hm=x=>new Date(x).toLocaleTimeString([], HM);
+  box.innerHTML=`<div class="lg">${ser.map(x=>`<span><i style="background:${x.color}"></i>${esc(x.label)}</span>`).join('')}</div><svg style="height:${h}px"></svg><div class="tip" hidden></div>`;
+  const svg=box.querySelector('svg'), W=svg.clientWidth||560, H=h, l=36, r=8, tp=8, b=20, pw=W-l-r, ph=H-tp-b, N=t.length;
+  const X=i=>l+(N<2?0:i*pw/(N-1)), Y=v=>tp+ph-(v/top)*ph;
+  let g='';
+  for(let v=0; v<=top+1e-9; v+=step) g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'#1d222a':'#2a2f38'}" stroke-width="1"/><text x="${l-6}" y="${Y(v)+3.5}" text-anchor="end">${v?fmt(v):'0'}</text>`;
+  [0,Math.floor((N-1)/2),N-1].forEach((i,j)=>g+=`<text x="${X(i)}" y="${H-5}" text-anchor="${['start','middle','end'][j]}">${hm(t[i])}</text>`);
+  for(const x of [...ser].reverse()){ let d='', last=-99, n=0;   // 零星的空格跨过去连上；连着空 3 格以上（中间没记录，比如关过机）才断开
+    x.vals.forEach((v,i)=>{ if(v==null) return; d+=(i-last<=3?'L':'M')+X(i).toFixed(1)+','+Y(Math.min(v,top)).toFixed(1); last=i; n++ });
+    g+=`<path d="${d}" fill="none" stroke="${x.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(n===1) g+=`<circle cx="${X(last)}" cy="${Y(Math.min(x.vals[last],top))}" r="3" fill="${x.color}"/>` }
+  g+=`<line class="cx" x1="0" x2="0" y1="${tp}" y2="${tp+ph}" stroke="#8a8a96" stroke-width="1" visibility="hidden"/><g class="dots"></g><rect x="${l}" y="0" width="${pw}" height="${H}" fill="transparent"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=g;
+  const tip=box.querySelector('.tip'), cx=svg.querySelector('.cx'), dots=svg.querySelector('.dots'), host=box.closest('.lchart')||box;
+  const hide=()=>{ tip.hidden=true; cx.setAttribute('visibility','hidden'); dots.innerHTML='' };
+  const move=e=>{ const R=svg.getBoundingClientRect(), mx=(e.clientX-R.left)*(W/R.width); let i=Math.round((mx-l)/pw*(N-1)); i=Math.max(0,Math.min(N-1,i));
+    const rows=ser.map(x=>({x,v:x.vals[i]})).filter(o=>o.v!=null).sort((a,b)=>b.v-a.v);
+    if(!rows.length){ hide(); return }
+    cx.setAttribute('x1',X(i)); cx.setAttribute('x2',X(i)); cx.setAttribute('visibility','visible');
+    dots.innerHTML=rows.map(o=>`<circle cx="${X(i)}" cy="${Y(Math.min(o.v,top))}" r="4" fill="${o.x.color}" stroke="#0d0d12" stroke-width="2"/>`).join('');
+    tip.innerHTML=`<div style="color:var(--dim)">${hm(t[i])}</div>`+rows.map(o=>`<div><i style="background:${o.x.color}"></i>${esc(o.x.label)}<b>${fmt(o.v)}</b></div>`).join('');
+    tip.hidden=false; const E=host.getBoundingClientRect(), ox=R.left-E.left, px=X(i)*(R.width/W), w=tip.offsetWidth;
+    tip.style.left=(ox+Math.max(0,Math.min(R.width-w,px>R.width/2?px-w-12:px+12)))+'px'; tip.style.top=(R.top-E.top+8)+'px' };
+  svg.onpointermove=move; svg.onpointerdown=move; svg.onpointerleave=hide;
+}
+// 硬件：CPU / GPU 使用率、内存 / 显存占比、温度（/api/hw/history）
+function loadHw(el){
+  if(el._hw){ el._hw.load(); return }
+  let h=1;
+  const pc=v=>v==null?'–':Math.round(v)+'%', dc=v=>v==null?'–':Math.round(v)+'°C';
+  async function load(){
+    let d=null; try{ d=await (await fetch(`/api/hw/history?h=${h}`)).json() }catch(_){}
+    const n=d?d.t.filter((_,i)=>['cpu','mem'].some(k=>d[k][i]!=null)).length:0, now=(d&&d.now)||{};
+    const card=(lab,val,sub)=>`<div class="hwc"><div class="hl">${lab}</div><div class="hv">${val}</div>${sub?`<div class="hs">${sub}</div>`:''}</div>`;
+    const cpuTempNote=d&&d.win?L('需要开着 LibreHardwareMonitor 才能读到','Needs LibreHardwareMonitor running'):L('读不到','Not available');
+    el.innerHTML=`<div class="hwcards">${card(L('CPU 使用率','CPU'),pc(now.cpu))}${card(L('CPU 温度','CPU temp'),now.cpuTemp!=null?dc(now.cpuTemp):'–',now.cpuTemp==null?cpuTempNote:'')}`
+      +(now.gpu!=null||now.gpuTemp!=null?card(L('GPU 使用率','GPU'),pc(now.gpu))+card(L('GPU 温度','GPU temp'),dc(now.gpuTemp))+card(L('GPU 功耗','GPU power'),now.gpuPower!=null?now.gpuPower+'W':'–'):'')
+      +card(L('内存','Memory'),pc(now.mem))+(now.vram!=null?card(L('显存','VRAM'),pc(now.vram)):'')+`</div>`
+      +`<div class="lcbar">📈 ${L('历史','History')} <span class="seg">${[[1,L('1 小时','1h')],[6,L('6 小时','6h')],[24,L('24 小时','24h')]].map(([v,t])=>`<button type="button" data-v="${v}" class="${h==v?'on':''}">${t}</button>`).join('')}</span></div>`
+      +(n<2?`<div class="empty">${L('刚开始记录：每分钟记一次，保留 24 小时，几分钟后这里就有图了。','Recording just started: sampled every minute and kept for 24 hours. Charts appear in a few minutes.')}</div>`
+        :`<div class="hwt">${L('使用率','Usage')}</div><div class="lcbox u"></div><div class="hwt">${L('温度','Temperature')}</div><div class="lcbox tt"></div>`);
+    el.querySelector('.seg').onclick=e=>{ const b=e.target.closest('button'); if(b){ h=Number(b.dataset.v); load() } };
+    if(n<2) return;
+    const use=[['cpu','CPU',LC_COL[0]],['gpu','GPU',LC_COL[1]],['mem',L('内存','Memory'),LC_COL[2]],['vram',L('显存','VRAM'),LC_COL[3]]].filter(([k])=>d[k].some(v=>v!=null));
+    lineChart(el.querySelector('.lcbox.u'),{t:d.t,ser:use.map(([k,lab,c])=>({label:lab,vals:d[k],color:c})),fmt:pc,step:25,top:100,h:150});
+    const tmp=[['cpuTemp',L('CPU 温度','CPU'),LC_COL[0]],['gpuTemp',L('GPU 温度','GPU'),LC_COL[1]]].filter(([k])=>d[k].some(v=>v!=null));
+    const tb=el.querySelector('.lcbox.tt');
+    if(!tmp.length){ tb.innerHTML=`<div class="empty">${L('这台电脑读不到温度。','No temperature sensors available on this computer.')}${d.win?' '+L('Windows 上 CPU 温度需要管理员权限；开着免费的 LibreHardwareMonitor 时可以从它那里读到。','On Windows, CPU temperature needs admin rights; it can be read while the free LibreHardwareMonitor is running.'):''}</div>`; tb.previousElementSibling.hidden=false; return }
+    const mx=Math.max(60,...tmp.flatMap(([k])=>d[k].filter(v=>v!=null))), top=Math.ceil(mx/20)*20;
+    lineChart(tb,{t:d.t,ser:tmp.map(([k,lab,c])=>({label:lab,vals:d[k],color:c})),fmt:dc,step:20,top,h:130});
+  }
+  el._hw={load}; load();
+  const tm=setInterval(()=>{ if(!el.isConnected){ clearInterval(tm); return } if(el.offsetParent&&!el.querySelector('.tip:not([hidden])')) load() },60000);
+}
+function loadChart(el){
+  if(el._lc) { el._lc.load(); return }
+  const st={h:1,m:'mem',v:'chart'}; let data=null;
+  const seg=(k,opts)=>`<span class="seg" data-k="${k}">${opts.map(([v,t])=>`<button type="button" data-v="${v}" class="${st[k]==v?'on':''}">${t}</button>`).join('')}</span>`;
+  const gb=mb=>mb==null?'–':(mb/1024).toFixed(mb>=10240?0:1)+'G';
+  const hm=t=>new Date(t).toLocaleTimeString([], HM);
+  function bar(){ return `<div class="lcbar">📈 ${L('负载趋势','Load over time')} ${seg('h',[[1,L('1 小时','1h')],[6,L('6 小时','6h')],[24,L('24 小时','24h')]])}${seg('m',[['mem',L('内存','Memory')],['gpu',L('显存','VRAM')]])}${seg('v',[['chart',L('图','Chart')],['table',L('表','Table')]])}</div>` }
+  function draw(){
+    let body='';
+    const ser=(data&&data.series||[]).filter(x=>x.vals.some(v=>v!=null&&v>0));
+    const n=data?data.t.filter((_,i)=>ser.some(x=>x.vals[i]!=null)).length:0;
+    if(!data||n<2) body=`<div class="empty">${L('刚开始记录：每分钟记一次各程序的占用，保留 24 小时，几分钟后这里就有图了。','Recording just started: usage is sampled every minute and kept for 24 hours. The chart appears in a few minutes.')}</div>`;
+    else if(st.v==='table'){
+      const row=(lab,vals,col)=>{ const v=vals.filter(x=>x!=null); const now=[...vals].reverse().find(x=>x!=null);
+        return `<tr><td>${col?`<i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${col};margin-right:6px"></i>`:''}${esc(lab)}</td><td>${gb(now)}</td><td>${gb(v.length?v.reduce((a,b)=>a+b,0)/v.length:null)}</td><td>${gb(v.length?Math.max(...v):null)}</td></tr>` };
+      const cs=lcColors(ser.filter(x=>x.key!=='__other').map(x=>x.key));
+      body=`<table><tr><th>${L('程序','App')}</th><th>${L('现在','Now')}</th><th>${L('平均','Avg')}</th><th>${L('峰值','Peak')}</th></tr>`
+        +ser.map(x=>row(x.label,x.vals,x.key==='__other'?LC_OTHER:LC_COL[cs[x.key]])).join('')
+        +(data.total.some(v=>v!=null)?row(L('整机合计','Whole computer')+(data.cap?` / ${gb(data.cap)}`:''),data.total,null):'')+`</table>`;
+    } else {
+      const cs=lcColors(ser.filter(x=>x.key!=='__other').map(x=>x.key)), col=x=>x.key==='__other'?LC_OTHER:LC_COL[cs[x.key]];
+      body=`<div class="lcbox"></div>`;
+      setTimeout(()=>{ const bx=el.querySelector('.lcbox'); if(!bx) return;
+        const max=Math.max(1024,...ser.flatMap(x=>x.vals.filter(v=>v!=null))), stepG=[0.5,1,2,4,5,8,10,16,20,32].find(s=>max/1024/s<=4)||64;
+        lineChart(bx,{t:data.t,ser:ser.map(x=>({label:x.label,vals:x.vals,color:col(x)})),fmt:gb,step:stepG*1024,top:Math.ceil(max/1024/stepG)*stepG*1024}) },0);
+    }
+    el.innerHTML=bar()+body;
+    el.querySelectorAll('.seg').forEach(g=>g.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const k=g.dataset.k; st[k]=k==='h'?Number(b.dataset.v):b.dataset.v; k==='v'?draw():load() });
+  }
+  async function load(){ try{ data=await (await fetch(`/api/procs/history?h=${st.h}&m=${st.m}`)).json() }catch(_){ data=null } draw() }
+  el._lc={load}; load();
+  const tm=setInterval(()=>{ if(!el.isConnected){ clearInterval(tm); return } if(el.offsetParent&&!el.querySelector('.tip:not([hidden])')) load() },60000);
+}
+function procsHTML(r){
+  const max=Math.max(...r.rows.map(x=>x.mem+x.gpu),1);
+  return r.rows.map((x,i)=>`<div class="prow"><div class="pn">${esc(x.label)}${x.pids.length>1?` <span style="color:var(--dim)">×${x.pids.length}</span>`:''}
+      <div class="bar"><i style="width:${(100*(x.mem+x.gpu)/max).toFixed(0)}%"></i></div></div>
+      <div class="pv">${L('内存','Memory')} <b>${G(x.mem)}G</b>${x.gpu>=50*2**20?`<br>${L('显存','VRAM')} <b>${x.est?L('约','~'):''}${G(x.gpu)}G</b>`:''}</div>
+      <button onclick="killProc(${i},this)">${L('结束','End')}</button></div>`).join('');
+}
+async function loadProcs(){
+  try{
+    const r=await (await fetch('/api/procs')).json(); prows=r.rows;
+    const tot=`${L('内存','Memory')} ${G(r.mem[0])}/${G(r.mem[1])}G`+(r.gpu?` · ${L('显存','VRAM')} ${G(r.gpu[0])}/${G(r.gpu[1])}G`:'');
+    for(const b of procBoxes){ if(!b.isConnected){ procBoxes.delete(b); continue } b.innerHTML=`<div class="ptot">${tot}</div>`+procsHTML(r) }
+    if(pbox.hidden) return;
+    ptotal.textContent=tot; plist.innerHTML=procsHTML(r);
+  }catch(e){ ptotal.textContent=L('加载失败：','Couldn\'t load: ')+e }
+}
+async function killProc(i,btn){
+  const x=prows[i]; if(!x) return;
+  const size=`${L('内存','memory')} ${G(x.mem)}G`+(x.gpu>=50*2**20?`${L('、显存',', VRAM ')}${x.est?L('约','~'):' '}${G(x.gpu)}G`:'');
+  let msg;
+  if(x.key.startsWith('vmmemwsl')) msg=L(`关闭 WSL（${size}）？\n将执行 wsl --shutdown，Ubuntu 中的训练和下载将全部中断，训练下次从存档点继续。`,`Shut down WSL (${size})?\nThis runs wsl --shutdown. Training and downloads in Linux stop; training resumes from the last checkpoint next time.`);
+  else{ msg=L(`结束「${x.label}」？\n${x.pids.length} 个进程，占用${size}。未保存的内容将丢失。`,`End "${x.label}"?\n${x.pids.length} process(es), ${size}. Unsaved work will be lost.`);
+    if(x.key==='claude') msg+=L('\n\n注意：所有 Claude Code 窗口都将关闭，包括正在运行的。','\n\nNote: all Claude Code windows will close, including ones that are running.');
+    if(/^node (server|core)\.js$/.test(x.key)) msg+=L('\n\n注意：这是本程序自身的进程，结束后本页面将断开连接。','\n\nNote: this is this app\'s own process. This page will disconnect.'); }
+  if(!confirm(msg)) return;
+  btn.disabled=true; btn.textContent=L('结束中…','Ending…');
+  try{
+    const r=await (await fetch('/api/procs/kill',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:x.key,pids:x.pids})})).json();
+    btn.textContent=r.err&&r.err.length?L(`${r.err.length} 个未能结束`,`${r.err.length} not ended`):L('已结束','Ended');
+    if(r.err&&r.err.length) alert(L(`已结束 ${r.ok} 个，${r.err.length} 个未能结束：\n`,`Ended ${r.ok}, ${r.err.length} could not be ended:\n`)+r.err.slice(0,5).join('\n'));
+  }catch(e){ btn.textContent=L('失败','Failed') }
+  setTimeout(loadProcs,1500);
+}
+document.getElementById('procbtn').onclick=()=>{
+  pbox.hidden=!pbox.hidden; procTick();
+  if(!pbox.hidden){ loadProcs(); loadChart(document.getElementById('pchart')) }
+};
+document.querySelectorAll('#procs .ptabs button').forEach(b=>b.onclick=()=>{   // 程序 / 硬件：硬件点了才加载
+  document.querySelectorAll('#procs .ptabs button').forEach(x=>x.classList.toggle('on',x===b));
+  const hw=b.dataset.t==='hw'; document.getElementById('papps').hidden=hw; document.getElementById('phw').hidden=!hw;
+  if(hw) loadHw(document.getElementById('phw'));
+});
+function procTick(){ clearInterval(ptimer); if(!pbox.hidden||[...procBoxes].some(b=>b.isConnected)) ptimer=setInterval(loadProcs,10000) }
+document.getElementById('prefresh').onclick=loadProcs;
+// ---- 语言：右上角齿轮随时改；第一次打开先问（默认跟系统/浏览器语言）
+const ASR_NAMES={auto:['自动（多语言混合）','Auto (mixed languages)'],zh:['中文（普通话）','Chinese (Mandarin)'],en:['英语','English'],ja:['日语','Japanese'],ko:['韩语','Korean'],yue:['粤语','Cantonese']};
+function navLang(){ const n=(navigator.language||'').toLowerCase(); return { ui:n.startsWith('zh')?'zh':'en', asr:/^zh-(hk|mo)/.test(n)?'yue':n.startsWith('zh')?'zh':n.startsWith('ja')?'ja':n.startsWith('ko')?'ko':'en' } }
+function langForm(st,both){
+  const lb=(zh,en)=>both?`${zh} / ${en}`:L(zh,en), nm=k=>both?ASR_NAMES[k].join(' / '):L(...ASR_NAMES[k]);
+  return `<div class="langf"><label><span>${lb('界面语言','Interface language')}</span><select class="sl_ui"><option value="zh"${st.lang==='zh'?' selected':''}>中文</option><option value="en"${st.lang==='en'?' selected':''}>English</option></select></label>
+<label><span>${lb('语音识别语言','Speech recognition')}</span><select class="sl_asr">${(st.asrLangs||Object.keys(ASR_NAMES)).map(k=>`<option value="${k}"${st.asrLang===k?' selected':''}>${nm(k)}</option>`).join('')}</select></label>
+<div class="lm"></div></div>`;
+}
+async function langSave(box){
+  const body={lang:box.querySelector('.sl_ui').value,asrLang:box.querySelector('.sl_asr').value};
+  const r=await (await fetch('/api/lang',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json();
+  if(r.lang!==(EN?'en':'zh')){ location.reload(); return null }
+  return r;
+}
+document.getElementById('setbtn').onclick=async()=>{
+  const sb=document.getElementById('setbox'); sb.hidden=!sb.hidden; if(sb.hidden) return;
+  const box=document.getElementById('setdyn'), foot=document.getElementById('setfoot'); foot.innerHTML='';
+  let st; try{ st=await (await fetch('/api/lang')).json() }catch(_){ box.textContent=L('未连接','Not connected'); return }
+  const row=(t,sub,ctl,id)=>`<div class="srow"${id?` id="${id}"`:''}><div class="sl"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</div>${ctl||''}</div>`;
+  box.innerHTML=`<div class="sh">${L('AI 与助手','AI and assistant')}</div><div class="sgrp">`
+    +row(L('AI 服务提供商','AI provider'),'<span id="aiCur">…</span>',`<button class="small" id="aiPick">${L('更改','Change')}</button>`)
+    +row(L('角色','Character'),'<span id="chCur">…</span>',`<button class="small" onclick="location.href='/session#chars'">${L('更换 / 新建','Change / create')}</button>`)
+    +`</div><div class="sh">${L('语言','Language')}</div><div class="sgrp">`
+    +row(L('界面语言','Interface language'),L('更改后页面会刷新','The page reloads after a change'),`<select class="sl_ui"><option value="zh"${st.lang==='zh'?' selected':''}>中文</option><option value="en"${st.lang==='en'?' selected':''}>English</option></select>`)
+    +row(L('语音识别语言','Speech recognition'),L('从下一句起生效。「自动」支持多语言混合，指定单一语言识别更准确','Applies from your next sentence. "Auto" handles mixed languages; a single language is more accurate'),`<select class="sl_asr">${(st.asrLangs||Object.keys(ASR_NAMES)).map(k=>`<option value="${k}"${st.asrLang===k?' selected':''}>${L(...ASR_NAMES[k])}</option>`).join('')}</select>`)
+    +`</div><div class="lm dim" style="font-size:12px;margin:4px 6px 0;min-height:1em"></div>`;
+  document.getElementById('aiPick').onclick=()=>openPicker();
+  pickerPreload();   // 先在后台加载好服务商列表，点「更改」马上弹出
+  fetch('/api/characters').then(r=>r.json()).then(r=>{ const c=(r.list||[]).find(x=>x.id===r.active)||{}, e=document.getElementById('chCur'); if(e) e.textContent=c.name||'' }).catch(()=>{});
+  fetch('/api/config').then(r=>r.json()).then(c=>{ const e=document.getElementById('aiCur'); if(e) e.textContent=c.ready?(c.label+(c.model?` · ${c.model}`:'')):L('尚未选择','Not chosen yet') }).catch(()=>{});
+  foot.innerHTML=`<div class="sh">${L('其他','Other')}</div><div class="sgrp">`
+    +`<div class="srow"><div class="sl"><b>${L('已收起的提示','Dismissed tips')}</b><small>${L('把点过「我知道了」的提示格子重新显示出来','Show the tip tiles you dismissed again')}</small></div><button class="small" id="tipsReset">${L('恢复','Restore')}</button></div>`
+    +`<div class="srow"><div class="sl"><b>${L('版本','Version')}</b><small id="verLine"></small></div><span class="sc" id="verBtn"></span></div>`
+    +`<div class="srow"><div class="sl"><b>${L('问题和建议','Feedback')}</b><small><a href="mailto:feedback@sacshark.com">feedback@sacshark.com</a></small></div></div></div>`;
+  const rb=document.getElementById('tipsReset');
+  rb.onclick=async()=>{ rb.disabled=true; try{ const r=await fetch('/api/tips/reset',{method:'POST'}); if(r.ok){ const st2=await (await fetch('/api/lang')).json(); localStorage.setItem('tipsResetSeen',String(st2.tipsResetAt||0)) } }catch(_){} tipsClearLocal(); location.reload() };
+  const vr=document.getElementById('verLine'), vb=document.getElementById('verBtn');
+  const vpaint=u=>{ if(!u){ vr.textContent=''; return }
+    vr.innerHTML=`v${esc(u.current)}`+(!u.enabled?'':u.error?` · ${L('检查更新失败','Update check failed')}`:u.newer?` · <b>${L(`有新版本 v${esc(u.latest)}`,`v${esc(u.latest)} available`)}</b> <a href="${esc(u.url)}" target="_blank" rel="noopener">${L('前往下载','Download')}</a>`:u.checkedAt?` · ${L('已是最新版本','Up to date')}`:'') };
+  let u0=null; try{ u0=await (await fetch('/api/update')).json() }catch(_){} vpaint(u0);
+  if(u0&&u0.enabled){ const cb=document.createElement('button'); cb.className='small'; cb.textContent=L('检查更新','Check for updates');
+    cb.onclick=async()=>{ cb.disabled=true; cb.textContent=L('正在检查…','Checking…'); try{ const u=await (await fetch('/api/update',{method:'POST'})).json(); UPD=u; vpaint(u); drawIsl() }catch(_){} cb.disabled=false; cb.textContent=L('检查更新','Check for updates') };
+    vb.appendChild(cb) }
+  box.querySelectorAll('select').forEach(sel=>sel.onchange=async()=>{ const m=box.querySelector('.lm'); m.textContent=L('保存中…','Saving…');
+    try{ const r=await langSave(box); if(r) m.textContent=L('✓ 已保存','✓ Saved') }catch(_){ m.textContent=L('保存失败','Couldn\'t save') } });
+};
+// 「选择 AI 服务提供商」直接在主界面弹出：会话页的列表用 ?picker=1 只显示对话框，预先在后台加载好，点了马上出来
+let pickFr=null, pickReady=null;
+function pickerPreload(){
+  if(pickFr) return pickReady;
+  pickFr=document.createElement('iframe'); pickFr.src='/session?picker=1'; pickFr.title=L('选择 AI 服务提供商','Choose AI provider');
+  pickReady=new Promise(r=>{ pickFr.onload=()=>{ const w=pickFr.contentWindow; const t0=Date.now(); (function wait(){ if(typeof w.openSettings==='function'||Date.now()-t0>8000) r(); else setTimeout(wait,50) })() } });
+  document.getElementById('pickov').appendChild(pickFr);
+  return pickReady;
+}
+async function openPicker(){
+  const ov=document.getElementById('pickov');
+  await pickerPreload();
+  const w=pickFr.contentWindow; if(typeof w.openSettings!=='function'){ location.href='/session#setup'; return }
+  ov.hidden=false; await w.openSettings();
+}
+addEventListener('message',e=>{
+  if(e.origin!==location.origin||!e.data||e.data.type!=='pickerClosed') return;
+  document.getElementById('pickov').hidden=true;
+  fetch('/api/config').then(r=>r.json()).then(c=>{ const el=document.getElementById('aiCur'); if(el) el.textContent=c.ready?(c.label+(c.model?` · ${c.model}`:'')):L('尚未选择','Not chosen yet'); if(c.ready) document.querySelectorAll('.ev.noprov').forEach(x=>x.remove()) }).catch(()=>{});
+});
+// 收起的提示格子：在任一设备上点了「恢复已收起的提示」，其他设备下次打开也恢复
+function tipsClearLocal(){ try{ for(const k of Object.keys(localStorage)) if(k.startsWith('tip:')) localStorage.removeItem(k) }catch(_){} }
+fetch('/api/lang').then(r=>r.json()).then(async st=>{
+  try{ if(st.tipsResetAt>Number(localStorage.getItem('tipsResetSeen')||0)){ tipsClearLocal(); localStorage.setItem('tipsResetSeen',String(st.tipsResetAt)); if(typeof drawIsl==='function') drawIsl() } }catch(_){}
+  if(st.asked){ if(st.charAsked===false) charStep(); return }
+  const nv=navLang(), d=document.getElementById('langdlg'), c=d.querySelector('.card');
+  // 语音识别模型（约 240 MB）不在安装包里：第一次打开时就问要不要在后台下好，免得第一次按住说话时才发现要等
+  let vs={}; try{ vs=await (await fetch('/api/voice')).json() }catch(_){}
+  const askDl=!vs.asr&&!vs.downloading;
+  c.innerHTML=`<h2>选择语言 · Choose your language</h2><div class="sub">之后可在右上角 ⚙ 中更改 · You can change this later with ⚙ at the top right</div>`
+    +langForm({...st,lang:nv.ui,asrLang:nv.asr},true)
+    +(askDl?`<label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;line-height:1.5;cursor:pointer"><input type="checkbox" id="asrdl" checked style="margin-top:3px">
+      <span>现在下载语音识别模型（约 240 MB，后台下载，用于按住说话；识别在本机完成，录音不会上传）<br><span style="color:var(--dim)">Download the speech recognition model now (about 240 MB, in the background, for Hold to talk; recognition runs on this computer)</span></span></label>`:'')
+    +`<button class="go2">下一步 · Next</button>`;
+  c.querySelector('.go2').onclick=async e=>{ e.target.disabled=true;
+    const dl=c.querySelector('#asrdl'); if(dl&&dl.checked) fetch('/api/voice/model',{method:'POST'}).catch(()=>{});   // 进度显示在对话里
+    let r=1; try{ r=await langSave(c) }catch(_){}
+    if(r!==null) charStep() };   // 换了界面语言会重新加载页面，加载后接着从这一步开始
+  d.hidden=false;
+}).catch(()=>{});
+// 首次设置第二步：选择助手。自带的角色、或者自己上传头像起名字；下面演示头像光环（自动模式和三个思考档位）
+async function charStep(){
+  const d=document.getElementById('langdlg'), c=d.querySelector('.card'); c.classList.add('wide');
+  let list=[], active='default';
+  try{ const r=await (await fetch('/api/characters')).json(); list=r.list||[]; active=r.active||'default' }catch(_){}
+  list=list.filter(x=>x.builtin);   // 第一次只列自带的
+  let sel=list.some(x=>x.id===active)?active:(list[0]||{}).id, upData='';
+  const arc=i=>`<svg class="rg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path id="rdarc${i}" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" fill="none"/><text><textPath href="#rdarc${i}" textLength="248" lengthAdjust="spacing">AUTO · AUTO · AUTO · </textPath></text></svg>`;
+  const DEMO=[{k:'off',t:L('自动模式关','Auto off'),s:L('每步先问你','Asks every step')},
+    {k:'low',c:'#4da3ff',sp:'4s',t:L('低档','Low'),s:L('简单的事','Simple tasks')},
+    {k:'medium',c:'#81d8d0',sp:'3s',t:L('中档','Medium'),s:L('几个步骤','A few steps')},
+    {k:'high',c:'#dc0012',sp:'2.4s',t:L('高档','High'),s:L('复杂的事','Complex work')}];
+  c.innerHTML=`<h2>${L('选择你的助手','Choose your assistant')}</h2><div class="sub">${L('选一个现成的，或者自己上传头像、起个名字。','Pick one, or upload your own picture and give it a name.')}</div>
+    <div class="chgrid">${list.map(x=>`<button type="button" class="chopt" data-id="${esc(x.id)}">${x.avatar?`<img src="${esc(x.avatar)}" alt="">`:'<span class="ph">?</span>'}<span class="nm">${esc(x.name)}</span><span class="gr">${esc(x.greeting||'')}</span></button>`).join('')}
+      <button type="button" class="chopt" data-id="__new"><span class="ph">＋</span><span class="nm">${L('自己创建','Create your own')}</span><span class="gr">${L('上传头像，起个名字','Upload a picture, pick a name')}</span></button></div>
+    <div class="chcustom" hidden><button type="button" class="up">${L('上传头像','Picture')}</button><input type="file" accept="image/png,image/jpeg,image/webp" hidden><input type="text" maxlength="30" placeholder="${L('给它起个名字','Give it a name')}"></div>
+    <div class="rdnote">${L('双击头像开关自动模式。开启后，需要确认的步骤会自动执行（删除、涉及密码的操作仍会先问你），AI 会根据任务的难易程度决定思考档位，可以在下面预览不同档位的动画效果。想换光环颜色，以后跟助手说一声就行。','Double-click the avatar to turn Auto mode on or off. With it on, steps that need your OK run automatically (deleting things and anything involving passwords still ask first), and the AI picks a thinking level based on how hard the task is; preview each level\'s animation below. To change the ring colors later, just tell your assistant.')}</div>
+    <div class="ringdemo">${DEMO.map((x,i)=>`<div class="rd ${x.k}"><div class="av" style="${x.c?`--rc:${x.c};--sp:${x.sp}`:''}"><img alt="">${x.c?arc(i):''}</div><b>${x.t}</b><small>${x.s}</small></div>`).join('')}</div>
+    <div class="sub" id="chmsg" style="color:#ff8a8a;min-height:18px;margin:6px 0 0"></div>
+    <button class="go2">${L('确认','Confirm')}</button>`;
+  const opts=[...c.querySelectorAll('.chopt')], cus=c.querySelector('.chcustom'), upb=cus.querySelector('.up'), fin=cus.querySelector('input[type=file]'), nin=cus.querySelector('input[type=text]');
+  const avOf=id=>id==='__new'?(upData||'/favicon.png'):((list.find(x=>x.id===id)||{}).avatar||'');
+  const paint=()=>{ opts.forEach(b=>b.classList.toggle('sel',b.dataset.id===sel)); cus.hidden=sel!=='__new';
+    const a=avOf(sel); c.querySelectorAll('.rd img').forEach(i=>{ if(a) i.src=a }) };
+  opts.forEach(b=>b.onclick=()=>{ sel=b.dataset.id; paint(); if(sel==='__new') nin.focus() });
+  upb.onclick=()=>fin.click();
+  fin.onchange=()=>{ const f=fin.files[0]; if(!f) return; const img=new Image(), u=URL.createObjectURL(f);
+    img.onload=()=>{ const s=Math.min(img.naturalWidth,img.naturalHeight), n=Math.min(512,s), cv=document.createElement('canvas'); cv.width=cv.height=n;
+      cv.getContext('2d').drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,n,n);
+      let dd=cv.toDataURL('image/webp',0.9); if(!dd.startsWith('data:image/webp')) dd=cv.toDataURL('image/jpeg',0.9);
+      upData=dd; upb.style.backgroundImage=`url(${dd})`; upb.textContent=''; URL.revokeObjectURL(u); paint() };
+    img.onerror=()=>{ c.querySelector('#chmsg').textContent=L('无法读取这张图片','Couldn\'t read that image'); URL.revokeObjectURL(u) };
+    img.src=u };
+  paint();
+  c.querySelector('.go2').onclick=async e=>{ const msg=c.querySelector('#chmsg'); msg.textContent='';
+    const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+    if(sel==='__new'&&!nin.value.trim()){ msg.textContent=L('请给它起个名字','Please give it a name'); nin.focus(); return }
+    e.target.disabled=true;
+    try{ const r=sel==='__new'?await post('/api/character/create',{name:nin.value.trim(),avatar:upData}):await post('/api/character',{id:sel});
+      if(r.error) throw new Error(r.error);
+      await post('/api/lang',{charAsked:true});
+    }catch(err){ msg.textContent=err.message||L('没有保存成功，请再试一次','Couldn\'t save. Please try again.'); e.target.disabled=false; return }
+    c.innerHTML=`<h2>✓ ${L('设置完成','All set')}</h2><div class="sub" style="font-size:14px;line-height:1.7;margin:8px 0 4px">${L('以后要换助手、改名字或头像，点右上角 ⚙ 设置 →「角色」。语言和 AI 服务也在那里改。','To switch assistants or change the name or picture later, click ⚙ Settings at the top right → "Characters". Language and AI service are there too.')}</div><button class="go2">${L('好','OK')}</button>`;
+    c.querySelector('.go2').onclick=()=>location.reload() };
+  d.hidden=false;
+}
+document.getElementById('taskbtn').onclick=()=>{
+  const t=document.getElementById('tasks'); t.hidden=!t.hidden;
+  if(t.hidden){ document.getElementById('join').hidden=true; document.getElementById('profpanel').hidden=true }
+};
+// 习惯画像：有待确认的更新时「任务」和「画像更新」上亮红点；点开看清单，确认/不要都在这里
+let PROF=null, profView='pend';
+async function profLoad(){
+  try{ PROF=await (await fetch('/api/profile')).json() }catch(_){ return }
+  const dot=document.getElementById('profdot'); dot.hidden=!PROF.pending; dot.textContent=PROF.pending?PROF.n:'';
+  let td=document.getElementById('taskdot');
+  if(!td){ td=document.createElement('span'); td.className='dot'; td.id='taskdot'; document.getElementById('taskbtn').appendChild(td) }
+  td.hidden=!PROF.pending;
+  if(!document.getElementById('profpanel').hidden) profShow();
+}
+function profShow(){
+  if(!PROF) return;
+  if(profView==='pend'&&!PROF.pending) profView='cur';
+  document.getElementById('pv_pend').classList.toggle('on',profView==='pend');
+  document.getElementById('pv_cur').classList.toggle('on',profView==='cur');
+  document.getElementById('pv_pend').disabled=!PROF.pending;
+  document.getElementById('pmsg').textContent=profView==='pend'
+    ?`${PROF.made?PROF.made.slice(0,10)+' 生成，':''}${PROF.n} 处变化，确认后才会写进画像。`
+    :(PROF.pending?'这是现在生效的版本。':'现在没有待确认的更新，这是现在生效的版本。');
+  document.getElementById('pbody').innerHTML=md(profView==='pend'?PROF.pending_md:PROF.current_md);
+  document.getElementById('pact').hidden=profView!=='pend';
+}
+// 主屏幕 App 没有地址栏和刷新按钮：只在那里显示一个刷新按钮
+(()=>{ const b=document.getElementById('t_reload');
+  if(navigator.standalone||matchMedia('(display-mode: standalone)').matches) b.hidden=false;
+  b.onclick=()=>location.reload() })();
+document.getElementById('t_prof').onclick=async()=>{
+  const p=document.getElementById('profpanel'); p.hidden=!p.hidden;
+  if(!p.hidden){ profView='pend'; await profLoad(); profShow() }
+};
+document.getElementById('pv_pend').onclick=()=>{ profView='pend'; profShow() };
+document.getElementById('pv_cur').onclick=()=>{ profView='cur'; profShow() };
+let profBusy=false;
+async function profCmd(cmd){
+  if(profBusy) return; profBusy=true;   // 防连点：12-06 用户点了两次，后端跑了两遍 apply
+  const ba=document.getElementById('p_apply'), bd=document.getElementById('p_discard'), pm=document.getElementById('pmsg');
+  const btn=cmd==='apply'?ba:bd, old=btn.textContent;
+  ba.disabled=bd.disabled=true; btn.textContent=cmd==='apply'?'写入中…':'处理中…';
+  let r;
+  try{ r=await (await fetch('/api/profile/'+cmd,{method:'POST'})).json() }catch(e){ r={ok:false,msg:'没连上中枢：'+e} }
+  ba.disabled=bd.disabled=false; btn.textContent=old; profBusy=false;
+  await profLoad(); profView='cur'; profShow();
+  // 结果放到面板最上面并滚回顶部——按钮在长清单底部，以前提示写在顶上看不到，像是没反应
+  pm.className='pmsg '+(r.ok?'ok':'bad');
+  pm.textContent=(r.ok?'✓ ':'✕ ')+(r.msg||'')+(r.ok&&cmd==='apply'?'，下面是更新后的画像。':'');
+  document.getElementById('profpanel').scrollTop=0;
+  setTimeout(()=>{ pm.className='pmsg' }, 8000);
+}
+document.getElementById('p_apply').onclick=()=>profCmd('apply');
+// 问过的问题（12-08）：全屏页，搜历史卡片；另一页看各家表现
+const HIST={view:'list', q:'', items:[], total:0, t:0};
+const hEl=id=>document.getElementById(id);
+function hTime(t){ const d=new Date(t*1000), n=new Date(), p=x=>String(x).padStart(2,'0');
+  const day=d.toDateString()===n.toDateString()?'今天':`${d.getMonth()+1}月${d.getDate()}日`; return `${day} ${p(d.getHours())}:${p(d.getMinutes())}` }
+async function hLoad(more){
+  const body=hEl('hbody');
+  if(!more){ HIST.items=[]; body.innerHTML='<div class="hmsg">读取中…</div>' }
+  let r; try{ r=await (await fetch(`/api/askall/history?limit=40&offset=${HIST.items.length}&q=${encodeURIComponent(HIST.q)}`)).json() }
+  catch(e){ body.innerHTML='<div class="hmsg">没连上中枢。</div>'; return }
+  if(HIST.view!=='list') return;
+  HIST.total=r.total; if(!more) body.innerHTML='';
+  const old=body.querySelector('.hmore'); if(old) old.remove();
+  if(!more){ const m=document.createElement('div'); m.className='hmsg';
+    m.textContent=HIST.q?`找到 ${r.total} 条`:`一共问过 ${r.total} 个问题，点一条看当时的卡片。`; body.appendChild(m) }
+  r.items.forEach(it=>{ HIST.items.push(it);
+    const b=document.createElement('button'); b.className='hitem';
+    b.innerHTML=`<div class="hq"></div><div class="hs"></div><div class="hm"><span>${hTime(it.t)}</span>`+
+      it.ok.map(n=>`<span><i></i>${n}</span>`).join('')+it.bad.map(n=>`<span><i class="bad"></i>${n}</span>`).join('')+'</div>';
+    b.querySelector('.hq').textContent=it.q; b.querySelector('.hs').textContent=it.snip;
+    b.onclick=async()=>{
+      const nx=b.nextElementSibling;
+      if(nx&&nx.classList.contains('askall')){ nx.remove(); b.classList.remove('on'); return }
+      let x; try{ x=await (await fetch('/api/askall/item?id='+encodeURIComponent(it.id))).json() }catch(e){ return }
+      const a=parseAskall(x.text||''); if(!a) return;
+      const d=document.createElement('div'); d.className='ev result'; d.dataset.id=it.id; renderAskall(d,a); b.after(d); b.classList.add('on');
+    };
+    body.appendChild(b) });
+  if(HIST.items.length<HIST.total){ const b=document.createElement('button'); b.className='small hmore'; b.textContent='再看 40 条';
+    b.onclick=()=>hLoad(true); body.appendChild(b) }
+}
+async function hStats(){
+  const body=hEl('hbody'); body.innerHTML='<div class="hmsg">读取中…</div>';
+  let r; try{ r=await (await fetch('/api/askall/stats?days=30')).json() }catch(e){ body.innerHTML='<div class="hmsg">没连上中枢。</div>'; return }
+  if(HIST.view!=='stat') return;
+  const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+  let h=`<div class="hmsg">最近 ${r.days} 天问了 ${r.cards} 次。答上率和用时是从这些卡片里数出来的。</div>
+    <table class="st"><tr><th>哪家</th><th>问了</th><th>答上率</th><th>用时（中位）</th><th>和多数不一致</th><th>答偏</th></tr>`;
+  r.sites.forEach(x=>{ h+=`<tr><td>${esc(x.name)}</td><td>${x.n}</td><td class="${x.n&&x.ok/x.n<0.9?'warn':''}">${pct(x.ok,x.n)}</td><td>${x.med==null?'—':x.med+' 秒'}</td>
+      <td>${x.judged?`${x.diff} / ${x.judged}`:'—'}</td><td>${x.judged?`${x.off} / ${x.judged}`:'—'}</td></tr>` });
+  h+=`</table><div class="hmsg">「和多数不一致」「答偏」从 12 月 8 日开始记，目前记了 ${r.judged} 次提问；斜杠后面是这家被比对过的次数。
+    和多数不一样不等于它错，只是提醒这家的说法值得多看一眼。这些数字只用来看，不影响汇总：汇总仍然是匿名、每家分量一样。</div>`;
+  r.sites.filter(x=>x.notes.length).forEach(x=>{ h+=`<details class="stn"><summary>${esc(x.name)} 最近不一致的地方（${x.notes.length}）</summary><ul>`+
+    x.notes.map(n=>`<li><b>${esc(n.q)}</b>（${hTime(n.t)}，${esc(n.v)}）：${esc(n.note)}</li>`).join('')+'</ul></details>' });
+  body.innerHTML=h;
+}
+function hShow(view){ HIST.view=view; hEl('h_list').classList.toggle('on',view==='list'); hEl('h_stat').classList.toggle('on',view==='stat');
+  hEl('hq').style.visibility=view==='list'?'visible':'hidden'; if(view==='list') hLoad(); else hStats() }
+hEl('t_hist').onclick=()=>{ hEl('hist').hidden=false; hShow('list') };
+hEl('h_close').onclick=()=>{ hEl('hist').hidden=true; hEl('hbody').innerHTML='' };
+hEl('h_list').onclick=()=>hShow('list'); hEl('h_stat').onclick=()=>hShow('stat');
+hEl('hq').oninput=e=>{ clearTimeout(HIST.t); HIST.t=setTimeout(()=>{ HIST.q=e.target.value.trim(); if(HIST.view==='list') hLoad() }, 300) };
+document.getElementById('p_discard').onclick=()=>profCmd('discard');
+profLoad(); setInterval(profLoad, 10*60*1000);
+document.getElementById('t_screen').onclick=async e=>{
+  const b=e.currentTarget, old=b.textContent;
+  try{ const r=await fetch('/api/screen_off',{method:'POST'}); b.textContent=r.ok?L('✓ 已关闭（移动鼠标或按键唤醒）','✓ Off (move the mouse or press a key to wake)'):L('失败','Failed') }
+  catch(_){ b.textContent=L('失败','Failed') }
+  setTimeout(()=>b.textContent=old,3000);
+};
+document.getElementById('addbtn').onclick=async()=>{
+  const j=document.getElementById('join'); j.hidden=!j.hidden;
+  if(!j.hidden){const r=await (await fetch('/api/join?name=mac')).json(); document.getElementById('joincmd').textContent=r.command}
+};
+document.getElementById('copybtn').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('joincmd').textContent)};
+// 网页放久了（后台标签、电脑睡眠、换网络）连接可能已经死了却不报断开：靠 ping/pong 判断，45 秒没回音就重连。
+// 重连后把错过的、发给本页的播报补播一遍（2 分钟内的）。
+let ws=null, lastMsg=0, dormant=false;
+function connect(){
+  if(dormant) return;
+  try{ if(ws) ws.close() }catch(_){}
+  if(pongWait){ clearTimeout(pongWait); pongWait=null }
+  const s=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/pws?client='+CID);
+  ws=s; lastMsg=Date.now();
+  s.onopen=()=>{ lastMsg=Date.now(); try{s.send('ping'); s.send(document.hidden?'vis:0':'vis:1')}catch(_){}; refresh(seen.size>0);
+    fetch('/api/ui',{cache:'no-store'}).then(r=>r.json()).then(r=>window.AppUI&&AppUI.full(r),()=>{}) };   // 重连（手机切回前台）补齐断开期间的菜单变化
+  s.onmessage=m=>{ lastMsg=Date.now(); if(m.data==='pong'){ if(ws===s&&pongWait){ clearTimeout(pongWait); pongWait=null } return } lastEvt=Date.now();
+    const d=JSON.parse(m.data);
+    if(d.kind==='ui'&&d.op==='page'){ pageUpdated(); return }   // 主页面文件被改了：刷新用上新版
+    if(d.kind==='ui'){ window.AppUI&&AppUI.msg(d); return }
+    if(d.kind==='hush'){ aq.length=0; playing=false; player.pause(); return }   // 电脑上按了说话键：这个页面别念了
+    if(d.kind==='island'){ window.paintIsland&&paintIsland(d.items); return }
+    if(d.kind==='sessions'){ paintSess(d.list); fetch('/api/state').then(r=>r.json()).then(showState); return }   // 12-11 顶部菜单推送，不进聊天记录
+    render(d,true); fetch('/api/state').then(r=>r.json()).then(showState) };
+  s.onclose=()=>{ if(ws!==s)return; stateEl.style.display=''; stateEl.textContent=L('连接已断开，正在重连…','Disconnected. Reconnecting…'); setTimeout(()=>{ if(ws===s) connect() },2000) };
+}
+// 连接是不是还活着：iPhone 把主屏幕 App 切到后台会冻住页面，连接常常被悄悄断掉，回来时却还显示"已连接"，
+// 回复就发进了死掉的连接里（主屏幕 App 又没有刷新按钮）。所以发消息、回到前台时都主动问一声：发 ping，
+// 一会儿没收到 pong 就马上重连（重连会把漏掉的回复补上）
+let pongWait=null, lastEvt=0;
+function probe(ms=2500){
+  if(dormant) return;
+  if(!ws||ws.readyState>1){ connect(); return }
+  if(ws.readyState!==1||pongWait) return;
+  const s=ws; try{ s.send('ping') }catch(_){ connect(); return }
+  pongWait=setTimeout(()=>{ pongWait=null; if(ws===s) connect() },ms);
+}
+function ensureLive(){ probe() }
+setInterval(()=>{ if(!document.hidden) probe(5000) },15000);
+document.addEventListener('visibilitychange',()=>{ try{ ws&&ws.readyState===1&&ws.send(document.hidden?'vis:0':'vis:1') }catch(_){}; if(!document.hidden) ensureLive() });   // 告诉服务端这页有没有人在看（没人看才推到手机）
+window.addEventListener('pageshow',ensureLive); window.addEventListener('online',ensureLive); window.addEventListener('focus',ensureLive);
+connect();
+
+// 每次按操作按钮都可能新开一个标签页：同一浏览器里只让最新的页面出声
+const ME=Math.random().toString(36).slice(2);
+try{
+  const bc=new BroadcastChannel('home');
+  bc.onmessage=m=>{ if(m.data&&m.data.t==='takeover'&&m.data.me!==ME) retire() };
+  bc.postMessage({t:'takeover',me:ME});
+}catch(_){}
+function retire(){
+  dormant=true; try{ ws&&ws.close() }catch(_){}
+  aq.length=0; playing=false; player.pause(); player.src='';
+  const cv=document.getElementById('cover');
+  cv.innerHTML='<div>'+L('已在另一个标签页中打开，此页面不再播放声音。','Open in another tab. This tab won\'t play sound.')+'<br><br><button>'+L('在此页面继续','Continue here')+'</button></div>'; cv.hidden=false;
+  cv.querySelector('button').onclick=()=>location.reload();
+}
+
+// 文字
+const txt=document.getElementById('txt');
+let VOICE_USED=false;   // 输入框里有语音识别来的字：发出去时让前台顺手修正同音错字
+async function sendText(){
+  if(ATT.some(a=>a.st==='up')){ tip(L('文件还在上传，请稍候','Still uploading. One moment')); return }
+  const toks=ATT.filter(a=>a.st==='ok').map(a=>a.tok);
+  if(!txt.value.trim()&&!toks.length) return;
+  const t=txt.value, v=VOICE_USED, att=ATT.splice(0); txt.value=''; VOICE_USED=false; fitTxt(); attPaint(); idleTalk();
+  probe();   // 顺便看看连接还活着没有（死了就重连，回复才收得到）
+  const at=Date.now();
+  try{ const r=await fetch('/api/text',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,client:CID,files:toks,voice:v})}); if(!r.ok) throw new Error(r.status) }
+  catch(_){ if(!txt.value){ txt.value=t; VOICE_USED=v; fitTxt() } if(!ATT.length){ ATT.push(...att); attPaint() } idleTalk(); stateEl.style.display=''; stateEl.textContent=L('发送失败，网络连接已断开，请重新发送','Couldn\'t send. The connection dropped. Send again'); probe(); return }
+  // 保险：发出去 8 秒还没收到任何消息，直接拉一次记录
+  setTimeout(()=>{ if(lastEvt<at) refresh(true).catch(()=>{}) },8000);
+}
+// 回车发送；Shift+回车换行（电脑上）。输入法选字时的回车不算
+txt.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); sendText() } });
+// 12-07：输入框随内容长高（最多 160px，超过就在框里滚动）
+function fitTxt(){ txt.style.height='auto'; txt.style.height=Math.min(txt.scrollHeight+2,160)+'px';
+  txt.style.overflowY=txt.scrollHeight+2>160?'auto':'hidden' }
+txt.addEventListener('input',fitTxt); window.addEventListener('resize',fitTxt);
+// ＋ / 拖进页面 / 粘贴的文件：先传到电脑（存进助手的工作目录），在输入框上方显示成小卡片，跟这句话一起发出去。
+// 只发文件不说话 = 存下来（出一张「已保存」卡片，不找 AI）；说了话 = 交给助手（追问内容，或者让它存到别处）
+var ATT=[]; const attBox=document.getElementById('atts');
+document.querySelector('footer').dataset.drop=L('松开即可添加文件','Drop to add the files');
+function attPaint(){
+  attBox.hidden=!ATT.length; attBox.innerHTML='';
+  for(const a of ATT){
+    const c=document.createElement('span'); c.className='att'+(a.st==='err'?' err':'');
+    c.innerHTML=`<span class="an">${esc(a.name)}</span><span class="am">${a.st==='up'?L('上传中…','Uploading…'):a.st==='err'?esc(a.err||L('失败','Failed')):esc(a.sizeText||'')}</span><button aria-label="${L('移除','Remove')}">✕</button>`;
+    c.querySelector('button').onclick=()=>{ const i=ATT.indexOf(a); if(i>=0) ATT.splice(i,1);
+      if(a.tok) fetch('/api/upload/cancel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:a.tok})}).catch(()=>{});
+      attPaint() };
+    attBox.appendChild(c);
+  }
+  if(typeof idleTalk==='function') idleTalk();
+}
+async function stage(list){
+  for(const f of list){
+    const a={name:f.name||'file',st:'up'}; ATT.push(a); attPaint();
+    let q='&stage=1', body=f;
+    if(VIA_TUN){
+      if(e2eCan(f.size)){ const iv=crypto.getRandomValues(new Uint8Array(12)); const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await e2eKey(),await f.arrayBuffer()));
+        body=new Blob([iv,ct]); q+='&e2e=1' }
+      else if(TUN_PLAIN_ASK()) q+='&plain=1'; else { ATT.splice(ATT.indexOf(a),1); attPaint(); continue }
+    }
+    try{ const rr=await fetch('/api/upload?name='+encodeURIComponent(a.name)+q,{method:'POST',body}); const r=await rr.json();
+      if(rr.status===409){ try{ localStorage.removeItem('e2ek') }catch(_){} a.st='err'; a.err=L('钥匙已失效，请重新扫码配对','Key no longer valid. Scan the QR code again') }
+      else if(r.ok){ a.st='ok'; a.tok=r.file.token; a.sizeText=r.file.sizeText }
+      else { a.st='err'; a.err=r.error||'' }
+    }catch(_){ a.st='err'; a.err=L('上传失败（外网访问时超过 100 MB 可能无法上传）','Upload failed (over 100 MB may not go through phone access)') }
+    attPaint();
+  }
+}
+document.getElementById('plus').onclick=()=>document.getElementById('attachf').click();
+document.getElementById('attachf').onchange=e=>{ const l=[...e.target.files]; e.target.value=''; if(l.length) stage(l) };
+// 直接把文件拖进页面
+let dragN=0; const hasFiles=e=>[...((e.dataTransfer&&e.dataTransfer.types)||[])].includes('Files');
+addEventListener('dragenter',e=>{ if(hasFiles(e)){ dragN++; document.body.classList.add('dragging') } });
+addEventListener('dragleave',e=>{ if(hasFiles(e)&&--dragN<=0){ dragN=0; document.body.classList.remove('dragging') } });
+addEventListener('dragover',e=>{ if(hasFiles(e)) e.preventDefault() });
+addEventListener('drop',e=>{ dragN=0; document.body.classList.remove('dragging'); const l=[...((e.dataTransfer&&e.dataTransfer.files)||[])]; if(l.length){ e.preventDefault(); stage(l) } });
+// 粘贴截图或文件
+txt.addEventListener('paste',e=>{ const l=[...((e.clipboardData&&e.clipboardData.files)||[])]; if(l.length){ e.preventDefault(); stage(l) } });
+// 12-07：输入框里有字时，右边按钮变成「发送」（点一下发文字）；清空了变回「按住说话」
+txt.addEventListener('input',()=>idleTalk());
+
+// 按住说话：不用 MediaRecorder（iOS 上反复录会静音/出错），直接用 Web Audio 采 PCM 打包成 WAV。
+// 每次按下重新开麦克风，松手立即关掉，避免 iOS 播放语音后把旧麦克风轨道静音。
+// 以前好几种失败都是悄悄的（松手太早、太短、音频被 iOS 挂起、网络断），现在每种都在按钮上提示，并把每次按键的经过记到中枢 logs/client.log。
+const talk=document.getElementById('talk'); let actx=null, cap=null, holding=false, press=null, tipTimer=null;
+const TK_IDLE=L('按住说话','Hold to talk'), TK_SEND=L('发送','Send');
+function setTalk(label,cls){ clearTimeout(tipTimer);
+  if(label===TK_IDLE&&(txt.value.trim()||ATT.length)){ label=TK_SEND; cls='send' }   // 回到空闲时：输入框有字就显示发送
+  talk.className=cls||''; talk.textContent=label }
+function idleTalk(){ if(!cap&&!press&&!holding&&(talk.textContent===TK_IDLE||talk.textContent===TK_SEND)) setTalk(TK_IDLE) }
+function tip(msg){ setTalk(msg,'warn'); tipTimer=setTimeout(()=>setTalk(TK_IDLE),2500) }
+function report(p){ try{ navigator.sendBeacon('/api/clientlog',JSON.stringify({client:CID,ua:navigator.userAgent.slice(0,60),...p})) }catch(_){} }
+const timeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r('timeout'),ms))]);
+async function readyCtx(){
+  // iOS 切后台、来电、播过语音后，AudioContext 可能停在 suspended/interrupted，resume() 会一直不返回：等不到就换一个新的
+  if(actx&&actx.state==='running') return 'ok';
+  if(actx){ if(await timeout(actx.resume(),800)!=='timeout'&&actx.state==='running') return 'resumed'; try{actx.close()}catch(_){}; actx=null }
+  actx=new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state!=='running') await timeout(actx.resume(),800);
+  return 'new:'+actx.state;
+}
+let sendHold=null;
+async function start(e){
+  e.preventDefault(); if(cap||press||sendHold) return;
+  if(talk.classList.contains('send')){   // 12-07 发送模式：点一下=发文字；按住超过 0.35 秒=照常录音（输入框里的字留着）
+    try{ talk.setPointerCapture(e.pointerId) }catch(_){}
+    sendHold=setTimeout(()=>{ sendHold=null; talk.classList.remove('send'); beginTalk(e) },350);
+    return;
+  }
+  beginTalk(e);
+}
+async function beginTalk(e){
+  if(cap||press) return;
+  const p=press={t0:performance.now(),y0:e.clientY};
+  VBASE=txt.value; CANCEL=false;
+  ensureLive();   // 放久了的页面：说话前先确认能收到回复
+  fetch('/api/wake',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client:CID})}).catch(()=>{});   // 中枢休眠的话趁说话时加载
+  aq.length=0; playing=false; player.pause(); player.src='';   // 说话时打断播报，同时用这次点击解锁 iOS 播放
+  pendingMedia=null; document.querySelectorAll('#log audio,#log video').forEach(m=>m.pause());
+  try{ talk.setPointerCapture(e.pointerId) }catch(_){}
+  holding=true; setTalk(L('准备中…','Getting ready…'),'prep');
+  setTimeout(()=>{ if(press===p&&!cap){ press=null; p.result='stuck'; report(p); tip(L('麦克风无响应，请重试','Mic not responding. Try again')) } },10000);   // 别让一次卡住挡掉之后所有按键
+  try{
+    const [ctx,stream]=await Promise.all([readyCtx(),navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})]);
+    p.ctx=ctx; p.ready=Math.round(performance.now()-p.t0);
+    if(press!==p){ stream.getTracks().forEach(t=>t.stop()); return }   // 已经按超时放弃了
+    if(!holding){ stream.getTracks().forEach(t=>t.stop()); press=null; p.result='released-early'; report(p); tip(L('松开过早，请等按钮变红后再说话','Released too early. Wait for the button to turn red')); return }
+    const trk=stream.getAudioTracks()[0]; p.trk=trk?(trk.readyState+(trk.muted?':muted':'')):'none';
+    hook(stream,p);
+    setTalk(L('正在录音 · 松开填入，上滑取消','Recording · release to insert, slide up to cancel'),'rec');
+    // iOS 上麦克风被别的程序（听写、Siri、来电）用过后，拿到的通道可能一直没声音进来：没数据就整条重来一次
+    setTimeout(async()=>{
+      const c=cap; if(!c||c.p!==p||c.bufs.length||p.retry) return;
+      p.retry=1; c.proc.disconnect(); c.src.disconnect(); c.stream.getTracks().forEach(t=>t.stop());
+      try{actx.close()}catch(_){}; actx=null; cap=null; setTalk(L('准备中…','Getting ready…'),'prep');
+      try{
+        const [ctx2,s2]=await Promise.all([readyCtx(),navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})]);
+        p.ctx2=ctx2;
+        if(!holding){ s2.getTracks().forEach(t=>t.stop()); press=null; p.result='retry-released'; report(p); tip(L('麦克风未收到声音，已重置，请重试','Mic picked up no sound and was reset. Try again')); return }
+        hook(s2,p); setTalk(L('正在录音 · 松开填入，上滑取消','Recording · release to insert, slide up to cancel'),'rec');
+      }catch(err){ press=null; p.result='retry-error:'+err.name; report(p); tip(L('麦克风无响应，请刷新页面','Mic not responding. Reload the page')) }
+    },700);
+  }catch(err){
+    cap=null; press=null; p.result='error:'+err.name+':'+err.message; report(p);
+    setTalk(TK_IDLE);
+    alert(L('无法使用麦克风：','Can\'t use the microphone: ')+err.message+L('\n（手机需使用 https 地址）','\n(phones need the https address)'));
+  }
+}
+function hook(stream,p){
+  const src=actx.createMediaStreamSource(stream), proc=actx.createScriptProcessor(4096,1,1), bufs=[];
+  proc.onaudioprocess=ev=>bufs.push(new Float32Array(ev.inputBuffer.getChannelData(0)));
+  src.connect(proc); proc.connect(actx.destination);
+  cap={stream,src,proc,bufs,rate:actx.sampleRate,p};
+  liveStart(cap);
+}
+// ---------- 边说边出字：按住时每 0.45 秒把新录到的一段（降到 16kHz）送给电脑，电脑把到目前为止的整段认一遍，回来显示成灰字。
+// 松手后照旧上传整段做最终识别（更准），灰字换成正式的那句；前台再顺手修正错字（见 heardfix）。
+let LIVE=null;
+function liveStart(c){
+  liveEnd(true);
+  const L={sid:Math.random().toString(36).slice(2,10),seq:0,pos:0,busy:false,dead:false,el:null,c};
+  L.timer=setInterval(()=>liveTick(L),450); LIVE=L;
+}
+function liveSamples(L){   // 从 L.pos 起按区间平均降采样到 16kHz（顺带滤掉高频），一直到现在录到的末尾
+  const c=L.c, bl=c.bufs[0].length, n=c.bufs.length*bl, ratio=c.rate/16000, out=[];
+  const at=i=>c.bufs[(i/bl)|0][i%bl];
+  let p=L.pos;
+  while(p+ratio<=n){ const a=Math.floor(p), b=Math.max(a+1,Math.floor(p+ratio)); let s=0; for(let i=a;i<b;i++) s+=at(i); out.push(s/(b-a)); p+=ratio }
+  L.pos=p;
+  const pcm=new Int16Array(out.length); for(let k=0;k<out.length;k++){ const x=Math.max(-1,Math.min(1,out[k])); pcm[k]=x<0?x*0x8000:x*0x7fff }
+  return pcm;
+}
+async function liveTick(L){
+  if(L.busy||L.dead||!L.c.bufs.length) return;
+  if((L.c.bufs.length*L.c.bufs[0].length-L.pos)/L.c.rate<0.35) return;
+  const pcm=liveSamples(L); L.busy=true;
+  try{
+    const r=await fetch(`/api/voice/partial?sid=${L.sid}&seq=${L.seq}`,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:pcm.buffer});
+    const j=await r.json(); L.seq++;
+    if(j.resync) L.dead=true;
+    if(j.text&&LIVE===L) liveShow(L,j.text);
+  }catch(_){ L.dead=true }   // 断了就不边说边认了，松手后照常整段识别
+  L.busy=false;
+}
+// 识别出的字接在输入框原有文字后面（中文直接接，英文中间补个空格）
+let VBASE='', CANCEL=false;
+const joinTxt=(a,b)=>!a||!b||/\s$/.test(a)||/[\u3000-\u9fff\uff00-\uffef]$/.test(a)||/^[\u3000-\u9fff\uff00-\uffef]/.test(b)?a+b:a+' '+b;
+function liveShow(L,text){
+  if(CANCEL) return;
+  txt.value=joinTxt(VBASE,text); txt.classList.add('live'); fitTxt(); txt.scrollTop=txt.scrollHeight;
+}
+function liveEnd(drop){   // 松手：不再送；drop=true 连灰字一起拿掉（太短、没声音、识别结果回来了）
+  const L=LIVE; if(!L) return;
+  clearInterval(L.timer); L.dead=true;
+  LIVE=null;
+}
+async function stop(e){
+  e.preventDefault();
+  if(sendHold){ clearTimeout(sendHold); sendHold=null; if(e.type==='pointerup') sendText(); return }   // 没按够时间：就是点了「发送」
+  holding=false;
+  const c=cap; cap=null; if(!c) return;   // 还在准备中：start() 里会处理
+  const p=c.p; press=null; p.held=Math.round(performance.now()-p.t0); p.ev=e.type;
+  c.proc.disconnect(); c.src.disconnect(); c.stream.getTracks().forEach(t=>t.stop());
+  const n=c.bufs.reduce((a,b)=>a+b.length,0); p.sec=+(n/c.rate).toFixed(2); p.state=actx&&actx.state;
+  liveEnd(true);
+  if(CANCEL){ CANCEL=false; txt.value=VBASE; txt.classList.remove('live'); fitTxt(); p.result='cancelled'; report(p); tip(L('已取消','Cancelled')); return }
+  if(!c.bufs.length){ p.result='no-audio'; report(p); try{actx.close()}catch(_){}; actx=null; tip(L('未录到声音，请重试','No sound recorded. Try again')); return }   // 下次换新的 AudioContext（旧的要关掉，iOS 能同时开的数量有限）
+  if(n<c.rate*0.3){ p.result='too-short'; report(p); tip(L('录音过短，请按住久一些','Too short. Hold a little longer')); return }
+  setTalk(L('识别中…','Recognizing…'),'prep');
+  const blob=wav(c.bufs,n,c.rate);
+  for(let i=0;i<3;i++){   // 手机刚解锁时 Tailscale 可能还在重连，失败就再试
+    try{
+      const fd=new FormData(); fd.append('audio',blob,'a.wav'); fd.append('client',CID);
+      const ac=new AbortController(), t=setTimeout(()=>ac.abort(),20000);
+      const r=await fetch('/api/voice?fill=1',{method:'POST',body:fd,signal:ac.signal}); clearTimeout(t);
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const j=await r.json(); txt.classList.remove('live');
+      if(j&&j.text){ txt.value=joinTxt(VBASE,j.text); VOICE_USED=true; fitTxt(); p.result='filled' }
+      else { txt.value=VBASE; fitTxt(); p.result='empty' }
+      p.tries=i+1; report(p);
+      if(j&&!j.text) tip(j.msg||L('没听清，请再说一遍','Didn\'t catch that. Say it again')); else setTalk(TK_IDLE);
+      return;
+    }catch(err){ p.err=String(err.message||err); await new Promise(r=>setTimeout(r,1500)) }
+  }
+  txt.value=VBASE; txt.classList.remove('live'); fitTxt(); p.result='upload-failed'; report(p); tip(L('识别失败，请检查网络或 Tailscale','Couldn\'t recognize. Check the network or Tailscale'));
+}
+function wav(bufs,n,rate){
+  const v=new DataView(new ArrayBuffer(44+n*2)), s=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  s(0,'RIFF'); v.setUint32(4,36+n*2,true); s(8,'WAVE'); s(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true);
+  v.setUint16(22,1,true); v.setUint32(24,rate,true); v.setUint32(28,rate*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true);
+  s(36,'data'); v.setUint32(40,n*2,true);
+  let o=44; for(const b of bufs) for(let i=0;i<b.length;i++,o+=2){ const x=Math.max(-1,Math.min(1,b[i])); v.setInt16(o,x<0?x*0x8000:x*0x7fff,true) }
+  return new Blob([v],{type:'audio/wav'});
+}
+talk.addEventListener('pointerdown',start); talk.addEventListener('pointerup',stop);
+// 录音时手指往上滑 70px 以上 = 松开就取消；滑回来又恢复
+talk.addEventListener('pointermove',e=>{
+  const p=press||(cap&&cap.p); if(!holding||!p||p.y0==null) return;
+  const up=p.y0-e.clientY;
+  if(!CANCEL&&up>70){ CANCEL=true; txt.value=VBASE; txt.classList.remove('live'); fitTxt(); setTalk(L('松开取消','Release to cancel'),'warn') }
+  else if(CANCEL&&up<45){ CANCEL=false; if(cap) setTalk(L('正在录音 · 松开填入，上滑取消','Recording · release to insert, slide up to cancel'),'rec') }
+});
+talk.addEventListener('pointercancel',stop);
+</script>
+
+<script>
+// ---------- 思考动画：鲨鱼鳍 ----------
+function FinOrb(cv){
+  // 思考动画：一片鲨鱼背鳍绕着一圈水面游（从斜上方看，水面是椭圆），身后拖一道渐淡的水纹。
+  // 游到两侧时鳍是侧对着你的，所以变窄；游到后面时变小变淡，像在远处。出场从水里冒出来，退场沉回水里。
+  // 按 20px 的虚拟画布计算，再按实际大小缩放。
+  const V=20, TAU=2*Math.PI;
+  const CX=10, CY=15, RX=6.4, RY=2.5;          // 水面椭圆
+  const PERIOD=1.9;                               // 绕一圈的秒数（档位越高越快）
+  const FW=8.2, FH=11;                           // 鳍在正前方时的宽、高
+  const WAKE=1.5;                                 // 水纹拖多长（弧度）
+  const FIN='#e9eef6', WATER='120,170,255';
+  const cl=x=>Math.min(1,Math.max(0,x)), sm5=x=>{x=cl(x);return x*x*x*(x*(6*x-15)+10)};
+  const over=(t,e)=>{const l=cl(t),s=Math.sin(Math.PI*l);return sm5(l)+.44*e*l*l*l*s*s};
+  const IN_T=0.6, OUT_T=0.32;
+  let ctx,S=0,raf=0,mode='off',tA=0,tt=0,last=0,onOut=null;
+  function size(){const d=devicePixelRatio||1;S=cv.clientWidth||22;cv.width=cv.height=Math.round(S*d);ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0)}
+  const at=a=>[CX+RX*Math.cos(a),CY+RY*Math.sin(a)];
+  function fin(a,rise,k){
+    const [x,y0]=at(a), depth=(Math.sin(a)+1)/2;            // 1=正前方，0=最远处
+    const y=y0+0.25*Math.sin(tt*5.3);                        // 随水轻轻起伏
+    const sc=(0.72+0.28*depth);
+    const dir=-Math.sin(a)>=0?1:-1;                          // 往屏幕右边游为 1
+    const wx=FW*sc*(0.55+0.45*Math.abs(Math.sin(a)))*dir, h=FH*sc*rise;
+    if(h<0.15)return;
+    ctx.globalAlpha=0.7+0.3*depth;
+    ctx.fillStyle=FIN;ctx.beginPath();
+    ctx.moveTo((x+wx*0.5)*k,y*k);                                        // 前缘根部
+    ctx.quadraticCurveTo((x+wx*0.28)*k,(y-h*0.92)*k,(x-wx*0.3)*k,(y-h)*k);   // 前缘向后上方弯到鳍尖
+    ctx.quadraticCurveTo((x-wx*0.12)*k,(y-h*0.38)*k,(x-wx*0.5)*k,y*k);       // 后缘往里凹
+    ctx.closePath();ctx.fill();
+  }
+  function frame(ts){
+    raf=requestAnimationFrame(frame);
+    tt+=(ts-last)/1000*(cv._spd||FinOrb.speed||1);last=ts;
+    let rise=1,ring=1,gone=false;
+    if(mode==='in'){const r=cl((tt-tA)/IN_T);rise=over(r,.6);ring=sm5(r/.6);if(r>=1)mode='on'}
+    else if(mode==='out'){const r=cl((tt-tA)/OUT_T);rise=1-sm5(r);ring=1-sm5(r);if(r>=1)gone=true}
+    const k=S/V, a=tt/PERIOD*TAU+Math.PI/2;
+    ctx.clearRect(0,0,S,S);ctx.lineCap='butt';
+    ctx.globalAlpha=0.22*ring;ctx.strokeStyle=`rgb(${WATER})`;ctx.lineWidth=1.1*k;           // 整圈水面，很淡
+    ctx.beginPath();ctx.ellipse(CX*k,CY*k,RX*k,RY*k,0,0,TAU);ctx.stroke();
+    const N=40;for(let i=0;i<N;i++){                                                       // 身后的水纹：越远越淡越细
+      const a0=a-WAKE*i/N, a1=a-WAKE*(i+1)/N, f=1-i/N;
+      ctx.globalAlpha=0.75*f*f*ring;ctx.lineWidth=(0.9+1.2*f)*k;
+      ctx.beginPath();ctx.ellipse(CX*k,CY*k,RX*k,RY*k,0,a1,a0);ctx.stroke()}
+    fin(a,rise,k);
+    ctx.globalAlpha=1;
+    if(gone){cancelAnimationFrame(raf);raf=0;mode='off';ctx.clearRect(0,0,S,S);const cb=onOut;onOut=null;cb&&cb()}
+  }
+  return {
+    start(){if(mode==='in'||mode==='on')return;
+      if(mode==='off'){size();tt=0;last=performance.now();raf=requestAnimationFrame(frame)}
+      mode='in';tA=tt;onOut=null},
+    stop(cb){if(mode==='off'){cb&&cb();return}onOut=cb||onOut;if(mode!=='out'){mode='out';tA=tt}}};
+}
+// 字长（>6 个字宽）时把遮罩宽封顶在 12 个字，速度和短字一样；短字用 CSS 默认值
+function shimmerFit(e){const em=parseFloat(getComputedStyle(e).fontSize)||13,w=e.getBoundingClientRect().width;
+  if(w>6*em){const T=12*em;e.style.setProperty('--gt',T+'px');e.style.setProperty('--gx',(-T)+'px');e.style.setProperty('--gd',(T/(8*em))+'s')}
+  else ['--gt','--gx','--gd'].forEach(k=>e.style.removeProperty(k))}
+// 问问大家的思考条
+const AW={row:null,cube:null};
+function askWait(ev){
+  if(ev.end){ if(AW.row){const r=AW.row;AW.row=null;r.classList.add('bye');AW.cube&&AW.cube.stop();
+      setTimeout(()=>{r.remove();document.body.classList.remove('asking')},320)} return }
+  if(Date.now()/1000-(ev.t||0)>150) return;   // 刷新页面时回放到的老事件
+  if(!AW.row){const r=document.createElement('div');r.id='askwait';
+    r.innerHTML='<canvas></canvas><span class="aw"><span class="nms"></span><span class="tx"></span></span>';
+    AW.row=r;AW.cube=FinOrb(r.firstChild);document.body.classList.add('asking')}
+  const r=AW.row, box=r.querySelector('.nms'), names=ev.names||[], stick=nearBottom();
+  if(r.parentNode!==log||log.lastChild!==r){log.appendChild(r);AW.cube.start()}
+  if(!box.children.length) names.forEach(n=>{const s=document.createElement('span');s.className='nm';s.textContent=n;s.dataset.n=n;box.appendChild(s)});
+  else [...box.children].forEach(s=>{if(!names.includes(s.dataset.n))s.classList.add('gone')});
+  r.querySelector('.tx').textContent=names.length?L('正在思考','thinking'):L('正在整理','summarizing');
+  shimmerFit(r.querySelector('.aw'));setTimeout(()=>AW.row&&shimmerFit(AW.row.querySelector('.aw')),400);   // 名字收起有 0.35s 过渡
+  if(stick) log.scrollTop=log.scrollHeight;
+}
+// 思考/干活时显示：发出的话还没回(思考中)，或有设备在忙(干活中)
+const THINK={pend:0,busy:false,row:null,cube:null,hc:FinOrb(document.getElementById('hcube'))};
+(function(){
+  const row=document.createElement('div');row.id='thinking';
+  row.innerHTML='<canvas></canvas><span>'+L('思考中…','Thinking…')+'</span>';THINK.row=row;THINK.cube=FinOrb(row.firstChild);
+})();
+function thinkUpdate(){
+  const demo=/[?&]cube=1/.test(location.search);
+  const pend=THINK.pend&&Date.now()-THINK.pend<120000;
+  const on=demo||pend||THINK.busy;
+  const log=document.getElementById('log');
+  if(on){const stick=log.scrollHeight-log.scrollTop-log.clientHeight<120;
+    THINK.row.lastChild.textContent=pend||demo?L('思考中…','Thinking…'):L('正在执行…','Working…');
+    if(THINK.row.parentNode!==log||log.lastChild!==THINK.row)log.appendChild(THINK.row);
+    THINK.row.classList.add('on');THINK.row.classList.remove('fading');THINK.cube.start();
+    if(false&&pend){document.getElementById('hcube').classList.add('on');THINK.hc.start()}   // 12-11 用户：顶部的小魔方先不要（要恢复就去掉 false&&）
+    else{THINK.hc.stop(()=>document.getElementById('hcube').classList.remove('on'))}
+    if(stick) log.scrollTop=log.scrollHeight}
+  else{if(THINK.row.classList.contains('on')){THINK.row.classList.add('fading');THINK.cube.stop(()=>THINK.row.classList.remove('on','fading'))}
+    THINK.hc.stop(()=>document.getElementById('hcube').classList.remove('on'))}
+}
+setInterval(thinkUpdate,5000);
+</script>
+<div id="pagebar"></div>
+<div id="sfloat" hidden></div>
+<div id="spanel" hidden><div class="sph"><b id="spTitle"></b><button class="small" id="spFull" data-en="⤢ Full screen">⤢ 全屏</button><button class="small" id="spHide" data-en="Hide">隐藏</button></div><iframe id="spFrame" title="session"></iframe></div>
+<script>
+// ---- 产品自己加的：角色名字、会话入口（顶部只显示最要紧的一个）、会话卡片、页面热更新 ----
+let SESS=[];
+function paintSess(list){
+  SESS=list||[]; const a=document.getElementById('sessone'); const s=SESS[0];
+  if(!s){ a.hidden=true; return }
+  a.hidden=false; a.href='/session#tab='+encodeURIComponent(s.id);
+  a.querySelector('i').className=s.waiting?'wait':s.busy?'run':s.unread?'unread':'';
+  a.querySelector('.sn').textContent=s.title; a.querySelector('.ss').textContent=s.state+(SESS.length>1?L(` · 共 ${SESS.length} 个`,` · ${SESS.length} total`):'');
+  a.title=`${s.folder}\n`+L('打开后可直接下达指令','Open to give instructions directly');
+  document.querySelectorAll('.ev.session[data-ref]').forEach(paintNote);
+  floatPaint();
+}
+// ---- 会话浮窗：跟着用户最后在会话页看过的那个会话（会话页写 localStorage.floatSess）
+const SP={open:false, id:''};
+const lsGet=k=>{ try{ return localStorage.getItem(k) }catch(_){ return null } }, lsSet=(k,v)=>{ try{ localStorage.setItem(k,v) }catch(_){} };
+function floatPaint(){
+  const f=document.getElementById('sfloat'); if(f.classList.contains('bye')) return;
+  const id=lsGet('floatSess'), s=SESS.find(x=>x.id===id);
+  const show=s&&lsGet('floatClosed')!==id&&!SP.open&&(s.busy||s.waiting||s.unread);
+  if(!show){ f.hidden=true; return }
+  const cls=s.waiting?'wait':s.busy?'run':'unread';
+  if(f.hidden||f.dataset.id!==id) f.innerHTML=`<span class="sd"></span><div class="st"><div class="sn"></div><div class="ss"></div></div><button class="sx" title="${L('关闭浮窗','Close')}">×</button>`;
+  f.dataset.id=id; f.hidden=false;
+  f.querySelector('.sd').className='sd '+cls; f.querySelector('.sn').textContent='📁 '+s.title; f.querySelector('.ss').textContent=s.state+' · '+L('点开查看','tap to view');
+  document.getElementById('spTitle').textContent='📁 '+s.title+' · '+s.state;
+}
+document.getElementById('sfloat').addEventListener('click',e=>{
+  const f=e.currentTarget, x=e.target.closest('.sx');
+  if(f.classList.contains('bye')) return;
+  if(!x){ spOpen(f.dataset.id); return }
+  if(!x.classList.contains('arm')){   // 第一次点 ×：变成「再点一次关闭」，3 秒内再点才关
+    x.classList.add('arm'); x.textContent=L('再点一次关闭','Tap again to close');
+    clearTimeout(x._t); x._t=setTimeout(()=>{ x.classList.remove('arm'); x.textContent='×' },3000); return }
+  lsSet('floatClosed', f.dataset.id);
+  f.classList.add('bye'); f.textContent=L('浮窗已关闭。要再看这个会话：右上角「任务」→「所有会话」','Closed. To see this session again: Tasks (top right) → All sessions');
+  setTimeout(()=>{ f.classList.remove('bye'); f.hidden=true; f.textContent='' },4500);
+});
+function spLayout(){
+  const p=document.getElementById('spanel'), wide=innerWidth>=1100;
+  document.body.classList.toggle('split', SP.open&&wide); p.classList.toggle('card', SP.open&&!wide);
+  document.body.style.setProperty('--spw', Math.max(460, Math.round(innerWidth*0.46))+'px');
+}
+function spOpen(id){
+  if(!id) return; SP.open=true; SP.id=id;
+  const fr=document.getElementById('spFrame'), want='/session?embed=1#tab='+encodeURIComponent(id);
+  if(fr.dataset.src!==want){ fr.src=want; fr.dataset.src=want }
+  document.getElementById('spanel').hidden=false; document.getElementById('sfloat').hidden=true; spLayout();
+}
+function spClose(){ SP.open=false; document.getElementById('spanel').hidden=true; spLayout(); floatPaint() }
+document.getElementById('spHide').onclick=spClose;
+document.getElementById('spFull').onclick=()=>{ location.href='/session#tab='+encodeURIComponent(SP.id) };
+addEventListener('resize',()=>{ if(SP.open) spLayout() });
+function paintNote(d){
+  const s=SESS.find(x=>x.id===d.dataset.ref), rs=d.querySelector('.rs'); if(!rs) return;
+  rs.textContent=!s?L('会话已关闭','Session closed'):(s.readAt>=Number(d.dataset.t)?L('✓ 已读','✓ Read'):L('未读','Unread'));
+}
+function renderSession(ev, live){
+  const head=(EN?{done:'finished',error:'stopped with an error',perm:'waiting for approval'}:{done:'已完成',error:'出错已停止',perm:'待确认'})[ev.sk]||'';
+  const d=document.createElement('div'); d.className='ev session '+(ev.sk||''); d.dataset.id=ev.id; d.dataset.ref=ev.ref; d.dataset.t=Math.round((ev.t||0)*1000);
+  d.innerHTML=`<div class="sh"><span>📁 ${esc(ev.title)} · ${esc(head)}</span><span class="rs"></span></div>
+    <div class="sb">${esc(ev.text)}${ev.files?`<span style="color:var(--dim)">${L(`（修改了 ${ev.files} 个文件）`,` (${ev.files} file(s) changed)`)}</span>`:''}</div>
+    <a class="go" href="/session#tab=${encodeURIComponent(ev.ref)}">${L('转到会话 ›','Go to session ›')}</a>`;
+  const stick=!live||nearBottom(); log.appendChild(d); paintNote(d); if(stick) log.scrollTop=log.scrollHeight;
+}
+// ---- 经 Cloudflare 公共通道（外网访问）时传文件：用扫码配对时带来的钥匙在浏览器里加解密（AES-256-GCM），Cloudflare 只经过密文。
+// 钥匙在二维码网址的 # 后面，浏览器不会把这部分发给服务器；首次打开时存进本机。没有钥匙或文件超过 200 MB 的，先问用户再明文传。
+const VIA_TUN=/\.trycloudflare\.com$/.test(location.hostname), E2E_MAX=200*1024*1024;
+(()=>{ const m=/[#&]k=([A-Za-z0-9_-]{43})/.exec(location.hash); if(m){ try{ localStorage.setItem('e2ek',m[1]) }catch(_){} history.replaceState(null,'',location.pathname+location.search) } })();
+const e2eRaw=()=>{ try{ return localStorage.getItem('e2ek')||'' }catch(_){ return '' } };
+const e2eCan=size=>!!e2eRaw()&&!!(window.crypto&&crypto.subtle)&&size<=E2E_MAX;
+async function e2eKey(){ const k=e2eRaw(); const b=atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-k.length%4)%4));
+  return crypto.subtle.importKey('raw',Uint8Array.from(b,c=>c.charCodeAt(0)),'AES-GCM',false,['encrypt','decrypt']) }
+const TUN_PLAIN_ASK=()=>confirm(L('这台手机没有加密钥匙（手动输入配对码配对的），或文件超过 200 MB，无法加密传输。\n\n继续的话，文件内容会在 Cloudflare 公共通道上解密后转发，可能被看到。\n确定继续吗？','This phone has no encryption key (it was paired by typing the code), or the file is over 200 MB, so it can\'t be sent encrypted.\n\nIf you continue, the file is decrypted and forwarded at Cloudflare\'s public tunnel and could be exposed.\nContinue?'));
+async function tunFile(f,d,a){
+  const fb=a.parentElement;
+  if(!e2eCan(f.size)){ if(TUN_PLAIN_ASK()) window.open(f.url+'?plain=1'+(f.inline?'':'&dl=1'),'_blank','noopener'); return }
+  a.textContent=L('正在接收并解密…','Receiving and decrypting…'); a.style.pointerEvents='none';
+  try{
+    const r=await fetch(f.url+'?e2e=1');
+    if(r.status===409){ a.textContent=L('明文打开（需确认）','Open unencrypted (asks first)'); a.style.pointerEvents=''; localStorage.removeItem('e2ek'); a.onclick=e=>{ e.preventDefault(); if(TUN_PLAIN_ASK()) window.open(f.url+'?plain=1','_blank','noopener') }; return }
+    if(!r.ok) throw new Error(await r.text());
+    const buf=new Uint8Array(await r.arrayBuffer());
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},await e2eKey(),buf.subarray(12));
+    const u=URL.createObjectURL(new Blob([plain],{type:(f.mime||'').split(';')[0]}));
+    fb.innerHTML=(f.inline?`<a href="${u}" target="_blank" rel="noopener">${L('打开','Open')}</a>`:'')+`<a href="${u}" download="${esc(f.name)}">${L('保存','Save')}</a>`;
+    if(/^image\/(png|jpeg|gif|webp)/.test(f.mime||'')){ const im=document.createElement('img'); im.className='fp'; im.src=u; d.appendChild(im) }
+  }catch(e){ a.textContent=L('解密失败，点此重试','Decryption failed. Tap to retry'); a.style.pointerEvents='' }
+}
+// 「已保存到…」卡片：只发了文件、或者助手按用户说的存好了文件时出现。电脑本机打开的页面上带「打开文件夹」
+const ON_PC=['127.0.0.1','localhost'].includes(location.hostname);
+function renderFolder(ev, live){
+  const d=document.createElement('div'); d.className='ev file folder'; d.dataset.id=ev.id;
+  const names=(ev.saved||[]).length?(ev.saved.length===1?ev.saved[0]:L(`${ev.saved.length} 个文件`,`${ev.saved.length} files`)):'';
+  const ttl=ev.project?(ev.created?L(`新项目「${ev.project}」已建好`,`New project "${ev.project}" created`):L(`已登记项目「${ev.project}」`,`Project "${ev.project}" registered`)):(names?L(`已保存 ${names}`,`Saved ${names}`):L('已保存','Saved'));
+  d.innerHTML=`<div class="fc"><span class="fi">📁</span><div style="min-width:0"><div class="fn">${esc(ttl)}</div><div class="fm">${esc(ev.path||'')}</div></div>${ON_PC?`<div class="fb"><a href="#">${L('打开文件夹','Open folder')}</a></div>`:''}</div>`;
+  if(ON_PC) d.querySelector('.fb a').onclick=async e=>{ e.preventDefault();
+    try{ const r=await (await fetch('/api/openfolder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:ev.path})})).json(); if(!r.ok) e.target.textContent=r.error||L('无法打开','Can\'t open') }catch(_){} };
+  const stick=!live||nearBottom(); log.appendChild(d); if(stick) log.scrollTop=log.scrollHeight;
+}
+// 传文件的卡片：助手发来的（打开 / 下载，24 小时内有效）、自己从手机发到电脑的（显示存在哪）
+function renderFile(ev, live){
+  const f=ev.file||{}; if(!f.token) return;
+  const d=document.createElement('div'); d.className='ev file'+(f.dir==='in'?' up':''); d.dataset.id=ev.id;
+  const old=Date.now()>f.exp, img=/^image\/(png|jpeg|gif|webp)/.test(f.mime||'');
+  const ic=img?'🖼️':/pdf/.test(f.mime)?'📕':/word/.test(f.mime)?'📝':/sheet/.test(f.mime)?'📊':/presentation/.test(f.mime)?'📽️':/^video/.test(f.mime)?'🎬':/^audio/.test(f.mime)?'🎵':'📄';
+  const meta=f.dir==='in'?L(`已发送到电脑 · ${f.sizeText} · 保存在 ${f.where||''}`,`Sent to the computer · ${f.sizeText} · Saved to ${f.where||''}`)
+    :old?L(`${f.sizeText} · 链接已过期，可让助手重新发送`,`${f.sizeText} · Link expired. Ask the assistant to send it again`)
+    :L(`${f.sizeText} · 24 小时内有效`,`${f.sizeText} · Valid for 24 hours`);
+  const tun=VIA_TUN&&!old&&f.dir!=='in', enc=tun&&e2eCan(f.size);
+  const btns=old||f.dir==='in'?'':tun?`<div class="fb"><a href="#" data-m="open">${enc?'🔒 ':''}${L(f.inline?'打开':'下载',f.inline?'Open':'Download')}</a></div>`
+    :`<div class="fb">${f.inline?`<a href="${f.url}" target="_blank" rel="noopener">${L('打开','Open')}</a>`:''}<a href="${f.url}?dl=1" download="${esc(f.name)}">${L('下载','Download')}</a></div>`;
+  const meta2=tun?meta+(enc?L(' · 端到端加密',' · End-to-end encrypted'):L(' · 将经 Cloudflare 明文传输',' · Will pass through Cloudflare unencrypted')):meta;
+  d.innerHTML=`<div class="fc"><span class="fi">${ic}</span><div style="min-width:0"><div class="fn">${esc(f.name)}</div><div class="fm">${esc(meta2)}</div></div>${btns}</div>`+(img&&!old&&f.dir!=='in'&&!tun?`<a href="${f.url}" target="_blank" rel="noopener"><img class="fp" src="${f.url}" alt="" loading="lazy"></a>`:'');
+  if(tun) d.querySelector('[data-m]').onclick=e=>{ e.preventDefault(); tunFile(f,d,e.currentTarget) };
+  const stick=!live||nearBottom(); log.appendChild(d); if(stick){ const im=d.querySelector('img'); if(im) im.onload=()=>{ log.scrollTop=log.scrollHeight }; log.scrollTop=log.scrollHeight }
+}
+function renderShot(ev, live){
+  const d=document.createElement('div'); d.className='ev shot'; d.dataset.id=ev.id;
+  d.innerHTML=`<div style="color:var(--dim);font-size:12px">📸 ${esc(ev.text)}</div><a href="${ev.url}" target="_blank"><img src="${ev.url}" alt="" loading="lazy"></a>`;
+  const stick=!live||nearBottom(); log.appendChild(d); if(stick){ d.querySelector('img').onload=()=>{ log.scrollTop=log.scrollHeight }; log.scrollTop=log.scrollHeight }
+}
+// ---- 菜单行里的状态格子：服务端推 { kind:'island', items }（已按要紧程度排好），画成和菜单格子一样的卡片，排在最前面。
+// 按钮少（≤2 个、不用填字）就直接接在格子右边（像训练的暂停按钮）；按钮多或有说明的，点格子弹出小卡片。
+let ISL=[], IOPEN='';
+function paintIsland(items){
+  ISL=items||[]; drawIsl(); autoGeo();
+  for(const it of ISL) if(it.frame) ifr(it.frame);   // 卡片里的网页（云图）先在后台加载好、开始播，点开就能看
+  const p=document.getElementById('ipanel');
+  if(IOPEN&&!p.contains(document.activeElement)&&!IOPEN.startsWith('tip:')){ const it=ISL.find(x=>x.id===IOPEN); if(it) openCard(it); else closeCard() }
+}
+window.paintIsland=paintIsland;
+function iago(ms){ const s=Math.max(0,Math.floor((Date.now()-ms)/1000)); return s<3600?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:L(`${Math.floor(s/3600)}小时${Math.floor(s%3600/60)}分`,`${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m`) }
+function iico(it){ return it.icon==='◌'?'<span class="ispin"></span>':esc(it.icon||'•') }
+const inline=it=>(it.actions||[]).length&&(it.actions||[]).length<=2&&!(it.actions||[]).some(a=>a.input||a.dismiss)&&!it.detail&&!it.html;
+// ---- 新手提示格子（12-13）：页面自己出的格子，和服务端的格子排在一起。每台设备各自记（localStorage tip:<id>）。
+// 点开看说明；「我知道了」后格子倒数 5 秒收起，倒数时再点一下就留下。服务端格子的动作带 dismiss:true 也走这个倒数
+const AUTO_ASK_LIST=EN?`<ul class="tl">
+  <li>Deleting: files or folders, emptying the Recycle Bin, clearing file contents, deleting database tables or data</li>
+  <li>Moving or renaming files (a mistake costs nearly as much as deleting)</li>
+  <li>Irreversible Git operations: git clean, reset --hard, force push</li>
+  <li>Shutting down, restarting, formatting disks, deleting registry keys or scheduled tasks</li>
+  <li>Anything involving passwords or keys: SSH keys, tokens, .env and credential files, saved browser passwords and cookies, password managers, wallets, Telegram and WeChat data, certificates, the Mac Keychain</li></ul>`:`<ul class="tl">
+  <li>删除：文件或文件夹、清空回收站、清空文件内容、删除数据库表或数据</li>
+  <li>移动或重命名文件（误操作的后果与删除相近）</li>
+  <li>不可撤销的 Git 操作：git clean、reset --hard、强制推送</li>
+  <li>关机、重启、格式化磁盘、删除注册表项或计划任务</li>
+  <li>涉及密码和密钥的操作：SSH 密钥、各类 token、.env 和凭据文件、浏览器保存的密码和 Cookie、密码管理器、钱包、Telegram 和微信数据、证书文件、Mac 钥匙串</li></ul>`;
+let tipWp=null, ENGINE='';
+fetch('/api/config').then(r=>r.json()).then(c=>{ ENGINE=c.provider==='codex'?'codex':'claude'; drawIsl() },()=>{});
+const tipDone=id=>{ try{ return localStorage.getItem('tip:'+id)==='1' }catch(_){ return false } };
+const autoOn=()=>document.body.classList.contains('auto');
+// 外网访问（Cloudflare 临时隧道）：状态从 /api/tunnel 来；开着的时候格子一直在（电脑重启后要回来扫码）
+let TUN=null, tunT=null;
+async function tunLoad(body){
+  try{ TUN=await (await fetch('/api/tunnel',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})).json() }catch(_){ return }
+  drawIsl();
+  if(IOPEN==='tip:tunnel'){ const it=tipItems().find(x=>x.id==='tip:tunnel'); if(it) openCard(it) }
+  clearTimeout(tunT);   // 正在下载 / 连接中，或者卡片开着（二维码会换）：一会儿再看
+  if(TUN&&(['downloading','starting','error'].includes(TUN.state)||IOPEN==='tip:tunnel')) tunT=setTimeout(()=>tunLoad(),TUN.state==='on'?15000:2000);
+}
+tunLoad();
+function tunTile(){
+  const T=TUN||{state:'off'}, on=T.state!=='off';
+  if(tipDone('tunnel')) return null;   // 收起了就不在菜单行显示（开着也一样）；要看二维码从「任务」菜单进
+  const nm=esc(document.getElementById('cname').textContent||L('本程序','the app'));
+  let h='';
+  if(T.pc&&T.state==='on'&&T.qr){
+    const U=`<b style="user-select:all;word-break:break-all">${esc(T.url||'')}</b>`, C=`<b style="letter-spacing:2px;user-select:all">${esc(T.code||'')}</b>`;
+    h+=`<div class="tqr">${T.qr}</div><div style="text-align:center">${L('使用手机相机扫描二维码即可连接','Scan with your phone camera to connect')}</div>
+<div class="dim" style="text-align:center">${L(`二维码 <b id="tqrcd">${tunLeft()}</b> 后自动刷新`,`QR code refreshes in <b id="tqrcd">${tunLeft()}</b>`)}</div>
+<div class="tb">${L(`无法扫描时，请在手机浏览器中打开<br>${U}<br>输入 6 位配对码 ${C}。配对码随二维码刷新，仅可使用一次。`,`Can't scan? Open this in your phone's browser:<br>${U}<br>Enter the 6-digit pairing code ${C}. The code refreshes with the QR code and can be used once.`)}</div>`;
+  } else if(T.pc&&on) h+=`<div class="tb" style="text-align:center">${T.state==='error'?esc(T.msg||L('出现错误','Something went wrong')):esc(T.msg||L('正在生成二维码…','Creating the QR code…'))}</div>`;
+  else if(!T.pc) h+=`<div class="tb">${L('如需连接新手机，请在电脑上打开此卡片并扫描二维码。','To add a phone, open this tile on the PC and scan the QR code.')}${T.here==='tunnel'?L('当前设备正通过此方式连接。',' This device is connected this way.'):''}</div>`;
+  if(T.pc&&on&&navigator.maxTouchPoints>0) h+=`<div class="dim" style="text-align:center">${L('请用另一台手机扫描二维码，或在要连接的手机上输入配对码。','Scan the QR code with another phone, or enter the pairing code on the phone you want to connect.')}</div>`;
+  const TS=`<a href="https://tailscale.com/download" target="_blank" rel="noopener">${L('下载 Tailscale','Get Tailscale')}</a>`;
+  if(!EN) h+=`<div class="tb">国内网络访问可能不稳定：扫码后如果第一次没反应，稍等一会儿再刷新就能用。</div>`;
+  h+=L(`<div class="tb">注意：电脑或${nm}每次重启后，二维码都会变更，需返回此处重新扫描。</div>
+<div class="tb">此方式使用 Cloudflare 公共测试通道，手机与电脑之间的聊天内容会在 Cloudflare 解密后转发，存在泄露风险。<b>传文件例外</b>：扫码配对的手机传 200 MB 以内的文件时会端到端加密，Cloudflare 看不到内容。未配对的设备无法访问；如有顾虑，请改用 Tailscale。</div>
+<div class="dim">使用 Tailscale（免费）：在手机和电脑上安装并登录同一账号。内容全程加密，且地址固定，重启后无需重新扫码。 ${TS}</div>`,
+`<div class="tb">Note: the QR code changes every time the PC or ${nm} restarts. Scan it again here.</div>
+<div class="tb">This uses Cloudflare's public test tunnel. Chat traffic between your phone and PC is decrypted and forwarded at Cloudflare, so it could be exposed. <b>Files are the exception</b>: on a phone paired by QR code, files up to 200 MB are end-to-end encrypted, so Cloudflare can't read them. Unpaired devices can't connect. If this is a concern, use Tailscale instead.</div>
+<div class="dim">With Tailscale (free): install it on your phone and PC and sign in to the same account. Traffic is encrypted end to end, and the address stays the same, so there's no need to rescan after restarts. ${TS}</div>`);
+  if(T.devices) h+=`<div class="dim">${L(`已配对 ${T.devices} 台设备`,`${T.devices} device(s) paired`)}</div>`;
+  h+=`<div class="dim">${L('收起此卡片后，可从右上角「任务」→「📱 手机访问」重新显示二维码并配对。','After you dismiss this tile, show the QR code again from Tasks (top right) → "📱 Phone access".')}</div>`;
+  const acts=[];
+  if(T.pc&&on) acts.push({label:L('关闭手机访问','Turn off phone access'),tun:{on:false}});
+  if(T.pc&&!on) acts.push({label:L('📱 显示二维码','📱 Show QR code'),tun:{on:true}});
+  if(T.pc&&T.devices) acts.push({label:L('解除所有已配对设备','Unpair all devices'),tun:{revoke:true}});
+  acts.push({label:L('我知道了','Got it'),dismiss:true});
+  return { id:'tip:tunnel', local:true, icon:'📱', priority:16, text:L('Tips: 手机访问','Tips: Phone access'), sub:T.state==='error'?L('出现错误，点按查看','Something went wrong. Tap to view'):L('用手机远程控制','Control it from your phone'), tone:T.state==='error'?'warn':'', html:h, actions:acts, onOpen:()=>{ if(T.pc&&T.state==='off') tunLoad({on:true}); else tunLoad() } };   // 点开就出二维码（没开就顺手打开）
+}
+// 二维码还剩多久刷新（mm:ss）；卡片开着时每秒更新，到点自动换新码
+function tunLeft(){ const s=Math.max(0,Math.round(((TUN&&TUN.until)||0)-Date.now())/1000|0); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}` }
+setInterval(()=>{
+  if(IOPEN!=='tip:tunnel'||!TUN||TUN.state!=='on'||!TUN.until) return;
+  const e=document.getElementById('tqrcd'); if(e) e.textContent=tunLeft();
+  if(Date.now()>TUN.until+1000){ TUN.until=0; tunLoad() }
+},1000);
+// 新版本提醒：服务端每 12 小时去 GitHub 看一次；有新版就显示，点「暂不更新」只收起这一个版本，下个版本还会提醒
+let UPD=null;
+function updLoad(){ fetch('/api/update').then(r=>r.json()).then(u=>{ UPD=u; drawIsl() }).catch(()=>{}) }
+updLoad(); setInterval(updLoad,3600e3);
+function updTile(){
+  const U=UPD; if(!U||!U.newer||!U.latest||tipDone('update:'+U.latest)) return null;
+  const notes=U.notes?`<div class="dim" style="white-space:pre-wrap;max-height:180px;overflow:auto">${esc(U.notes)}</div>`:'';
+  return { id:'tip:update:'+U.latest, local:true, icon:'⬆️', priority:17, text:L(`新版本 v${U.latest}`,`New version v${U.latest}`), sub:L(`当前 v${U.current} · 点按查看`,`You have v${U.current} · Tap to view`),
+    html:L(`<div>v${esc(U.latest)} 已发布，当前版本为 v${esc(U.current)}。下载新安装包后直接安装即可，设置和聊天记录会保留。</div>`,
+           `<div>v${esc(U.latest)} is out. You have v${esc(U.current)}. Download the new installer and run it. Your settings and chats are kept.</div>`)+notes,
+    actions:[{ label:L('⬇️ 前往下载','⬇️ Download'), href:U.url },{ label:L('暂不更新','Not now'), dismiss:true }] };
+}
+function tipItems(){
+  const out=[];
+  const upd=updTile(); if(upd) out.push(upd);
+  const tun=tunTile(); if(tun) out.push(tun);
+  const cn=esc(document.getElementById('cname').textContent||L('助手','the assistant'));
+  if(!tipDone('auto')) out.push({ id:'tip:auto', local:true, icon:'🔁', priority:30, text:L('Tips: 双击头像开关自动模式','Tips: Double-click the avatar to toggle Auto mode'), sub:autoOn()?L('已开启 · 查看仍需确认的操作','On · See what still needs approval'):L('已关闭 · 查看说明','Off · Learn more'),
+    html:L(`<div>开启后，${cn}执行任务时将自动放行常规步骤，无需逐步「批准」。头像外圈显示旋转的 <b>AUTO</b> 即表示已开启；<b>双击头像</b>可开启或关闭。</div>`,
+           `<div>When on, ${cn} runs routine steps without asking you to approve each one. A spinning <b>AUTO</b> ring around the avatar means it's on. <b>Double-click the avatar</b> to turn it on or off.</div>`)
+      +`<div class="tb"><b>${L('开启后，以下操作仍需确认：','Even when on, these still need approval:')}</b></div>${AUTO_ASK_LIST}`
+      +(ENGINE==='codex'
+        ?`<div class="dim">${L('当前使用 Codex：写入工作文件夹以外的位置和联网操作也需确认。','With Codex, writing outside the work folder and going online also need approval.')}</div>`
+        :`<div class="dim">${L('此外，Claude 会自行拦截其判断为高风险的操作，例如运行从网上下载的脚本、向外发送敏感数据。','Claude also blocks actions it judges high-risk, such as running a script downloaded from the internet or sending sensitive data out.')}</div>`)
+      +`<div class="dim">${L('当前状态：','Status: ')}${autoOn()?L('已开启','on'):L('已关闭','off')}</div>`,
+    actions:[{ label:L('我知道了','Got it'), dismiss:true }] });
+  if(!tipDone('zen')&&navigator.maxTouchPoints>0) out.push({ id:'tip:zen', local:true, icon:'⬇️', priority:14, text:L('Tips: 双击内容：全屏阅读','Tips: Double-tap: full screen'), sub:L('在触屏上双击下方聊天内容','Double-tap the chat below'),
+    html:L(`<div>在下方聊天内容上双击，顶部和菜单将收起，仅显示聊天内容，便于阅读长回复。再次双击即可恢复。</div><div class="dim">双击时，手指所在消息的位置保持不变。</div>`,
+           `<div>Double-tap the chat below to hide the header and menus and show only the conversation, which makes long replies easier to read. Double-tap again to restore them.</div><div class="dim">The message under your finger stays in place.</div>`),
+    actions:[{ label:L('我知道了','Got it'), dismiss:true }] });
+  if(!tipDone('notify')&&tipWp&&tipWp!=='on'&&tipWp!=='no'&&tipWp!=='app') out.push({ id:'tip:notify', local:true, icon:'🔔', priority:13, text:L('Tips: 启用网页通知','Tips: Turn on web notifications'), sub:tipWp==='home'?L('iPhone 需先添加到主屏幕','iPhone: add to Home Screen first'):L('离开电脑时也能收到提醒','Get alerts when you\'re away from the PC'),
+    html:L(`<div>离开电脑时，任务完成、待确认和出错通知将推送到此设备，点按通知即可返回此页面，无需安装其他应用。</div>
+<div class="tb"><b>iPhone / iPad：</b>请先在 Safari 中点按下方的分享按钮 →「添加到主屏幕」，从主屏幕图标打开一次，再点按此处的「允许」。在 Safari 标签页中无法接收通知（Apple 的限制，需 iOS 16.4 及以上）。</div>
+<div class="dim">安卓手机和电脑：点按「允许」即可。</div>`,
+`<div>When you're away from the PC, task completions, approval requests, and errors are sent to this device. Tap a notification to return here. No extra app needed.</div>
+<div class="tb"><b>iPhone / iPad:</b> in Safari, tap the Share button → "Add to Home Screen", open it once from the Home Screen icon, then tap "Allow" here. Notifications don't work in a Safari tab (an Apple requirement; iOS 16.4 or later).</div>
+<div class="dim">Android and computers: tap "Allow".</div>`)
+      +(tipWp==='home'?`<div class="tb">${L('当前页面在 Safari 中打开，请先按上述步骤添加到主屏幕。','This page is open in Safari. Add it to the Home Screen first, as described above.')}</div>`
+       :tipWp==='denied'?`<div class="tb">${L('此设备已拒绝通知。请在系统设置中为此应用（或浏览器）开启通知，然后返回此处点按「允许」。','Notifications are blocked on this device. Turn them on for this app (or browser) in system settings, then come back and tap "Allow".')}</div>`
+       :`<div class="dim">${L('点按「允许」后，系统会再次请求权限，请选择「允许」。','After you tap "Allow", the system asks again. Choose Allow.')}</div>`),
+    actions:[...(tipWp==='off'||tipWp==='denied'?[{ label:L('🔔 允许','🔔 Allow'), allow:true }]:[]),{ label:L('我知道了','Got it'), dismiss:true }] });
+  return out;
+}
+function tipWpCheck(){ wpState().then(st=>{ tipWp=st; drawIsl() },()=>{}) }
+new MutationObserver(()=>drawIsl()).observe(document.body,{attributes:true,attributeFilter:['class']});
+const CD={};   // 正在倒数收起的格子：id → { end, timer }
+function leaveTile(it,a){
+  closeCard();
+  const end=Date.now()+5000;
+  CD[it.id]={ end, it, a, timer:setInterval(()=>{ if(Date.now()<CD[it.id].end){ drawIsl(); return }
+    clearInterval(CD[it.id].timer); delete CD[it.id];
+    if(it.local){ try{ localStorage.setItem(it.id,'1') }catch(_){} }
+    else fetch('/api/island/act',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:it.id,act:a.act})}).catch(()=>{});
+    const el=document.querySelector(`#isl a[data-id="${CSS.escape(it.id)}"]`);
+    if(el){ el.classList.add('gone'); setTimeout(()=>{ if(!it.local) ISL=ISL.filter(x=>x.id!==it.id); drawIsl() },320) } else drawIsl();
+  },250) };
+  drawIsl();
+}
+function keepTile(id){ clearInterval(CD[id].timer); delete CD[id]; drawIsl() }
+function drawIsl(){
+  const box=document.getElementById('isl'); box.innerHTML='';
+  const all=[...ISL,...tipItems()].sort((a,b)=>(b.priority||0)-(a.priority||0));
+  for(const it of all){
+    if(CD[it.id]){   // 倒数收起中：显示剩几秒，点一下留下
+      const left=Math.max(0,CD[it.id].end-Date.now());
+      const el=document.createElement('a'); el.className='isl leaving'; el.dataset.id=it.id;
+      el.innerHTML=`<span class="ic">${iico(it)}</span><span class="tx"><span class="nm">${esc(it.text)}</span><span class="st">${L(`${Math.ceil(left/1000)} 秒后收起 · 点按保留`,`Closing in ${Math.ceil(left/1000)}s · Tap to keep`)}</span></span><i class="icd" style="width:${left/50}%"></i>`;
+      el.onclick=e=>{ e.preventDefault(); e.stopPropagation(); keepTile(it.id) };
+      box.appendChild(el); continue;
+    }
+    const el=document.createElement('a'); el.className='isl tone-'+(it.tone||''); el.dataset.id=it.id;
+    if(it.link) el.href=it.link;
+    el.innerHTML=`<span class="ic">${iico(it)}</span><span class="tx"><span class="nm">${esc(it.text)}</span><span class="st ${it.tone==='ask'?'busy':it.tone==='run'?'run':''}">${esc(it.sub||'')}${it.since?` · <span data-since="${it.since}">${iago(it.since)}</span>`:''}</span></span>`
+      +(it.progress!=null?`<i class="ipr" style="width:${Math.round(it.progress*100)}%"></i>`:'');
+    let node=el;
+    if(inline(it)){
+      node=document.createElement('div'); node.className='appw tone-'+(it.tone||''); node.appendChild(el);
+      for(const a of it.actions){ const b=document.createElement('button'); b.className='tgl'; b.textContent=a.label; b.onclick=e=>{ e.stopPropagation(); iAct(null,it,a,null,b) }; node.appendChild(b) }
+    } else if(!it.link&&((it.actions||[]).length||it.detail||it.html)){
+      el.onclick=e=>{ e.preventDefault(); e.stopPropagation(); if(IOPEN===it.id) return closeCard(); openCard(it,el); it.onOpen&&it.onOpen() };
+    } else if(!it.link) el.classList.add('info');
+    box.appendChild(node);
+  }
+}
+setInterval(()=>document.querySelectorAll('[data-since]').forEach(e=>e.textContent=iago(+e.dataset.since)),1000);
+// 卡片里嵌的网页：每个地址一个 iframe，一直留着（挪位置会让 iframe 重新加载，所以固定放在卡片中间，只切换显示哪个）
+const IFR=new Map();
+function ifr(src){
+  let f=IFR.get(src);
+  if(!f){ f=document.createElement('iframe'); f.className='ifr'; f.hidden=true; f.referrerPolicy='no-referrer'; f.src=src; document.getElementById('ifrbox').appendChild(f) }
+  IFR.delete(src); IFR.set(src,f);   // 最近用过的排后面
+  const want=new Set(ISL.map(x=>x.frame).filter(Boolean)); want.add(src);
+  for(const [s,g] of IFR){ if(IFR.size<=4) break; if(!want.has(s)){ g.remove(); IFR.delete(s) } }   // 最多留 4 个
+  return f;
+}
+function ifrShow(src){ if(src) ifr(src); for(const [s,f] of IFR) f.hidden=s!==src }
+function openCard(it,anchor){
+  anchor=anchor||document.querySelector(`#isl a[data-id="${CSS.escape(it.id)}"]`); if(!anchor){ closeCard(); return }
+  const same=IOPEN===it.id;
+  IOPEN=it.id; const p=document.getElementById('ipanel'); p.hidden=false;
+  const r=anchor.getBoundingClientRect(); p.style.top=(r.bottom+8)+'px'; p.style.left=Math.max(8,Math.min(r.left,innerWidth-Math.min(380,innerWidth*.94)-8))+'px';
+  const c=document.getElementById('icard'); c.className='icard tone-'+(it.tone||'');
+  document.getElementById('ictop').innerHTML=`<div class="ih"><span class="ii">${iico(it)}</span><b>${esc(it.text)}</b>${it.since?`<span class="ic" data-since="${it.since}">${iago(it.since)}</span>`:''}</div>`
+    +(it.sub&&!it.html?`<div class="is2">${esc(it.sub)}</div>`:'')+(it.detail?`<div class="id">${esc(it.detail)}</div>`:'')+(it.html?`<div class="ihtml">${it.html}</div>`:'')
+    +(it.progress!=null?`<div class="ipb"><i style="width:${Math.round(it.progress*100)}%"></i></div>`:'');
+  if(!same) c.querySelector('.imsg')?.remove();
+  ifrShow(it.frame||'');
+  const ia=c.querySelector('.ia'); ia.innerHTML='';
+  for(const a of it.actions||[]){ const b=document.createElement('button'); b.className='small'+(a.on?' on':''); b.textContent=a.label;
+    b.onclick=e=>{ e.stopPropagation();
+      if(a.frame){ ifrShow(a.frame); ia.querySelectorAll('button.on').forEach(x=>x.classList.remove('on')); b.classList.add('on') }   // 马上换，不等服务端
+      if(a.href){ window.open(a.href,'_blank','noopener'); return }
+      if(a.dismiss) return leaveTile(it,a);
+      if(a.tun){ b.disabled=true; if(a.tun.on) try{ localStorage.removeItem('tip:tunnel') }catch(_){} tunLoad(a.tun); return }
+      if(a.allow){ b.disabled=true; wpEnable().then(()=>{ iMsg(c,L('此设备已开启通知。','Notifications are on for this device.')); pushPaint(); setTimeout(()=>leaveTile(it,a),900) },err=>{ iMsg(c,L('开启失败：','Couldn\'t turn on: ')+(err.message||err),true); b.disabled=false; tipWpCheck() }); return }
+      a.input?iInput(c,it,a):a.geo?iGeo(c,it,a,b):iAct(c,it,a,a.value??null,b) };
+    ia.appendChild(b) }
+}
+// 拿设备位置（浏览器会问一次要不要允许）；只在 https 或本机地址上能用
+function getPos(){ return new Promise((ok,no)=>{
+  if(!window.isSecureContext||!navigator.geolocation) return no(new Error(L('当前地址无法获取位置，请使用 https 地址（手机端地址），或在电脑上通过本机地址打开','Location isn\'t available on this address. Use the https address, or open it on the PC with the local address')));
+  navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lon:p.coords.longitude}),e=>no(new Error(e.code===1?L('未获得位置权限，可在浏览器地址栏左侧的网站设置中开启','Location permission denied. Allow it in the site settings next to the address bar'):L('无法获取位置：','Couldn\'t get location: ')+e.message)),{enableHighAccuracy:false,timeout:15000,maximumAge:600000}) }) }
+async function iGeo(c,it,a,btn){
+  btn.disabled=true; const t=btn.textContent; btn.textContent=L('定位中…','Locating…');
+  try{ await iAct(c,it,a,await getPos(),btn) }catch(e){ let m=c.querySelector('.imsg'); if(!m){ m=document.createElement('div'); m.className='imsg'; c.appendChild(m) } m.textContent=e.message; m.style.color='var(--bad)' }
+  btn.textContent=t; btn.disabled=false;
+}
+// 小组件要求自动定位（天气还没设位置）：每个浏览器只自动问一次
+function autoGeo(){
+  for(const it of ISL){ if(!it.autoGeo) continue; const k='autogeo:'+it.id; if(localStorage.getItem(k)) continue; localStorage.setItem(k,'1');
+    getPos().then(v=>fetch('/api/island/act',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:it.id,act:it.autoGeo,value:v})}),()=>{}) }
+}
+// 电脑上按住 End 说话的开关（只有 Windows 上有）
+async function pttPaint(r){
+  const b=document.getElementById('t_ptt'); if(!r||!r.supported){ b.hidden=true; return }
+  b.hidden=false; document.getElementById('r_ptt').hidden=false; b.dataset.on=r.enabled?'1':''; b.setAttribute('aria-checked',r.enabled?'true':'false'); b.textContent='';
+  document.getElementById('t_ptt_l').textContent=L(`电脑上按住 ${r.key} 说话`,`Hold ${r.key} on the PC to talk`)+(r.enabled&&!r.running?L('（启动中）',' (starting)'):'');
+  const sel=document.getElementById('t_mic'); sel.hidden=!r.enabled||!(r.mics||[]).length;
+  sel.innerHTML=`<option value="">🎙 ${L('系统默认麦克风','System default mic')}${!r.mic&&r.micUsed?'（'+esc(r.micUsed.replace(/^\(系统默认\)\s*/,''))+'）':''}</option>`+(r.mics||[]).map(m=>`<option value="${esc(m)}"${r.mic&&m.toLowerCase().includes(r.mic.toLowerCase())?' selected':''}>🎙 ${esc(m)}</option>`).join('');
+}
+document.getElementById('t_mic').onchange=async e=>{ const s=e.currentTarget; s.disabled=true;
+  try{ pttPaint(await (await fetch('/api/ptt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mic:s.value})})).json()) }catch(_){}
+  s.disabled=false };
+fetch('/api/ptt').then(r=>r.json()).then(pttPaint,()=>{});
+document.getElementById('t_ptt').onclick=async e=>{
+  const b=e.currentTarget; b.disabled=true; const on=!b.dataset.on;
+  try{ pttPaint(await (await fetch('/api/ptt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:on})})).json()) }catch(_){}
+  b.disabled=false;
+};
+// 手机推送：网页推送（主屏幕 App 直接收通知，不用装别的）+ 可选的 Bark
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const STANDALONE=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+const u8=s=>{ s=s.replace(/-/g,'+').replace(/_/g,'/'); const b=atob(s+'='.repeat((4-s.length%4)%4)); return Uint8Array.from(b,c=>c.charCodeAt(0)) };
+function devName(){ const u=navigator.userAgent; return (/iPhone/.test(u)?'iPhone':/iPad/.test(u)||IOS?'iPad':/Android/.test(u)?L('安卓手机','Android phone'):/Windows/.test(u)?L('Windows 电脑','Windows PC'):/Mac/.test(u)?'Mac':L('设备','Device'))+(/Edg\//.test(u)?' · Edge':/Chrome\//.test(u)?' · Chrome':/Firefox\//.test(u)?' · Firefox':' · Safari') }
+async function wpSub(){ try{ const reg=await navigator.serviceWorker.getRegistration('/'); return reg&&await reg.pushManager.getSubscription() }catch(_){ return null } }
+// 这台设备：on 在收 / off 没开 / denied 被拒了 / home 要先加到主屏幕 / no 不支持
+async function wpState(){
+  if(/Electron\//.test(navigator.userAgent)) return 'app';   // 电脑上的程序窗口没有推送服务（Electron 不支持 Web Push）：通知要在手机上开
+  if(IOS&&!STANDALONE) return 'home';   // iPhone 只有从主屏幕图标打开的才收得到，Safari 标签页里一律先加到主屏幕
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!window.isSecureContext) return IOS&&!STANDALONE?'home':'no';
+  const sub=await wpSub();
+  if(sub){ try{ const r=await (await fetch('/api/webpush',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({has:sub.endpoint})})).json(); if(r.has) return 'on' }catch(_){} }
+  return Notification.permission==='denied'?'denied':'off';
+}
+const WPTXT=EN?{app:'The desktop app can\'t receive web notifications. Open SacShark on your phone (Tasks → Phone access) and turn them on there.',on:'Notifications are on for this device ✓',off:'',denied:'Notifications are blocked on this device. Turn them on for this app in system settings',home:'On iPhone, add this page to the Home Screen first, open it once from the icon, then tap "Allow"',no:'This browser doesn\'t support web push. Use the https address or another browser'}
+  :{app:'电脑上的程序窗口收不到网页通知：在手机上打开 SacShark（「任务」→「手机访问」），在手机上开启。',on:'此设备已开启通知 ✓',off:'',denied:'此设备已拒绝通知，请在系统设置中为此应用开启通知',home:'iPhone 需先将此页面「添加到主屏幕」，从主屏幕图标打开一次，再点按「允许」',no:'此浏览器不支持网页推送，请使用 https 地址或更换浏览器'};
+async function pushPaint(r){
+  if(!r) try{ r=await (await fetch('/api/push')).json() }catch(_){ return }
+  const st=await wpState();
+  document.getElementById('t_push').textContent=(!r.configured?L('未开启','Off'):!r.on?L('已暂停','Paused'):[r.web?L(`${r.web} 台设备`,`${r.web} device(s)`):'',r.bark?'Bark':''].filter(Boolean).join(' + '))+' ›';
+  const wb=document.getElementById('wpbtn'); wb.hidden=st==='home'||st==='no'||st==='denied'||st==='app'; wb.textContent=st==='on'?L('此设备停止接收','Stop on this device'):L('📱 在此设备接收通知','📱 Get notifications on this device'); wb.dataset.on=st==='on'?'1':'';
+  document.getElementById('wpst').textContent=WPTXT[st]||'';
+  document.getElementById('pushkey').placeholder=r.bark?L('Bark 已设置（如需更换，请粘贴新网址）','Bark is set (paste a new URL to change it)'):L('粘贴 Bark App 首页中的网址：https://api.day.app/…','Paste the URL from the Bark app: https://api.day.app/…');
+  const off=document.getElementById('pushoff'); off.hidden=!r.configured; off.textContent=r.on?L('暂停推送','Pause'):L('恢复推送','Resume'); off.dataset.on=r.on?'1':'';
+  document.getElementById('pushtest').hidden=!r.configured;
+}
+pushPaint(); tipWpCheck();
+async function vfixPaint(body){ try{ const r=await (await fetch('/api/voicefix',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})).json(); const b=document.getElementById('t_vfix'); b.textContent=''; b.dataset.on=r.on?'1':''; b.setAttribute('aria-checked',r.on?'true':'false') }catch(_){} }
+vfixPaint();
+// Office 自动存档：开关 + 占用空间 + 打开文件夹 / 清空（存档文件可以随时清掉，不影响原文件）
+const fmtB=n=>n<1024**2?Math.max(1,Math.round(n/1024))+' KB':n<1024**3?(n/1024**2).toFixed(1)+' MB':(n/1024**3).toFixed(2)+' GB';
+async function officePaint(body){ try{
+  const r=await (await fetch('/api/officekeep',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})).json();
+  const b=document.getElementById('t_office'), box=document.getElementById('officebox');
+  b.textContent=''; b.dataset.on=r.enabled?'1':''; b.setAttribute('aria-checked',r.enabled?'true':'false');
+  box.innerHTML=r.versions?`${L(`已存 ${r.docs} 个文档、${r.versions} 个版本，占用 ${fmtB(r.bytes)}（上限 ${r.capGB} GB，超出自动删最旧的）。存档可随时清空，不影响原文件。`,`${r.versions} versions of ${r.docs} documents, ${fmtB(r.bytes)} (limit ${r.capGB} GB; the oldest are removed beyond that). You can clear the archive at any time; your original files aren't affected.`)} <a href="#" id="ofopen">${L('打开文件夹','Open folder')}</a> · <a href="#" id="ofclear">${L('清空','Clear')}</a>`
+    :r.enabled?L('还没有存档。打开 Word、Excel 或 PowerPoint 文档并保存后，这里会显示。想找回旧版本，直接跟助手说「刚才那个文档改坏了，帮我找回之前的版本」。','Nothing archived yet. Save a document in Word, Excel or PowerPoint and it shows here. To get an old version back, just tell the assistant, e.g. "I messed up that document, get me the earlier version".'):'';
+  const o=document.getElementById('ofopen'), c=document.getElementById('ofclear');
+  if(o) o.onclick=e=>{ e.preventDefault(); officePaint({open:true}) };
+  if(c) c.onclick=e=>{ e.preventDefault(); if(confirm(L('清空所有 Office 历史版本？原文件不受影响，但清空后无法再找回之前的版本。','Clear all Office history versions? Your original files are not affected, but earlier versions can no longer be recovered.'))) officePaint({clear:true}) };
+}catch(_){} }
+officePaint();
+document.getElementById('t_office').onclick=()=>officePaint({on:!document.getElementById('t_office').dataset.on});
+document.getElementById('t_vfix').onclick=()=>vfixPaint({on:!document.getElementById('t_vfix').dataset.on});
+document.getElementById('t_tun').onclick=()=>{
+  try{ localStorage.removeItem('tip:tunnel') }catch(_){}
+  drawIsl(); document.getElementById('tasks').hidden=true;
+  setTimeout(()=>{ const a=document.querySelector('#isl a[data-id="tip:tunnel"]'); if(a){ a.scrollIntoView({inline:'start',block:'nearest'}); const it=tipItems().find(x=>x.id==='tip:tunnel'); if(it){ openCard(it,a); it.onOpen() } } },60);
+};
+document.getElementById('t_push').onclick=()=>{ const b=document.getElementById('pushbox'); b.hidden=!b.hidden;
+  document.getElementById('pushmsg').textContent=b.hidden?'':L('离开电脑时（5 分钟未操作键盘鼠标，且手机上未打开此页面），任务完成、待确认和出错通知将推送到手机，点按通知即可打开此页面。','When you\'re away (no keyboard or mouse input for 5 minutes and this page isn\'t open on your phone), task completions, approval requests, and errors are sent to your phone. Tap a notification to open this page.'); if(!b.hidden) pushPaint() };
+document.getElementById('wpbtn').onclick=async e=>{
+  const btn=e.currentTarget, msg=document.getElementById('pushmsg'); btn.disabled=true;
+  try{
+    if(btn.dataset.on){ const sub=await wpSub(); if(sub){ await fetch('/api/webpush',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({unsubscribe:sub.endpoint})}); await sub.unsubscribe() } msg.textContent=L('此设备已停止接收通知。','This device will no longer receive notifications.') }
+    else{ await wpEnable(); msg.textContent=L('已开启。可点按「发送测试通知」确认能否收到。','Notifications are on. Tap "Send a test" to check delivery.') }
+  }catch(err){ msg.textContent=L('开启失败：','Couldn\'t turn on: ')+(err.message||err) }
+  btn.disabled=false; pushPaint();
+};
+// 让这台设备接收通知：要权限 → 订阅 → 告诉服务器。要在点击里直接调用（iPhone 要求"要权限"是点按钮后的第一件事）
+async function wpEnable(){
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted') throw new Error(perm==='denied'?L('通知已被拒绝，请在系统设置中为此应用（或浏览器）开启通知','Notifications are blocked. Allow them for this app (or browser) in system settings'):L('未允许通知','Notifications were not allowed'));
+  const reg=await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready;
+  const r=await (await fetch('/api/push')).json();
+  let sub=await reg.pushManager.getSubscription();
+  if(sub&&r.webKey&&sub.options&&sub.options.applicationServerKey&&btoa(String.fromCharCode(...new Uint8Array(sub.options.applicationServerKey))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')!==r.webKey){ await sub.unsubscribe(); sub=null }
+  if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(r.webKey)});
+  const j=await (await fetch('/api/webpush',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),name:devName()})})).json();
+  if(!j.ok) throw new Error(j.msg||L('服务器未接受请求','The server rejected the request'));
+  tipWpCheck();
+}
+async function pushPost(body,btn){ btn.disabled=true; let r; try{ r=await (await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json() }catch(_){ r={msg:L('未连接','Not connected')} }
+  btn.disabled=false; if(r.msg!==undefined) document.getElementById('pushmsg').textContent=r.msg||L('已完成','Done'); if(r.configured!==undefined) pushPaint(r) }
+document.getElementById('pushsave').onclick=e=>{ const i=document.getElementById('pushkey'); pushPost({bark:i.value.trim()},e.currentTarget); i.value='' };
+document.getElementById('pushtest').onclick=e=>pushPost({test:true},e.currentTarget);
+document.getElementById('pushoff').onclick=e=>pushPost({on:!e.currentTarget.dataset.on},e.currentTarget);
+function closeCard(){ IOPEN=''; document.getElementById('ipanel').hidden=true }
+function iMsg(c,text,bad){ let m=c.querySelector('.imsg'); if(!m){ m=document.createElement('div'); m.className='imsg'; c.appendChild(m) } m.textContent=text; m.style.color=bad?'var(--bad)':'' }
+function iInput(c,it,a){
+  const ia=c.querySelector('.ia'); ia.innerHTML='';
+  const inp=document.createElement('input'); inp.placeholder=a.input; const ok=document.createElement('button'); ok.className='small'; ok.textContent=L('确定','OK');
+  const go=()=>{ if(inp.value.trim()) iAct(c,it,a,inp.value.trim(),ok) };
+  ok.onclick=e=>{ e.stopPropagation(); go() }; inp.onkeydown=e=>{ if(e.key==='Enter') go(); if(e.key==='Escape') closeCard() };
+  ia.append(inp,ok); inp.focus();
+}
+async function iAct(c,it,a,value,btn){
+  btn.disabled=true;
+  let r; try{ r=await (await fetch('/api/island/act',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:it.id,act:a.act,value})})).json() }catch(_){ r={ok:false,msg:L('未连接','Not connected')} }
+  btn.disabled=false; document.activeElement?.blur?.();
+  if(c&&r.msg){ let m=c.querySelector('.imsg'); if(!m){ m=document.createElement('div'); m.className='imsg'; c.appendChild(m) } m.textContent=r.msg; m.style.color=r.ok?'':'var(--bad)' }
+  else if(r.ok&&c&&!a.stay) setTimeout(closeCard,300);
+}
+document.getElementById('ipanel').addEventListener('click',e=>e.stopPropagation());
+document.addEventListener('click',()=>{ if(IOPEN) closeCard() });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&IOPEN) closeCard() });
+document.getElementById('apps').addEventListener('scroll',()=>{ if(IOPEN) closeCard() });
+
+// 同一件事的提醒卡片：显示这条数字是几点的（第一次出现、刷新页面后也显示）
+const nupdText=ev=>L('更新于 ','Updated ')+new Date(ev.t?ev.t*1000:Date.now()).toLocaleTimeString([], HM);
+// 消息时间：render 给新气泡记上 data-t；点一下气泡在旁边显示时间，10 秒后自己消失（再点也能收起）
+new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes){   // 兜底：不经过 render 加进来的气泡，记当前时间
+  if(n.nodeType===1&&n.classList.contains('ev')&&!n.dataset.t) n.dataset.t=String(Date.now()/1000) } }).observe(log,{childList:true});
+function evTimeText(t){
+  const d=new Date(t*1000), now=new Date(), hm=d.toLocaleTimeString([], HM);
+  if(d.toDateString()===now.toDateString()) return hm;
+  return (EN?d.toLocaleDateString('en',{month:'short',day:'numeric'}):`${d.getMonth()+1}月${d.getDate()}日`)+' '+hm;
+}
+log.addEventListener('click',e=>{
+  const ev=e.target.closest('.ev'); if(!ev||!ev.dataset.t||ev.parentNode!==log) return;
+  if(e.target.closest('button,a,input,textarea,select,img,svg,summary,label,.iprocs,.lchart,.hfiles')) return;
+  if(String(getSelection())) return;   // 在选文字，不打扰
+  const old=ev.querySelector(':scope > .evt'); if(old){ old.remove(); return }
+  const s=document.createElement('span'); s.className='evt'; s.textContent=evTimeText(Number(ev.dataset.t)); ev.appendChild(s);
+  setTimeout(()=>{ s.style.transition='opacity .3s'; s.style.opacity='0'; setTimeout(()=>s.remove(),300) },10000);   // 10 秒后自己消失
+});
+// 系统提示（同一个 id 的新消息替换旧的，比如下载进度）；可以带一个按钮
+function renderNotice(ev, live){
+  const old=log.querySelector(`.ev.notice[data-id="${ev.id}"]`);
+  // 同一件事的提醒（比如内存快满）只留一张卡片：只刷新数字的就地更新；重新播报的那次挪到最下面
+  const same=ev.ref&&log.querySelector(`.ev.notice[data-ref="${ev.ref}"]`);
+  if(same&&ev.silent&&live){
+    same.querySelector('.ntx').textContent=ev.text;
+    const ch=same.querySelector('.lchart'); if(ev.muted&&ch&&ch.hidden){ ch.hidden=false; loadChart(ch) }
+    const u=same.querySelector('.nupd'); if(u) u.textContent=nupdText(ev);
+    syncNoticeBtn(same,ev); return }
+  if(same) same.remove();
+  const d=document.createElement('div'); d.className='ev notice'; d.dataset.id=ev.id; if(ev.ref) d.dataset.ref=ev.ref;
+  d.innerHTML=`<span class="ntx">${esc(ev.text)}</span>`+(ev.ref?`<span class="nupd">${esc(nupdText(ev))}</span>`:'')
+    +(ev.procs?`<div class="nbtns"><button class="small nc">${L('📈 负载趋势','📈 Load over time')}</button><button class="small np">${L('📊 占用','📊 Usage')}</button></div><div class="lchart" hidden></div><div class="iprocs" hidden></div>`
+      :(ev.button?` <button class="small nb">${esc(ev.button.label)}</button>`:''));
+  if(ev.procs){
+    const box=d.querySelector('.iprocs');
+    const ch=d.querySelector('.lchart'), showChart=on=>{ ch.hidden=!on; if(on) loadChart(ch) };
+    d.querySelector('.nc').onclick=()=>showChart(ch.hidden);
+    if(ev.muted) showChart(true);   // 进入持续监测：直接把趋势图摆出来
+    d.querySelector('.np').onclick=()=>{ box.hidden=!box.hidden;
+      if(box.hidden) procBoxes.delete(box); else { procBoxes.add(box); box.textContent=L('加载中…','Loading…'); loadProcs() }
+      procTick() };
+    syncNoticeBtn(d,ev);
+  } else if(ev.button) d.querySelector('.nb').onclick=async e=>{ e.target.disabled=true; await fetch(ev.button.post,{method:'POST'}).catch(()=>{}) };
+  if(old){ old.replaceWith(d); return }
+  const stick=!live||nearBottom(); log.appendChild(d); if(stick) log.scrollTop=log.scrollHeight;
+}
+// 卡片上的第二个按钮（比如「恢复播报」）：有就显示，没有就去掉
+function syncNoticeBtn(card,ev){
+  const bar=card.querySelector('.nbtns'); if(!bar) return;
+  let b=bar.querySelector('.nb');
+  if(!ev.button){ if(b) b.remove(); return }
+  if(!b){ b=document.createElement('button'); b.className='small nb'; bar.appendChild(b) }
+  b.textContent=ev.button.label; b.disabled=false;
+  b.onclick=async()=>{ b.disabled=true; const r=await fetch(ev.button.post,{method:'POST'}).then(x=>x.json()).catch(()=>null); b.textContent=r&&r.ok?L('✓ 已恢复播报','✓ Alerts on'):L('失败','Failed') };
+}
+async function taskPost(btn, url, okText){
+  const old=btn.textContent; btn.disabled=true;
+  try{ const r=await (await fetch(url,{method:'POST'})).json(); btn.textContent=r.ok?okText:(L('失败：','Failed: ')+(r.error||'')) }catch(_){ btn.textContent=L('失败','Failed') }
+  setTimeout(()=>{ btn.textContent=old; btn.disabled=false },3000);
+}
+document.getElementById('t_shot').onclick=e=>taskPost(e.currentTarget,'/api/screenshot',L('✓ 已截屏','✓ Captured'));
+document.getElementById('t_lock').onclick=e=>{ if(confirm(L('锁定电脑？\n解锁需在电脑前输入密码。','Lock the PC?\nYou\'ll need to sign in at the PC to unlock it.'))) taskPost(e.currentTarget,'/api/lock',L('✓ 已锁屏','✓ Locked')) };
+document.getElementById('t_sleep').onclick=e=>{ if(confirm(L('让电脑进入睡眠？\n睡眠后本页面将断开连接，需在电脑前按任意键或电源键唤醒。','Put the PC to sleep?\nThis page will disconnect. Press a key or the power button at the PC to wake it.'))) taskPost(e.currentTarget,'/api/sleep',L('✓ 2 秒后睡眠','✓ Sleeping in 2s')) };
+function pageUpdated(){
+  const bar=document.getElementById('pagebar');
+  if(!txt.value.trim()&&!document.querySelector('#talk.rec')){ bar.textContent=L('界面已更新，正在刷新…','The page has been updated. Reloading…'); bar.classList.add('on'); setTimeout(()=>location.reload(),800); return }
+  bar.innerHTML=L('界面已更新','The page has been updated')+'<button class="small">'+L('刷新','Reload')+'</button>'; bar.classList.add('on'); bar.querySelector('button').onclick=()=>location.reload();
+}
+fetch('/api/characters').then(r=>r.json()).then(r=>{ const c=(r.list||[]).find(x=>x.id===r.active)||{}; document.getElementById('cname').textContent=c.name||L('助手','Assistant'); document.title=c.name||'{{APP}}' }).catch(()=>{});
+fetch('/api/config').then(r=>r.json()).then(c=>{ if(c.ready) return;
+  const d=document.createElement('div'); d.className='ev error noprov'; d.innerHTML=L('尚未选择 AI 服务提供商。','No AI provider chosen yet. ')+'<a class="go" style="color:var(--acc)" href="/session#setup">'+L('选择 AI 服务提供商 ›','Choose AI provider ›')+'</a>'; d.querySelector('a').onclick=e=>{ e.preventDefault(); openPicker() }; log.appendChild(d) }).catch(()=>{});
+</script>
+</body>
+</html>

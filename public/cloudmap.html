@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云图</title>
+<!--
+  天气卡片里的云图动画：最近 2 小时的卫星云图（或雷达）循环播放，点一下暂停 / 继续。
+  用法：/cloudmap?lat=45.5&lon=-73.6&mode=sat|radar
+  卫星图来自 NASA GIBS（GOES-East / GOES-West 真彩云图，Himawari 红外），雷达来自 RainViewer，都免费、不用 Key。
+  图片经本机 /api/maptile 转一手并存下来，同一张只下一次（这两家都不让浏览器缓存）。
+-->
+<link rel="stylesheet" href="/fonts/sc.css">
+<style>
+html,body{margin:0;height:100%;background:#0b0d12;overflow:hidden;font:12px -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","SacSans SC","Microsoft YaHei",sans-serif;color:#e8e8ee;user-select:none}
+canvas{display:block;width:100%;height:100%;cursor:pointer}
+#bar{position:absolute;left:8px;right:8px;bottom:6px;display:flex;align-items:center;gap:8px;pointer-events:none;text-shadow:0 1px 3px #000,0 0 2px #000}
+#tm{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+#pg{flex:1;height:3px;background:#ffffff30;border-radius:2px;overflow:hidden}
+#pg i{display:block;height:100%;width:0;background:#7cc4ff}
+#msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#aab;pointer-events:none;line-height:1.6}
+#cr{position:absolute;right:6px;top:4px;font-size:10px;color:#ffffffa0;pointer-events:none;text-shadow:0 1px 2px #000}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="msg" data-en="Loading cloud map…">云图加载中…</div>
+<div id="bar"><span id="pp"></span><span id="tm"></span><div id="pg"><i></i></div></div>
+<div id="cr"></div>
+<script>
+const EN=document.documentElement.dataset.lang==='en', L=(zh,en)=>EN&&en!=null?en:zh;
+function i18nDom(r=document){ if(!EN) return; r.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en); r.querySelectorAll('[data-en-title]').forEach(e=>e.title=e.dataset.enTitle); r.querySelectorAll('[data-en-ph]').forEach(e=>e.placeholder=e.dataset.enPh); r.querySelectorAll('[data-en-html]').forEach(e=>e.innerHTML=e.dataset.enHtml) } i18nDom();
+if(EN) document.title='Cloud map';
+const Q = new URLSearchParams(location.search);
+const LAT = Math.max(-80, Math.min(80, +Q.get('lat') || 0)), LON = +Q.get('lon') || 0;
+const MODE = Q.get('mode') === 'radar' ? 'radar' : 'sat';
+const Z = 6;                   // 一块图 256 像素 ≈ 5.6 经度：看得到周围几百公里
+const SPAN = 2 * 3600e3;       // 播最近 2 小时
+const STEP = 450, HOLD = 4;    // 每帧 0.45 秒，最后一帧多停 4 帧
+const N = 2 ** Z;
+const $ = id => document.getElementById(id);
+const tileUrl = (src, p) => `/api/maptile?src=${src}&p=${encodeURIComponent(p)}`;
+
+// 哪颗卫星看得到这里
+function pickSat(lon) {
+  if (lon >= -115 && lon <= -20) return { layer: 'GOES-East_ABI_GeoColor', lvl: 7, name: 'GOES-East' };
+  if (lon < -115 || lon >= 155) return { layer: 'GOES-West_ABI_GeoColor', lvl: 7, name: 'GOES-West' };
+  if (lon >= 75 && lon < 155) return { layer: 'Himawari_AHI_Band13_Clean_Infrared', lvl: 6, name: L('Himawari 红外', 'Himawari infrared') };
+  return null; // 欧洲、非洲、西亚：NASA 这里没有静止卫星图
+}
+const SAT = pickSat(LON);
+
+// 中心点在整张世界图上的像素位置（Web 墨卡托）
+const s = Math.sin(LAT * Math.PI / 180);
+const PX = (LON + 180) / 360 * 256 * N;
+const PY = (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * 256 * N;
+// 要哪些块：按 520×360 的视野取，卡片怎么缩放都够
+const TILES = [];
+for (let ty = Math.floor((PY - 180) / 256); ty <= Math.floor((PY + 180) / 256); ty++)
+  for (let tx = Math.floor((PX - 260) / 256); tx <= Math.floor((PX + 260) / 256); tx++)
+    if (ty >= 0 && ty < N) TILES.push({ tx, ty, x: ((tx % N) + N) % N });
+
+const imgs = new Map();
+function img(url) { // 同一张图只加载一次
+  let e = imgs.get(url);
+  if (!e) { e = { im: new Image(), ok: false, done: false }; e.p = new Promise(r => { e.im.onload = () => { e.ok = e.done = true; r() }; e.im.onerror = () => { e.done = true; r() }; }); e.im.src = url; imgs.set(url, e); }
+  return e;
+}
+const layerFrame = (fn) => TILES.map(t => ({ ...t, e: img(fn(t)) }));
+
+// 不跟时间走的：国界海岸线
+const REF = layerFrame(t => tileUrl('gibs', `Reference_Features/default/GoogleMapsCompatible_Level9/${Z}/${t.ty}/${t.x}.png`));
+
+let frames = [], base = null, cur = 0, hold = 0, paused = false, credit = '';
+
+const fmt = t => new Date(t).toLocaleTimeString(L('zh-CN', 'en-US'), { hour: '2-digit', minute: '2-digit', hour12: false });
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? L(`${m} 分钟前`, `${m} min ago`) : L(`${Math.floor(m / 60)} 小时 ${m % 60} 分钟前`, `${Math.floor(m / 60)} h ${m % 60} min ago`); };
+
+// 卫星图实际有哪些时间点（NASA 偶尔缺几张）
+async function satTimes() {
+  const iso = d => new Date(d).toISOString().slice(0, 19) + 'Z';
+  const now = Date.now();
+  const xml = await (await fetch(tileUrl('gibs', `1.0.0/${SAT.layer}/default/GoogleMapsCompatible_Level${SAT.lvl}/all/${iso(now - 6 * 3600e3)}--${iso(now)}.xml`))).text();
+  const dom = (/<Domain>([^<]*)<\/Domain>/.exec(xml) || [])[1] || '';
+  const out = [];
+  for (const part of dom.split(',')) {
+    const [a, b, p] = part.trim().split('/'); if (!a) continue;
+    const step = (+(/PT(\d+)M/.exec(p || '') || [0, 10])[1]) * 60e3;
+    for (let t = Date.parse(a); t <= Date.parse(b || a); t += step) out.push(t);
+  }
+  out.sort((x, y) => x - y);
+  const last = out[out.length - 1];
+  return out.filter(t => t >= last - SPAN);
+}
+const satFrame = t => layerFrame(x => tileUrl('gibs', `${SAT.layer}/default/${new Date(t).toISOString().slice(0, 19)}Z/GoogleMapsCompatible_Level${SAT.lvl}/${Z}/${x.ty}/${x.x}.png`));
+
+async function load() {
+  try {
+    if (MODE === 'sat') {
+      if (!SAT) { $('msg').textContent = L('此位置暂无静止卫星云图（NASA 仅覆盖美洲、太平洋及东亚、澳洲）。可查看雷达或云量预报。', 'No satellite cloud imagery for this location (NASA covers only the Americas, the Pacific, East Asia and Australia). Use radar or the cloud forecast instead.'); return; }
+      const ts = await satTimes();
+      if (!ts.length) throw new Error(L('卫星图暂不可用', 'Satellite imagery unavailable'));
+      frames = ts.map(t => ({ t, tiles: satFrame(t) }));
+      credit = `NASA GIBS · ${SAT.name}`;
+    } else {
+      const j = await (await fetch(tileUrl('rvapi', 'weather-maps.json'))).json();
+      if (j.host !== 'https://tilecache.rainviewer.com') throw new Error(L('雷达数据源地址已变更', 'Radar data source has changed'));
+      const past = (j.radar?.past || []).slice(-13);
+      if (!past.length) throw new Error(L('雷达图暂不可用', 'Radar unavailable'));
+      frames = past.map(f => ({ t: f.time * 1000, tiles: layerFrame(x => tileUrl('rv', `${f.path.slice(1)}/256/${Z}/${x.x}/${x.ty}/4/1_1.png`)) }));
+      if (SAT) { const ts = await satTimes().catch(() => []); if (ts.length) base = satFrame(ts[ts.length - 1]); } // 底图：最新一张卫星图
+      credit = `RainViewer${base ? ' · NASA GIBS' : ''}`;
+    }
+    $('cr').textContent = credit;
+    const keep = new Set([...REF, ...(base || []), ...frames.flatMap(f => f.tiles)].map(x => x.e.im.src)); // 过时的帧不留在内存里
+    for (const [u, e] of imgs) if (!keep.has(e.im.src)) imgs.delete(u);
+    if (cur >= frames.length) cur = frames.length - 1;
+    if (!started) { cur = frames.length - 1; started = true; }
+  } catch (e) { if (!frames.length) $('msg').textContent = L('云图加载失败：', 'Couldn\'t load cloud map: ') + e.message; }
+}
+let started = false;
+
+const ready = f => f.tiles.every(x => x.e.done) && f.tiles.some(x => x.e.ok);
+
+function draw() {
+  const c = $('c'), w = c.clientWidth, h = c.clientHeight;
+  if (!w || !h) return;
+  const dpr = devicePixelRatio || 1;
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  const g = c.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = '#0b0d12'; g.fillRect(0, 0, w, h);
+  const f = frames[cur];
+  const put = (list, alpha = 1) => { g.globalAlpha = alpha; for (const x of list) if (x.e.ok) g.drawImage(x.e.im, Math.round(x.tx * 256 - PX + w / 2), Math.round(x.ty * 256 - PY + h / 2)); g.globalAlpha = 1; };
+  if (base) put(base, 0.55);
+  if (f) put(f.tiles);
+  put(REF, 0.7);
+  // 你的位置
+  g.beginPath(); g.arc(w / 2, h / 2, 5, 0, 7); g.fillStyle = '#ff5a5a'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke();
+  if (f) {
+    $('msg').textContent = '';
+    $('tm').textContent = `${fmt(f.t)} · ${ago(f.t)}`;
+    $('pg').firstElementChild.style.width = (frames.length > 1 ? cur / (frames.length - 1) * 100 : 100) + '%';
+    $('pp').textContent = paused ? '⏸' : '▶';
+  }
+}
+
+function tick() {
+  if (!frames.length) return;
+  const ok = frames.map(ready);
+  if (!ok.some(Boolean)) { $('msg').textContent = L(`云图加载中…`, 'Loading cloud map…'); return; }
+  if (!ok[cur]) cur = ok.lastIndexOf(true);
+  if (!paused) {
+    if (cur === frames.length - 1 && hold < HOLD) hold++;
+    else { hold = 0; let n = cur; do { n = (n + 1) % frames.length; } while (!ok[n] && n !== cur); cur = n; }
+  }
+  draw();
+}
+
+$('c').onclick = () => { paused = !paused; draw(); };
+new ResizeObserver(draw).observe($('c'));
+setInterval(tick, STEP);
+load();
+setInterval(load, 10 * 60e3); // 每 10 分钟看有没有新的
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SacShark · A shark in your pocket</title>
+<meta name="description" content="SacShark：装在口袋里的 AI 助手。一秒左右先回你一句，再接管 Claude Code / Codex 去把事办完。">
+<meta property="og:title" content="SacShark">
+<meta property="og:description" content="A shark in your pocket. Answers in a sec.">
+<meta property="og:image" content="https://sacshark.com/icon.png">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root { --bg:#06161a; --card:#0c2329; --fg:#e8f4f5; --dim:#8fb0b5; --acc:#0b95a5; --coral:#ff7a45; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 600px at 50% -10%, #0e3a42 0%, var(--bg) 60%); color:var(--fg);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; min-height:100vh; }
+  main { max-width:880px; margin:0 auto; padding:56px 22px 40px; }
+  header { text-align:center; }
+  header img { width:112px; height:112px; border-radius:26px; box-shadow:0 10px 40px rgba(11,149,165,.35); }
+  h1 { font-size:44px; margin:18px 0 4px; letter-spacing:.5px; }
+  .tag { color:var(--dim); margin:0; font-size:18px; }
+  .tag b { color:var(--fg); font-weight:600; }
+  .soon { display:inline-block; margin-top:22px; padding:10px 22px; border-radius:999px; background:var(--acc); color:#fff; font-weight:600; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:48px; }
+  .card { background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:18px 20px; }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:0; color:var(--dim); font-size:14.5px; }
+  .iris { display:flex; gap:22px; align-items:center; margin-top:40px; background:var(--card); border-radius:18px; padding:20px; border:1px solid rgba(255,255,255,.06); }
+  .iris img { width:140px; height:140px; border-radius:50%; flex:none; object-fit:cover; border:3px solid var(--acc); }
+  .iris p { margin:6px 0 0; color:var(--dim); }
+  footer { margin-top:48px; text-align:center; color:var(--dim); font-size:14px; }
+  footer a { color:var(--fg); }
+  .en { color:var(--dim); font-size:.92em; }
+  @media (max-width:640px) { h1 { font-size:36px; } .grid { grid-template-columns:1fr; } .iris { flex-direction:column; text-align:center; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="SacShark">
+    <h1>SacShark</h1>
+    <p class="tag"><b>装在口袋里的 AI 助手</b>：一秒左右先回你一句，再接管 Claude Code / Codex 去把事办完。</p>
+    <p class="tag en">A shark in your pocket. Answers in a sec.</p>
+    <span class="soon">即将发布 · Coming soon</span>
+  </header>
+
+  <section class="grid">
+    <div class="card"><h3>⚡ 说一句就办</h3><p>按住说话或打字。快模型先回你一句，后台交给 Claude Code 或 Codex 去做，做完告诉你。最多三件事同时做。</p></div>
+    <div class="card"><h3>📱 手机遥控</h3><p>扫码就能在手机上用。任务做完、需要你确认时推送到手机，电脑和手机之间还能互传文件。</p></div>
+    <div class="card"><h3>🛟 改坏了能撤回</h3><p>改文件前自动备份。自动模式下，删除、碰到密码密钥之类的操作仍然先问你。</p></div>
+    <div class="card"><h3>🔒 数据留在你电脑上</h3><p>没有我们的服务器，不收集使用数据。用你自己的 Claude、ChatGPT 账号，或 DeepSeek、Kimi、通义千问的 Key。</p></div>
+  </section>
+
+  <section class="iris">
+    <img src="iris.jpg" alt="Iris">
+    <div>
+      <b>默认助手：Iris</b>
+      <p>认真靠谱、说话简短，偶尔有点俏皮。头像、名字、性格、声音都可以换成你喜欢的。</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>问题和建议：<a href="mailto:feedback@sacshark.com">feedback@sacshark.com</a> · 其他事情：<a href="mailto:hi@sacshark.com">hi@sacshark.com</a></p>
+    <p>Windows · macOS　|　免费 · 源码公开（PolyForm Perimeter）</p>
+  </footer>
+</main>
+</body>
+</html>
