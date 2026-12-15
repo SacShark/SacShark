@@ -3,17 +3,23 @@
   "0.2.7": {
     "date": "",
     "zh": {
-      "summary": "设置里会显示当前角色的头像。",
+      "summary": "新增两家有免费额度的 AI 提供商：魔搭和腾讯云；设置里会显示当前角色的头像。",
       "items": [
+        "新增「魔搭社区」：每天送额度，按调用次数扣。需要绑定已实名的阿里云账号。",
+        "新增「腾讯云 TokenHub」：每个语言模型各送 100 万 Token，用完一个会自动换下一个。没有开启「后付费」就不会扣费。",
         "设置的「角色」一栏新增当前角色的头像。",
-        "修复对助手说「早上好」「你好吗」等问候时，被当成任务去查的问题，现在会直接回应。"
+        "修复对助手说「早上好」「你好吗」等问候时，被当成任务去查的问题，现在会直接回应。",
+        "修复工作文件夹为空时，自动备份失败的问题。"
       ]
     },
     "en": {
-      "summary": "Settings now shows your current character's picture.",
+      "summary": "Two new AI providers with free quota: ModelScope and Tencent Cloud TokenHub. Settings now shows your current character's picture.",
       "items": [
+        "Added ModelScope: free daily credits, charged per request. Requires a linked, real-name-verified Alibaba Cloud account.",
+        "Added Tencent Cloud TokenHub: each language model comes with 1 million free tokens, and the app switches to the next model when one runs out. Nothing is charged unless you turn on pay-as-you-go.",
         "The Character row in Settings now shows your current character's picture.",
-        "Fixed greetings like \"Good morning\" or \"How are you?\" being treated as a task to look into. The assistant now just answers."
+        "Fixed greetings like \"Good morning\" or \"How are you?\" being treated as a task to look into. The assistant now just answers.",
+        "Fixed automatic backup failing when the working folder is empty."
       ]
     }
   },

@@ -45,7 +45,7 @@ SacShark 不内置 AI 服务，使用的是你自己的账号，用量与费用�
 | Claude Code（本机） | Claude Pro / Max 等订阅 | 调用你自行安装并登录的官方 Claude Code。SacShark 不读取、不保存任何登录凭据。 |
 | Codex（本机） | ChatGPT 账号 | 调用你自行安装并登录的官方 Codex。免费账号可用，额度有限。 |
 | Anthropic API | API Key | 按用量计费。 |
-| DeepSeek / Kimi / 通义千问 / 智谱 | API Key | 中国大陆可直接访问，新用户通常有赠送额度（以各家官网为准）。设置页提供注册和获取 Key 的指引。 |
+| DeepSeek / Kimi / 通义千问 / 智谱 / 魔搭 / 腾讯云 TokenHub | API Key | 中国大陆可直接访问，新用户通常有赠送额度（以各家官网为准）。设置页提供注册和获取 Key 的指引。 |
 | 兼容 Anthropic 接口的服务 | 地址与 Key | 支持任意兼容 Anthropic API 的服务。 |
 
 使用 API Key 时，无需另外安装任何软件，安装包已内置所需的 Claude Code 运行组件。

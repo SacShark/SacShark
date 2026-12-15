@@ -113,13 +113,17 @@ function publicConfig(cfg) {
 // ---------------------------------------------------------------- 把技术错误翻译成人话
 
 // 阿里云百炼：Arrearage=账号欠费（余额为负）；AllocationQuota.FreeTierOnly=开了「免费额度用完即停」且这个模型的免费额度用完了
+// 腾讯云 TokenHub：401008=这个模型的免费额度用完、401007=没有免费额度，都是因为没开后付费，所以没有扣费（官方错误码文档 1823/132288）
+const FREE_OUT = /FreeTierOnly|CodeEndpointFreeQuotaExhausted|CodeEndpointNoFreePackage|\b40100[78]\b/i;
 function quotaHint(t) {
   if (/Arrearage|overdue-payment/i.test(t)) return tr('阿里云账号欠费，所有模型都暂停调用。请到阿里云「费用中心」充值补上欠款后重试；以后可在百炼控制台给模型打开「免费额度用完即停」，避免再次超额扣费。', 'Your Alibaba Cloud account is overdue, so all models are paused. Top up in the Billing Center and try again. Turn on "Stop when free quota is used up" in Model Studio to avoid this.');
-  if (/FreeTierOnly/i.test(t)) return tr('这个模型的免费额度用完了（开着「免费额度用完即停」，没有扣费）。', 'This model is out of free quota ("Stop when free quota runs out" is on, so nothing was charged).');   // 接着 freeTierRotate 会自动换模型并提示
+  // 魔搭按次扣魔粒：太快和魔粒用完都可能报 429，接口不分别说明，所以两种都提示（2026-12-15 实测：连发几次就会 429，过一会儿恢复）
+  if (current()?.id === 'modelscope' && /\b429\b|魔粒|rate.?limit|too many requests|quota|insufficient|额度/i.test(t)) return tr('魔搭暂时不让调用：可能是请求太快（等一两分钟再试），也可能是今天的魔粒用完了（每天登录魔搭网站会重新发放）。也可以在输入框下方换一个模型。', 'ModelScope is refusing requests right now. Either they came too fast (wait a minute or two), or today\'s free credits are used up (sign in to ModelScope daily to get more). You can also switch models below the input box.');
+  if (FREE_OUT.test(t)) return tr('这个模型的免费额度用完了，没有扣费。', 'This model is out of free quota. Nothing was charged.');   // 接着 freeTierRotate 会自动换模型并提示
   return '';
 }
 function friendlyStatus(status, body = '') {
-  const qh = quotaHint(body); if (qh) return qh;
+  const qh = quotaHint(`${status} ${body}`); if (qh) return qh;
   if (status === 529 || /overloaded|访问量过大/i.test(body)) return tr('模型服务当前访问量过大（免费模型在高峰期常见），请稍后再试，或在输入框下方换一个模型。', 'The model is overloaded right now (common for free models at peak times). Try again later, or switch to another model below the input box.');
   if (/余额|额度|quota|insufficient|balance|credit/i.test(body)) return tr('模型服务余额不足，请充值后重试。', 'Your AI provider account is out of credit. Top up and try again.');
   if (status === 403 && /upstream/i.test(body)) return tr('模型服务上游拒绝了测试请求。部分分组仅接受 Claude Code 发出的请求，这种情况下可正常发送消息。', "The provider's upstream rejected the test request. Some plans only accept requests sent by Claude Code; in that case, sending messages works normally.");
@@ -281,7 +285,7 @@ async function setupProvider(body) {
     if (p.testModel) { // 不支持模型列表接口的（DeepSeek、Kimi、百炼）：直接发一句试试
       const r = await checkByMessage(trial, p.testModel);
       // 429 / 503 / 529：Key 已经通过认证，只是模型太忙、限流或余额不足——Key 照样保存，提醒一句
-      if (!r.ok && [429, 503, 529].includes(r.status)) { warn = tr(`Key 有效，已保存。但测试时：${r.message}`, `Key is valid and saved. But during the test: ${r.message}`); detail = r.detail; }
+      if (!r.ok && ([429, 503, 529].includes(r.status) || FREE_OUT.test(r.detail || ''))) { warn = tr(`Key 有效，已保存。但测试时：${r.message}`, `Key is valid and saved. But during the test: ${r.message}`); detail = r.detail; }
       else if (!r.ok) return { ok: false, kind: r.kind, message: r.message, detail: r.detail };
     } else {
       const results = [];
@@ -396,8 +400,8 @@ async function providerList() {
       return o;
     }),
   };
-  // 中文界面：免费额度最多的通义千问排在 Kimi 前面
-  if (lang() === 'zh') { const k = out.list.findIndex(p => p.id === 'kimi'), b = out.list.findIndex(p => p.id === 'bailian'); if (k >= 0 && b > k) out.list.splice(k, 0, out.list.splice(b, 1)[0]); }
+  // 中文界面：送免费额度的几家排在 Kimi 前面
+  if (lang() === 'zh') for (const id of ['bailian', 'modelscope', 'tokenhub']) { const k = out.list.findIndex(p => p.id === 'kimi'), b = out.list.findIndex(p => p.id === id); if (k >= 0 && b > k) out.list.splice(k, 0, out.list.splice(b, 1)[0]); }
   // 排序：Claude 订阅 > Codex > 各家 API。本机 Claude Code 若是 API Key / 中转站登录的，排到 Codex 后面
   if (!cc.subscription) {
     const i = out.list.findIndex(p => p.id === 'claude-code'), j = out.list.findIndex(p => p.id === 'codex');
@@ -483,6 +487,7 @@ async function takeSnapshot(folder) {
     try { await copyInto(path.join(folder, rel), path.join(dir, 'files', rel)); }
     catch { /* 比如 Excel 正开着被锁住了，跳过这个文件 */ }
   }
+  await fsp.mkdir(dir, { recursive: true });   // 文件夹是空的时候，上面一个文件都没拷，目录还没建
   await fsp.writeFile(path.join(dir, 'manifest.json'), JSON.stringify({ folder, files: [...files.keys()] }));
   await pruneSnapshots(folder);
   return { files, dir };
@@ -643,7 +648,7 @@ function appendHistory(ev) {
     });
   });
 }
-// 百炼「免费额度用完即停」报 FreeTierOnly：记下这个模型用完了，自动换列表里下一个还有额度的（标记 30 天后失效）
+// 免费额度用完（百炼报 FreeTierOnly，腾讯云报 401008）：记下这个模型用完了，自动换列表里下一个还有额度的（标记 30 天后失效）
 function exhaustedOf(saved) { const ex = saved?.exhausted || {}; const now = Date.now(); return Object.fromEntries(Object.entries(ex).filter(([, at]) => now - at < 30 * 86400e3)); }
 function freeTierRotate(t) {
   const cfg = loadConfig(); const s = current(cfg);
@@ -654,13 +659,13 @@ function freeTierRotate(t) {
   if (next && (!p.model || p.model === used || ex[p.model])) p.model = next;
   saveConfig(cfg);
   const owner = t.parent || t;
-  if (!next) { emit(owner, { type: 'notice', text: tr('百炼里所有免费模型的额度都用完了。可以换别的 AI 服务提供商，或到百炼控制台关掉「免费额度用完即停」改为付费使用。', 'All free Model Studio models are out of quota. Switch to another AI provider, or turn off "Stop when free quota runs out" in the console to pay for usage.') }); return; }
+  if (!next) { emit(owner, { type: 'notice', text: tr(`${s.label} 里所有免费模型的额度都用完了。可以换别的 AI 服务提供商，或到它的控制台${s.id === 'tokenhub' ? '开启「后付费」' : '关掉「免费额度用完即停」'}改为付费使用。`, `All free models from ${s.label} are out of quota. Switch to another AI provider, or turn on paid usage in its console.`) }); return; }
   for (const x of [...tabs.values(), ...slots]) if (x.model === used || x.qModel === used) { x.model = next; if (x.running) x.restartAfterTurn = true; else stopQuery(x); if (!x.parent && tabs.has(x.id)) pushMeta(x); }   // 模型是进程启动时定的：要重开才换得过来
   console.log(`[免费额度] ${used} 用完了，换成 ${next}`);
   emit(owner, { type: 'notice', text: tr(`${used} 的免费额度用完了，已自动换成 ${next}（同样有免费额度）。再发一次刚才的话就行。`, `${used} is out of free quota; switched to ${next} (also free). Send your last message again.`) });
 }
 function emit(t, ev, { persist = true } = {}) {
-  if (ev.type === 'error' && /FreeTierOnly/i.test(String(ev.detail || '') + String(ev.text || ''))) setTimeout(() => freeTierRotate(t), 0);
+  if (ev.type === 'error' && FREE_OUT.test(String(ev.detail || '') + String(ev.text || ''))) setTimeout(() => freeTierRotate(t), 0);
   if (t.kind === 'assistant' && ev.type === 'text' && /<remember>/i.test(ev.text || '')) {
     // 助手要记的事：存起来，从显示的回复里去掉，换成一行"记下了"
     const { clean, items } = assistant.extractMemories(ev.text);
@@ -1254,7 +1259,7 @@ function createFastModel(system) {
         h.send(text);
       });
       if (r == null) close(); // 超时：这个进程可能卡住了，下次重开
-      else if (/FreeTierOnly/i.test(r)) {   // 前台模型的免费额度用完：换下一个快模型，下次重开（用户看不到前台报错，这句照常交给后台）
+      else if (FREE_OUT.test(r)) {   // 前台模型的免费额度用完：换下一个快模型，下次重开（用户看不到前台报错，这句照常交给后台）
         const cfg = loadConfig(); const s = current(cfg);
         if (s?.frontModels) {
           const p = (cfg.providers ||= {})[s.id] ||= {}; const ex = { ...exhaustedOf(p), [s.frontModel]: Date.now() }; p.exhausted = ex;

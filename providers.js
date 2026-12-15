@@ -134,6 +134,68 @@ export const PROVIDERS = {
     get badge() { return tr('免费用户首选', 'Free quota'); },   // 中文界面：注册实名后每个模型各送 100 万 token
     frontSec: '1~2',
   },
+  // 魔搭社区 API-Inference（阿里）：每天发 250 魔粒，按「次」扣（轻量 0.5 / 主流 1 / 旗舰 2），不按 token。
+  // Anthropic 兼容接口，官方标注 beta（modelscope.cn/docs/model-service/API-Inference/intro，2026-12-15 核对）
+  modelscope: {
+    noWebSearch: true,
+    usageLink: 'https://modelscope.cn/magicube/usage',   // 「管理」按钮：魔粒余额
+    engine: 'claude',
+    get label() { return tr('魔搭社区（ModelScope）', 'ModelScope'); },
+    get desc() { return tr('国内直连，用每天送的魔粒调用开源模型，按次数扣，不按字数。', 'Open models paid for with free daily credits, charged per request.'); },
+    get free() { return tr('每天登录送 200 魔粒，绑定阿里云账号再送 50，当天有效；主流模型每次 1 魔粒，旗舰 2 魔粒（2026-12 官网）。官方说明：仅供个人体验，高峰期可能限流', ''); },
+    get warn() { return tr('需先绑定已实名的阿里云账号，并在账号设置里验证邮箱，否则调用会失败。', 'Link a real-name-verified Alibaba Cloud account and verify your email first, or calls will fail.'); },
+    get keyHow() { return tr('获取 Key：\n① 点上面的「获取 Key」，登录魔搭，新建并复制「访问令牌」（ms- 开头），粘贴到下面\n② 在「账号设置」里绑定已实名的阿里云账号，授权时全部勾选\n③ 在「账号设置」里填写并验证邮箱，否则不能使用魔粒', 'Get a key:\n1. Click "Get a key" above, sign in to ModelScope, create an access token (starts with ms-) and paste it below\n2. In account settings, link a real-name-verified Alibaba Cloud account\n3. Verify your email in account settings; credits can\'t be used without it'); },
+    needsKey: true,
+    baseUrl: 'https://api-inference.modelscope.cn',
+    authType: 'bearer',
+    keyHint: 'ms-...',
+    keyLink: 'https://modelscope.cn/my/myaccesstoken',
+    signup: 'https://modelscope.cn',
+    // 2026-12-15 用真 Key 实测（整理两个月的乱表格，答案自动核对）：Qwen3.8-27B 23~32 秒、扣 7 魔粒；DeepSeek-V4-Pro-0813 26 秒、10；
+    // Qwen4-35B 40 秒、12；Flash-Next 38 秒、18。每次扣：27B、35B 是 1，V4-Pro、Flash-Next 是 2。
+    // 不放进来的：Hy4-FP8 / MiniMax-M3.1-Flash 会返回空白；Xing4.0、Intern-S2 做不完；DeepSeek-V4.1-Flash 各版常 429；
+    // Kimi-K3.1-Pro、GLM-5.2/5.3、MiniMax-M3 等目录里有但报「has no provider supported」
+    models: ['Qwen/Qwen3.8-27B', 'deepseek-ai/DeepSeek-V4-Pro-0813', 'Qwen/Qwen4-35B-A3B', 'Qwen/Qwen3.8-Flash-Next'],
+    strictModels: true,
+    effortLevels: ['low', 'high'],
+    defaultModel: 'Qwen/Qwen3.8-27B',
+    smallModel: 'Qwen/Qwen4-35B-A3B',
+    frontModel: 'Qwen/Qwen4-35B-A3B',
+    testModel: 'Qwen/Qwen4-35B-A3B',
+    frontSec: '1~2',
+    get badge() { return tr('每天送额度', 'Daily free credits'); },
+  },
+  // 腾讯云 TokenHub：每个语言模型送 100 万 token、领取起 1 年；没开后付费时用完就停（cloud.tencent.com/document/product/1823/130053，2026-12-07 版）
+  tokenhub: {
+    noWebSearch: true,
+    usageLink: 'https://console.cloud.tencent.com/tokenhub/models',
+    engine: 'claude',
+    get label() { return tr('腾讯云 TokenHub', 'Tencent Cloud TokenHub'); },
+    get desc() { return tr('国内直连，一个 Key 调用 DeepSeek、MiniMax、Kimi、GLM 等模型。', 'One key for DeepSeek, MiniMax, Kimi, GLM and more.'); },
+    get free() { return tr('每个语言模型各送 100 万 Token，用完一个会自动换下一个；领取后 1 年有效；活动到 2026 年 12 月 31 日，之后以官网为准。没有开启「后付费」时用完就停，不会扣费', ''); },
+    get warn() { return tr('需先完成腾讯云实名认证并开通 TokenHub。只想用免费额度的话，不要开启「后付费」。', 'Complete Tencent Cloud real-name verification and activate TokenHub first. To stay on the free quota, don\'t turn on pay-as-you-go.'); },
+    get keyHow() { return tr('获取 Key：\n① 点上面的「获取 Key」，登录腾讯云，按提示实名认证并开通 TokenHub\n② 新建一个 API Key，「可访问范围」选全部模型，复制后粘贴到下面\n③ 在「模型广场」右上角点「新用户福利免费体验」领取额度（不领的话，第一次调用时会自动领取）', 'Get a key:\n1. Click "Get a key" above, sign in to Tencent Cloud, verify your identity and activate TokenHub\n2. Create an API key with access to all models and paste it below\n3. Claim the free quota from the model marketplace (or it\'s claimed automatically on first use)'); },
+    needsKey: true,
+    baseUrl: 'https://tokenhub.tencentmaas.com',
+    authType: 'bearer',
+    keyHint: 'sk-...',
+    keyLink: 'https://console.cloud.tencent.com/tokenhub/apikey',
+    signup: 'https://console.cloud.tencent.com/tokenhub',
+    // 每个模型各有 100 万 token、互不占用（控制台核对过），所以多放几个，用完按这个顺序自动换（freeTierRotate）。缓存命中的也算额度。
+    // 2026-12-15 用真 Key 实测同一道题的用时：1214 版 17~27 秒、step-5 20~27、minimax-m4 30~39、m3.1-flash 44、v4-pro 59~71、
+    // mimo-pro 68、kimi 77、mimo-flash 87、glm-5.3 102，全部做对。step-5 留给前台用（判断 6/6 对、约 1.4 秒；1017 版 5/6），额度分开，所以排最后。
+    // 不放进来的：hy4 没回应；glm-5.4 一个小任务 25 步、30 万 token；glm-5.3-flash 反复检查收不了尾
+    models: ['deepseek-v4.1-flash-1214', 'minimax-m4', 'deepseek-v4-pro-0813', 'kimi-k3.1-pro', 'minimax-m3.1-flash', 'mimo-v2.6-pro', 'mimo-v2.6-flash', 'glm-5.3', 'deepseek-v4.1-flash-1017', 'hy4-flash', 'step-5'],
+    frontModels: ['step-5', 'deepseek-v4.1-flash-1017', 'hy4-flash'],   // 前台额度用完时按这个顺序换
+    strictModels: true,
+    effortLevels: ['low', 'high'],
+    defaultModel: 'deepseek-v4.1-flash-1214',
+    smallModel: 'step-5',
+    frontModel: 'step-5',
+    testModel: 'step-5',
+    frontSec: '1~2',
+    get badge() { return tr('每个模型送 100 万 Token', 'Free quota'); },
+  },
   // 智谱官方给 Claude Code 的接法（Anthropic 兼容接口，docs.bigmodel.cn，2026-12 核对）。
   // 2026-12-15 用新注册（没充值）的 Key 实测：glm-4-flash 免费可用，前台判断 1.4~3.7 秒、全对；
   // glm-4.7-flash 也免费，但一直报 529「访问量过大」；glm-5.x / 4.7 等没充值报 1113「余额不足」，且 5.x 思考关不掉。
@@ -190,7 +252,7 @@ export const PROVIDERS = {
 };
 
 // 显示顺序：本机订阅的两个在前，然后按量付费的
-export const PROVIDER_IDS = ['claude-code', 'codex', 'kimi', 'bailian', 'deepseek', 'zhipu', 'anthropic', 'relay'].filter(id => PROVIDERS[id]);
+export const PROVIDER_IDS = ['claude-code', 'codex', 'kimi', 'bailian', 'modelscope', 'tokenhub', 'deepseek', 'zhipu', 'anthropic', 'relay'].filter(id => PROVIDERS[id]);
 
 // ---------------------------------------------------------------- 检测本机 Claude Code
 

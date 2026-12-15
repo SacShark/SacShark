@@ -45,7 +45,7 @@ SacShark doesn't bundle an AI service. It uses your own accounts, and all usage 
 | Claude Code (local) | A Claude Pro / Max subscription | Runs the official Claude Code you installed and signed in to. SacShark never reads or stores your credentials. |
 | Codex (local) | A ChatGPT account | Runs the official Codex you installed and signed in to. Free accounts work, with limited usage. |
 | Anthropic API | API key | Pay as you go. |
-| DeepSeek / Kimi / Qwen / Zhipu GLM | API key | Accessible from mainland China; new accounts usually include free credits (see each provider's site). Sign-up links and key instructions are in Settings. |
+| DeepSeek / Kimi / Qwen / Zhipu GLM / ModelScope / Tencent Cloud TokenHub | API key | Accessible from mainland China; new accounts usually include free credits (see each provider's site). Sign-up links and key instructions are in Settings. |
 | Any Anthropic-compatible API | Base URL and key | Works with any service that implements the Anthropic API. |
 
 With an API key there's nothing else to install — the Claude Code runtime ships with the app.
