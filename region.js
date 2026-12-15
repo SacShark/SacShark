@@ -125,3 +125,14 @@ export function regionWarn(r) {
   return tr(`检测到${why}。Claude Code 只在 Anthropic 支持的国家和地区提供服务，在不支持的地区使用，可能导致账号被封禁。`,
     `Detected that ${why}. Claude Code is only offered in countries and regions Anthropic supports; using it from an unsupported region may get your account banned.`);
 }
+
+const ISSUER = process.env.AGENT_DESK_OPENAI_AUTH || 'https://auth.openai.com';   // 环境变量只给测试用
+// 不在 OpenAI 支持列表里的主要地区（12-15 核对 https://developers.openai.com/api/docs/supported-countries ，官方只给支持的、不给不支持的）
+const BLOCKED = new Set(['CN', 'HK', 'MO', 'RU', 'BY', 'IR', 'KP', 'CU', 'SY', 'VE']);
+// 登录入口显不显示：OpenAI 的登录服务器看到的国家。连不上 = 不显示。other：我们自己查的 IPv4 / IPv6 归属，有一个在不支持的地区也算
+export async function reachable(other = []) {
+  let loc = '';
+  try { loc = (/^loc=([A-Z]{2})\r?$/m.exec(await (await fetch(`${ISSUER}/cdn-cgi/trace`, { signal: AbortSignal.timeout(6000) })).text()) || [])[1] || ''; } catch { /* 连不上 */ }
+  if (!loc) return { ok: false, why: 'offline', loc };
+  return [loc, ...other].some(x => BLOCKED.has(x)) ? { ok: false, why: 'region', loc } : { ok: true, loc };
+}

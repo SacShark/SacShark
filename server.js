@@ -30,7 +30,8 @@ import { createSystem } from './system.js';
 import { createSkills } from './skills.js';
 import { createClaims } from './claims.js';
 import { setLang, tr, lang, systemLang, systemAsrLang, ASR_LANGS, sendPage } from './i18n.js';
-import { regionInfo, regionWarn, netNote, directCN } from './region.js';
+import { regionInfo, reachable, regionWarn, netNote, directCN } from './region.js';
+import { createCodexSetup, DOWNLOAD_MB, DISK_MB } from './codexlogin.js';
 import { frontPrompt } from './front.js';
 import { carePrompt } from './care.js';
 import { CHECKER, createSwitchboard, poolModels, family, joined, isPool, FREE_OUT, ALL_OUT } from './switchboard.js';
@@ -265,6 +266,7 @@ async function setupProvider(body) {
   if (p.comingSoon) return { ok: false, message: tr(`${p.label}尚在开发中，请选择其他选项。`, `${p.label} is still in development. Choose another option.`) };
   const before = loadConfig();
   const saved = { ...(before.providers?.[id] || {}) };
+  let codexNote = '';
 
   if (id === 'claude-code') {
     if (!body.ack) {
@@ -279,6 +281,7 @@ async function setupProvider(body) {
     if (!cx.installed) return { ok: false, kind: 'missing', message: tr('未在本机找到 Codex。请安装官方 Codex（桌面版或命令行均可：https://developers.openai.com/codex），登录后重新选择。', "Codex wasn't found on this computer. Install the official Codex (desktop app or CLI: https://developers.openai.com/codex), sign in, then choose it again.") };
     if (!cx.loggedIn) return { ok: false, kind: 'login', message: tr('Codex 已安装但未登录。请打开 Codex，按提示使用 ChatGPT 账号登录，然后重新选择。', 'Codex is installed but not signed in. Open Codex and sign in with your ChatGPT account as prompted, then choose it again.') };
     saved.model = cx.models.includes(saved.model) ? saved.model : (cx.models[0] || '');
+    if (cx.subscription && !before.codexRegionAsked && (await chatgptOffer()).why === 'region') { saveConfig({ ...loadConfig(), codexRegionAsked: true }); before.codexRegionAsked = true; codexNote = codexRegionNote(); }   // 不拦，只提醒一次
   } else {
     const apiKey = String(body.apiKey || '').trim() || saved.apiKey || '';
     if (!apiKey) return { ok: false, message: tr('请先粘贴 Key。', 'Paste a key first.') };
@@ -347,7 +350,7 @@ async function setupProvider(body) {
   applyConfig(before, next);
   const d = id === 'codex' ? await detectCodex() : await detectClaudeCode();
   announceModel();
-  return { ok: true, message: tr(`已切换到本机 ${id === 'codex' ? 'Codex' : 'Claude Code'}${d.plan ? `（${d.plan}）` : ''}。`, `Switched to ${id === 'codex' ? 'Codex' : 'Claude Code'} on this computer${d.plan ? ` (${d.plan})` : ''}.`), config: publicConfig(next) };
+  return { ok: true, warn: !!codexNote, message: codexNote || tr(`已切换到本机 ${id === 'codex' ? 'Codex' : 'Claude Code'}${d.plan ? `（${d.plan}）` : ''}。`, `Switched to ${id === 'codex' ? 'Codex' : 'Claude Code'} on this computer${d.plan ? ` (${d.plan})` : ''}.`), config: publicConfig(next) };
 }
 
 function applyConfig(before, next) {
@@ -408,6 +411,26 @@ function setPool(b) {
   if (['ask', 'auto'].includes(b?.paid)) pool.paid = b.paid;
   saveConfig({ ...cfg, pool });
   return { ok: true, pool };
+}
+
+// ---- 用 ChatGPT 登录（Codex 自动下载 + 自带登录，见 codexlogin.js）
+const codexRegionNote = () => tr('已切换到本机 Codex。提醒：OpenAI 目前不支持你所在的地区，在不支持的地区使用，ChatGPT 账号可能被封或停用。', "Switched to Codex on this computer. Note: OpenAI doesn't currently support your region. Using it there may get your ChatGPT account blocked or suspended.");
+// 登录入口显不显示：OpenAI 看到的国家 + 我们自己查的 IPv4 / IPv6 归属。能用的记 30 分钟，连不上的 1 分钟后重查
+let offer = null;
+async function chatgptOffer() {
+  if (offer && Date.now() - offer.at < (offer.v.why === 'offline' ? 60e3 : 30 * 60e3)) return offer.v;
+  const rg = await regionInfo().catch(() => null), v = await reachable([rg?.ip4, rg?.ip6].filter(Boolean));
+  offer = { at: Date.now(), v }; return v;
+}
+function openWeb(url) {   // 登录网址里有 &，不能走 cmd 的 start
+  if (process.env.NO_BROWSER) return;
+  const c = IS_WIN ? spawn('rundll32.exe', ['url.dll,FileProtocolHandler', url], { detached: true, stdio: 'ignore' }) : spawn(IS_MAC ? 'open' : 'xdg-open', [url], { detached: true, stdio: 'ignore' });
+  c.on('error', () => {}); c.unref();
+}
+const codexSetup = createCodexSetup({ dataDir: DATA_DIR, detect: detectCodex, env: cleanEnv, openUrl: openWeb, ready: () => setupProvider({ provider: 'codex' }), log: m => console.log('[codex]', m) });
+async function codexStatus(req) {
+  const [of, cx] = await Promise.all([chatgptOffer(), detectCodex()]), { url, ...st } = codexSetup.state();
+  return { offer: { ok: of.ok, why: of.why || '' }, installed: cx.installed, loggedIn: cx.loggedIn, mb: DOWNLOAD_MB, disk: DISK_MB, ...st, local: isLocal(req), ...(url && isLocal(req) ? { url } : {}) };
 }
 
 async function providerList() {
@@ -2467,6 +2490,13 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/config' && req.method === 'GET') return send(res, 200, publicConfig(loadConfig()));
     if (p === '/api/providers' && req.method === 'GET') return send(res, 200, await providerList());
+    if (p === '/api/codex' && req.method === 'GET') return send(res, 200, await codexStatus(req));
+    if (p === '/api/codex/login' && req.method === 'POST') {
+      const of = await chatgptOffer();
+      if (!of.ok) return send(res, 400, { error: of.why === 'region' ? tr('ChatGPT 不支持你所在的地区', "ChatGPT isn't available in your region") : tr('连不上 ChatGPT，请检查网络后再试', "Couldn't reach ChatGPT. Check your network and try again") });
+      codexSetup.start(); return send(res, 200, await codexStatus(req));
+    }
+    if (p === '/api/codex/cancel' && req.method === 'POST') { codexSetup.cancel(); return send(res, 200, await codexStatus(req)); }
     if (p === '/api/provider' && req.method === 'POST') return send(res, 200, await setupProvider(await readJson(req)));
     if (p === '/api/provider/tune' && req.method === 'POST') return send(res, 200, await tuneRelay(await readJson(req)));
     if (p === '/api/health' && req.method === 'GET') return send(res, 200, await health());
@@ -2697,6 +2727,7 @@ async function autoPickProvider() {
     if (cfg.provider) return;   // 检测期间用户自己选了
     if (cfg.langAsked === undefined) saveConfig({ ...cfg, langAsked: false });   // 选上 AI 不等于选过语言：首次的语言窗口照样弹
     const r = await setupProvider({ provider: id });
+    if (r.ok && r.warn) { const t = tabs.get(ASSISTANT_ID); if (t) emit(t, { type: 'aiInfo', text: 'ℹ️ ' + r.message }); }
     if (r.ok) { saveConfig({ ...loadConfig(), autoPicked: id }); console.log(`[setup] 自动选用了电脑上已登录的 ${id}`); }
     return;
   }

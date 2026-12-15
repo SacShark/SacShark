@@ -8,23 +8,14 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 import { tr } from './i18n.js';
 import { APP_NAME } from './brand.js';
+export { reachable } from './region.js';
 
 const ISSUER = process.env.AGENT_DESK_OPENAI_AUTH || 'https://auth.openai.com';   // 环境变量只给测试用
 const API = process.env.AGENT_DESK_OPENAI_API || 'https://api.openai.com/v1';
 const RESOURCE = 'https://api.openai.com/v1', PLAN = 'chatgpt.tokens.use.direct';
 const SCOPE = `openid profile email offline_access resource.invoke ${PLAN}`, DYNAMIC = 'dynamic_agent_client', CALLBACK = '/auth/callback';
 export const USAGE_URL = 'https://chatgpt.com/settings/usage';
-// 不在 OpenAI 支持列表里的主要地区（12-15 核对 https://developers.openai.com/api/docs/supported-countries ，官方只给支持的、不给不支持的）
-const BLOCKED = new Set(['CN', 'HK', 'MO', 'RU', 'BY', 'IR', 'KP', 'CU', 'SY', 'VE']);
 const b64 = b => Buffer.from(b).toString('base64url'), rand = n => b64(crypto.randomBytes(n));
-
-// 登录入口显不显示：OpenAI 的登录服务器看到的国家。连不上 = 不显示。other：我们自己查的 IPv4 / IPv6 归属，有一个在不支持的地区也算
-export async function reachable(other = []) {
-  let loc = '';
-  try { loc = (/^loc=([A-Z]{2})\r?$/m.exec(await (await fetch(`${ISSUER}/cdn-cgi/trace`, { signal: AbortSignal.timeout(6000) })).text()) || [])[1] || ''; } catch { /* 连不上 */ }
-  if (!loc) return { ok: false, why: 'offline', loc };
-  return [loc, ...other].some(x => BLOCKED.has(x)) ? { ok: false, why: 'region', loc } : { ok: true, loc };
-}
 
 const fail = (code, msg) => Object.assign(new Error(msg), { code });
 async function form(url, body) {

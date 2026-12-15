@@ -4,6 +4,7 @@
 
 import { execFile } from 'node:child_process';
 import { probeCodex } from './engines/codex.js';
+import { ownCodex } from './codexlogin.js';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -251,7 +252,7 @@ export const PROVIDERS = {
     subscription: true,
     get label() { return tr('本机 Codex', 'Codex on this computer'); },
     get badge() { return tr('', 'Best free option'); },   // 英文界面：装好 Codex、用免费 ChatGPT 账号登录就能用
-    get desc() { return tr('用本机已登录的官方 Codex（ChatGPT 账号或 OpenAI Key），无需在此填 Key。ChatGPT 免费账号也能用，额度有限。', 'Uses the official Codex signed in on this computer (ChatGPT account or OpenAI key), no key needed here. Free ChatGPT accounts work with limited usage.'); },
+    get desc() { return tr('用你的 ChatGPT 账号（免费的也行，额度有限），由 OpenAI 的官方程序 Codex 干活。电脑上已经登录好 Codex 的直接用，不用填 Key。', "Uses your ChatGPT account (free ones work too, with limited usage) through Codex, OpenAI's official program. If Codex is already signed in on this computer, it's used as is. No key needed."); },
     needsKey: false,
     models: [],
     defaultModel: '',
@@ -413,6 +414,7 @@ export function paysPerToken(s) { return !s?.subscription; }
 // ---------------------------------------------------------------- 检测本机 Codex
 
 async function findCodexExecutable() {
+  if (process.env.AGENT_DESK_CODEX_OWN_ONLY) return ownCodex(process.env.AGENT_DESK_DATA_DIR);   // 测试用：当作电脑上没装过
   const w = await which('codex');
   if (w && !(IS_WIN && /\.(cmd|bat|ps1)$/i.test(w))) return w;
   const cands = [];
@@ -431,7 +433,7 @@ async function findCodexExecutable() {
     }
   }
   cands.sort((a, b) => b[0] - a[0]); // 新版本优先
-  return cands[0]?.[1] || null;
+  return cands[0]?.[1] || ownCodex(process.env.AGENT_DESK_DATA_DIR || path.join(os.homedir(), '.agent-desk'));   // 最后才用本程序下载的那份
 }
 
 let cxCache = { at: 0, value: null };

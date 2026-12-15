@@ -236,6 +236,8 @@ if(EN) document.title='{{APP}} · Session';</script>
   .plist { display: grid; gap: 8px; margin-top: 14px; }
   .popt { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
   .popt:hover { background: var(--bg-soft); }
+  .gpt { margin-top: 8px; cursor: default; } .gpt .pd { margin-top: 6px; } .gpt .gst { font-size: 14px; margin-bottom: 8px; line-height: 1.55; } .gpt .gst.bad { color: var(--err-text); } .gpt .btn.primary { padding: 8px 18px; font-size: 15px; }
+  .gpt .gbar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 0 0 10px; } .gpt .gbar i { display: block; height: 100%; background: var(--accent); transition: width .6s; }
   .popt.sel { border-color: var(--text-2); background: var(--bg-soft); }
   .popt.off { opacity: .5; cursor: not-allowed; }
   .popt input { margin-top: 5px; }
@@ -1035,12 +1037,56 @@ function providerStatus(p) {
   if (p.comingSoon) return [L('即将支持', 'Coming soon'), ''];
   if (p.detect) {
     const d = p.detect;
+    if (p.id === 'codex' && !d.loggedIn && gpt) {
+      if (gpt.offer.ok) return [L('免费账号也能用', 'Works with a free account'), 'good'];
+      if (gpt.offer.why === 'region') return [L('ChatGPT 不支持你所在的地区', "ChatGPT isn't available in your region"), 'bad'];
+      if (!d.installed) return [L('暂时连不上 ChatGPT', "Can't reach ChatGPT right now"), 'bad'];
+    }
     if (!d.installed) return [L(`未找到 ${d.name}`, `${d.name} not found`), 'bad'];
     if (!d.loggedIn) return [L('已安装，未登录', 'Installed, not signed in'), 'bad'];
     if (!d.subscription) return [L('已登录（API Key / 中转站，非订阅）', 'Signed in (API key / relay, not a subscription)'), 'good'];
     return [L(`已登录${d.plan ? `（${d.plan}）` : ''}`, `Signed in${d.plan ? ` (${d.plan})` : ''}`), 'good'];
   }
   return p.hasKey ? [L(`已保存 Key：${p.keyMasked}`, `Key saved: ${p.keyMasked}`), 'good'] : ['', ''];
+}
+// ---- 用 ChatGPT 登录：没装 Codex 会先从官方下载，再打开 OpenAI 的登录页。进度每秒问一次，关掉窗口也不会中断
+let gpt = null, gptTimer = 0;
+const gptCan = () => !!gpt?.offer.ok && !gpt.loggedIn;
+async function gptLoad() { gpt = await api('/api/codex').catch(() => null); return gpt; }
+function gptBox() {
+  const g = gpt, mb = x => Math.round((x || 0) / 1e6), pct = g.total ? Math.min(100, Math.floor(g.got / g.total * 100)) : 0, b = el('<div class="gpt" id="gptBox"></div>');
+  const say = g.phase === 'download' ? (g.total ? L(`正在从 OpenAI 官方下载 Codex：${mb(g.got)} / ${mb(g.total)} MB（${pct}%）`, `Downloading Codex from OpenAI: ${mb(g.got)} / ${mb(g.total)} MB (${pct}%)`) : L('正在连接下载服务器…', 'Connecting to the download server…'))
+    : g.phase === 'unpack' ? L('下载好了，正在核对和解压，大约一分钟…', 'Downloaded. Checking and unpacking, about a minute…')
+    : g.phase === 'signin' ? (g.local ? L('已在浏览器里打开 OpenAI 的登录页，请在那里登录并同意。', "OpenAI's sign-in page is open in your browser. Sign in and approve there.") : L('登录页已在运行 SacShark 的那台电脑上打开，请到电脑前登录并同意。', 'The sign-in page is open on the computer running SacShark. Sign in and approve there.'))
+    : g.busy ? L('请稍等…', 'One moment…') : '';
+  if (g.busy) {
+    b.innerHTML = `<div class="gst">${esc(say)}${g.phase === 'signin' && g.url ? ` <a href="${esc(g.url)}" target="_blank" rel="noopener">${L('没有打开？点这里', "Didn't open? Click here")}</a>` : ''}</div>${g.phase === 'download' || g.phase === 'unpack' ? `<div class="gbar"><i style="width:${g.phase === 'unpack' ? 100 : pct}%"></i></div>` : ''}<button type="button" class="btn small">${L('取消', 'Cancel')}</button>`;
+    b.querySelector('button').onclick = async e => { e.preventDefault(); e.stopPropagation(); gpt = await api('/api/codex/cancel', {}).catch(() => gpt); gptPaint(); };
+  } else {
+    b.innerHTML = `${g.phase === 'error' ? `<div class="gst bad">${esc(g.error)}</div>` : ''}<button type="button" class="btn primary">${L('用 ChatGPT 登录', 'Sign in with ChatGPT')}</button><div class="pd">${g.installed ? '' : L(`会先从 OpenAI 的官方 GitHub 下载 Codex：下载约 ${g.mb} MB，装好占约 ${g.disk} MB。`, `First gets Codex from OpenAI's official GitHub: about ${g.mb} MB to download, ${g.disk} MB on disk. `)}${L('登录页上显示的名字是 Codex：它是 OpenAI 的官方程序，SacShark 用它干活，登录信息由它保存。', "The sign-in page says Codex: that's OpenAI's official program. SacShark works through it, and it keeps your sign-in.")}</div>`;
+    b.querySelector('button').onclick = e => { e.preventDefault(); e.stopPropagation(); gptStart(); };
+  }
+  b.onclick = e => { if (!e.target.closest('a')) e.preventDefault(); };   // 卡片是 label：点这里不要触发别的
+  return b;
+}
+function gptPaint() {
+  const o = $('gptBox'); if (o && gptCan()) o.replaceWith(gptBox()); else if (o) o.remove();
+  clearTimeout(gptTimer);
+  if (gpt?.busy) gptTimer = setTimeout(gptPoll, 1000);
+}
+async function gptPoll() {
+  const was = gpt?.busy; if (!(await gptLoad())) { gptTimer = setTimeout(gptPoll, 3000); return; }
+  if (was && gpt.phase === 'done') {
+    config = await api('/api/config').catch(() => config); paintBackendBtn(); loadModels();
+    if ($('settings').open) $('settings').close();
+    toast(gpt.warn && gpt.message ? gpt.message : L('登录好了，会使用你的 ChatGPT 额度。', "You're signed in. SacShark will use your ChatGPT plan.")); return;
+  }
+  gptPaint();
+}
+async function gptStart() {   // 主界面的大按钮也调这个
+  psel = 'codex'; renderProviders();
+  try { gpt = await api('/api/codex/login', {}); } catch (e) { gpt = { ...(gpt || { offer: { ok: true } }), phase: 'error', busy: false, error: e.message }; }
+  gptPaint(); $('gptBox')?.scrollIntoView({ block: 'nearest' });
 }
 function renderProviders() {
   // 填 Key 的区域挂在选中的卡片下面：重画列表前先挪回原位，免得跟着列表一起被清掉
@@ -1052,6 +1098,7 @@ function renderProviders() {
       <input type="radio" name="prov" value="${esc(p.id)}" ${p.id === psel ? 'checked' : ''} ${p.comingSoon ? 'disabled' : ''}>
       <div><div class="pl">${esc(p.label)}${p.id === plist.active ? ` <span class="tag">${L('当前', 'Current')}</span>` : ''}${p.badge ? ` <span class="tag">${esc(p.badge)}</span>` : ''}${p.usageLink ? `<a class="pmanage" href="${esc(p.usageLink)}" target="_blank" rel="noopener" title="${L('在官网查看用量、余额和账单', 'View usage, balance and billing on the provider\'s site')}">${L('管理 ↗', 'Manage ↗')}</a>` : ''}</div>
       <div class="pd">${esc(p.desc)}</div>${p.warn ? `<div class="pd" style="color:var(--err-text);font-weight:600">⚠️ ${esc(p.warn)}</div>` : ''}${p.freeOnly ? `<div class="pd" style="color:var(--ok)">✅ ${esc(p.freeOnly)}${p.usageLink ? `${L('', ' ')}<a href="${esc(p.usageLink)}" target="_blank" rel="noopener">${L('免费额度页', 'free-quota page')}</a>` : ''}${L('查看。', '.')}</div>` : ''}${p.id === 'claude-code' && plist.region ? `<div class="pd" style="color:var(--err-text)">⚠️ ${esc(plist.region.warn)}</div>` : ''}${p.comingSoon ? '' : `<div class="pd pmeta">${[p.frontSec ? L(`先回一句约 ${esc(p.frontSec)} 秒`, `First reply ~${esc(p.frontSec)} s`) : '', p.frontSec ? L(`后台用 ${esc(p.model.replace(/\[1m\]$/, ''))}`, `tasks on ${esc(p.model.replace(/\[1m\]$/, ''))}`) : '', p.effort === 3 ? L('思考档位 低 / 中 / 高', 'Thinking: low / medium / high') : p.effort === 2 ? L('思考档位 低 / 高（中等任务按高）', 'Thinking: low / high (medium uses high)') : p.id === 'relay' ? L('思考档位默认关闭，跟助手说「中转站支持思考档位」，测通后开启', 'Thinking levels off by default; tell the assistant "my relay supports thinking levels" to test and enable them') : L('思考档位不可调', 'Thinking level fixed')].filter(Boolean).join(' · ')}</div>`}${p.signup && !p.hasKey ? `<div class="pd"><a href="${esc(p.signup)}" target="_blank" rel="noopener">${L('注册', 'Sign up')}</a>${p.free ? ` · ${esc(p.free)}` : ''}</div>` : ''}${st ? `<div class="ps ${cls}">${esc(st)}</div>` : ''}</div></label>`);
+    if (p.id === 'codex' && gptCan()) o.children[1].append(gptBox());
     // 免费额度接力：别家存了 Key 的，勾上就参加；正在用的这家，选全部用完以后怎么办
     if (p.pool && plist.poolOn && p.hasKey && p.id !== plist.active) {
       const c = el(`<label class="pool"><input type="checkbox" ${p.joined ? 'checked' : ''}><span>${L('当前平台的免费额度用完时，自动用它接着做（对话内容会发给它）', "When the current provider's free quota runs out, continue with this one automatically (your conversation is sent to it)")}${p.joinOff ? L('。请先在它的控制台打开「免费额度用完即停」，否则会扣费', '. First turn on "Stop when free quota runs out" in its console, or you may be charged') : ''}</span></label>`);
@@ -1071,6 +1118,7 @@ function renderProviders() {
   const p = plist.list.find(x => x.id === psel);
   $('pFields').hidden = !p;
   if (!p) return;
+  if (p.id === 'codex' && gptCan()) return;   // 还没登录：卡片上就有登录按钮，不用再显示「使用」
   {   // Key 框、说明、取消 / 使用 都挂到选中的卡片正下方，不用翻到最底下
     const selEl = [...box.children].find(x => x.querySelector('input[type=radio]')?.value === p.id);
     if (selEl) { selEl.after($('pInline')); $('pInline').classList.add('pinline'); }
@@ -1093,11 +1141,12 @@ function renderProviders() {
 async function openSettings() {
   $('sKey').value = ''; $('sBase').value = '';
   $('testResult').textContent = ''; $('testResult').className = 'test-result';
-  plist = await api('/api/providers').catch(() => ({ active: '', list: [] }));
+  [plist] = await Promise.all([api('/api/providers').catch(() => ({ active: '', list: [] })), gptLoad()]);
+  if (gpt && !gpt.offer.ok && !gpt.loggedIn) { const i = plist.list.findIndex(p => p.id === 'codex'); if (i >= 0) plist.list.push(plist.list.splice(i, 1)[0]); }   // 这里用不了 ChatGPT：排到最后
   // 第一次必须选，不给关。主界面会提前在后台加载这一页，那时的 config 可能还没读到，所以按服务商列表里的「当前」判断
   $('cancelBtn').hidden = $('setX').hidden = !(config.ready || plist.active);
-  psel = plist.active || plist.list.find(p => p.detect?.subscription && !(plist.region && p.id === 'claude-code'))?.id || '';   // 只默认选中订阅登录的；API 类让用户自己挑。地区有风险时不预选 Claude Code
-  renderProviders();
+  psel = plist.active || (gptCan() && (gpt.busy || gpt.phase === 'error') ? 'codex' : '') || plist.list.find(p => p.detect?.subscription && !(plist.region && p.id === 'claude-code'))?.id || '';   // 只默认选中订阅登录的；API 类让用户自己挑。地区有风险时不预选 Claude Code
+  renderProviders(); gptPaint();
   if (!$('settings').open) $('settings').showModal();
   ccStage = 0; clearInterval(ccTimer); $('testResult').textContent = ''; requestAnimationFrame(ccGate);
 }

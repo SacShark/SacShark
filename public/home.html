@@ -240,6 +240,7 @@ body.split #spanel{top:0;right:0;bottom:0;width:var(--spw)}
 .heard{align-self:flex-end;background:var(--me);color:var(--mefg);border-bottom-right-radius:6px}
 /* 点一下消息看发送时间：助手的显示在右边，自己的（靠右）显示在左边 */
 .ev{position:relative}
+.gptgo{display:flex;flex-direction:column;gap:10px;white-space:normal}.gptbtn{align-self:flex-start;border:0;border-radius:22px;padding:11px 22px;font-size:16px;font-weight:600;background:var(--acc);color:var(--bg);cursor:pointer}.gptgo .dim{font-size:13.5px}
 .ev > .evt{position:absolute;bottom:4px;left:calc(100% + 8px);color:var(--dim);font-size:11.5px;white-space:nowrap;font-style:normal;font-variant-numeric:tabular-nums;pointer-events:none;animation:evtIn .15s ease-out}
 .ev.heard > .evt{left:auto;right:calc(100% + 8px)}
 @keyframes evtIn{from{opacity:0}to{opacity:1}}
@@ -2855,7 +2856,13 @@ function pageUpdated(){
 }
 fetch('/api/characters').then(r=>r.json()).then(r=>{ const c=(r.list||[]).find(x=>x.id===r.active)||{}; document.getElementById('cname').textContent=c.name||L('助手','Assistant'); document.title=c.name||'{{APP}}' }).catch(()=>{});
 fetch('/api/config').then(r=>r.json()).then(c=>{ if(c.ready) return;
-  const d=document.createElement('div'); d.className='ev error noprov'; d.innerHTML=L('尚未选择 AI 服务提供商。','No AI provider chosen yet. ')+'<a class="go" style="color:var(--acc)" href="/session#setup">'+L('选择 AI 服务提供商 ›','Choose AI provider ›')+'</a>'; d.querySelector('a').onclick=e=>{ e.preventDefault(); openPicker() }; log.appendChild(d) }).catch(()=>{});
+  const d=document.createElement('div'); d.className='ev error noprov'; d.innerHTML=L('尚未选择 AI 服务提供商。','No AI provider chosen yet. ')+'<a class="go" style="color:var(--acc)" href="/session#setup">'+L('选择 AI 服务提供商 ›','Choose AI provider ›')+'</a>'; d.querySelector('a').onclick=e=>{ e.preventDefault(); openPicker() }; log.appendChild(d);
+  // 能用 ChatGPT 的地区：直接给登录按钮，其他提供商放在后面
+  fetch('/api/codex').then(r=>r.json()).then(g=>{ if(!g.offer||!g.offer.ok||g.loggedIn||!d.isConnected) return;
+    d.className='ev noprov gptgo'; d.innerHTML='<div>'+L('再登录一下就能开始，免费的 ChatGPT 账号也能用。','One step left: sign in. A free ChatGPT account works too.')+'</div><button class="gptbtn">'+L('用 ChatGPT 登录','Sign in with ChatGPT')+'</button><div class="dim">'+(g.installed?'':L(`会先从 OpenAI 官方下载 Codex：下载约 ${g.mb} MB，装好占约 ${g.disk} MB。`,`Gets OpenAI's Codex first: about ${g.mb} MB to download, ${g.disk} MB on disk. `))+'<a href="/session#setup" style="color:var(--acc)">'+L('用其他 AI 提供商 ›','Use another AI provider ›')+'</a></div>';
+    d.querySelector('a').onclick=e=>{ e.preventDefault(); openPicker() };
+    d.querySelector('button').onclick=async()=>{ await openPicker(); const w=pickFr&&pickFr.contentWindow; if(w&&typeof w.gptStart==='function') w.gptStart() };
+    const show=()=>{ if(d.isConnected){ if(log.lastElementChild!==d) log.appendChild(d); log.scrollTop=log.scrollHeight } }; show(); setTimeout(show,900) }).catch(()=>{}) }).catch(()=>{});
 </script>
 </body>
 </html>

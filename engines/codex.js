@@ -34,6 +34,9 @@ export function shortCommand(cmd) {
   return s;
 }
 
+// 套餐额度用完：告诉用户还有别的路
+const outHint = m => (/usage limit|out of credits|quota/i.test(String(m || '')) ? tr('\n可以等额度恢复，或者在 ⚙ 设置里换一个有免费额度的 AI 提供商接着做。', '\nWait for it to reset, or switch to another AI provider with free quota in ⚙ Settings.') : '');
+
 function describeItem(it) {
   const base = p => (p ? path.basename(String(p)) : '');
   switch (it.type) {
@@ -170,11 +173,11 @@ export async function startCodex(opts, hooks) {
         break;
       }
       case 'error':
-        if (!p.willRetry) hooks.emit({ type: 'error', text: tr('Codex 出错了：', 'Codex error: ') + (p.error?.message || tr('未知错误', 'unknown error')), detail: p.error?.additionalDetails || '' });
+        if (!p.willRetry) hooks.emit({ type: 'error', text: tr('Codex 出错了：', 'Codex error: ') + (p.error?.message || tr('未知错误', 'unknown error')) + outHint(p.error?.message), detail: p.error?.additionalDetails || '' });
         break;
       case 'turn/completed': {
         const t = p.turn || {};
-        if (t.status === 'failed' && t.error) hooks.emit({ type: 'error', text: tr('Codex 出错了：', 'Codex error: ') + t.error.message, detail: t.error.additionalDetails || '' });
+        if (t.status === 'failed' && t.error) hooks.emit({ type: 'error', text: tr('Codex 出错了：', 'Codex error: ') + t.error.message + outHint(t.error.message), detail: t.error.additionalDetails || '' });
         running = false; turnId = null; interruptPending = false;
         hooks.onTurnEnd();
         if (restartAfterTurn) { queue.length = 0; return closeQuietly(); }
