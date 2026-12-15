@@ -1,76 +1,124 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SacShark · A shark in your pocket</title>
-<meta name="description" content="SacShark：装在口袋里的 AI 助手。一秒左右先回你一句，再接管 Claude Code / Codex 去把事办完。">
+<title>SacShark · A voice-first AI assistant for your desktop</title>
+<meta name="description" content="SacShark answers in about a second, then hands the real work to Claude Code or Codex in the background. Free for Windows and macOS.">
 <meta property="og:title" content="SacShark">
-<meta property="og:description" content="A shark in your pocket. Answers in a sec.">
+<meta property="og:description" content="A voice-first AI assistant for your desktop. Answers in a sec.">
 <meta property="og:image" content="https://sacshark.com/icon.png">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-  :root { --bg:#06161a; --card:#0c2329; --fg:#e8f4f5; --dim:#8fb0b5; --acc:#0b95a5; --coral:#ff7a45; }
+  :root { --bg:#06161a; --card:#0c2329; --fg:#e8f4f5; --dim:#8fb0b5; --acc:#0b95a5; }
   * { box-sizing: border-box; }
   body { margin:0; background:radial-gradient(1200px 600px at 50% -10%, #0e3a42 0%, var(--bg) 60%); color:var(--fg);
     font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; min-height:100vh; }
-  main { max-width:880px; margin:0 auto; padding:56px 22px 40px; }
+  html.en .zh, html.zh .en { display:none !important; }
+  .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
+  .langsw button { background:transparent; color:var(--dim); border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
+  .langsw button.on { color:var(--fg); border-color:var(--acc); }
+  main { max-width:880px; margin:0 auto; padding:64px 22px 40px; }
   header { text-align:center; }
   header img { width:112px; height:112px; border-radius:26px; box-shadow:0 10px 40px rgba(11,149,165,.35); }
-  h1 { font-size:44px; margin:18px 0 4px; letter-spacing:.5px; }
-  .tag { color:var(--dim); margin:0; font-size:18px; }
+  h1 { font-size:44px; margin:18px 0 6px; letter-spacing:.5px; }
+  .tag { color:var(--dim); margin:0 auto; font-size:18px; max-width:620px; }
   .tag b { color:var(--fg); font-weight:600; }
-  .dl { margin-top:22px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-  .btn { display:inline-block; padding:10px 22px; border-radius:999px; background:var(--acc); color:#fff; font-weight:600; text-decoration:none; }
-  .btn.ghost { background:transparent; border:1px solid var(--acc); color:var(--fg); }
-  .note { margin-top:10px; font-size:13px; color:var(--dim); }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:48px; }
+  .dl { margin-top:26px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-flex; flex-direction:column; align-items:center; padding:10px 24px; border-radius:14px; background:var(--acc); color:#fff; font-weight:600; text-decoration:none; min-width:200px; }
+  .btn small { font-weight:400; font-size:12px; opacity:.85; }
+  .btn.ghost { background:transparent; border:1px solid var(--acc); color:var(--fg); justify-content:center; }
+  .note { margin:12px auto 0; font-size:13px; color:var(--dim); max-width:640px; }
+  h2 { font-size:22px; margin:56px 0 16px; text-align:center; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   .card { background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:18px 20px; }
   .card h3 { margin:0 0 6px; font-size:16px; }
   .card p { margin:0; color:var(--dim); font-size:14.5px; }
-  .iris { display:flex; gap:22px; align-items:center; margin-top:40px; background:var(--card); border-radius:18px; padding:20px; border:1px solid rgba(255,255,255,.06); }
+  .prov { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .prov span { background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:999px; padding:6px 14px; font-size:14px; }
+  .center { text-align:center; color:var(--dim); font-size:14.5px; max-width:680px; margin:14px auto 0; }
+  .iris { display:flex; gap:22px; align-items:center; margin-top:56px; background:var(--card); border-radius:18px; padding:20px; border:1px solid rgba(255,255,255,.06); }
   .iris img { width:140px; height:140px; border-radius:50%; flex:none; object-fit:cover; border:3px solid var(--acc); }
   .iris p { margin:6px 0 0; color:var(--dim); }
-  footer { margin-top:48px; text-align:center; color:var(--dim); font-size:14px; }
+  footer { margin-top:56px; text-align:center; color:var(--dim); font-size:14px; }
   footer a { color:var(--fg); }
-  .en { color:var(--dim); font-size:.92em; }
-  @media (max-width:640px) { h1 { font-size:36px; } .grid { grid-template-columns:1fr; } .iris { flex-direction:column; text-align:center; } }
+  footer p { margin:6px 0; }
+  @media (max-width:640px) { h1 { font-size:36px; } .grid { grid-template-columns:1fr; } .iris { flex-direction:column; text-align:center; } .langsw { top:12px; right:12px; } }
 </style>
+<script>
+  // 语言：先看上次手动选的，再看浏览器语言
+  (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+    document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en'; })();
+</script>
 </head>
 <body>
+<div class="langsw"><button data-l="en">EN</button><button data-l="zh">中文</button></div>
 <main>
   <header>
     <img src="icon.png" alt="SacShark">
     <h1>SacShark</h1>
-    <p class="tag"><b>装在口袋里的 AI 助手</b>：一秒左右先回你一句，再接管 Claude Code / Codex 去把事办完。</p>
-    <p class="tag en">A shark in your pocket. Answers in a sec.</p>
+    <p class="tag en"><b>A voice-first AI assistant for your desktop.</b><br>It answers in about a second, then hands the real work to Claude Code or Codex in the background.</p>
+    <p class="tag zh"><b>语音优先的桌面 AI 助手</b><br>约一秒内给出回应，由 Claude Code 或 Codex 在后台完成实际工作。</p>
     <div class="dl">
-      <a class="btn" href="https://github.com/SacShark/SacShark/releases/latest">下载 · Download</a>
+      <a class="btn" id="dlWin" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Download for Windows</span><span class="zh">下载 Windows 版</span><small>Windows 10 / 11</small></a>
+      <a class="btn" id="dlMac" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Download for Mac</span><span class="zh">下载 Mac 版</span><small class="en">Apple silicon</small><small class="zh">Apple 芯片</small></a>
       <a class="btn ghost" href="https://github.com/SacShark/SacShark">GitHub</a>
     </div>
-    <p class="note">Windows · Mac（M 系列芯片）<br>Windows 提示「已保护你的电脑」时，点「更多信息」→「仍要运行」；Mac 提示无法验证开发者时，在「访达」里右键点程序 →「打开」</p>
+    <p class="note en">Free · <span id="verEn"></span>The installers are not yet code-signed. On Windows, click <b>More info → Run anyway</b>. On Mac, right-click the app in Finder and choose <b>Open</b>.</p>
+    <p class="note zh">免费 · <span id="verZh"></span>安装包暂未进行代码签名。Windows 提示「已保护你的电脑」时，点击「更多信息」→「仍要运行」；Mac 首次打开时，在「访达」中右键点击应用 →「打开」。</p>
   </header>
 
+  <h2><span class="en">Features</span><span class="zh">功能</span></h2>
   <section class="grid">
-    <div class="card"><h3>⚡ 说一句就办</h3><p>按住说话或打字。快模型先回你一句，后台交给 Claude Code 或 Codex 去做，做完告诉你。最多三件事同时做。</p></div>
-    <div class="card"><h3>📱 手机遥控</h3><p>扫码就能在手机上用。任务做完、需要你确认时推送到手机，电脑和手机之间还能互传文件。</p></div>
-    <div class="card"><h3>🛟 改坏了能撤回</h3><p>改文件前自动备份。自动模式下，删除、碰到密码密钥之类的操作仍然先问你。</p></div>
-    <div class="card"><h3>🔒 数据留在你电脑上</h3><p>没有我们的服务器，不收集使用数据。用你自己的 Claude、ChatGPT 账号，或 DeepSeek、Kimi、通义千问的 Key。</p></div>
+    <div class="card"><h3>⚡ <span class="en">Instant reply, background execution</span><span class="zh">即时响应，后台执行</span></h3>
+      <p class="en">Speak or type. A fast model acknowledges you in about a second while Claude Code or Codex does the work, and reports back when it's done. Up to three tasks in parallel.</p>
+      <p class="zh">支持语音和文字输入。快速模型约一秒内回应，具体任务交由 Claude Code 或 Codex 在后台执行，完成后主动通知。最多同时处理三项任务。</p></div>
+    <div class="card"><h3>🎙 <span class="en">On-device speech recognition</span><span class="zh">本地语音识别</span></h3>
+      <p class="en">Hold to talk and edit the transcript before sending. Recognition runs locally — your audio never leaves your computer.</p>
+      <p class="zh">按住说话，识别结果可编辑后再发送。识别在本机完成，录音不会上传。</p></div>
+    <div class="card"><h3>📱 <span class="en">Remote control from your phone</span><span class="zh">手机远程控制</span></h3>
+      <p class="en">Scan a QR code to use SacShark on your phone, get notified when a task finishes or needs approval, and send files both ways.</p>
+      <p class="zh">扫码即可在手机上使用。任务完成或需要确认时推送通知，支持电脑与手机互传文件。</p></div>
+    <div class="card"><h3>🛟 <span class="en">Safe by default</span><span class="zh">安全可撤销</span></h3>
+      <p class="en">Files are backed up before changes. In auto mode, deleting files or touching passwords and keys still asks you first.</p>
+      <p class="zh">修改文件前自动备份。自动模式下，删除文件、涉及密码与密钥等操作仍需你确认。</p></div>
   </section>
+
+  <h2><span class="en">Works with the AI you already use</span><span class="zh">使用你自己的 AI 账号</span></h2>
+  <div class="prov"><span>Claude Code</span><span>Codex</span><span>Anthropic API</span><span>DeepSeek</span><span>Kimi</span><span class="en">Qwen</span><span class="zh">通义千问</span><span class="en">Zhipu GLM</span><span class="zh">智谱</span></div>
+  <p class="center en">SacShark doesn't bundle an AI service — it runs on your own subscription or API key, and everything stays on your computer. No servers, no usage data collected.</p>
+  <p class="center zh">SacShark 不内置 AI 服务，使用你自己的订阅或 API Key。所有数据保存在你的电脑上：不设服务器，不收集任何使用数据。</p>
 
   <section class="iris">
     <img src="iris.jpg" alt="Iris">
     <div>
-      <b>默认助手：Iris</b>
-      <p>认真靠谱、说话简短，偶尔有点俏皮。头像、名字、性格、声音都可以换成你喜欢的。</p>
+      <b class="en">Meet Iris, your default assistant</b><b class="zh">默认助手：Iris</b>
+      <p class="en">Reliable, concise, with a touch of playfulness. Change her name, avatar, personality and voice to make the assistant your own.</p>
+      <p class="zh">认真可靠、表达简洁，偶尔带点俏皮。名称、头像、性格与声音均可自定义。</p>
     </div>
   </section>
 
   <footer>
-    <p>问题和建议：<a href="mailto:feedback@sacshark.com">feedback@sacshark.com</a> · 其他事情：<a href="mailto:hi@sacshark.com">hi@sacshark.com</a></p>
-    <p>Windows · macOS　|　免费 · 源码公开（PolyForm Perimeter）</p>
+    <p><span class="en">Feedback</span><span class="zh">问题与建议</span>：<a href="mailto:feedback@sacshark.com">feedback@sacshark.com</a> · <span class="en">Everything else</span><span class="zh">其他事宜</span>：<a href="mailto:hi@sacshark.com">hi@sacshark.com</a></p>
+    <p>Windows · macOS　|　<span class="en">Free · Source-available (PolyForm Perimeter)</span><span class="zh">免费 · 源代码公开（PolyForm Perimeter）</span></p>
+    <p class="en" style="font-size:12px">SacShark is an independent project, not affiliated with Anthropic or OpenAI.</p>
+    <p class="zh" style="font-size:12px">SacShark 为独立项目，与 Anthropic、OpenAI 无任何关联。</p>
   </footer>
 </main>
+<script>
+  document.querySelectorAll('.langsw button').forEach(function(b){
+    if (document.documentElement.className === b.dataset.l) b.classList.add('on');
+    b.onclick = function(){ localStorage.setItem('lang', b.dataset.l); location.reload(); };
+  });
+  // 下载按钮直接指向最新版本的安装包；取不到就留在版本页
+  fetch('https://api.github.com/repos/SacShark/SacShark/releases/latest').then(function(r){ return r.json(); }).then(function(j){
+    (j.assets || []).forEach(function(a){
+      if (/\.exe$/i.test(a.name)) document.getElementById('dlWin').href = a.browser_download_url;
+      if (/arm64\.dmg$/i.test(a.name)) document.getElementById('dlMac').href = a.browser_download_url;
+    });
+    if (j.tag_name) { document.getElementById('verEn').textContent = j.tag_name + ' · '; document.getElementById('verZh').textContent = j.tag_name + ' · '; }
+  }).catch(function(){});
+</script>
 </body>
 </html>
