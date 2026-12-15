@@ -26,7 +26,7 @@ function level(wav) {
   } catch { return { peak: 1, loud: 1 }; }
 }
 import { parseRoute, sanitize, bareText, acceptFix, YES_RE, NO_RE, SHORT_REPLY_RE, EFFORT_CN, pickEffort } from './front.js';
-import { isFlagship, flagshipOf, wantsFlagship } from './flagship.js';
+import { isFlagship, flagshipOf, wantsFlagship, dropFlagship } from './flagship.js';
 import { createWatch } from './watch.js';
 import { createBattery } from './battery.js';
 import { createIsland } from './island.js';
@@ -831,7 +831,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
         body = tr(`（这是在回答你刚才主动提醒用户的：${proactive.text}）\n用户说：${text}`, `(This is a reply to the alert you just gave the user: ${proactive.text})\nThe user says: ${text}`);
         proactive = null;
       }
-      if (askFlag) body += flag ? tr('\n\n（系统说明：已经换成 Fable，就是现在的你，直接做，不用再派子任务。）', '\n\n(System note: the model is now Fable, which is you. Just do it yourself; no subtask needed.)') : tr('\n\n（系统说明：当前服务没有 Fable，已经告诉用户了，你直接做，不用再提。）', "\n\n(System note: Fable isn't available here and the user has been told. Just do the task; don't mention it.)");
+      if (askFlag) body = dropFlagship(body);   // 模型由系统换，话里留着「用 Fable」干活的 AI 会去找叫 Fable 的工具
       const proj = d.project && findProject(d.project);
       if (proj) {   // 这件事属于某个项目：直接交给那个项目自己的对话（在它的文件夹里，接着之前的进度）
         const say = await dispatchProject(proj, text, body, d.effort || pickEffort(text, 'low'), flag || null, askFlag && !flag);

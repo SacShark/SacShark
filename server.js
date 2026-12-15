@@ -346,7 +346,7 @@ function applyConfig(before, next) {
   if (!changed) return;
   // 换了后端或 Key：已经开着的 Claude 进程要重启才能用上（下次发消息时自动用 resume 接上对话）
   for (const t of tabs.values()) {
-    if (a?.id !== b?.id) { t.model = b.model; pushMeta(t); }
+    if (a?.id !== b?.id) { t.onceFrom = null; t.model = b.model; pushMeta(t); }
     if (t.running) t.restartAfterTurn = true; else stopQuery(t);
   }
 }
@@ -1651,7 +1651,9 @@ async function stopTurn(t) {
 async function useModel(t, m) {
   if (!m || t.model === m) return;
   t.model = m;
-  if (t.q) await t.q.setModel(m).catch(e => console.error('换模型失败', e.message));
+  if (!t.q) return;
+  // 换不成就把这个会话进程关掉，下一句用新模型重新开（接着原来的对话）。不能留着：界面写着已换回，实际还在用 Fable
+  try { await t.q.setModel(m); } catch (e) { console.error('换模型失败，重开会话', e.message); if (t.running) t.restartAfterTurn = true; else stopQuery(t); }
 }
 // model：只有这一件事用的模型（用户说「用 Fable 做…」），做完 finishTurn 换回 t.onceFrom
 // silentUser：用户这句话已经显示过了（主界面先显示、前台先回了"收到"），这里不再显示一遍

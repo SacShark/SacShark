@@ -15,6 +15,12 @@ export function wantsFlagship(text) {
   return WANT.test(t) && !DONT.test(t) && !ABOUT.test(t);
 }
 
+// 去掉「用 Fable」这几个字，只留要做的事。去掉后没剩什么（"换成 Fable"）就原样返回
+export function dropFlagship(text) {
+  const t = String(text || ''), s = t.replace(new RegExp(`(?:${WANT.source})(?:\\s+to\\b)?`, 'i'), ' ').replace(/^[\s,，、:：]+(?:to\s+)?/i, '').replace(/ {2,}/g, ' ').trim();
+  return s.length >= 3 ? s : t;
+}
+
 // 订阅里 Fable 单独的每周额度（Claude Code 的 /usage 用的同一份数据）。接口标着实验性，拿不到就当没有
 let use = null;   // { pct, resetsAt, at }
 export const flagshipUse = () => use;
