@@ -594,7 +594,7 @@ function i18nDom(r){ if(!EN) return; r=r||document; r.querySelectorAll('[data-en
   <button class="small" id="t_shot" hidden data-en="📸 Screenshot">📸 截屏</button>
   <button class="small" id="t_lock" hidden data-en="🔒 Lock screen">🔒 锁屏</button>
   <button class="small" id="t_sleep" hidden data-en="💤 Sleep">💤 睡眠</button>
-  <button class="small" id="t_screen" data-en="🖥 Turn off display">🖥 关闭显示器</button>
+  <span style="display:inline-flex;align-items:center;gap:8px"><button class="small" id="t_screen" data-en="🖥 Turn off display">🖥 关闭显示器</button><span style="color:var(--dim);font-size:12px" data-en="Move the mouse or press a key to wake it">动鼠标或键盘可重新唤醒</span></span>
   <button class="small" id="t_tun" title="扫描二维码，用手机远程控制，无需安装其他应用" data-en-title="Scan a QR code to control it from your phone. No app to install" data-en="📱 Phone access">📱 手机访问</button>
   <button class="small" id="addbtn" hidden data-en="＋ Add device">＋ 添加设备</button>
   <button class="small" id="t_prof" hidden>🧭 画像更新<span class="dot" id="profdot" hidden></span></button>
@@ -1289,12 +1289,18 @@ document.getElementById('setbtn').onclick=async()=>{
   const vr=document.getElementById('verLine'), vb=document.getElementById('verBtn');
   const vpaint=u=>{ if(!u){ vr.textContent=''; return }
     vr.innerHTML=`v${esc(u.current)}`+(!u.enabled?'':!u.desktop?` · ${L('开发版，不自动更新','Development build, no automatic updates')}`:u.ready?` · <b>${L(`v${esc(u.ready)} 已下载好，空闲时自动换上`,`v${esc(u.ready)} is ready and will be installed when idle`)}</b>`
-      :u.staging?` · ${L(`正在下载 v${esc(u.latest)}…`,`Downloading v${esc(u.latest)}…`)}`
+      :u.staging?` · ${L(`正在下载 v${esc(u.latest)}…`,`Downloading v${esc(u.latest)}…`)}${u.progress?` ${mb(u.progress.done)} / ${mb(u.progress.total)} MB`:''}`
+      :u.big?` · <b>${bigText(u)}</b> <span id="bigAct"></span>`
       :u.error?` · ${L('检查更新失败','Update check failed')}`
       :u.newer&&!u.auto?` · <b>${L(`有新版本 v${esc(u.latest)}`,`v${esc(u.latest)} available`)}</b> <a href="${esc(u.url)}" target="_blank" rel="noopener">${L('下载安装包','Download installer')}</a>`
       :u.newer&&u.held?` · ${L(`有新版本 v${esc(u.latest)}（已回滚，不会自动更新）`,`v${esc(u.latest)} available (rolled back, won't auto-update)`)}`
       :u.checkedAt?` · ${L('已是最新版本','Up to date')}`:'')
       +(u.desktop?`<br>${L('有新版本时会自动下载，并在你不用电脑时换上；旧版本会保留，可随时回滚。','New versions download automatically and install while you\'re away. Previous versions are kept so you can roll back.')}`:'');
+    const ba=document.getElementById('bigAct');
+    if(ba&&!['downloading','installing'].includes(u.big.status)){ const b=document.createElement('button'); b.className='small'; const a={upd:u.big.status==='ready'?'big-install':'big-download'};
+      b.textContent=u.big.status==='ready'?L('安装并重启','Install and restart'):u.big.status==='error'?L('重试','Try again'):L('下载更新','Download update');
+      const m=document.createElement('span'); b.onclick=async()=>{ b.disabled=true; await updAct(m,a,b); if(a.upd==='big-download') setTimeout(vpoll,800) };
+      ba.append(b,m); if(u.big.status==='error'||u.big.error) ba.insertAdjacentHTML('beforeend',` <a href="${esc(u.url)}" target="_blank" rel="noopener">${L('手动下载安装包','Download the installer')}</a>`) }
     const old=(u.versions||[]).filter(x=>!x.active&&!x.ready);
     let rbx=document.getElementById('verRb'); if(rbx) rbx.remove();
     if(u.desktop&&old.length){ rbx=document.createElement('div'); rbx.id='verRb'; rbx.style.marginTop='6px';
@@ -1307,10 +1313,10 @@ document.getElementById('setbtn').onclick=async()=>{
           msg.textContent=r.ok?L('正在重启…','Restarting…'):(r.error||L('回滚失败','Rollback failed')) }catch(_){ msg.textContent=L('正在重启…','Restarting…') } } }
   };
   let u0=null; try{ u0=await (await fetch('/api/update')).json() }catch(_){} vpaint(u0);
-  const vpoll=async()=>{ if(!document.body.contains(vr)) return; try{ const u=await (await fetch('/api/update')).json(); UPD=u; vpaint(u); drawIsl(); if(u.staging) setTimeout(vpoll,3000) }catch(_){} };
-  if(u0&&u0.staging) setTimeout(vpoll,3000);
+  const vpoll=async()=>{ if(!document.body.contains(vr)) return; try{ const u=await (await fetch('/api/update')).json(); UPD=u; vpaint(u); drawIsl(); if(updBusy(u)) setTimeout(vpoll,2000) }catch(_){} };
+  if(updBusy(u0)) setTimeout(vpoll,2000);
   if(u0&&u0.enabled&&u0.desktop){ const cb=document.createElement('button'); cb.className='small'; cb.textContent=L('检查更新','Check for updates');
-    cb.onclick=async()=>{ cb.disabled=true; cb.textContent=L('正在检查…','Checking…'); try{ const u=await (await fetch('/api/update',{method:'POST'})).json(); UPD=u; vpaint(u); drawIsl(); if(u.staging) setTimeout(vpoll,3000) }catch(_){} cb.disabled=false; cb.textContent=L('检查更新','Check for updates') };
+    cb.onclick=async()=>{ cb.disabled=true; cb.textContent=L('正在检查…','Checking…'); try{ const u=await (await fetch('/api/update',{method:'POST'})).json(); UPD=u; vpaint(u); drawIsl(); if(updBusy(u)) setTimeout(vpoll,2000) }catch(_){} cb.disabled=false; cb.textContent=L('检查更新','Check for updates') };
     vb.appendChild(cb) }
   box.querySelectorAll('select').forEach(sel=>sel.onchange=async()=>{ const m=box.querySelector('.lm'); m.textContent=L('保存中…','Saving…');
     try{ const r=await langSave(box); if(r) m.textContent=L('✓ 已保存','✓ Saved') }catch(_){ m.textContent=L('保存失败','Couldn\'t save') } });
@@ -2173,8 +2179,17 @@ function wheelX(el){ if(!el||el.dataset.wx) return; el.dataset.wx='1';
     if((d<0&&el.scrollLeft<=0)||(d>0&&el.scrollLeft>=max-1)) return;
     e.preventDefault(); el.scrollBy({left:d,behavior:Math.abs(d)>=60?'smooth':'auto'}) },{passive:false}) }
 wheelX(document.getElementById('apps')); document.querySelectorAll('.hbtns').forEach(wheelX);
-let UPD=null;
-function updLoad(){ fetch('/api/update').then(r=>r.json()).then(u=>{ UPD=u; drawIsl() }).catch(()=>{}) }
+let UPD=null, updT=0;
+const mb=n=>(n/1048576).toFixed(n<10485760?1:0);
+const updBusy=u=>!!(u&&(u.staging||(u.big&&['downloading','installing'].includes(u.big.status))));
+// 大版本更新（要装完整安装包）现在到哪一步
+function bigText(u){ const b=u.big, v='v'+esc(u.latest);
+  return b.status==='downloading'?L(`正在下载 ${v}：${mb(b.done)} / ${mb(b.size)} MB`,`Downloading ${v}: ${mb(b.done)} / ${mb(b.size)} MB`)
+    :b.status==='installing'?L(`正在安装 ${v}…`,`Installing ${v}…`)
+    :b.status==='ready'?(b.error?L(`${v} 没能开始安装：${esc(b.error)}`,`${v} couldn't start installing: ${esc(b.error)}`):L(`${v} 已下载好`,`${v} is ready to install`))
+    :b.status==='error'?L(`${v} 下载失败：${esc(b.error)}`,`${v} download failed: ${esc(b.error)}`)
+    :L(`有大版本更新 ${v}（${mb(b.size)} MB）`,`Major update ${v} available (${mb(b.size)} MB)`) }
+function updLoad(){ clearTimeout(updT); fetch('/api/update').then(r=>r.json()).then(u=>{ UPD=u; drawIsl(); if(u.big&&updBusy(u)) updT=setTimeout(updLoad,3000) }).catch(()=>{}) }
 updLoad(); setInterval(updLoad,3600e3);
 // 提示格子里的更新说明：有结构化说明就显示简述 + 收起的列表；只有一段文字时（旧格式）也收起
 function updNotes(U){
@@ -2192,6 +2207,16 @@ function updTile(){
   if(U.newer&&U.held&&!tipDone('update-held:'+U.latest)) return { id:'tip:update-held:'+U.latest, local:true, icon:'⬆️', priority:17, text:L(`新版本 v${U.latest}`,`New version v${U.latest}`), sub:L('你之前回滚过这个版本','You rolled back from this version'),
     html:L(`<div>你之前从 v${esc(U.latest)} 回滚了，所以它不会自动更新。想再试一次可以重新更新。</div>`,`<div>You rolled back from v${esc(U.latest)}, so it won't update automatically. You can try it again.</div>`),
     actions:[{ label:L('重新更新','Update again'), upd:'unhold' },{ label:L('暂不更新','Not now'), dismiss:true }] };
+  if(U.big&&U.newer&&!U.staging){   // 大版本更新：下载安装包 → 安装并重启
+    const b=U.big, busy=['downloading','installing'].includes(b.status), id='tip:update-big:'+U.latest+(b.status==='ready'?':ready':'');
+    if(tipDone(id.slice(4))) return null;
+    return { id, local:true, icon:'⬆️', priority:17, text:L(`大版本更新 v${U.latest}`,`Major update v${U.latest}`),
+      sub:b.status==='downloading'?L(`正在下载 ${Math.floor(b.done/b.size*100)}%`,`Downloading ${Math.floor(b.done/b.size*100)}%`):b.status==='installing'?L('正在安装…','Installing…'):b.status==='ready'?L('已下载好 · 点按安装','Ready · Tap to install'):b.status==='error'?L('下载失败 · 点按重试','Download failed · Tap to retry'):L('点按查看','Tap to view'),
+      html:`<div><b>${bigText(U)}</b></div>`+L('<div>这次连程序框架一起更新，会自动下载、安装并重启，不需要你操作安装程序。安装时程序会关闭大约 1 分钟，手机连接也会暂时断开。下载好后，没有任务进行、你离开电脑一会儿时也会自动安装。</div><div class="dim">设置、聊天记录和会话都会保留；装不成会自动还原到现在的版本。</div>',
+        '<div>This update replaces the app framework too. It downloads, installs and restarts by itself, with no installer to click through. The app closes for about a minute and phone access pauses. Once downloaded, it also installs by itself when no tasks are running and you\'re away for a bit.</div><div class="dim">Your settings, chats and sessions are kept. If it can\'t be installed, the current version is restored.</div>')+updNotes(U),
+      actions:busy?[]:[{ label:b.status==='ready'?L('安装并重启','Install and restart'):b.status==='error'?L('重试下载','Retry download'):L('⬇️ 下载更新','⬇️ Download update'), upd:b.status==='ready'?'big-install':'big-download' },
+        ...(b.error?[{ label:L('手动下载安装包','Download the installer'), href:U.url }]:[]),{ label:L('稍后','Later'), dismiss:true }] };
+  }
   if(U.auto&&U.newer&&!U.stageError) return null;   // 能自动更新：在后台下载，好了再提示
   if(!U.newer||!U.latest||tipDone('update:'+U.latest)) return null;
   const notes=updNotes(U);
@@ -2421,7 +2446,12 @@ function closeCard(){ IOPEN=''; document.getElementById('ipanel').hidden=true }
 async function updAct(c,a,b){
   try{
     if(a.upd==='unhold'){ await fetch('/api/update/unhold',{method:'POST'}); iMsg(c,L('正在后台下载新版本，下载好后会再提示你。','Downloading in the background. You\'ll be told when it\'s ready.')); setTimeout(updLoad,30e3); return }
-    const r=await (await fetch('/api/update/apply',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({force:!!a.force})})).json();
+    const bigA=a.upd==='big-download'?'download':a.upd==='big-install'?'install':'';
+    if(bigA==='install') iMsg(c,L('正在准备安装…','Getting ready to install…'));
+    const r=await (await fetch(bigA?'/api/update/big':'/api/update/apply',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({force:!!a.force,action:bigA})})).json();
+    if(bigA==='download'&&r.ok){ iMsg(c,L('正在后台下载，可以继续使用。','Downloading in the background. You can keep working.')); setTimeout(updLoad,600); return }
+    if(bigA&&!r.ok&&!r.busy){ b.disabled=false; iMsg(c,r.error||L('更新失败','Update failed'),true); updLoad(); return }
+    if(bigA&&r.ok){ iMsg(c,L('正在安装，程序会关闭大约 1 分钟，完成后自动打开。','Installing. The app closes for about a minute and reopens by itself.')); return }
     if(r.busy){ a.force=true; b.disabled=false; b.textContent=L('仍要更新（会中断正在进行的任务）','Update anyway (stops running tasks)'); iMsg(c,L('有任务正在进行，更新需要重启程序，会中断这些任务。','Tasks are running. Updating restarts the app and stops them.'),true); return }
     iMsg(c,r.ok?L('正在重启并换上新版本…','Restarting with the new version…'):(r.error||L('更新失败','Update failed')),!r.ok);
   }catch(_){ iMsg(c,L('正在重启…','Restarting…')) }

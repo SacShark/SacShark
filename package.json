@@ -1,6 +1,6 @@
 {
   "name": "sacshark",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "updateRepo": "SacShark/SacShark",
   "updateFeed": "https://sacshark.com/version.json",
   "description": "装在口袋里的 AI 助手：一秒左右先回话，再接管 Claude Code / Codex 去干活",
@@ -65,6 +65,7 @@
       "tunnel.js",
       "brand.js",
       "update.js",
+      "big.js",
       "patchnotes.json",
       "patchnotes.js",
       "appver.cjs",
@@ -75,6 +76,7 @@
       "i18n.js",
       "islands/*.js",
       "tools/*.ps1",
+      "tools/*.sh",
       "engines/**",
       "characters/**",
       "fonts/**",

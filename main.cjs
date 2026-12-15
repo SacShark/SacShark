@@ -104,7 +104,7 @@ if (!app.requestSingleInstanceLock()) {
     try {
       await import(pathToFileURL(path.join(appRoot, 'server.js')).href);
       const url = await Promise.race([ready, new Promise((_, rej) => setTimeout(() => rej(new Error(T('启动超时', 'Startup timed out'))), 20000))]);
-      if (appVer) try { require('./appver.cjs').markBooted(appVer); } catch { /* ignore */ }
+      try { const av = require('./appver.cjs'); if (appVer) av.markBooted(appVer); av.markShell(av.verOf(__dirname)); } catch { /* ignore */ }
       await win.loadURL(url);
     } catch (e) {
       // 用的是自动更新下的版本：直接重启，启动次数记着，连续两次失败会自动退回安装版

@@ -1793,7 +1793,7 @@ const voice = createVoice({ dataDir: DATA_DIR, loadConfig, getCharacter: () => a
 const system = createSystem({ dataDir: DATA_DIR, log: s => console.log(`[本机] ${s}`) });
 const updater = createUpdater({ loadConfig, log: s => console.log(`[更新] ${s}`),
   busy: () => [...tabs.values(), ...slots].some(t => t.running),
-  idleSeconds: async () => (await system.foreground().catch(() => null))?.idle ?? null });
+  tr, idleSeconds: async () => (await system.foreground().catch(() => null))?.idle ?? null });
 const officeKeep = createOfficeKeep({ dataDir: DATA_DIR, loadConfig, log: s => console.log(`[Office 存档] ${s}`) });
 // 手机或页面传来的文件，默认存到助手的工作目录下（用户说要放别处的，助手再挪过去）
 const files = createFiles({ dataDir: DATA_DIR, isSensitive: p => SENSITIVE_RE.test(p), log: s => console.log(`[文件] ${s}`) });
@@ -1956,6 +1956,11 @@ const server = http.createServer(async (req, res) => {
       const b = await readJson(req).catch(() => ({}));
       if ([...tabs.values(), ...slots].some(t => t.running) && !b.force) return send(res, 200, { ok: false, busy: true });
       return send(res, 200, updater.apply());
+    }
+    if (p === '/api/update/big' && req.method === 'POST') {   // 大版本更新：download 下载安装包 / install 静默安装并重启
+      const b = await readJson(req).catch(() => ({}));
+      if (b.action === 'install' && [...tabs.values(), ...slots].some(t => t.running) && !b.force) return send(res, 200, { ok: false, busy: true });
+      return send(res, 200, await updater.bigAct(b.action === 'install' ? 'install' : 'download'));
     }
     if (p === '/api/update/unhold' && req.method === 'POST') return send(res, 200, updater.unhold());
     if (p === '/api/update/rollback' && req.method === 'POST') {
@@ -2194,6 +2199,9 @@ setTimeout(() => {
     zh: `✓ 已自动更新到 v${e.to}（原来是 v${e.from}）。旧版本完整保留${e.modified && e.modified.length ? `，你对旧版本程序做的改动（${e.modified.length} 个文件）也都还在旧版本里` : ''}；需要的话，可在「设置 → 版本」回滚。`,
     en: `✓ Updated automatically to v${e.to} (was v${e.from}). The previous version is kept in full${e.modified && e.modified.length ? `, including your changes to its program files (${e.modified.length} files)` : ''}. You can roll back in Settings → Version.` } });
   else if (e.type === 'fallback') emit(a, { type: 'error', text: tr(`v${e.from} 连续两次没能启动，已自动退回 v${e.to}。`, `v${e.from} failed to start twice, so ${APP_NAME} went back to v${e.to}.`) });
+  else if (e.type === 'bigfail') emit(a, { type: 'error', text: e.restored
+    ? tr(`v${e.to} 没有装成（${e.error}），已还原到原来的版本，数据没有受影响。可以在「设置 → 版本」重试，或下载安装包手动安装。`, `v${e.to} couldn't be installed (${e.error}). ${APP_NAME} went back to the previous version; your data wasn't affected. You can try again in Settings → Version, or download the installer.`)
+    : tr(`v${e.to} 没有装成（${e.error}），旧版本也没能完整还原。请到 sacshark.com 下载安装包重新安装，数据不受影响。`, `v${e.to} couldn't be installed (${e.error}), and the previous version couldn't be fully restored. Please reinstall from sacshark.com; your data isn't affected.`) });
   else if (e.type === 'rollback') emit(a, { type: 'step', text: tr(`✓ 已回滚到 v${e.to}。v${e.from} 不会再自动装回来；以后有更新的版本时仍会提醒。`, `✓ Rolled back to v${e.to}. v${e.from} won't be reinstalled automatically; you'll still be told about newer versions.`) });
 }, 4000).unref?.();
 // 启动时如果还没测过（比如第一次用内置 Key），在后台自动识别认证方式和默认模型

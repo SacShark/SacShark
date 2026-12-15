@@ -7,14 +7,20 @@
 //   2. 下好以后：没有任务在跑、人离开电脑 5 分钟以上 → 自动重启换上；否则等下次打开程序时换上，或用户在提示里点「立即更新」；
 //      有任务在跑时点「立即更新」，界面会先提醒会中断任务，确认后才换；
 //   3. 换上后在主界面说一声，旧版本整份保留，设置里可以回滚；回滚后不再自动换上同一个版本。
-// Electron 或依赖变了的版本、浏览器版（不是桌面版）：和以前一样，提示去下载完整安装包。
+// 第三方依赖变了、Electron 没变（deps）：同样在后台下载，多下有变化的依赖文件（压缩过的，.br）。
+// Electron 变了（big）：先问用户，再自动下载完整安装包、静默安装、重启（big.js）。
+// 浏览器版（不是桌面版）、装不了的情况：提示去下载完整安装包。
 // config.updateCheck === false 时不检查。
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
+import { Readable, Transform } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { createRequire } from 'node:module';
 import { APP_NAME, APP_VERSION, UPDATE_REPO, UPDATE_FEED } from './brand.js';
 import { rmx } from './fsx.js';
+import { createBig, shaOf, chunks } from './big.js';
 
 const require = createRequire(import.meta.url);
 const av = require('./appver.cjs');
@@ -26,12 +32,15 @@ const okUrl = u => typeof u === 'string' && (/^https:\/\/((dl\.)?sacshark\.com|g
 const okFeed = u => /^https:\/\/[^\s"'<>]+$/.test(u) || (TEST && /^http:\/\/127\.0\.0\.1:\d+\//.test(u));
 const KEEP = 3;   // 数据目录里最多留几份自动更新下的版本（不算安装版）
 
-export function createUpdater({ loadConfig, log = () => {}, busy = () => false, idleSeconds = async () => null, notify = () => {} }) {
+export function createUpdater({ loadConfig, log = () => {}, busy = () => false, idleSeconds = async () => null, notify = () => {}, tr = zh => zh }) {
   let st = { current: APP_VERSION, latest: '', url: '', notes: '', newer: false, checkedAt: 0, error: '' };
-  let busyCheck = null, staging = null, stageErr = '';
+  let busyCheck = null, staging = null, stageErr = '', prog = null;
   const enabled = () => !!(UPDATE_REPO || UPDATE_FEED) && loadConfig().updateCheck !== false;
   const shell = () => globalThis.__sacApp || null;   // 桌面版才有；浏览器版（node core.js）没有
   const platKey = process.platform === 'win32' ? `win-${process.arch}` : process.platform === 'darwin' ? `mac-${process.arch}` : `${process.platform}-${process.arch}`;
+  const big = createBig({ shell: () => globalThis.__sacApp || null, log, tr });
+  // 上次的大版本更新没装成：记下来，启动后告诉用户
+  { const r = shell() && big.takeResult(); if (r) { const s = av.loadState(); s.event = r; av.saveState(s); } }
   const localCompat = () => { const s = shell(); return s ? av.compatKey(s.bundled, s.electron) : ''; };
 
   async function getJson(url) {
@@ -50,7 +59,9 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
     // 自动更新的文件清单按系统分开：app: { "win-x64": {manifest, compat}, "mac-arm64": {...} }（也兼容只写一份）
     const plat = `${process.platform === 'darwin' ? 'mac' : process.platform === 'win32' ? 'win' : process.platform}-${process.arch}`;
     const a = j.app && (j.app[plat] || (j.app.manifest ? j.app : null));
-    const appInfo = a && okUrl(a.manifest) ? { manifest: a.manifest, compat: String(a.compat || '') } : null;
+    const ins = a && a.installer && okUrl(a.installer.url) && /^[0-9a-f]{64}$/.test(a.installer.sha256 || '') && a.installer.size > 1e6
+      ? { url: a.installer.url, sha256: a.installer.sha256, size: Number(a.installer.size) } : null;
+    const appInfo = a && okUrl(a.manifest) ? { manifest: a.manifest, compat: String(a.compat || ''), electron: String(a.electron || ''), installer: ins } : null;
     return { latest, url, notes: notes.slice(0, 1500), patch, appInfo };
   }
   // 只留下需要的字段，并限制长度（说明来自网上，按纯文本显示）
@@ -70,12 +81,36 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
     return { latest: String(j.tag_name || '').replace(/^v/i, ''), url: okUrl(j.html_url) ? j.html_url : `https://github.com/${UPDATE_REPO}/releases`, notes: String(j.body || '').slice(0, 1500), patch: null, appInfo: null };
   }
 
+  // 这个版本怎么更新：files / deps / big / manual（说明见文件开头和 appver.cjs）
+  function modeOf(a) {
+    const s0 = shell(); if (!a || !s0) return 'manual';
+    if (a.compat === localCompat()) return 'files';
+    if (a.electron && a.electron === s0.electron) return 'deps';
+    return a.installer && big.target() ? 'big' : 'manual';
+  }
+
+  // 下载一个文件到 dst，边下边解压、边算校验值；br = 服务器上存的是 brotli 压缩的
+  async function fetchTo(url, dst, want, br) {
+    for (let i = 1; ; i++) {
+      const h = crypto.createHash('sha256');
+      const count = new Transform({ transform(b, _e, cb) { if (prog) prog.done += b.length; cb(null, b); } });
+      const hash = new Transform({ transform(b, _e, cb) { h.update(b); cb(null, b); } });
+      const before = prog ? prog.done : 0;
+      try {
+        await pipeline([Readable.from(chunks(url, {})), count, ...(br ? [zlib.createBrotliDecompress()] : []), hash, fs.createWriteStream(dst)]);
+        if (h.digest('hex') !== want) throw new Error('校验不通过');
+        return;
+      } catch (e) { rmx(dst); if (prog) prog.done = before; if (i >= 3 || (e.status >= 400 && e.status < 500)) throw e; await new Promise(r => setTimeout(r, 2000 * i)); }
+    }
+  }
+
   // ── 下载新版程序文件（只下有变化的）──
-  async function stage(v, appInfo) {
-    const s0 = shell();
+  async function stage(v, appInfo, mode) {
+    const s0 = shell(), own = mode === 'deps';   // own：这一层自带 node_modules
     const manifest = await getJson(appInfo.manifest);
     if (String(manifest.version) !== v) throw new Error('文件清单的版本号不对');
-    if (manifest.compat !== localCompat()) throw new Error('需要完整安装包');
+    if (manifest.compat !== appInfo.compat) throw new Error('文件清单和版本信息对不上');
+    if (own ? manifest.electron !== s0.electron || !manifest.deps : manifest.compat !== localCompat()) throw new Error('需要完整安装包');
     if (!okUrl(manifest.blobs)) throw new Error('文件清单里的下载地址不对');
     const files = manifest.files || {};
     const names = Object.keys(files);
@@ -84,8 +119,15 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
       if (!/^[\w@.\-+ ]+(\/[\w@.\-+ ]+)*$/.test(n) || n.split('/').includes('..') || n.startsWith('node_modules/')) throw new Error('文件清单里有不允许的路径：' + n);
       if (!/^[0-9a-f]{64}$/.test(files[n].sha256 || '')) throw new Error('文件清单里的校验值不对：' + n);
     }
+    const deps = own ? manifest.deps : {}, depNames = Object.keys(deps);
+    if (own && !depNames.length) throw new Error('文件清单不完整');
+    for (const n of depNames) {
+      const seg = n.split('/');
+      if (seg[0] !== 'node_modules' || seg.length < 3 || seg.some(x => !x || x === '.' || x === '..' || /[\\:*?"<>|\x00-\x1f]/.test(x))) throw new Error('文件清单里有不允许的路径：' + n);
+      if (!/^[0-9a-f]{64}$/.test(deps[n].sha256 || '')) throw new Error('文件清单里的校验值不对：' + n);
+    }
     const dir = av.dirOf(v), tmp = dir + '.part';
-    rmx(tmp, { recursive: true });
+    if (!own) rmx(tmp, { recursive: true });   // 带依赖的可能很大：上次下到一半的留着，下面逐个核对后接着用
     fs.mkdirSync(tmp, { recursive: true });
     // 本机已有的同内容文件直接复制：先看正在用的这份，再看安装版
     const sources = [s0.root, s0.bundled].filter((x, i, a) => x && a.indexOf(x) === i);
@@ -105,13 +147,43 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
       if (crypto.createHash('sha256').update(buf).digest('hex') !== want) throw new Error(`${n} 校验不通过`);
       fs.writeFileSync(dst, buf); got += buf.length;
     }
-    // 依赖不变（compat 一样），直接指向安装版的 node_modules
+    if (own) {   // 依赖：先找本机已有的同内容文件（没变的用硬链接，Mac 上用克隆，都不多占空间），剩下的再下载
+      const todo = [];
+      for (const n of depNames) {
+        const d = deps[n], dst = path.join(tmp, ...n.split('/'));
+        fs.mkdirSync(path.dirname(dst), { recursive: true });
+        const same = async f => { try { return (await fs.promises.stat(f)).size === d.size && await shaOf(f) === d.sha256; } catch { return false; } };
+        if (await same(dst)) continue;
+        rmx(dst);
+        let done = false;
+        for (const src of sources) {
+          const f = path.join(src, ...n.split('/'));
+          if (!(await same(f))) continue;
+          try { if (process.platform !== 'win32') throw 0; fs.linkSync(f, dst); } catch { await fs.promises.copyFile(f, dst, fs.constants.COPYFILE_FICLONE); }
+          copied++; done = true; break;
+        }
+        if (!done) todo.push(n);
+      }
+      prog = { done: 0, total: todo.reduce((a, n) => a + (deps[n].br || deps[n].size), 0) };
+      const queue = [...todo];
+      await Promise.all([1, 2, 3, 4].map(async () => {
+        for (let n; (n = queue.shift());) {
+          const d = deps[n], dst = path.join(tmp, ...n.split('/'));
+          try { await fetchTo(manifest.blobs.replace(/\/?$/, '/') + d.sha256 + (d.br ? '.br' : ''), dst, d.sha256, !!d.br); }
+          catch (e) { queue.length = 0; throw new Error(`下载 ${n} 失败：${e.message}`); }
+          if (d.x && process.platform !== 'win32') fs.chmodSync(dst, 0o755);
+        }
+      }));
+      got += prog.done;
+    } else   // 依赖不变（compat 一样），直接指向安装版的 node_modules
     fs.symlinkSync(path.join(s0.bundled, 'node_modules'), path.join(tmp, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
-    fs.writeFileSync(path.join(tmp, '.manifest.json'), JSON.stringify({ version: v, compat: manifest.compat, files }, null, 1));
+    fs.writeFileSync(path.join(tmp, '.manifest.json'), JSON.stringify({ version: v, compat: manifest.compat, electron: manifest.electron, ownDeps: own || undefined, files }, null, 1));
     rmx(dir, { recursive: true });
     fs.renameSync(tmp, dir);
     const s = av.loadState();
-    s.compat = { ...(s.compat || {}), [v]: manifest.compat };
+    // 自带依赖的不记 compat：旧的安装版启动时拿它和自己的依赖比，不一样就不用这一层
+    s.compat = { ...(s.compat || {}) }; s.electron = { ...(s.electron || {}) };
+    if (own) { delete s.compat[v]; s.electron[v] = s0.electron; } else { s.compat[v] = manifest.compat; delete s.electron[v]; }
     s.ready = { v, at: Date.now(), modified: modifiedFiles() };
     s.bad = (s.bad || []).filter(x => x !== v);
     av.saveState(s);
@@ -133,7 +205,7 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
     let vers = [];
     try { vers = fs.readdirSync(av.ROOT).filter(d => /^v\d/.test(d) && !d.endsWith('.part')).map(d => d.slice(1)); } catch { return; }
     vers.sort((a, b) => (av.newer(a, b) ? -1 : av.newer(b, a) ? 1 : 0));
-    for (const v of vers.slice(KEEP)) if (!keep.has(v)) { rmx(av.dirOf(v), { recursive: true }); log(`清理了旧版本 ${v}`); }
+    for (const v of vers.slice(KEEP)) if (!keep.has(v)) { try { rmx(av.dirOf(v), { recursive: true }); log(`清理了旧版本 ${v}`); } catch (e) { log(`旧版本 ${v} 还有文件在用，下次再清理（${e.code || e.message}）`); } }
   }
 
   async function check() {
@@ -152,8 +224,9 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
       const s = av.loadState();
       // 回滚过的版本、启动失败过的版本：不再自动下载、换上（有更新的版本照常）
       const held = (s.hold && !newer(st.latest, s.hold)) || (s.bad || []).includes(st.latest);
-      if (st.newer && !held && shell() && st.appInfo && st.appInfo.compat === localCompat() && !(s.ready && s.ready.v === st.latest) && !staging) {
-        staging = stage(st.latest, st.appInfo).then(() => { stageErr = ''; }, e => { stageErr = String(e.message || e).slice(0, 160); log(`自动更新下载失败：${stageErr}`); }).finally(() => { staging = null; maybeApply(); });
+      const mode = modeOf(st.appInfo);
+      if (st.newer && !held && (mode === 'files' || mode === 'deps') && !(s.ready && s.ready.v === st.latest) && !staging) {
+        staging = stage(st.latest, st.appInfo, mode).then(() => { stageErr = ''; }, e => { stageErr = String(e.message || e).slice(0, 160); log(`自动更新下载失败：${stageErr}`); }).finally(() => { staging = null; prog = null; maybeApply(); });
       }
       return state();
     })().finally(() => { busyCheck = null; });
@@ -169,11 +242,20 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
     setTimeout(() => globalThis.__sacRelaunch?.(), 800);   // 先把回复发出去
     return { ok: true };
   }
+  // 要不要走完整安装包：Electron 变了，或者增量下载失败了
+  const bigMode = () => st.newer && !!st.appInfo?.installer && !!big.target() && (modeOf(st.appInfo) === 'big' || !!stageErr);
+  async function bigAct(action) {
+    if (!bigMode()) return { ok: false, error: tr('没有需要安装的大版本', 'There is no full update to install') };
+    return action === 'install' ? big.install(st.latest, APP_VERSION) : big.download(st.latest, st.appInfo.installer);
+  }
   // 没人用、没任务在跑时自动换上
   async function maybeApply() {
     const s = av.loadState();
-    if (!s.ready || (s.hold && !newer(s.ready.v, s.hold)) || !shell() || busy()) return;
+    if (!shell() || busy()) return;
+    const canBig = !s.ready && bigMode() && big.idleOk(st.latest);
+    if (!canBig && (!s.ready || (s.hold && !newer(s.ready.v, s.hold)))) return;
     const idle = await idleSeconds().catch(() => null);
+    if (canBig) { if (idle != null && idle >= 300) { log(`电脑空闲 ${Math.round(idle / 60)} 分钟，自动安装大版本 ${st.latest}`); bigAct('install'); } return; }
     if (idle != null && idle >= 300) { log(`电脑空闲 ${Math.round(idle / 60)} 分钟，自动换上新版本 ${s.ready.v}`); apply(); }
   }
 
@@ -222,13 +304,14 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
 
   const state = () => {
     const s = av.loadState(), sh = shell();
-    const auto = !!(sh && st.appInfo && st.appInfo.compat === localCompat()) && !(s.bad || []).includes(st.latest);
+    const mode = modeOf(st.appInfo), auto = (mode === 'files' || mode === 'deps') && !(s.bad || []).includes(st.latest);
+    const b = bigMode() ? { ...big.state(st.latest), size: st.appInfo.installer.size } : null;
     return { ...st, appInfo: undefined, enabled: enabled(), repo: UPDATE_REPO,
       desktop: !!sh, auto, staging: !!staging, stageError: stageErr,
       ready: s.ready && newer(s.ready.v, APP_VERSION) ? s.ready.v : '', held: !!(s.hold && st.latest && !newer(st.latest, s.hold)), busy: busy(),
-      needInstaller: st.newer && !auto, versions: versions() };
+      progress: staging && prog && prog.total ? { ...prog } : null, big: b, needInstaller: st.newer && !auto && !b, versions: versions() };
   };
   setTimeout(() => { check(); setInterval(check, 12 * 3600e3).unref?.(); }, 60e3).unref?.();
   setInterval(() => { maybeApply(); }, 60e3).unref?.();
-  return { check, state, apply, rollback, unhold, takeEvent };
+  return { check, state, apply, rollback, unhold, takeEvent, bigAct };
 }

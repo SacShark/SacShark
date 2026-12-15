@@ -5,7 +5,7 @@
 用法：
   python scripts/r2.py ls [前缀]
   python scripts/r2.py put <本地文件> <R2路径>
-  python scripts/r2.py app <打包后的 app 目录> <manifest.json> <win-x64|mac-arm64>   # 自动更新：传有变化的程序文件和清单
+  python scripts/r2.py app <打包后的 app 目录> <manifest.json> <win-x64|mac-arm64> [压缩文件目录]   # 自动更新：传有变化的程序文件、依赖（.br）和清单
   python scripts/r2.py prune [--yes]   # 完整安装包只留最近 5 个版本；文件清单和程序文件全部保留（很小）。不带 --yes 只列出要删的
 """
 import os, sys, mimetypes
@@ -58,6 +58,22 @@ def main():
             s3.upload_file(src, bucket, key,
                            ExtraArgs={'ContentType': 'application/octet-stream', 'CacheControl': 'public, max-age=31536000, immutable'})
             new += 1
+        # 第三方依赖：清单里有 br 的传压缩过的 <sha256>.br（app-manifest.cjs 压好放在压缩文件目录里）
+        deps, dnew, dsize = man.get('deps') or {}, 0, 0
+        br_dir = sys.argv[5] if len(sys.argv) > 5 else ''
+        have = set()
+        if deps:
+            for page in s3.get_paginator('list_objects_v2').paginate(Bucket=bucket, Prefix='app/blobs/'):
+                have |= {o['Key'] for o in page.get('Contents', [])}
+        for name, f in deps.items():
+            key = f"app/blobs/{f['sha256']}.br"
+            if key in have: continue
+            src = os.path.join(br_dir, f['sha256'] + '.br')
+            if not br_dir or os.path.getsize(src) != f['br']: sys.exit(f'{name} 的压缩文件不对或没有给压缩文件目录')
+            s3.upload_file(src, bucket, key,
+                           ExtraArgs={'ContentType': 'application/octet-stream', 'CacheControl': 'public, max-age=31536000, immutable'})
+            have.add(key); dnew += 1; dsize += f['br']
+        if deps: print(f'依赖 {len(deps)} 个文件，新传 {dnew} 个，{dsize/1e6:.1f} MB')
         key = f"app/manifests/{man['version']}-{plat}.json"
         s3.upload_file(man_path, bucket, key, ExtraArgs={'ContentType': 'application/json', 'CacheControl': 'public, max-age=300'})
         print(f"清单 {key}：{len(man['files'])} 个文件，新传 {new} 个；compat={man['compat']}")

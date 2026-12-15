@@ -34,7 +34,7 @@ Get the installer for your platform from [Releases](https://github.com/SacShark/
 | Windows 10 / 11 | `SacShark-Setup-x.y.z.exe` | The installer is not yet code-signed. If you see "Windows protected your PC", click **More info → Run anyway**. |
 | macOS (Apple silicon) | `SacShark-x.y.z-arm64.dmg` | If macOS says the developer can't be verified, right-click the app in Finder and choose **Open**, or go to **System Settings → Privacy & Security → Open Anyway**. Intel Macs are not supported yet. |
 
-To update, install the new version over the old one. Settings, characters and chat history are kept, and a backup is made automatically before each upgrade.
+SacShark updates itself: it normally downloads only the changed files in the background and switches over when idle; when the app framework changes, it asks first, then installs and restarts by itself. You can also install a new version over the old one. Settings, characters and chat history are kept, and a backup is made automatically before each upgrade.
 
 ## AI providers
 
