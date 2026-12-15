@@ -22,7 +22,7 @@
 到 [Releases](https://github.com/SacShark/SacShark/releases) 下载对应系统的安装包。
 
 - **Windows**：`SacShark-Setup-x.y.z.exe`。安装包没有代码签名，系统会提示「Windows 已保护你的电脑」，点「更多信息」→「仍要运行」。
-- **Mac**：`SacShark-x.y.z-arm64.dmg`（M 系列芯片）或 `-x64.dmg`（Intel 芯片）。第一次打开如果提示无法验证开发者：在「访达」里右键点程序 →「打开」；还是不行的话，到「系统设置 → 隐私与安全性」点「仍要打开」。
+- **Mac**：`SacShark-x.y.z-arm64.dmg`，适用于 M 系列芯片（Intel 芯片的 Mac 暂不支持）。第一次打开如果提示无法验证开发者：在「访达」里右键点程序 →「打开」；还是不行的话，到「系统设置 → 隐私与安全性」点「仍要打开」。
 
 新版本直接覆盖安装。设置、角色、聊天记录都保留，升级前会自动备份一份。
 
