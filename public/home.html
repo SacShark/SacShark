@@ -1817,8 +1817,8 @@ function ThinkOrb(cv){
     if(mode==='in'||mode==='on'){
       const R=riseT, r=cl(e/R);
       y=.42*(1-ease(r)); a=sm(e/.25);
-      if(e<R){                                   // 升起：一亮一灭地频闪，一开始约 30 次/秒，越往上越慢，到顶约 3 次/秒
-        if(tt>=nextT){lit=!lit;nextT=tt+(.35+1.3*Math.random())/(2*(30-27*ease(r)));litV=(.15+.75*ease(r))*(.65+.55*Math.random())}   // 每次亮/灭多久随机，平均越来越长
+      if(e<R){                                   // 升起：一亮一灭地频闪，一开始约 40 次/秒、前半程一直很快，接近顶部才慢下来（到顶约 4 次/秒）；每次亮/灭至少一帧
+        if(tt>=nextT){lit=!lit;nextT=tt+Math.max(1/60,(.35+1.3*Math.random())/(2*(40-36*Math.pow(r,2.2))));litV=(.15+.75*ease(r))*(.65+.55*Math.random())}   // 每次亮/灭多久随机，平均越来越长
         inten=lit?litV:0;                         // 亮的那一下也不一样亮：一开始很暗，逐渐启动
       } else if(e<R+DARK){ inten=0 }             // 停下后短暂全灭
       else { mode='on'; const [b0,amp]=level()==='high'?[1.2,.5]:[1,.35]; spread=b0+amp*Math.sin((e-R-DARK)*TAU*.45-Math.PI/2);   // 高档的光铺得更开、呼吸幅度更大   // 呼吸：中心亮度不变，外围光晕和光条在 ±35% 之间扩散、收缩
