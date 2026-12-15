@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{APP}} · 会话</title>
 <script>const EN=document.documentElement.dataset.lang==='en', L=(zh,en)=>EN&&en!=null?en:zh;
-if(EN) document.title='{{APP}} · Session';
-try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch {}</script>
+if(EN) document.title='{{APP}} · Session';</script>
+<script src="/theme.js"></script>
 <script src="/vendor/marked.js"></script>
 <script src="/vendor/purify.js"></script>
 <link rel="stylesheet" href="/fonts/sc.css">
 <style>
-  /* 亮色：白底黑字 */
+  /* 亮色：和主界面同一套颜色（白底、深蓝字、鲨鱼蓝） */
   :root {
     color-scheme: light;
-    --bg: #ffffff; --bg-soft: #f5f5f5; --bg-hover: #ebebeb; --bg-bar: #f2f2f2; --line: #e3e3e3;
-    --text: #111111; --text-2: #666666; --text-3: #999999;
-    --accent: #111111; --accent-text: #ffffff;
+    --bg: #ffffff; --bg-soft: #eef4fc; --bg-hover: #e1ebf9; --bg-bar: #f3f7fd; --line: #dfe8f4;
+    --text: #0b1c3d; --text-2: #566785; --text-3: #8292ac;
+    --accent: #1769e0; --accent-text: #ffffff;
     --warn-bg: #fff8e8; --warn-line: #f0d9a3;
     --err-bg: #fdf1f0; --err-line: #f1c8c4; --err-text: #9b2c22;
     --ok: #2f7d4a; --danger: #b3261e; --radius: 14px;
@@ -1231,11 +1231,10 @@ function isDark() { const t = document.documentElement.dataset.theme; return t ?
 function paintThemeBtn() { $('themeBtn').innerHTML = isDark() ? '☀️<span class="lbl"> ' + L('亮色', 'Light') + '</span>' : '🌙<span class="lbl"> ' + L('暗色', 'Dark') + '</span>'; }
 $('themeBtn').onclick = () => {
   const next = isDark() ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  storeSet('theme', next);
+  Theme.set(next);
   paintThemeBtn();
 };
-darkQuery.addEventListener('change', paintThemeBtn);
+addEventListener('themechange', paintThemeBtn);
 paintThemeBtn();
 
 (async function init() {

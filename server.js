@@ -2110,6 +2110,7 @@ async function sendFeedback(b) {
 const STATIC = {
   '/session': ['public/session.html', 'text/html; charset=utf-8'],
   '/voicein.js': ['public/voicein.js', 'text/javascript; charset=utf-8'],
+  '/theme.js': ['public/theme.js', 'text/javascript; charset=utf-8'],
   '/vendor/marked.js': ['node_modules/marked/lib/marked.umd.js', 'text/javascript; charset=utf-8'],
   '/vendor/purify.js': ['node_modules/dompurify/dist/purify.min.js', 'text/javascript; charset=utf-8'],
 };

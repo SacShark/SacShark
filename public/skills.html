@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>快捷指令</title>
 <link rel="stylesheet" href="/fonts/sc.css">
+<script src="/theme.js"></script>
 <style>
-:root{--bg:#0e1116;--card:#171b22;--fg:#e6e8eb;--dim:#8b93a1;--acc:#4da3ff;--ok:#3fb950;--bad:#f85149;--new:#d29922}
+/* 浅色是默认，深色在下面覆盖；切换见 theme.js */
+:root{color-scheme:light;--bg:#fff;--card:#eef4fc;--fg:#0b1c3d;--dim:#566785;--acc:#1769e0;--onacc:#fff;--ok:#17824f;--bad:#d1322a;--new:#8a5200;--line:#dfe8f4;--in:#fff;--inl:#c9d7ea;--btn:#dbe7f7;--btnd:#fbdedb;--badt:#b3261e;--newbg:#fdeccb}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--card:#17171c;--fg:#f0f0f5;--dim:#a0a0ad;--acc:#4da3ff;--onacc:#03122a;--ok:#3fb950;--bad:#f85149;--new:#d29922;--line:#222228;--in:#0b0b10;--inl:#33333d;--btn:#2a2f38;--btnd:#4a1d1b;--badt:#ffb4ae;--newbg:#3a2f12}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","SacSans SC","Microsoft YaHei",sans-serif}
-header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222;position:sticky;top:0;background:var(--bg);gap:8px}
+header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);gap:8px}
 header b{font-size:17px} header a{color:var(--acc);text-decoration:none;font-size:14px}
 #list{padding:12px 16px;display:flex;flex-direction:column;gap:10px;max-width:760px;margin:0 auto}
 h3{font-size:13px;color:var(--dim);margin:10px 0 0;font-weight:normal}
@@ -17,16 +20,16 @@ h3{font-size:13px;color:var(--dim);margin:10px 0 0;font-weight:normal}
 .s.new{border-left-color:var(--new)} .s.active{border-left-color:var(--ok)} .s.rejected{opacity:.45}
 .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .name{font-weight:600}
-.tag{font-size:11px;padding:0 6px;border-radius:8px;background:#2a2f38;color:var(--dim)}
-.tag.risky{background:#4a1d1b;color:#ffb4ae}
+.tag{font-size:11px;padding:0 6px;border-radius:8px;background:var(--btn);color:var(--dim)}
+.tag.risky{background:var(--btnd);color:var(--badt)}
 .ex{margin:4px 0;font-size:14px}
 .meta{font-size:12px;color:var(--dim);word-break:break-word}
-code{display:block;background:#0b0d11;border-radius:6px;padding:6px 8px;font-size:12px;white-space:pre-wrap;word-break:break-all;margin-top:4px;color:#c9d1d9}
+code{display:block;background:var(--in);border-radius:6px;padding:6px 8px;font-size:12px;white-space:pre-wrap;word-break:break-all;margin-top:4px;color:var(--fg)}
 .btns{display:flex;gap:8px;margin-top:8px}
-button{border:0;border-radius:8px;padding:5px 12px;font-size:13px;color:#fff;cursor:pointer;background:#2a2f38}
-button.keep{background:var(--ok)} button.rej{background:#5a1f1d}
+button{border:0;border-radius:8px;padding:5px 12px;font-family:inherit;font-size:13px;color:var(--fg);cursor:pointer;background:var(--btn)}
+button.keep{background:var(--acc);color:var(--onacc)} button.rej{background:var(--btnd);color:var(--badt)}
 #empty{color:var(--dim);text-align:center;padding:40px 0}
-header .tabs{display:flex;gap:4px}header .tabs a{color:var(--dim);font-size:16px;padding:3px 10px;border-radius:8px}header .tabs a.on{color:var(--fg);background:#222832;font-weight:600}
+header .tabs{display:flex;gap:4px}header .tabs a{color:var(--dim);font-size:16px;padding:3px 10px;border-radius:8px}header .tabs a.on{color:var(--fg);background:var(--card);font-weight:600}
 .intro{max-width:760px;margin:10px auto 0;padding:0 16px;font-size:13px;color:var(--dim)}
 </style>
 </head>
