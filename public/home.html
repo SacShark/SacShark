@@ -2292,13 +2292,14 @@ function tipItems(){
     html:L(`<div>在下方聊天内容上双击，顶部和菜单将收起，仅显示聊天内容，便于阅读长回复。再次双击即可恢复。</div><div class="dim">双击时，手指所在消息的位置保持不变。</div>`,
            `<div>Double-tap the chat below to hide the header and menus and show only the conversation, which makes long replies easier to read. Double-tap again to restore them.</div><div class="dim">The message under your finger stays in place.</div>`),
     actions:[{ label:L('我知道了','Got it'), dismiss:true }] });
-  if(!tipDone('notify')&&tipWp&&tipWp!=='on'&&tipWp!=='no'&&tipWp!=='app') out.push({ id:'tip:notify', local:true, icon:'🔔', priority:13, text:L('Tips: 启用网页通知','Tips: Turn on web notifications'), sub:tipWp==='home'?L('iPhone 需先添加到主屏幕','iPhone: add to Home Screen first'):L('离开电脑时也能收到提醒','Get alerts when you\'re away from the PC'),
+  // 安卓上先不提示：国内连不上谷歌推送，点了也开不了（设置 → 手机推送 里仍可手动开，国外能用）
+  if(!/Android/.test(navigator.userAgent)&&!tipDone('notify')&&tipWp&&tipWp!=='on'&&tipWp!=='no'&&tipWp!=='app') out.push({ id:'tip:notify', local:true, icon:'🔔', priority:13, text:L('Tips: 启用网页通知','Tips: Turn on web notifications'), sub:tipWp==='home'?L('iPhone 需先添加到主屏幕','iPhone: add to Home Screen first'):L('离开电脑时也能收到提醒','Get alerts when you\'re away from the PC'),
     html:L(`<div>离开电脑时，任务完成、待确认和出错通知将推送到此设备，点按通知即可返回此页面，无需安装其他应用。</div>
 <div class="tb"><b>iPhone / iPad：</b>请先在 Safari 中点按下方的分享按钮 →「添加到主屏幕」，从主屏幕图标打开一次，再点按此处的「允许」。在 Safari 标签页中无法接收通知（Apple 的限制，需 iOS 16.4 及以上）。</div>
-<div class="dim">安卓手机和电脑：点按「允许」即可。</div>`,
+<div class="dim">电脑：点按「允许」即可。</div>`,
 `<div>When you're away from the PC, task completions, approval requests, and errors are sent to this device. Tap a notification to return here. No extra app needed.</div>
 <div class="tb"><b>iPhone / iPad:</b> in Safari, tap the Share button → "Add to Home Screen", open it once from the Home Screen icon, then tap "Allow" here. Notifications don't work in a Safari tab (an Apple requirement; iOS 16.4 or later).</div>
-<div class="dim">Android and computers: tap "Allow".</div>`)
+<div class="dim">Computers: tap "Allow".</div>`)
       +(tipWp==='home'?`<div class="tb">${L('当前页面在 Safari 中打开，请先按上述步骤添加到主屏幕。','This page is open in Safari. Add it to the Home Screen first, as described above.')}</div>`
        :tipWp==='denied'?`<div class="tb">${L('此设备已拒绝通知。请在系统设置中为此应用（或浏览器）开启通知，然后返回此处点按「允许」。','Notifications are blocked on this device. Turn them on for this app (or browser) in system settings, then come back and tap "Allow".')}</div>`
        :`<div class="dim">${L('点按「允许」后，系统会再次请求权限，请选择「允许」。','After you tap "Allow", the system asks again. Choose Allow.')}</div>`),
