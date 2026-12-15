@@ -2160,6 +2160,14 @@ setInterval(()=>{
   if(Date.now()>TUN.until+1000){ TUN.until=0; tunLoad() }
 },1000);
 // 新版本提醒：服务端每 12 小时去 GitHub 看一次；有新版就显示，点「暂不更新」只收起这一个版本，下个版本还会提醒
+// 鼠标滚轮横向滚动：顶部菜单（#apps）和窄屏时的右上角按钮行。滚到头了就不拦，让页面照常上下滚
+function wheelX(el){ if(!el||el.dataset.wx) return; el.dataset.wx='1';
+  el.addEventListener('wheel',e=>{ if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY)) return;   // 触控板横向滑动、缩放照旧
+    const max=el.scrollWidth-el.clientWidth; if(max<=1) return;
+    const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?el.clientWidth:1);
+    if((d<0&&el.scrollLeft<=0)||(d>0&&el.scrollLeft>=max-1)) return;
+    e.preventDefault(); el.scrollBy({left:d,behavior:Math.abs(d)>=60?'smooth':'auto'}) },{passive:false}) }
+wheelX(document.getElementById('apps')); document.querySelectorAll('.hbtns').forEach(wheelX);
 let UPD=null;
 function updLoad(){ fetch('/api/update').then(r=>r.json()).then(u=>{ UPD=u; drawIsl() }).catch(()=>{}) }
 updLoad(); setInterval(updLoad,3600e3);
