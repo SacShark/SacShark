@@ -388,11 +388,12 @@ body.dragging footer::after{content:attr(data-drop);flex-basis:100%;text-align:c
 /* 「思考中…」的扫光：字色冷灰，遮罩平时 60% 不透明，一道亮带从左往右扫（遮罩宽 2×字宽，1 秒一轮）；字长时 shimmerFit 把遮罩宽封顶在 12 个字 → 一行两道 */
 #thinking span,#askwait .aw{color:#9aa3ad;
   -webkit-mask-image:linear-gradient(90deg,#0009 0% 25%,#000 60%,#0009 75% 100%);mask-image:linear-gradient(90deg,#0009 0% 25%,#000 60%,#0009 75% 100%);
-  -webkit-mask-size:var(--gt,200%) 100%;mask-size:var(--gt,200%) 100%;animation:shimmer calc(var(--gd,1s) * var(--gm,1)) linear infinite}
+  -webkit-mask-size:var(--gt,200%) 100%;mask-size:var(--gt,200%) 100%;-webkit-mask-position:150% 0;mask-position:150% 0}   /* 扫光由 shimmerRun 驱动：扫一次停 1 秒 */
 /* 文字颜色和扫光速度跟思考档位：平时/低档蓝，中档蒂芙尼蓝，高档红；档位越高扫得越快 */
 #thinking span,#askwait .aw{color:#4da3ff;--gm:1;transition:color .4s,opacity .22s}
 body.working[data-effort=medium] #thinking span{color:#81d8d0;--gm:.75}
 body.working[data-effort=high] #thinking span{color:#dc0012;--gm:.5}
+#thinking:not(.steady) span,#askwait:not(.steady) .aw{opacity:0}   /* 光点常亮之后才出文字 */
 @keyframes shimmer{from{-webkit-mask-position:var(--gx,200%) 0;mask-position:var(--gx,200%) 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 /* 问问大家的思考条：「Claude Gemini ChatGPT Grok DeepSeek 正在思考」，谁答完就从名单里淡出去 */
 #askwait{display:flex;align-items:center;gap:10px;padding:4px;margin:14px 0;font-size:13px;animation:thinkIn .3s ease-out;transition:opacity .3s}
@@ -1075,6 +1076,7 @@ function showState(s){
   if(s.askall) effs.push(s.askall);   // 12-11 用户：问问大家时也按档位转（Claude 那路是 medium）
   document.body.classList.toggle('working',(s.devices||[]).some(d=>d.online&&d.busy)||!!s.askall);
   document.body.dataset.effort=effs.sort((a,b)=>RANK[b]-RANK[a])[0]||'low';
+  try{if(THINK.row.classList.contains('steady')) requestAnimationFrame(()=>shimmerRun(THINK.row.lastChild))}catch(e){}   // 换档：扫光速度跟着变（页面刚加载时 THINK 可能还没建好）
   if(typeof ThinkOrb!=='undefined') ThinkOrb.speed=document.body.classList.contains('working')?({low:.8,medium:1,high:1.2}[document.body.dataset.effort]||1):1;   // 12-11 用户：思考小球也按档位整体变速
   document.getElementById('devs').innerHTML=(s.devices||[]).map(d=>
     `<span class="dev ${d.online?(d.busy?'busy':'on'):''}">${esc(d.name)} · ${d.online?(d.busy?L('忙','busy'):L('在线','online')):L('离线','offline')}</span>`).join('');
@@ -1800,12 +1802,12 @@ talk.addEventListener('pointercancel',stop);
 // 颜色跟自动模式的三档一致：低档蓝、中档蒂芙尼蓝、高档红；没在后台干活时用蓝色。
 // 支持 WebGPU 时用 HDR 画布（rgba16float + extended），光芯亮度可超过普通白色；不支持就用普通 2D 画布画同样的东西。
 function ThinkOrb(cv){
-  const COLS={low:[.302,.639,1],medium:[.506,.847,.816],high:[.863,0,.071]}, BASE=COLS.low;
-  const PEAK=6;                                   // HDR 下光芯最亮是普通白色的几倍（显示器不够亮会自动压到它的上限）
+  const COLS={low:[.302,.639,1],medium:[.506,.847,.816],high:[.863*.75,0,.071*.75]}, BASE=COLS.low;   // 红光比另外两档暗一些
+  const PEAK=4.5;                                   // HDR 下光芯最亮是普通白色的几倍（显示器不够亮会自动压到它的上限）
   const cl=x=>Math.min(1,Math.max(0,x)), ease=x=>1-Math.pow(1-cl(x),3), sm=x=>{x=cl(x);return x*x*(3-2*x)};
   const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
-  const RISES={low:1.4,medium:1,high:.65}, DARK=.18, OUT_T=.3;   // 升起秒数（按档位）、停下后全灭多久、退场秒数
-  let mode='off',raf=0,last=0,tt=0,tA=0,onOut=null,ph=0,riseT=1.4,col=BASE.slice(),gpu=null,c2=null;
+  const RISES={low:1.4,medium:1,high:.65}, DARK=1, OUT_T=.3;   // 升起秒数（按档位）、停下后全灭多久、退场秒数
+  let mode='off',raf=0,last=0,tt=0,tA=0,onOut=null,ph=0,riseT=1.4,lit=true,nextT=0,steady=false,litV=.15,col=BASE.slice(),gpu=null,c2=null;
   function level(){const b=document.body;return COLS[cv.dataset.level]?cv.dataset.level:b.classList.contains('working')&&COLS[b.dataset.effort]?b.dataset.effort:'low'}   // canvas 上写 data-level 可固定档位（预览用）
   function target(){return COLS[level()]}
   // 每帧算出光点的状态：位置(0=中间，正数=往下)、亮度、透明度、锁定光环
@@ -1816,9 +1818,11 @@ function ThinkOrb(cv){
       const R=riseT, r=cl(e/R);
       y=.42*(1-ease(r)); a=sm(e/.25);
       if(e<R){                                   // 升起：一亮一灭地频闪，一开始约 30 次/秒，越往上越慢，到顶约 3 次/秒
-        ph+=dt*2*(30-27*ease(r)); inten=Math.floor(ph)%2===0?1:0;
+        if(tt>=nextT){lit=!lit;nextT=tt+(.35+1.3*Math.random())/(2*(30-27*ease(r)));litV=(.15+.75*ease(r))*(.65+.55*Math.random())}   // 每次亮/灭多久随机，平均越来越长
+        inten=lit?litV:0;                         // 亮的那一下也不一样亮：一开始很暗，逐渐启动
       } else if(e<R+DARK){ inten=0 }             // 停下后短暂全灭
-      else { mode='on'; inten=1+.12*Math.sin((e-R-DARK)*TAU*.5-Math.PI/2)+.12 }   // 常亮，然后慢慢呼吸（从最暗开始，接得上）
+      else { mode='on'; inten=1+.2*Math.sin((e-R-DARK)*TAU*.45-Math.PI/2)+.2;   // 呼吸：亮度起伏 ±20%
+        if(!steady){steady=true;cv.dispatchEvent(new Event('orbsteady'))} }   // 常亮以后通知外面（再显示文字）   // 常亮，然后慢慢呼吸（从最暗开始，接得上）
     } else if(mode==='out'){const r=cl((tt-tA)/OUT_T);a=1-sm(r);y=.12*sm(r)}
     return {y,a,inten,ringR:0,ringA:0,done:mode==='out'&&tt-tA>=OUT_T};
   }
@@ -1831,7 +1835,7 @@ function ThinkOrb(cv){
   let p=(fc.xy/u.res-vec2f(.5,.5+u.y));let d=length(p);
   let core=exp(-d*d/(2.*.02*.02));                       // 光点本身：很小
   let hot=exp(-d*d/(2.*.009*.009));                      // 正中心更亮的白点
-  let halo=exp(-d/.045)*.8+exp(-d/.11)*.22;              // 紧贴的强光晕 + 很淡的大范围泛光
+  let halo=exp(-d/.045)*.7+exp(-d/.11)*.2;              // 紧贴的强光晕 + 很淡的大范围泛光
   let flare=exp(-abs(p.y)/.006)*exp(-abs(p.x)/.3)*.95 + exp(-abs(p.x)/.006)*exp(-abs(p.y)/.1)*.4;   // 十字星芒：长横条 + 短竖条
   var c=u.col*(halo+flare+core*u.peak)*u.inten + vec3f(1.)*hot*u.inten*u.peak*.45;
   let q=fc.xy/u.res-vec2f(.5);let fade=(1.-smoothstep(.3,.48,length(q)))*(1.-smoothstep(.4,.5,max(abs(q.x),abs(q.y))));   // 圆形淡出，画布边缘之前就没了
@@ -1887,7 +1891,7 @@ function ThinkOrb(cv){
   let ready=(async()=>{size();if(!(await initGPU().catch(()=>false))) c2=cv.getContext('2d')})();
   return {
     start(){if(mode==='in'||mode==='on')return;
-      if(mode==='off'){tt=0;ph=0;col=target().slice();riseT=RISES[level()];ready.then(()=>{if(!raf&&mode!=='off'){size();last=performance.now();raf=requestAnimationFrame(frame)}})}
+      if(mode==='off'){tt=0;ph=0;lit=true;nextT=0;steady=false;cv.parentElement&&cv.parentElement.classList.remove('steady');col=target().slice();riseT=RISES[level()];ready.then(()=>{if(!raf&&mode!=='off'){size();last=performance.now();raf=requestAnimationFrame(frame)}})}
       mode='in';tA=tt;onOut=null},
     stop(cb){if(mode==='off'){cb&&cb();return}onOut=cb||onOut;if(mode!=='out'){mode='out';tA=tt}}};
 }
@@ -1896,7 +1900,17 @@ ThinkOrb.device=()=>ThinkOrb._dev||(ThinkOrb._dev=(async()=>{try{if(!navigator.g
 // 字长（>6 个字宽）时把遮罩宽封顶在 12 个字，速度和短字一样；短字用 CSS 默认值
 function shimmerFit(e){const em=parseFloat(getComputedStyle(e).fontSize)||13,w=e.getBoundingClientRect().width;
   if(w>6*em){const T=12*em;e.style.setProperty('--gt',T+'px');e.style.setProperty('--gx',(-T)+'px');e.style.setProperty('--gd',(T/(8*em))+'s')}
-  else ['--gt','--gx','--gd'].forEach(k=>e.style.removeProperty(k))}
+  else ['--gt','--gx','--gd'].forEach(k=>e.style.removeProperty(k));
+  if(e.closest('.steady')) shimmerRun(e)}
+// 扫光：亮带扫过一次（速度跟档位：--gd×--gm 秒），然后停 1 秒，停的时候整行都是暗的
+function shimmerRun(e){
+  if(!e||!e.isConnected) return;
+  const W=e.getBoundingClientRect().width, M=parseFloat(e.style.getPropertyValue('--gt'))||2*W;
+  const D=(parseFloat(e.style.getPropertyValue('--gd'))||1)*(parseFloat(getComputedStyle(e).getPropertyValue('--gm'))||1);
+  const k=x=>({maskPosition:x+'px 0',webkitMaskPosition:x+'px 0'});
+  if(e._sh) e._sh.cancel();
+  e._sh=e.animate([{...k(-1.75*M),offset:0},{...k(-.75*M),offset:D/(D+1)},{...k(-.75*M),offset:1}],{duration:(D+1)*1000,iterations:Infinity});
+}
 // 问问大家的思考条
 const AW={row:null,cube:null};
 function askWait(ev){
@@ -1905,7 +1919,8 @@ function askWait(ev){
   if(Date.now()/1000-(ev.t||0)>150) return;   // 刷新页面时回放到的老事件
   if(!AW.row){const r=document.createElement('div');r.id='askwait';
     r.innerHTML='<canvas></canvas><span class="aw"><span class="nms"></span><span class="tx"></span></span>';
-    AW.row=r;AW.cube=ThinkOrb(r.firstChild);document.body.classList.add('asking')}
+    AW.row=r;AW.cube=ThinkOrb(r.firstChild);document.body.classList.add('asking');
+    r.firstChild.addEventListener('orbsteady',()=>{r.classList.add('steady');shimmerRun(r.querySelector('.aw'))})}
   const r=AW.row, box=r.querySelector('.nms'), names=ev.names||[], stick=nearBottom();
   if(r.parentNode!==log||log.lastChild!==r){log.appendChild(r);AW.cube.start()}
   if(!box.children.length) names.forEach(n=>{const s=document.createElement('span');s.className='nm';s.textContent=n;s.dataset.n=n;box.appendChild(s)});
@@ -1919,6 +1934,7 @@ const THINK={pend:0,busy:false,row:null,cube:null,hc:ThinkOrb(document.getElemen
 (function(){
   const row=document.createElement('div');row.id='thinking';
   row.innerHTML='<canvas></canvas><span>'+L('思考中…','Thinking…')+'</span>';THINK.row=row;THINK.cube=ThinkOrb(row.firstChild);
+  row.firstChild.addEventListener('orbsteady',()=>{row.classList.add('steady');shimmerRun(row.lastChild)});
 })();
 function thinkUpdate(){
   const demo=/[?&]cube=1/.test(location.search);
@@ -1926,7 +1942,8 @@ function thinkUpdate(){
   const on=demo||pend||THINK.busy;
   const log=document.getElementById('log');
   if(on){const stick=log.scrollHeight-log.scrollTop-log.clientHeight<120;
-    THINK.row.lastChild.textContent=pend||demo?L('思考中…','Thinking…'):L('正在执行…','Working…');
+    const tx=pend||demo?L('思考中…','Thinking…'):L('正在执行…','Working…');
+    if(THINK.row.lastChild.textContent!==tx){THINK.row.lastChild.textContent=tx;if(THINK.row.classList.contains('steady'))shimmerRun(THINK.row.lastChild)}
     if(THINK.row.parentNode!==log||log.lastChild!==THINK.row)log.appendChild(THINK.row);
     THINK.row.classList.add('on');THINK.row.classList.remove('fading');THINK.cube.start();
     if(false&&pend){document.getElementById('hcube').classList.add('on');THINK.hc.start()}   // 12-11 用户：顶部的小魔方先不要（要恢复就去掉 false&&）
