@@ -1484,13 +1484,7 @@ async function consume(t, q) {
             : friendlyError((m.errors || []).join('\n') || m.result || m.subtype);
           emit(t, { type: 'error', text: why, detail: String((m.errors || []).join('\n') || m.result || m.subtype).slice(0, 800) });
         }
-        if (typeof m.total_cost_usd === 'number') {
-          // 常驻会话里这是累计值，这里换算成这一轮的花费
-          // 恢复的会话会接着之前的累计值算；新会话从 0 开始
-          const turn = m.total_cost_usd >= (t.costBase || 0) ? m.total_cost_usd - (t.costBase || 0) : m.total_cost_usd;
-          t.costBase = m.total_cost_usd;
-          if (turn > 0 && paysPerToken(current())) emit(t, { type: 'cost', usd: turn }); // 订阅模式不按次收费，不显示
-        }
+        // 不显示「本轮费用」：total_cost_usd 是 Claude Code 按 Claude 官方价格估的，用 DeepSeek、Kimi 等其他服务时差得很远
         await finishTurn(t, q);
       }
     }

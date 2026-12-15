@@ -849,7 +849,7 @@ function handle(ev, replay = false) {
       break;
     }
     case 'cost':
-      t.append(el(`<div class="cost">${L('本轮费用约 ', 'This turn: about ')}$${ev.usd.toFixed(3)}</div>`));
+      // 费用估算不准（按 Claude 价格估），不显示；旧记录里的也一并不显示
       break;
     case 'notice': toast(ev.text); return;
   }
