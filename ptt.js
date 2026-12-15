@@ -14,7 +14,7 @@ export const KEYS = {
   F13: 0x7c, F14: 0x7d, F15: 0x7e, F16: 0x7f, F17: 0x80, F18: 0x81, F19: 0x82, F20: 0x83,
 };
 
-export function createPtt({ appDir, dataDir, loadConfig, onAudio, onPress, log = () => {} }) {
+export function createPtt({ appDir, dataDir, loadConfig, onAudio, onPress, onDrop, log = () => {} }) {
   const DIR = path.join(dataDir, 'ptt');
   let curMic = '';
   let proc = null, ready = false, stopped = true, fails = 0, timer = null, curKey = '';
@@ -41,6 +41,7 @@ export function createPtt({ appDir, dataDir, loadConfig, onAudio, onPress, log =
     readline.createInterface({ input: p.stdout }).on('line', line => {
       if (line === 'ready') { ready = true; fails = 0; log(`电脑上按住 ${curKey} 说话：已就绪`); return; }
       if (line === 'down') { onPress?.(); return; }
+      if (line === 'short' || line === 'timeout') { onDrop?.(line); return; }   // 按得太短 / 5 分钟没松：这次作废
       if (line.startsWith('mics ')) { mics = line.slice(5).split('|').filter(Boolean); return; }
       if (line.startsWith('mic ')) { micUsed = line.slice(4); log(`用的麦克风：${micUsed}`); return; }
       if (line.startsWith('up ')) {

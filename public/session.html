@@ -429,6 +429,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
 
 <div class="toast" id="toast"></div>
 
+<script src="/voicein.js"></script>
 <script>
 function i18nDom(r=document){ if(!EN) return; r.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en); r.querySelectorAll('[data-en-title]').forEach(e=>e.title=e.dataset.enTitle); r.querySelectorAll('[data-en-ph]').forEach(e=>e.placeholder=e.dataset.enPh); r.querySelectorAll('[data-en-html]').forEach(e=>e.innerHTML=e.dataset.enHtml) } i18nDom();
 const $ = id => document.getElementById(id);
@@ -574,6 +575,7 @@ async function showProjects() {
     <input placeholder="${L('项目名，例如：记账网页', 'Project name, e.g. Budget site')}" maxlength="40">
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary">${L('创建', 'Create')}</button><button class="btn" data-pick>${L('选已有文件夹…', 'Use an existing folder…')}</button></div></div>`);
   const inp = add.querySelector('input');
+  setTimeout(() => window.VoiceIn && VoiceIn.attach(inp));   // 等卡片放进页面再接
   const create = async () => {
     const name = inp.value.trim(); if (!name) { inp.focus(); return; }
     try { const { tab } = await api('/api/projects/create', { name }); closeProjects(); ensureTab(tab); renderEmpty(T.get(tab.id)); activate(tab.id); toast(L(`已建好「${name}」`, `Created "${name}"`)); } catch (e) { toast(e.message); }
@@ -1125,6 +1127,7 @@ async function openMems() {
 }
 $('charBtn').onclick = openChars;
 $('memBtn').onclick = openMems;
+if (window.VoiceIn) for (const id of ['ncName', 'ncPersona']) VoiceIn.attach($(id));
 $('charClose').onclick = () => $('charDlg').close();
 $('memClose').onclick = () => $('memDlg').close();
 $('charFolderBtn').onclick = () => api('/api/characters/open', {}).catch(e => toast(e.message));

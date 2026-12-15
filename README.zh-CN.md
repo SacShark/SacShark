@@ -77,7 +77,7 @@ SacShark 为独立项目，与 Anthropic、OpenAI 及其他服务商无任何关
 
 ## 数据与隐私
 
-- 所有数据都保存在你的电脑上：设置、Key、聊天记录、记忆与角色均位于 `用户目录/.agent-desk/`。SacShark 不设服务器，**不收集任何使用数据**。
+- 所有数据都保存在你的电脑上：设置、Key、聊天记录、记忆与角色均位于 `用户目录/.agent-desk/`。SacShark 没有账号或同步服务器，**不收集任何使用数据**。
 - 只有以下情况会产生网络请求：
   - **AI 对话**：发送至你选择的 AI 服务商（Anthropic、OpenAI、DeepSeek 等）。
   - **朗读回复**（开启时）：待朗读的文字发送至微软在线语音服务；无法连接时改用系统自带语音，在本机完成。
@@ -85,12 +85,13 @@ SacShark 为独立项目，与 Anthropic、OpenAI 及其他服务商无任何关
   - **手机访问**：使用 Cloudflare 通道时经由 Cloudflare，使用 Tailscale 时经由 Tailscale。
   - **地区检测**：首次启动及打开「AI 服务提供商」设置时（6 小时内至多一次），分别查询 IPv4 与 IPv6 地址所在国家（Cloudflare，不可用时使用 myip.ipip.net；如设置了系统代理则经由代理）。结果仅用于判断是否提示 Claude Code 的地区限制，不上传、不另行保存。
   - **检查更新**：访问 GitHub 公开接口。
+  - **问题和建议**：仅在你点击「发送」时，把你写的内容、自愿留下的联系方式，以及窗口中列出的版本信息（可不附）经 sacshark.com 以邮件形式发给开发者。
   - **首次使用语音**：从 HuggingFace（或国内镜像）下载语音识别模型。
 - 语音识别在本机完成，录音不会上传。
 
 ## 支持与反馈
 
-- 问题与建议：feedback@sacshark.com，或在 GitHub [提交 Issue](https://github.com/SacShark/SacShark/issues)
+- 问题与建议：在软件的「设置 → 问题和建议」中直接发送，或发邮件至 feedback@sacshark.com，或在 GitHub [提交 Issue](https://github.com/SacShark/SacShark/issues)
 - 其他事宜：hi@sacshark.com
 - 官网：https://sacshark.com
 

@@ -126,6 +126,15 @@ button.small{padding:5px 12px;font-size:13px;background:#1a1a20;border:1px solid
 /* 设置（右上角齿轮）和第一次打开时的语言选择 */
 #setbox{padding:16px;border-bottom:1px solid var(--line);font-size:14px;max-height:calc(100vh - 140px);overflow:auto}
 #setbox[hidden]{display:none}
+#fbov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}#fbov[hidden]{display:none}
+.fbp{position:relative;width:100%;max-width:480px;max-height:100%;overflow:auto;box-sizing:border-box;background:#111116;border:1px solid var(--line);border-radius:16px;padding:20px;font-size:14px}
+.fbp h2{margin:0 0 4px;font-size:17px;font-weight:600}.fbp p{margin:0 0 14px;color:var(--dim);font-size:13px;line-height:1.55}
+.fbp textarea,.fbp input[type=text]{display:block;width:100%;box-sizing:border-box;background:#000;border:1px solid var(--line);border-radius:10px;color:var(--fg);padding:10px 12px;font:inherit;font-size:14px;line-height:1.5}
+.fbp textarea{min-height:130px;resize:vertical;margin:0 0 10px}.fbp textarea:focus,.fbp input[type=text]:focus{outline:none;border-color:var(--acc)}
+.fbp label.fbi{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;color:var(--dim);font-size:12px;line-height:1.55;cursor:pointer}.fbp label.fbi input{margin:3px 0 0;flex:none}
+.fbp .fbb{display:flex;align-items:center;gap:10px;margin-top:16px}.fbp .fbb span{flex:1;font-size:13px;line-height:1.5}.fbp .fbb span.bad{color:var(--bad)}.fbp .fbb span a{color:#7fb2ff}
+.fbp .go{background:var(--acc);border-color:var(--acc);color:#000;padding:8px 22px;font-size:14px}.fbp .go:disabled{opacity:.5}
+.fbp .fbx{position:absolute;top:10px;right:10px;width:32px;height:32px;padding:0;border-radius:50%;background:transparent;color:var(--dim);font-size:20px;line-height:1}.fbp .fbx:hover{background:#1f1f27;color:var(--fg)}
 #pickov{position:fixed;inset:0;z-index:80}#pickov[hidden]{display:none}#pickov iframe{width:100%;height:100%;border:0;background:transparent;color-scheme:dark}
 .setp{max-width:620px;margin:0 auto;display:flex;flex-direction:column}
 .setp .sh{font-size:12px;color:var(--dim);margin:18px 6px 6px}.setp .sh:first-child{margin-top:0}
@@ -571,7 +580,7 @@ function i18nDom(r){ if(!EN) return; r=r||document; r.querySelectorAll('[data-en
 <div id="setdyn"></div>
 <div class="sh" data-en="Voice and notifications">语音与通知</div>
 <div class="sgrp" id="setmore">
-  <div class="srow" id="r_ptt" hidden><div class="sl"><b id="t_ptt_l">电脑上按住按键说话</b><small id="t_ptt_s" data-en="Hold the key on the PC to talk; replies play from the PC speakers, no need to open this page">按住这个键说话，回复从电脑音箱播放，不用打开网页</small><select class="small" id="t_mic" hidden title="电脑按键说话使用的麦克风" data-en-title="Microphone for push-to-talk on the PC"></select></div><button class="sw" id="t_ptt" role="switch" aria-labelledby="t_ptt_l"></button></div>
+  <div class="srow" id="r_ptt" hidden><div class="sl"><b id="t_ptt_l">电脑上按住按键说话</b><small id="t_ptt_s" data-en="Hold the key on the PC to talk; replies play from the PC speakers, no need to open this page. When the cursor is in a search, settings or feedback box, your words go into that box instead">按住这个键说话，回复从电脑音箱播放，不用打开网页。光标在搜索、设置、反馈等输入框里时，会填进那个框</small><select class="small" id="t_mic" hidden title="电脑按键说话使用的麦克风" data-en-title="Microphone for push-to-talk on the PC"></select></div><button class="sw" id="t_ptt" role="switch" aria-labelledby="t_ptt_l"></button></div>
   <div class="srow"><div class="sl"><b id="t_vfix_l" data-en="Voice auto-correct">语音纠错</b><small data-en="Fixes misheard words, names and app names using the recent conversation, with no added wait">参考最近的对话，自动改正同音错字、人名和软件名，不增加等待时间</small></div><button class="sw" id="t_vfix" role="switch" aria-labelledby="t_vfix_l"></button></div>
   <div class="srow"><div class="sl"><b data-en="Phone notifications">手机推送</b><small data-en="When you're away from the PC, task completions, approval requests and errors are sent to your phone">离开电脑时，把任务完成、待确认和出错的通知推送到手机</small></div><button class="small" id="t_push"></button></div>
   <div id="pushbox" hidden><button class="small" id="wpbtn">📱 在此设备接收通知</button><span id="wpst"></span><button class="small" id="pushtest" data-en="Send a test">发送测试通知</button><button class="small" id="pushoff"></button>
@@ -631,6 +640,7 @@ function i18nDom(r){ if(!EN) return; r=r||document; r.querySelectorAll('[data-en
   <button id="talk">按住说话</button>
   <button id="plus" title="添加照片或文件（也可以直接拖进页面）" data-en-title="Add photos or files (or drag them onto the page)" aria-label="添加文件">＋</button><input id="attachf" type="file" multiple hidden>
 </footer>
+<script src="/voicein.js"></script>
 <script>
 i18nDom();
 if(EN) document.getElementById('talk').textContent='Hold to talk';
@@ -1283,7 +1293,8 @@ document.getElementById('setbtn').onclick=async()=>{
   foot.innerHTML=`<div class="sh">${L('其他','Other')}</div><div class="sgrp">`
     +`<div class="srow"><div class="sl"><b>${L('已收起的提示','Dismissed tips')}</b><small>${L('把点过「我知道了」的提示格子重新显示出来','Show the tip tiles you dismissed again')}</small></div><button class="small" id="tipsReset">${L('恢复','Restore')}</button></div>`
     +`<div class="srow"><div class="sl"><b>${L('版本','Version')}</b><small id="verLine"></small></div><span class="sc" id="verBtn"></span></div>`
-    +`<div class="srow"><div class="sl"><b>${L('问题和建议','Feedback')}</b><small><a href="mailto:feedback@sacshark.com">feedback@sacshark.com</a></small></div></div></div>`;
+    +`<div class="srow"><div class="sl"><b>${L('问题和建议','Feedback')}</b><small>${L('直接发给开发者，也可以发邮件到 ','Sent straight to the developer. You can also email ')}<a href="mailto:feedback@sacshark.com">feedback@sacshark.com</a></small></div><button class="small" id="fbOpen">${L('写反馈','Write')}</button></div></div>`;
+  document.getElementById('fbOpen').onclick=openFeedback;
   const rb=document.getElementById('tipsReset');
   rb.onclick=async()=>{ rb.disabled=true; try{ const r=await fetch('/api/tips/reset',{method:'POST'}); if(r.ok){ const st2=await (await fetch('/api/lang')).json(); localStorage.setItem('tipsResetSeen',String(st2.tipsResetAt||0)) } }catch(_){} tipsClearLocal(); location.reload() };
   const vr=document.getElementById('verLine'), vb=document.getElementById('verBtn');
@@ -1321,6 +1332,37 @@ document.getElementById('setbtn').onclick=async()=>{
   box.querySelectorAll('select').forEach(sel=>sel.onchange=async()=>{ const m=box.querySelector('.lm'); m.textContent=L('保存中…','Saving…');
     try{ const r=await langSave(box); if(r) m.textContent=L('✓ 已保存','✓ Saved') }catch(_){ m.textContent=L('保存失败','Couldn\'t save') } });
 };
+// 问题和建议：写完直接发给开发者。没发出去时字留着，并给出改用邮件发送的链接；关掉再打开，没发的草稿还在
+let fbDraft='';
+async function openFeedback(){
+  let ov=document.getElementById('fbov'); if(ov) ov.remove();
+  ov=document.createElement('div'); ov.id='fbov';
+  ov.innerHTML=`<div class="fbp" role="dialog" aria-modal="true" aria-labelledby="fbT"><button type="button" class="fbx" aria-label="${L('关闭','Close')}" title="${L('关闭','Close')}">×</button>
+    <h2 id="fbT">${L('问题和建议','Feedback')}</h2><p>${L('哪里不好用、想要什么功能，都可以直接说。','Something broken, or a feature you want? Just say it.')}</p>
+    <textarea maxlength="5000" aria-label="${L('反馈内容','Your feedback')}" placeholder="${L('写在这里，也可以用右下角的麦克风说','Write here, or speak with the mic button')}"></textarea>
+    <input type="text" maxlength="200" autocomplete="email" aria-label="${L('联系方式','Contact')}" placeholder="${L('邮箱或其他联系方式（选填，需要回复时填写）','Email or other contact (optional, if you want a reply)')}">
+    <label class="fbi" hidden><input type="checkbox" checked><span></span></label>
+    <div class="fbb"><span role="status"></span><button type="button" class="small go">${L('发送','Send')}</button></div></div>`;
+  document.body.appendChild(ov);
+  const ta=ov.querySelector('textarea'), ct=ov.querySelector('input[type=text]'), inf=ov.querySelector('.fbi'), st=ov.querySelector('.fbb span'), go=ov.querySelector('.go');
+  ta.value=fbDraft; try{ ct.value=localStorage.getItem('fbContact')||'' }catch(_){}
+  const close=()=>{ fbDraft=ta.value; ov.remove(); removeEventListener('keydown',esc1,true) };
+  const esc1=e=>{ if(e.key==='Escape'){ e.stopPropagation(); close() } }; addEventListener('keydown',esc1,true);
+  ov.querySelector('.fbx').onclick=close;
+  if(window.VoiceIn) VoiceIn.attach(ta);
+  ta.focus();
+  fetch('/api/feedback').then(r=>r.json()).then(j=>{ inf.querySelector('span').textContent=L('附上版本信息，方便排查：','Include version info to help track down problems: ')+j.info.join(L('，',', ')); inf.hidden=false }).catch(()=>{});
+  go.onclick=async()=>{
+    const text=ta.value.trim(), contact=ct.value.trim(); st.className='';
+    if(!text){ st.textContent=L('请先写点内容','Please write something first'); ta.focus(); return }
+    go.disabled=true; st.textContent=L('正在发送…','Sending…');
+    let r; try{ r=await (await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,contact,info:inf.querySelector('input').checked})})).json() }catch(_){ r={ok:false,mail:true,error:L('未连接','Not connected')} }
+    go.disabled=false;
+    if(r.ok){ try{ localStorage.setItem('fbContact',contact) }catch(_){} ta.value=''; fbDraft=''; st.textContent=L('✓ 已发送，谢谢！','✓ Sent. Thank you!'); go.hidden=true; setTimeout(()=>{ if(ov.isConnected) close() },1800); return }
+    st.className='bad'; st.textContent=r.error||L('发送失败','Couldn\'t send');
+    if(r.mail){ const a=document.createElement('a'); a.href='mailto:feedback@sacshark.com?subject='+encodeURIComponent(L('SacShark 反馈','SacShark feedback'))+'&body='+encodeURIComponent(text.slice(0,1500)); a.textContent=L('改用邮件发送','Email it instead'); st.append(L('。','. '),a) }
+  };
+}
 // 「选择 AI 服务提供商」直接在主界面弹出：会话页的列表用 ?picker=1 只显示对话框，预先在后台加载好，点了马上出来
 let pickFr=null, pickReady=null;
 function pickerPreload(){
@@ -1382,9 +1424,10 @@ async function charStep(){
     <div class="sub" id="chmsg" style="color:#ff8a8a;min-height:18px;margin:6px 0 0"></div>
     <button class="go2">${L('确认','Confirm')}</button>`;
   const opts=[...c.querySelectorAll('.chopt')], cus=c.querySelector('.chcustom'), upb=cus.querySelector('.up'), fin=cus.querySelector('input[type=file]'), nin=cus.querySelector('input[type=text]');
-  const avOf=id=>id==='__new'?(upData||'/favicon.png'):((list.find(x=>x.id===id)||{}).avatar||'');
+  const avOf=id=>id==='__new'?(upData||'/home/avatar'):((list.find(x=>x.id===id)||{}).avatar||'');
   const paint=()=>{ opts.forEach(b=>b.classList.toggle('sel',b.dataset.id===sel)); cus.hidden=sel!=='__new';
     const a=avOf(sel); c.querySelectorAll('.rd img').forEach(i=>{ if(a) i.src=a }) };
+  if(window.VoiceIn) VoiceIn.attach(nin);
   opts.forEach(b=>b.onclick=()=>{ sel=b.dataset.id; paint(); if(sel==='__new') nin.focus() });
   upb.onclick=()=>fin.click();
   fin.onchange=()=>{ const f=fin.files[0]; if(!f) return; const img=new Image(), u=URL.createObjectURL(f);
@@ -1668,6 +1711,8 @@ async function readyCtx(){
 let sendHold=null;
 async function start(e){
   e.preventDefault(); if(cap||press||sendHold) return;
+  const f=window.VoiceIn&&(VoiceIn.busy()||VoiceIn.field());   // 光标在搜索、设置、卡片里的小输入框：说的话填进那个框
+  if(f){ VoiceIn.hold(talk,e,f===true?null:f,s=>s==='rec'?setTalk(L('正在录音 · 填入当前输入框','Recording · goes into the current field'),'rec'):s?setTalk(s==='prep'?L('准备中…','Getting ready…'):L('识别中…','Recognizing…'),'prep'):setTalk(TK_IDLE)); return }
   if(talk.classList.contains('send')){   // 12-07 发送模式：点一下=发文字；按住超过 0.35 秒=照常录音（输入框里的字留着）
     try{ talk.setPointerCapture(e.pointerId) }catch(_){}
     sendHold=setTimeout(()=>{ sendHold=null; talk.classList.remove('send'); beginTalk(e) },350);
@@ -1798,6 +1843,9 @@ function wav(bufs,n,rate){
   let o=44; for(const b of bufs) for(let i=0;i<b.length;i++,o+=2){ const x=Math.max(-1,Math.min(1,b[i])); v.setInt16(o,x<0?x*0x8000:x*0x7fff,true) }
   return new Blob([v],{type:'audio/wav'});
 }
+talk.addEventListener('mousedown',e=>{ if(window.VoiceIn&&VoiceIn.field()) e.preventDefault() });   // 光标留在那个框里
+addEventListener('voicein:start',()=>{ aq.length=0; playing=false; player.pause() });   // 说话时别再念
+if(window.VoiceIn) VoiceIn.attach(document.getElementById('hq'));
 talk.addEventListener('pointerdown',start); talk.addEventListener('pointerup',stop);
 // 录音时手指往上滑 70px 以上 = 松开就取消；滑回来又恢复
 talk.addEventListener('pointermove',e=>{
@@ -2462,7 +2510,7 @@ function iInput(c,it,a){
   const inp=document.createElement('input'); inp.placeholder=a.input; const ok=document.createElement('button'); ok.className='small'; ok.textContent=L('确定','OK');
   const go=()=>{ if(inp.value.trim()) iAct(c,it,a,inp.value.trim(),ok) };
   ok.onclick=e=>{ e.stopPropagation(); go() }; inp.onkeydown=e=>{ if(e.key==='Enter') go(); if(e.key==='Escape') closeCard() };
-  ia.append(inp,ok); inp.focus();
+  ia.append(inp,ok); if(window.VoiceIn) VoiceIn.attach(inp); inp.focus();
 }
 async function iAct(c,it,a,value,btn){
   btn.disabled=true;

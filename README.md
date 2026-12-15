@@ -77,7 +77,7 @@ Open **📱 Phone access** from the **Tasks** menu in the top-right corner and s
 
 ## Data & privacy
 
-- Everything stays on your computer. Settings, keys, chat history, memory and characters live in `~/.agent-desk/`. SacShark has no servers and **collects no usage data**.
+- Everything stays on your computer. Settings, keys, chat history, memory and characters live in `~/.agent-desk/`. SacShark runs no account or sync servers and **collects no usage data**.
 - Network requests are made only for:
   - **AI conversations** — sent to the provider you choose (Anthropic, OpenAI, DeepSeek, etc.).
   - **Read-aloud** (when enabled) — the text is sent to Microsoft's online speech service, falling back to your system's built-in voice offline.
@@ -85,12 +85,13 @@ Open **📱 Phone access** from the **Tasks** menu in the top-right corner and s
   - **Phone access** — through Cloudflare or Tailscale, depending on which you use.
   - **Region check** — on first launch and when you open AI provider settings (at most once every 6 hours), SacShark looks up the country of your IPv4 and IPv6 addresses (via Cloudflare, falling back to myip.ipip.net; through your system proxy if one is set). It is used only to decide whether to show the Claude Code region notice, and is never uploaded or stored elsewhere.
   - **Update checks** — GitHub's public API.
+  - **Feedback** — sent only when you press Send in the Feedback window: what you wrote, the contact info you chose to leave, and the version info shown in that window (optional). It is emailed to the developer through sacshark.com.
   - **First use of voice input** — the speech recognition model is downloaded from HuggingFace (or a mirror in China).
 - Speech recognition runs on-device; audio is never uploaded.
 
 ## Support
 
-- Bugs and feature requests: feedback@sacshark.com, or [open an issue](https://github.com/SacShark/SacShark/issues)
+- Bugs and feature requests: Settings → Feedback in the app, feedback@sacshark.com, or [open an issue](https://github.com/SacShark/SacShark/issues)
 - Everything else: hi@sacshark.com
 - Website: https://sacshark.com
 

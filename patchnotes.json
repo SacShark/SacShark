@@ -3,15 +3,23 @@
   "0.2.6": {
     "date": "",
     "zh": {
-      "summary": "修复更新后重复显示两次更新说明。",
+      "summary": "软件里可以直接给开发者发反馈；搜索、改名、写反馈等输入框都能用语音输入。",
       "items": [
+        "设置里新增「写反馈」：写完直接发给开发者，留了联系方式就能收到回复。没发出去时内容会保留，也可以改用邮件发送。",
+        "搜索、起名字、改记忆、新建项目、写反馈等输入框旁边新增麦克风按钮：按住说话，或点一下开始、再点一下结束。",
+        "光标在这些输入框里时，电脑上按住说话键（默认 End）或主界面的「按住说话」，会把内容填进当前输入框，不再发给助手。",
+        "修复自己创建角色时，光环预览里的头像显示为裂图的问题。",
         "修复自动更新后，主界面连续显示两张相同的更新说明的问题。",
         "升级前的自动备份不再包含程序文件，只备份你的数据，更快也更省空间。"
       ]
     },
     "en": {
-      "summary": "Fixed the update notes showing twice after an update.",
+      "summary": "Send feedback to the developer from inside the app, and use voice input in search, naming, feedback and other text boxes.",
       "items": [
+        "New \"Feedback\" window in Settings: what you write goes straight to the developer, and you can leave contact info to get a reply. If sending fails, your text is kept and you can email it instead.",
+        "A mic button next to search, naming, memory, new project and feedback boxes: hold to talk, or click to start and click again to stop.",
+        "When the cursor is in one of these boxes, the push-to-talk key on the PC (End by default) and the \"Hold to talk\" button fill that box instead of talking to the assistant.",
+        "Fixed the broken avatar image in the ring preview when creating your own character.",
         "Fixed the home screen showing the same update notes twice after an automatic update.",
         "The automatic backup before each upgrade no longer includes program files, only your data, so it's faster and smaller."
       ]

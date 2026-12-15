@@ -1737,10 +1737,37 @@ function validateFolder(folder) {
   return null;
 }
 
+// ---------------------------------------------------------------- 问题和建议
+// 只在用户点「发送」时发出：内容、用户自己留的联系方式、窗口里列给用户看的那几项版本信息（可以不带）。
+// 发到官网的接口（site/worker.js），由它转成邮件给开发者。
+const FEEDBACK_URL = process.env.AGENT_DESK_FEEDBACK_URL || 'https://sacshark.com/api/feedback';
+function feedbackInfo() {
+  const c = publicConfig(loadConfig());
+  const sys = process.platform === 'darwin' ? `macOS ${process.getSystemVersion?.() || ''}`.trim() : `${os.version()} (${os.release()})`;
+  return [`SacShark ${updater.state().current}`, sys, c.ready ? [c.label, c.model].filter(Boolean).join(' · ') : '', loadConfig().lang === 'en' ? 'English' : '中文'].filter(Boolean);
+}
+async function sendFeedback(b) {
+  const text = String(b.text || '').trim().slice(0, 5000), contact = String(b.contact || '').trim().slice(0, 200);
+  if (!text) return { ok: false, error: tr('请先写点内容', 'Please write something first') };
+  try {
+    const r = await fetch(FEEDBACK_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-sacshark': '1' },
+      body: JSON.stringify({ text, contact, info: b.info === false ? [] : feedbackInfo() }), signal: AbortSignal.timeout(20000) });
+    if (r.status === 429) return { ok: false, error: tr('发送太频繁，请稍后再试', 'Too many messages. Try again in a minute') };
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) return { ok: true };
+    console.error(`[反馈] 没发出去：HTTP ${r.status} ${j.error || ''}`);
+    return { ok: false, mail: true, error: tr('暂时无法发送', "Couldn't send right now") };
+  } catch (e) {
+    console.error('[反馈] 没发出去：' + e.message);
+    return { ok: false, mail: true, error: tr('无法连接，请检查网络', "Couldn't connect. Check your network") };
+  }
+}
+
 // ---------------------------------------------------------------- HTTP 服务
 
 const STATIC = {
   '/session': ['public/session.html', 'text/html; charset=utf-8'],
+  '/voicein.js': ['public/voicein.js', 'text/javascript; charset=utf-8'],
   '/vendor/marked.js': ['node_modules/marked/lib/marked.umd.js', 'text/javascript; charset=utf-8'],
   '/vendor/purify.js': ['node_modules/dompurify/dist/purify.min.js', 'text/javascript; charset=utf-8'],
 };
@@ -1951,6 +1978,7 @@ const server = http.createServer(async (req, res) => {
       return sendPage(res, ui.file(p === '/' ? 'home.html' : 'memory.html', url.searchParams.has('safe')));
     }
     if (p === '/api/lang') return langApi(req, res);
+    if (p === '/api/feedback') return send(res, 200, req.method === 'POST' ? await sendFeedback(await readJson(req)) : { info: feedbackInfo() });
     if (p === '/api/update') return send(res, 200, req.method === 'POST' ? await updater.check() : updater.state());
     // 换上已下载好的新版 / 回滚（都会重启整个程序）。有任务在跑时要带 force，界面会先问用户
     if (p === '/api/update/apply' && req.method === 'POST') {

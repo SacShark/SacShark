@@ -309,6 +309,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       if (b.test) msg = (await notifyPhone(tr(`${cname()}：测试通知`, `${cname()}: test notification`), tr('推送已连通。你不在电脑前时，任务完成、待确认和出错的通知将发送到这里。', "Notifications are working. When you're away from the computer, notifications for completed tasks, approvals and errors will appear here."), { force: true })) ? tr('已发送，请查看手机', 'Sent. Check your phone.') : tr('发送失败，请检查网址是否正确、手机是否联网', "Couldn't send. Check the URL and make sure your phone is online.");
       return send(res, 200, { ok: true, msg, ...pushInfo() }), true;
     }
+    if (p === '/api/ptt/field' && m === 'GET') return pttFieldOpen(req, res), true;
     if (p === '/api/ptt' && m === 'GET') return send(res, 200, ptt.state()), true;
     if (p === '/api/ptt' && m === 'POST') {
       const b = await readJson(req), cfg = loadConfig();
@@ -613,10 +614,23 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
   }
 
   // ---------------------------------------------------------------- 电脑上按住 End 说话（见 ptt.js）
+  // 电脑上某个页面的光标正在小输入框里（见 public/voicein.js）：这时按说话键，认出的字填进那个框，不发给助手
+  let pttField = null, pttTo = null;
+  function pttFieldOpen(req, res) {
+    if (!fromPC(req) || !ptt.active()) { res.writeHead(204); res.end(); return; }
+    res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store' }); res.write(':\n\n');
+    const f = { say: o => { try { if (!res.destroyed) res.write(`data: ${JSON.stringify(o)}\n\n`); } catch { /* 页面关了 */ } } };
+    pttField = f;
+    res.on('close', () => { if (pttField === f) pttField = null; });
+  }
   const ptt = createPtt({
     appDir, dataDir, loadConfig, log: m => console.log(`[按键说话] ${m}`),
-    onPress: () => { voice.warm(); if (loadConfig().front !== false) front.warm(); for (const ws of clients) if (ws.local && ws.readyState === 1) ws.send(JSON.stringify({ kind: 'hush' })); },
-    onAudio: (wav, ms) => { lastActivity = Date.now(); voiceBuf(wav, PTT_ID).then(r => console.log(`[按键说话] ${ms}ms → ${r.text || '（没听清）'}`)).catch(e => console.error(e)); },
+    onPress: () => { voice.warm(); pttTo = pttField; if (pttTo) pttTo.say({ k: 'down' }); else if (loadConfig().front !== false) front.warm(); for (const ws of clients) if (ws.local && ws.readyState === 1) ws.send(JSON.stringify({ kind: 'hush' })); },
+    onDrop: why => { const f = pttTo; pttTo = null; f?.say({ k: 'done', text: '', msg: why === 'short' ? tr('录音过短，请按住久一些', 'Too short. Hold a little longer') : tr('录音过长，请分几次说', 'Too long. Try shorter pieces') }); },
+    onAudio: (wav, ms) => { lastActivity = Date.now();
+      const f = pttTo; pttTo = null;
+      if (f) { f.say({ k: 'up' }); voiceBuf(wav, PTT_ID, { fill: true, field: true }).then(r => f.say({ k: 'done', text: r.text || '', msg: r.msg || '', need: r.need || '' })).catch(e => f.say({ k: 'done', text: '', msg: e.message })); return; }
+      voiceBuf(wav, PTT_ID).then(r => console.log(`[按键说话] ${ms}ms → ${r.text || '（没听清）'}`)).catch(e => console.error(e)); },
   });
   ptt.start();
 
@@ -845,7 +859,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
   async function voiceIn(req, url) {
     let form;
     try { form = await readMultipart(req); } catch (e) { return { text: '', route: 'none', error: e.message }; }
-    return voiceBuf(form.audio, String(form.client || ''), { fill: url && url.searchParams.has('fill') });
+    return voiceBuf(form.audio, String(form.client || ''), { fill: url && url.searchParams.has('fill'), field: url && url.searchParams.has('field') });
   }
   // 用户发来的话带着附件（页面输入框里的 ＋ 或拖进来的文件，已经存在工作目录里）：
   // 只有文件没说话 = 就是要存下来，不用找 AI，直接出一张「已保存」卡片；带了话就交给助手（追问内容、或者让它存到别处）
@@ -890,8 +904,11 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
   }
   // 一段录音（WAV）：识别成文字，当成用户说的话
   // fill=true：页面上按住说话，认出的字填进输入框、不直接发送（出错也只把原因回给页面，不出消息、不念）
-  async function voiceBuf(wav, client, { fill = false } = {}) {
-    origin = client || origin;
+  // field=true：填的是设置、卡片里的小输入框（public/voicein.js），没下载模型时提示就显示在那个框旁边
+  async function voiceBuf(wav, client, { fill = false, field = false } = {}) {
+    if (field && !voice.modelReady()) return voice.isDownloading() ? { text: '', msg: tr('语音识别模型下载中，完成后即可使用', 'Downloading the speech model. Voice input will work when it finishes') }
+      : { text: '', need: 'model', msg: tr('首次使用语音需下载识别模型（约 240 MB，识别在本机完成）', 'Voice input needs a speech model (about 240 MB, runs on this computer)') };
+    if (!field) origin = client || origin;
     if (!voice.modelReady()) {
       push({ id: 'voicemodel', t: Date.now() / 1000, kind: 'notice', text: voice.isDownloading() ? tr('语音识别模型下载中，完成后即可使用语音输入。', 'Downloading the speech recognition model. Voice input will be available when it finishes.') : tr('首次使用语音需下载语音识别模型（约 240MB，仅需下载一次）。识别在本机完成，录音不会上传。', 'Voice input requires a one-time download of the speech recognition model (about 240 MB). Recognition runs on this computer; recordings are never uploaded.'),
         button: voice.isDownloading() ? null : { label: tr('下载', 'Download'), post: '/api/voice/model' } });

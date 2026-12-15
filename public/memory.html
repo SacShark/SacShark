@@ -31,6 +31,7 @@ header .tabs{display:flex;gap:4px}header .tabs a{color:var(--dim);font-size:16px
 <header><nav class="tabs"><a class="on" href="/memory" data-en="Memory">记住的事</a><a href="/skills" data-en="Shortcuts">快捷指令</a></nav><span><button id="seen" data-en="Mark all as read">全部标为已读</button> <a href="/" data-en="Back">返回</a></span></header>
 <div class="intro" data-en-html="What &lt;span id=&quot;cn&quot;&gt;the assistant&lt;/span&gt; remembers about you and this computer. Used in every conversation. You can edit or delete any item.">关于你和这台电脑，<span id="cn">助手</span>记住的事。每次对话都会参考，可随时编辑或删除。</div>
 <div id="list"></div>
+<script src="/voicein.js"></script>
 <script>const EN=document.documentElement.dataset.lang==='en', L=(zh,en)=>EN&&en!=null?en:zh;
 function i18nDom(r=document){ if(!EN) return; r.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en); r.querySelectorAll('[data-en-title]').forEach(e=>e.title=e.dataset.enTitle); r.querySelectorAll('[data-en-ph]').forEach(e=>e.placeholder=e.dataset.enPh); r.querySelectorAll('[data-en-html]').forEach(e=>e.innerHTML=e.dataset.enHtml) } i18nDom();
 if(EN) document.title='Memory';
@@ -59,6 +60,7 @@ document.getElementById('list').addEventListener('click',e=>{
   else if(e.target.classList.contains('edit')){
     const txt=card.querySelector('.txt');
     txt.innerHTML=`<textarea rows="3">${esc(txt.textContent)}</textarea>`;
+    if(window.VoiceIn) VoiceIn.attach(txt.querySelector('textarea'));
     e.target.outerHTML='<button class="save">'+L('保存','Save')+'</button>';
   } else if(e.target.classList.contains('save')) post({op:'edit',id,text:card.querySelector('textarea').value});
 });
