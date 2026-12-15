@@ -142,7 +142,7 @@ export const PROVIDERS = {
   // 魔搭社区 API-Inference（阿里）：每天发 250 魔粒，按「次」扣（轻量 0.5 / 主流 1 / 旗舰 2），不按 token。
   // Anthropic 兼容接口，官方标注 beta（modelscope.cn/docs/model-service/API-Inference/intro，2026-12-15 核对）
   modelscope: {
-    pool: true, dailyCredit: true, creditUrl: 'https://modelscope.cn/openapi/v1/magicubes/balance', get short() { return tr('魔搭', 'ModelScope'); },
+    pool: true, dailyCredit: true, oneAtATime: true, creditUrl: 'https://modelscope.cn/openapi/v1/magicubes/balance', get short() { return tr('魔搭', 'ModelScope'); },
     noWebSearch: true,
     usageLink: 'https://modelscope.cn/magicube/usage',   // 「管理」按钮：魔粒余额
     engine: 'claude',

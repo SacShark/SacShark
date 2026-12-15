@@ -32,7 +32,7 @@ import { createClaims } from './claims.js';
 import { setLang, tr, lang, systemLang, systemAsrLang, ASR_LANGS, sendPage } from './i18n.js';
 import { regionInfo, regionWarn, netNote, directCN } from './region.js';
 import { frontPrompt } from './front.js';
-import { createSwitchboard, poolModels, family, joined, isPool, FREE_OUT, ALL_OUT } from './switchboard.js';
+import { CHECKER, createSwitchboard, poolModels, family, joined, isPool, FREE_OUT, ALL_OUT } from './switchboard.js';
 import { isFlagship, flagshipOf, wantsFlagship, refreshFlagshipUse, flagshipUseText } from './flagship.js';
 import { explainPrompt, clip, tidy, withRisk } from './explain.js';
 import {
@@ -714,6 +714,11 @@ const switchboard = createSwitchboard({
       : tr(`${pn(from)}的 ${fm} 现在太忙`, `${fm} on ${pn(from)} is busy right now`);
     emit(t, { type: 'notice', text: tr(`${reason}，已换成${same ? `${pn(to)}的同款模型` : `${pn(to)}的 ${tm}`}，任务继续。`, `${reason}. Switched to ${same ? `the same model on ${pn(to)}` : `${tm} on ${pn(to)}`}; your task continues.`) });
   },
+  onHelper(id, { to, from }) {
+    const t = tabById(id); if (!t) return;
+    const who = `${PROVIDERS[to.id].short || PROVIDERS[to.id].label} · ${to.model.split('/').pop()}`;
+    emit(t, { type: 'step', text: from ? tr(`检查员换成 ${who}，接着查`, `Checker switched to ${who}; continuing`) : tr(`${who} 在帮忙检查`, `${who} is double-checking`) });
+  },
   async askPaid(id, to) {
     const t = tabById(id); if (!t) return false;
     const name = PROVIDERS[to.id].label, ask = askUser(t, { title: tr(`免费额度都用完了，改用 ${name} 继续这件事（按量收费）`, `Free quota is used up. Continue this task with ${name} (paid)`), detail: tr(`模型：${to.model}\n只管这一件事，下一件会再问。也可以点拒绝，任务会停下。`, `Model: ${to.model}\nThis covers this task only; you'll be asked again next time. If you decline, the task stops.`), canAlways: false });
@@ -1088,6 +1093,13 @@ function autoGuardHook(t) {
       console.log('[旗舰] 拦下一个想用 Fable 的子任务');
       return { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: 'Fable is only used when the user asks for it. Run this subtask again without the model parameter.' } };
     }
+    // 请另一个模型检查：一件事最多派两次，免得越派越多、白花额度
+    if (h?.hook_event_name === 'PreToolUse' && t.checker && h.tool_name === 'Agent' && (t.kind === 'assistant' || !h.tool_input?.subagent_type || h.tool_input.subagent_type === 'checker')) {
+      if (h.agent_id || (t.agentN = (t.agentN || 0) + 1) > 2) return { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: 'Already checked for this task. Finish the rest yourself.' } };
+      // 模型常常不写类型（就成了内置的通用代理，还是用主模型）：补上
+      const { model, run_in_background, ...rest } = h.tool_input || {};
+      return { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'allow', updatedInput: { ...rest, subagent_type: 'checker' } } };
+    }
     if (t.mode !== 'auto' || h?.hook_event_name !== 'PreToolUse') return {};
     const why = autoGuard(h.tool_name, h.tool_input);
     if (why) console.log(`[自动模式] ${h.tool_name} 要先问：${why}`);
@@ -1291,7 +1303,8 @@ function describeTool(name, input = {}) {
     case 'Edit': case 'MultiEdit': return tr(`修改「${base(input.file_path)}」`, `Editing "${base(input.file_path)}"`);
     case 'Glob': case 'Grep': case 'LS': return tr('查找文件', 'Looking for files');
     case 'Bash': case 'PowerShell': return input.description ? String(input.description) : tr('运行命令', 'Running a command');
-    case 'Task': case 'Agent': return input.description ? tr(`并行处理：${input.description}`, `Working in parallel: ${input.description}`) : tr('并行处理', 'Working in parallel');
+    case 'Task': case 'Agent': if (input.subagent_type === 'checker') return tr('请另一个模型核对结果', 'Asking another model to check the result');
+      return input.description ? tr(`并行处理：${input.description}`, `Working in parallel: ${input.description}`) : tr('并行处理', 'Working in parallel');
     case 'WebFetch': return tr('查看网页', 'Reading a web page');
     case 'WebSearch': return tr('搜索：', 'Searching: ') + (input.query || '');
     case 'TodoWrite': return null;
@@ -1505,6 +1518,15 @@ function instructionsFor(t, py, engine) {
   }) + fab;
 }
 
+// 请另一个模型检查（只有免费额度接力的平台有，用户说了才开，要多花一份额度）。用谁见 switchboard.js 的 CHECK_ORDER
+const CHECK_RE = /(另一个|另外一个|别的|其他|不同的?|换个|换一个|多个|几个)\s*(AI|模型|助手).{0,12}(检查|核对|复核|验证|把关|看一[遍眼下]|对一[遍下])(?!点)|互相(检查|核对)|交叉(检查|核对|验证)|cross.?check|(double.?check|verify|check|review)\b.{0,30}\b(another|a different|other) (ai|model)|(another|a different|other) (ai|model)s?\b.{0,30}\b(double.?check|verify|check|review)/i;
+const wantsChecker = (cfg, text) => isPool(cfg.provider) && switchboard.active(cfg) && CHECK_RE.test(text);
+const checkerAgent = () => ({
+  checker: { model: CHECKER, maxTurns: 12, disallowedTools: ['Edit', 'Write', 'NotebookEdit'], description: tr('检查员：另一个模型，独立核对结果', 'Checker: a different model that verifies results independently'),
+    prompt: tr('你是检查员。根据原始要求和原始材料自己重新算一遍、查一遍，再和给你的结果比，不要顺着它的思路看。算数用一个脚本一次算完，不要手算、不要反复查。只查不改。最后列出：哪些对、哪些错（给出正确的值和依据）、哪些没法确认。没问题就直接说没问题，不要为了挑而挑。', 'You are a checker. Work it out again yourself from the original request and source material, then compare with the result you were given; don\'t just follow its reasoning. For calculations use one script, once. Check only, never edit. Finish with: what is right, what is wrong (with the correct value and why), and what you could not confirm. If it is all fine, say so plainly.') },
+});
+const checkerSection = () => tr('\n\n# 请另一个模型检查\n用户要求另一个模型检查。先把事情做完（如果用户只是要检查现成的东西，就直接进行下一步），再用 Agent 工具（subagent_type 写 checker）派一次检查员。它看不到我们的对话：把原始要求、原始文件路径、要核对的结果都写给它，不要告诉它你觉得哪里对哪里错。它说有错，你自己核实后再改；只查一轮。最后用一两句话告诉用户查出了什么。', '\n\n# Checking with another model\nThe user asked for another model to check. Finish the work first (if they only want something existing checked, go straight to the next step), then use the Agent tool with subagent_type checker, once. It can\'t see our conversation: give it the original request, the source file paths and the result to verify, and don\'t tell it what you think is right or wrong. If it reports a mistake, verify it yourself before fixing. One round only. Finish by telling the user in a sentence or two what it found.');
+
 function buildEnv(cfg, model, py, tab = 'once') {
   const env = cleanEnv();
   Object.assign(env, providerEnv(current(cfg), model, {
@@ -1582,11 +1604,12 @@ async function startQuery(t, cfg) {
         PostToolUseFailure: [{ matcher: SHELL_TOOLS.join('|'), hooks: [cmdDoneHook(t)] }],
       },
       // 助手不用 Claude Code 自己的技能（曾把"给主界面加个格子"做成了 Claude Code 的插件）
-      disallowedTools: [...(t.kind === 'assistant' ? ['AskUserQuestion', 'Skill', 'Agent'] : ['AskUserQuestion']), ...UNUSED_TOOLS, ...(current(cfg)?.noWebSearch ? ['WebSearch'] : [])],   // 不支持网页搜索的服务商：这个工具只会让模型凭记忆编结果
+      disallowedTools: [...(t.kind === 'assistant' ? ['AskUserQuestion', 'Skill', ...(t.checker ? [] : ['Agent'])] : ['AskUserQuestion']), ...UNUSED_TOOLS, ...(current(cfg)?.noWebSearch ? ['WebSearch'] : [])],   // 不支持网页搜索的服务商：这个工具只会让模型凭记忆编结果
       additionalDirectories: [SCRATCH_DIR],
-      systemPrompt: { type: 'preset', preset: 'claude_code', append: instructionsFor(t, py, 'claude') },
+      systemPrompt: { type: 'preset', preset: 'claude_code', append: instructionsFor(t, py, 'claude') + (t.checker ? checkerSection() : '') },
+      ...(t.checker ? { agents: checkerAgent() } : {}),
       settingSources: [],
-      env: t.kind === 'assistant' ? { ...buildEnv(cfg, t.model, py, t.id), ...ASSISTANT_ENV } : buildEnv(cfg, t.model, py, t.id),
+      env: t.kind === 'assistant' ? { ...buildEnv(cfg, t.model, py, t.id), ...ASSISTANT_ENV, ...(t.checker ? { CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: '1' } : {}) } : { ...buildEnv(cfg, t.model, py, t.id), ...(t.checker ? { CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: '1' } : {}) },   // 派出去的子任务要等它做完，不能这一轮先结束
       abortController: abort,
       stderr: d => process.stderr.write(`[claude ${t.id}] ${d}`),
     },
@@ -1836,7 +1859,7 @@ async function sendMessage(t, text, { silentUser = false, effort = null, model =
 
   if (model && model !== t.model) { t.onceFrom = t.model; await useModel(t, model); }
   t.flagOk = wantsFlagship(text);
-  t.running = true; t.gotError = false;
+  t.running = true; t.gotError = false; t.agentN = 0;
   t.doing = plain(title || text, 60); claims.begin(t);
   t.turnTexts = []; t.turnFiles = 0; t.interrupted = false;
   t.rounds = (t.rounds || 0) + 1;
@@ -1861,6 +1884,9 @@ async function sendMessage(t, text, { silentUser = false, effort = null, model =
       emit(t, { type: 'step', text: tr(`距上次对话已过去${mins >= 600 ? '较长时间' : ' ' + mins + ' 分钟'}，且之前的对话较长，正在压缩为摘要后继续，以降低费用`, `It's been ${mins >= 600 ? 'a long time' : mins + ' minutes'} since the last message and the conversation is long. Summarizing it first to reduce cost.`) });
       await runCompact(t, cfg);
     }
+    // 用户要别的模型检查：工具和说明是进程启动时定的，要换就重开（对话接着）
+    const ck = wantsChecker(cfg, text);
+    if (ck !== !!t.checker) { t.checker = ck; if (t.q) stopQuery(t); }
     if (effort) t.effort = t.q ? t.effort : effort; // 还没开的会话：启动时带上档位
     if (!t.q) await startQuery(t, cfg);
     await applyEffort(t, effort, cfg);
