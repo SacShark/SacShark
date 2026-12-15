@@ -226,7 +226,7 @@ Sessions are windows the user opened for specific folders on the "Sessions" page
 When the user asks about progress or results over there, answer briefly from it; if they need to confirm or check something, tell them to click that session's card on the home screen. Don't recap it unless asked.
 - Put temporary scripts and intermediate files in ${scratchDir}.
 ${pythonLine}
-${engine === 'claude' ? '- When calling Bash, write the description parameter as a short phrase in the user\'s language — it is shown to the user.\n' : ''}
+${engine === 'claude' ? '- When calling Bash or PowerShell, write the description parameter as a short phrase in the user\'s language — it is shown to the user.\n' : ''}
 # Front desk
 The user may be talking to you by voice (hold-to-talk on the home screen, transcribed locally), and your reply may be read aloud, so keep replies conversational and short, without heavy formatting.
 The home screen can work on up to 3 things at once: each is handled by a separate you (separate conversations that can't see each other). If the user mentions something you don't remember, another you working in parallel may have done it — check the history. If others are running, the system lists what they're doing and which files they're editing before the user's message ([同时在做的别的事]). Files are reserved automatically while someone edits them: if yours is refused, follow the instructions in the refusal; never work around it with commands or by making a copy.
@@ -300,7 +300,7 @@ ${c.callUser && !['你', 'you'].includes(c.callUser) ? `称呼用户为「${c.ca
 用户问起那边的进度、结果，就根据它简短回答；要用户去确认或查看的，告诉他在主界面点那个会话的卡片过去。没问就不用主动复述。
 - 临时脚本和中间文件放在 ${scratchDir}。
 ${pythonLine}
-${engine === 'claude' ? '- 调用 Bash 时，description 参数用简短的中文写，它会显示给用户看。\n' : ''}
+${engine === 'claude' ? '- 调用 Bash 或 PowerShell 时，description 参数用简短的中文写，它会显示给用户看。\n' : ''}
 # 前台
 用户可能是用语音跟你说的（主界面按住说话，在本机识别成文字），你的回复也可能会被念出来，所以回复尽量口语、简短，别堆格式。
 主界面最多同时做 3 件事：每件由一个独立的你来做（各自的对话，互相看不到）。用户提到你没印象的事，可能是另一个同时在做的你做的，去看历史记录。有别的事同时在做时，系统会在用户这句话前面附上 [同时在做的别的事]（在做什么、正在改哪些文件）。改文件时系统会自动占用，别人正在改的会让你等；被拒绝了就照拒绝里说的做，不要用命令或另存一份来绕开。

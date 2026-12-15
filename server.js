@@ -32,6 +32,7 @@ import { createClaims } from './claims.js';
 import { setLang, tr, lang, systemLang, systemAsrLang, ASR_LANGS, sendPage } from './i18n.js';
 import { regionInfo, regionWarn, netNote, directCN } from './region.js';
 import { frontPrompt } from './front.js';
+import { explainPrompt, clip, tidy, withRisk } from './explain.js';
 import {
   PROVIDERS, PROVIDER_IDS, providerState, isReady, maskKey, apiRoot, authHeaders,
   providerEnv, paysPerToken, detectClaudeCode, detectCodex, cleanEnv,
@@ -964,14 +965,32 @@ function clearTab(t) {
 function describePerm(name, input = {}) {
   const base = p => (p ? path.basename(String(p)) : '');
   switch (name) {
-    case 'Bash': return [tr(`运行命令${input.description ? `：${input.description}` : ''}`, `Run a command${input.description ? `: ${input.description}` : ''}`), String(input.command || '')];
+    case 'Bash': case 'PowerShell': return [String(input.description || '').trim() || tr('在电脑上运行一条命令', 'Run a command on this computer'), String(input.command || '')];
     case 'Write': return [tr(`保存文件「${base(input.file_path)}」`, `Save file "${base(input.file_path)}"`), String(input.file_path || '')];
     case 'Edit': case 'MultiEdit': return [tr(`修改文件「${base(input.file_path)}」`, `Edit file "${base(input.file_path)}"`), String(input.file_path || '')];
     case 'Read': return [tr(`读取「${base(input.file_path)}」`, `Read "${base(input.file_path)}"`), String(input.file_path || '')];
     case 'Glob': case 'Grep': return [tr('在文件夹外查找文件', 'Search for files outside the folder'), JSON.stringify(input, null, 2)];
     case 'WebFetch': return [tr(`打开网页 ${input.url || ''}`, `Open web page ${input.url || ''}`), String(input.prompt || '')];
-    default: return [tr(`使用「${name}」功能`, `Use "${name}"`), JSON.stringify(input, null, 2).slice(0, 2000)];
+    default: return [tr(`使用「${toolName(name)}」`, `Use "${toolName(name)}"`), JSON.stringify(input, null, 2).slice(0, 2000)];
   }
+}
+// 外接工具的名字 mcp__服务__工具 → 工具（服务）
+function toolName(name) { const m = /^mcp__(.+?)__(.+)$/.exec(name); return m ? `${m[2].replace(/_/g, ' ')} (${m[1].replace(/_/g, ' ')})` : name; }
+
+// 批准卡片上的那句话：命令行和外接工具让快模型看完原始内容后用人话说明；读写文件本来就说得清，不用问。
+// 等不到（6 秒）就用助手自己写的说明。规则认出来的删除 / 密码类，说明里没提就补上。
+const PLAIN_TOOLS = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'Read', 'Glob', 'Grep', 'WebFetch', 'WebSearch']);
+async function explainStep(name, body, fallback, signal) {
+  if (PLAIN_TOOLS.has(name)) return fallback;
+  const text = String(body || '');
+  let said = '';
+  if (loadConfig().front !== false) {
+    const gone = signal && new Promise(r => signal.addEventListener('abort', () => r(null), { once: true }));
+    const q = explainer.ask(`[${name}]\n${clip(text)}`, 6000).catch(() => null);
+    said = tidy(await (gone ? Promise.race([q, gone]) : q));
+  }
+  const why = autoGuard('Bash', { command: text });
+  return withRisk(said || fallback, why, !AUTO_ASK_RE.test(text));
 }
 
 // 自动模式的硬规矩：自动模式下一般步骤放行，但下面这些仍然先问用户——
@@ -1096,9 +1115,12 @@ function makeCanUseTool(t) {
     if (['Write', 'Edit', 'MultiEdit'].includes(name) && (isUnder(SCRATCH_DIR, input.file_path) || (t.kind === 'assistant' && isUnder(ui.uiDir, input.file_path)))) {
       return { behavior: 'allow', updatedInput: input };
     }
-    const [title, detail] = describePerm(name, input);
+    const [plain, detail] = describePerm(name, input);
+    const shell = ['Bash', 'PowerShell'].includes(name);
+    const title = await explainStep(name, shell ? input.command : JSON.stringify(input), plain, opts.signal);
+    if (opts.signal?.aborted) return { behavior: 'deny', message: 'aborted' };
     const id = crypto.randomBytes(6).toString('hex');
-    emit(t, { type: 'perm', id, title, detail, canAlways: !!opts.suggestions?.length });
+    emit(t, { type: 'perm', id, title, detail, ...(shell ? { shell } : {}), canAlways: !!opts.suggestions?.length });
     return new Promise(resolve => {
       const done = (allow, always) => {
         if (!t.pending.has(id)) return;
@@ -1121,9 +1143,13 @@ function makeCanUseTool(t) {
 }
 
 // 通用的"问用户一下"：弹出确认卡片，等用户点可以 / 不行。Codex 引擎用这个。
-function askUser(t, { title, detail, canAlways }) {
+async function askUser(t, { title, detail, canAlways, shell }) {
+  if (shell) {
+    title = await explainStep('Bash', detail, title);
+    if (t.interrupted) return { allow: false, always: false };   // 写说明这一两秒里用户点了停止
+  }
   const id = crypto.randomBytes(6).toString('hex');
-  emit(t, { type: 'perm', id, title, detail, canAlways: !!canAlways });
+  emit(t, { type: 'perm', id, title, detail, ...(shell ? { shell } : {}), canAlways: !!canAlways });
   return new Promise(resolve => {
     t.pending.set(id, {
       title,
@@ -1222,13 +1248,22 @@ function describeTool(name, input = {}) {
     case 'Write': return tr(`保存「${base(input.file_path)}」`, `Saving "${base(input.file_path)}"`);
     case 'Edit': case 'MultiEdit': return tr(`修改「${base(input.file_path)}」`, `Editing "${base(input.file_path)}"`);
     case 'Glob': case 'Grep': case 'LS': return tr('查找文件', 'Looking for files');
-    case 'Bash': return input.description ? String(input.description) : tr('运行命令', 'Running a command');
+    case 'Bash': case 'PowerShell': return input.description ? String(input.description) : tr('运行命令', 'Running a command');
     case 'Task': case 'Agent': return input.description ? tr(`并行处理：${input.description}`, `Working in parallel: ${input.description}`) : tr('并行处理', 'Working in parallel');
     case 'WebFetch': return tr('查看网页', 'Reading a web page');
     case 'WebSearch': return tr('搜索：', 'Searching: ') + (input.query || '');
     case 'TodoWrite': return null;
-    default: return tr(`使用 ${name}`, `Using ${name}`);
+    default: return tr(`使用 ${toolName(name)}`, `Using ${toolName(name)}`);
   }
+}
+// 主界面时间线用：标签（工具）+ 后面的说明，例如「终端 检查哪些文件重复」。说不清的返回空，整句照 describeTool 显示
+function stepArg(name, input = {}) {
+  if (['Read', 'Write', 'Edit', 'MultiEdit', 'NotebookEdit'].includes(name)) return path.basename(String(input.file_path || input.notebook_path || ''));
+  if (['Bash', 'PowerShell', 'Task', 'Agent'].includes(name)) return String(input.description || '');
+  if (['Glob', 'Grep'].includes(name)) return String(input.pattern || '');
+  if (name === 'WebSearch') return String(input.query || '');
+  if (name === 'WebFetch') { try { return new URL(input.url).hostname; } catch { return ''; } }
+  return '';
 }
 
 // 实际调用的工具/命令（不显示，存进记录给"快捷指令"整理用）
@@ -1276,7 +1311,7 @@ async function oneShot(system, prompt, { timeout = 180e3 } = {}) {
 
 // 常驻的快模型（前台快速应答用）：进程一直开着，每次问一句、等它答完。对话太长（40 轮）就重开保持快；
 // 20 分钟没用关掉（一个 claude 进程约 240MB）。换了 AI（引擎/服务商）自动重开。
-function createFastModel(system) {
+function createFastModel(system, { idle = 20 * 60e3, turnsMax = 40 } = {}) {
   let h = null, key = '', turns = 0, waiter = null, buf = '', lock = Promise.resolve(), idleT = null;
   function close() {
     const x = h; h = null; key = '';
@@ -1286,7 +1321,7 @@ function createFastModel(system) {
     const cfg = loadConfig();
     const engine = current(cfg)?.engine || 'claude';
     const k = `${engine}:${cfg.provider}:${typeof system === 'function' ? system() : system}`;
-    if (h && k === key && turns < 40) return;
+    if (h && k === key && turns < turnsMax) return;
     close();
     key = k; turns = 0;
     const sys = typeof system === 'function' ? system() : system;
@@ -1333,7 +1368,7 @@ function createFastModel(system) {
   function ask(text, ms = 10000) {
     const run = lock.then(async () => {
       clearTimeout(idleT);
-      idleT = setTimeout(close, 20 * 60e3); idleT.unref?.();
+      idleT = setTimeout(close, idle); idleT.unref?.();
       try { await open(); } catch { return null; }
       buf = ''; turns++;
       const r = await new Promise(res => {
@@ -1397,7 +1432,7 @@ You're running inside a graphical app. The user can't see a terminal or the comm
 - When handling Excel / Word / PDF / PPT files, unless the user asks you to change the original file, save the result as a new, clearly named file in the working folder (name it in the user's language).
 - Put temporary scripts and intermediate files in ${SCRATCH_DIR}, not in the user's folder.
 ${pythonSection(py)}
-${engine === 'claude' ? '- When calling Bash, write the description parameter as a short phrase in the user\'s language (e.g. "Read the headers of the three spreadsheets") — it is shown to the user.\n' : ''}- When done, summarize in two or three sentences what you did, which file the result is in, and anything to watch out for.
+${engine === 'claude' ? '- When calling Bash or PowerShell, write the description parameter as a short phrase in the user\'s language (e.g. "Read the headers of the three spreadsheets") — it is shown to the user.\n' : ''}- When done, summarize in two or three sentences what you did, which file the result is in, and anything to watch out for.
 `.trim();
   return `
 # 使用环境
@@ -1409,7 +1444,7 @@ ${engine === 'claude' ? '- When calling Bash, write the description parameter as
 - 处理 Excel / Word / PDF / PPT 时，除非用户要求直接改原文件，否则把结果另存为名字清楚的中文新文件，保存在工作文件夹里。
 - 临时脚本和中间文件放在 ${SCRATCH_DIR}，不要放进用户的文件夹。
 ${pythonSection(py)}
-${engine === 'claude' ? '- 调用 Bash 时，description 参数用简短的中文写（例如"读取三个表格的表头"），它会显示给用户看。\n' : ''}- 做完后用两三句话总结做了什么、结果在哪个文件、有没有要注意的地方。
+${engine === 'claude' ? '- 调用 Bash 或 PowerShell 时，description 参数用简短的中文写（例如"读取三个表格的表头"），它会显示给用户看。\n' : ''}- 做完后用两三句话总结做了什么、结果在哪个文件、有没有要注意的地方。
 `.trim();
 }
 
@@ -1560,7 +1595,8 @@ async function consume(t, q) {
             else emit(t, { type: 'text', text: block.text });
           } else if (block.type === 'tool_use') {
             const s = describeTool(block.name, block.input);
-            if (s) emit(t, { type: 'step', text: s, cmd: briefTool(block.name, block.input) });
+            const arg = stepArg(block.name, block.input);
+            if (s) emit(t, { type: 'step', text: s, ...(arg ? { tool: block.name, arg } : {}), cmd: briefTool(block.name, block.input) });
           }
         }
       } else if (m.type === 'system' && m.subtype === 'api_retry') {
@@ -1969,6 +2005,7 @@ const officeKeep = createOfficeKeep({ dataDir: DATA_DIR, loadConfig, log: s => c
 const files = createFiles({ dataDir: DATA_DIR, isSensitive: p => SENSITIVE_RE.test(p), log: s => console.log(`[文件] ${s}`) });
 const skills = createSkills({ dataDir: DATA_DIR, logFile: HISTORY_FILE, oneShot, log: s => console.log(`[快捷指令] ${s}`) });
 const front = createFastModel(() => frontPrompt(assistant.getPack(loadConfig().character).name));
+const explainer = createFastModel(explainPrompt, { idle: 5 * 60e3, turnsMax: 12 });   // 批准卡片的说明（见 explain.js）
 const home = createHome({
   ui: () => ui, getHome: () => tabs.get(ASSISTANT_ID), getSessions: () => [...tabs.values()].filter(t => t.kind !== 'assistant'),
   sendMessage, stopTurn, injectMessage, getSlots: () => slots, freshSlot, emit, loadConfig, saveConfig, setMode: setTabMode, assistant, readJson, send, voice, system, skills, front, files, appDir: __dirname, dataDir: DATA_DIR,

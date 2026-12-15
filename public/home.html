@@ -842,6 +842,14 @@ function replayBtn(d, files){
 const TOOLN=EN?{PowerShell:'Terminal',Bash:'Terminal',Read:'Read file',Write:'Write file',Edit:'Edit file',Grep:'Search text',Glob:'Find files',
   WebSearch:'Web search',WebFetch:'Read web page',Agent:'Subtask',Task:'Subtask',TodoWrite:'To-do',NotebookEdit:'Edit notebook'}:{PowerShell:'终端',Bash:'终端',Read:'读文件',Write:'写文件',Edit:'改文件',Grep:'搜内容',Glob:'找文件',
   WebSearch:'搜网页',WebFetch:'看网页',Agent:'子任务',Task:'子任务',TodoWrite:'记待办',NotebookEdit:'改笔记本'};
+const STEPMERGE=new Set(['Read','Glob','Grep']);
+function stepMerged(r){
+  const a=r._args, n=a.length, J=L('、',', '), tx=r.querySelector('.tx'); if(n<2) return;
+  tx.textContent=n<4||r._open?a.join(J):a.slice(0,2).join(J)+L(` 等 ${n} 个`,` and ${n-2} more`);
+  if(n<4) return;
+  r.style.cursor='pointer'; r.title=r._open?'':L('点按查看全部','Tap to see all');
+  r.onclick=()=>{ r._open=!r._open; stepMerged(r) };
+}
 function renderStep(ev, live){
   const t=(ev.text||'').trim(), stick=!live||nearBottom();
   let last=log.lastElementChild;
@@ -859,6 +867,16 @@ function renderStep(ev, live){
   if(!box){ box=document.createElement('div'); box.className='steps'; box.dataset.id=ev.id;
     if(last&&last.nextSibling) log.insertBefore(box,last.nextSibling); else log.appendChild(box) }
   const row=document.createElement('div'); row.className='step';
+  const tk=ev.task?String(ev.task):'';
+  if(ev.tool&&ev.arg){   // 标签 + 说明；连着读很多文件（找很多次）并成一行，点一下看全部
+    const pv=box.lastElementChild;
+    if(STEPMERGE.has(ev.tool)&&pv&&pv._args&&pv.dataset.tool===ev.tool&&(pv.dataset.tk||'')===tk){
+      if(!pv._args.includes(ev.arg)) pv._args.push(ev.arg);
+      stepMerged(pv); if(stick) log.scrollTop=log.scrollHeight; return }
+    row.dataset.tool=ev.tool; row.dataset.tk=tk;
+    row.innerHTML=(tk?`<span class="dv">${/^\d+$/.test(tk)?L('任务','Task ')+tk:esc(tk)}</span>`:'')+`<span class="tl">${esc(TOOLN[ev.tool]||ev.tool)}</span><span class="tx">${esc(ev.arg)}</span>`;
+    if(STEPMERGE.has(ev.tool)) row._args=[ev.arg];
+    box.appendChild(row); if(stick) log.scrollTop=log.scrollHeight; return }
   const m=t.match(/^(?:\[([^\]]+)\]\s*)?([A-Za-z_.\u4e00-\u9fff]+):\s*([\s\S]*)$/);
   const dv=(m&&m[1])||'';
   if(dv){ row.dataset.dv=dv; row.innerHTML+=`<span class="dv">${esc(dv)}</span>` }

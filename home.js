@@ -102,7 +102,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       case 'user': return { ...b, kind: 'heard', text: ev.text, ...(ev.files ? { files: ev.files } : {}) };
       case 'folder': return { ...b, kind: 'folder', path: ev.path, saved: ev.saved, ...(ev.project ? { project: ev.project, created: !!ev.created } : {}) };
       case 'userFix': return { ...b, kind: 'heardfix', ref: ev.ref, text: ev.text, orig: ev.orig };
-      case 'step': return { ...b, kind: 'progress', text: ev.text, ...(ev.multi ? { task: ev.task } : {}) };
+      case 'step': return { ...b, kind: 'progress', text: ev.text, ...(ev.arg ? { tool: ev.tool, arg: ev.arg } : {}), ...(ev.multi ? { task: ev.task } : {}) };
       case 'ack': return { ...b, kind: 'ack', text: ev.text };
       case 'text': return { ...b, kind: 'done', text: ev.text, ...(ev.multi ? { task: ev.task } : {}) };
       case 'perm': return { ...b, kind: 'ask', text: tr(`需要确认：${ev.title}。可以吗？`, `Needs your OK: ${ev.title}. Allow?`), detail: ev.detail || '', pending_id: ev.id, ...(ev.project ? { task: ev.task } : {}) };
@@ -639,7 +639,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
   function phoneFor(t, ev) {
     const n = cname();
     if (ev.type === 'text' && ev.text) { turnText.set(t, { ...turnText.get(t), text: ev.text }); return; }
-    if (ev.type === 'perm') notifyPhone(tr(`${n}：待确认`, `${n}: approval needed`), ev.title + (ev.detail ? `\n${String(ev.detail).slice(0, 200)}` : ''), { urgent: true });
+    if (ev.type === 'perm') notifyPhone(tr(`${n}：待确认`, `${n}: approval needed`), ev.title + (ev.detail && !ev.shell ? `\n${String(ev.detail).slice(0, 200)}` : ''), { urgent: true });
     else if (ev.type === 'error') { turnText.set(t, { ...turnText.get(t), err: true }); notifyPhone(tr(`${n}：运行出错`, `${n}: error`), ev.text); }
     else if (ev.type === 'watch' && !ev.ref) notifyPhone(n, ev.text);
     else if (ev.type === 'sessionNote' && ev.kind) notifyPhone(tr(`「${ev.title}」`, `"${ev.title}"`) + ((tr({ done: '已完成', error: '因出错已停止', perm: '待确认' }, { done: ' completed', error: ' stopped with an error', perm: ' needs approval' }))[ev.kind] || ''), ev.text || '', { urgent: ev.kind === 'perm', link: `/session#tab=${encodeURIComponent(ev.ref)}` });
