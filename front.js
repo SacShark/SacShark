@@ -174,7 +174,7 @@ export function parseRoute(raw) {
 
 // 前台的判断再过一遍保险
 export function sanitize(d, text, name) {
-  const long = lang() === 'en' ? 120 : 30;
+  const long = /\p{Script=Han}/u.test(d.say) ? 30 : 120;   // 按回复本身的语言算：中文界面里说英文，回的也是英文
   if (d.route === 'chat' && HELLO_RE.test(bareText(text)) && d.say.length <= long && !OFFICE_RE.test(d.say)) return d;
   if (isGreeting(text, name)) {   // 纯问候：不管前台怎么判，都不派给后台
     if (d.route === 'chat' && d.say && d.say.length <= long * 2 && !OFFICE_RE.test(d.say)) return d;
