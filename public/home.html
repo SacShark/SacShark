@@ -388,7 +388,11 @@ body.dragging footer::after{content:attr(data-drop);flex-basis:100%;text-align:c
 /* 「思考中…」的扫光：字色冷灰，遮罩平时 60% 不透明，一道亮带从左往右扫（遮罩宽 2×字宽，1 秒一轮）；字长时 shimmerFit 把遮罩宽封顶在 12 个字 → 一行两道 */
 #thinking span,#askwait .aw{color:#9aa3ad;
   -webkit-mask-image:linear-gradient(90deg,#0009 0% 25%,#000 60%,#0009 75% 100%);mask-image:linear-gradient(90deg,#0009 0% 25%,#000 60%,#0009 75% 100%);
-  -webkit-mask-size:var(--gt,200%) 100%;mask-size:var(--gt,200%) 100%;animation:shimmer var(--gd,1s) linear infinite}
+  -webkit-mask-size:var(--gt,200%) 100%;mask-size:var(--gt,200%) 100%;animation:shimmer calc(var(--gd,1s) * var(--gm,1)) linear infinite}
+/* 文字颜色和扫光速度跟思考档位：平时/低档蓝，中档蒂芙尼蓝，高档红；档位越高扫得越快 */
+#thinking span,#askwait .aw{color:#4da3ff;--gm:1;transition:color .4s,opacity .22s}
+body.working[data-effort=medium] #thinking span{color:#81d8d0;--gm:.75}
+body.working[data-effort=high] #thinking span{color:#dc0012;--gm:.5}
 @keyframes shimmer{from{-webkit-mask-position:var(--gx,200%) 0;mask-position:var(--gx,200%) 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 /* 问问大家的思考条：「Claude Gemini ChatGPT Grok DeepSeek 正在思考」，谁答完就从名单里淡出去 */
 #askwait{display:flex;align-items:center;gap:10px;padding:4px;margin:14px 0;font-size:13px;animation:thinkIn .3s ease-out;transition:opacity .3s}
@@ -1809,11 +1813,13 @@ function ThinkOrb(cv){
     let y=0,a=1,inten=1,ringR=0,ringA=0;
     if(mode==='in'||mode==='on'){
       y=.42*(1-ease(e/RISE)); a=sm(e/.35);
-      const s=sm(e/SETTLE), f=18-15*s, amp=.85*(1-s);   // 闪烁：一开始 18 次/秒、很深，逐渐慢下来、变浅
-      ph+=dt*f; inten=1-amp*(hash(Math.floor(ph))>.45?1:.15)*(.6+.4*hash(Math.floor(ph)+.5));
+      // 锁定前频闪：整个光一亮一灭。一开始 20 次/秒、大半时间是灭的；越往后闪得越慢、亮的时间越长，最后常亮
+      const s=sm(e/SETTLE), f=20-13*s, pOn=.3+.7*Math.pow(s,.8);
+      ph+=dt*f; const n=Math.floor(ph);
+      inten=e>=SETTLE?1:(hash(n)<pOn?.75+.45*hash(n+.37):0);
       const l=(e-SETTLE)/LOCK;                          // 锁定：光环从外往里收，同时亮一下
       if(l>=0&&l<1){ringR=.46-.3*ease(l);ringA=Math.sin(Math.PI*l);inten*=1+.9*Math.sin(Math.PI*l)}
-      if(e>SETTLE+LOCK){mode='on';inten*=1+.08*Math.sin((e-SETTLE)*TAU*.55)}
+      if(e>SETTLE+LOCK) mode='on';   // 锁定后大小、亮度都不再变
     } else if(mode==='out'){const r=cl((tt-tA)/OUT_T);a=1-sm(r);y=.12*sm(r)}
     return {y,a,inten,ringR,ringA,done:mode==='out'&&tt-tA>=OUT_T};
   }
