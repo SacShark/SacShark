@@ -5,13 +5,15 @@
     "zh": {
       "summary": "修复更新后重复显示两次更新说明。",
       "items": [
-        "修复自动更新后，主界面连续显示两张相同的更新说明的问题。"
+        "修复自动更新后，主界面连续显示两张相同的更新说明的问题。",
+        "升级前的自动备份不再包含程序文件，只备份你的数据，更快也更省空间。"
       ]
     },
     "en": {
       "summary": "Fixed the update notes showing twice after an update.",
       "items": [
-        "Fixed the home screen showing the same update notes twice after an automatic update."
+        "Fixed the home screen showing the same update notes twice after an automatic update.",
+        "The automatic backup before each upgrade no longer includes program files, only your data, so it's faster and smaller."
       ]
     }
   },
