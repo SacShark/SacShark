@@ -231,6 +231,14 @@ $n = ''; try { $n = (Get-Process -Id $p -ErrorAction Stop).ProcessName } catch {
     try { const j = JSON.parse(r.out.trim().replace(/^\uFEFF/, '')); return { state: Number(j.state) || 0, pid: Number(j.pid) || 0, name: String(j.name || ''), idle: j.idle >= 0 ? Math.round(j.idle / 1000) : null }; } catch { return { state: 0, pid: 0, name: '', idle: null }; }
   }
 
+  // 最近几分钟里这个程序崩溃 / 卡死过没有（读 Windows 自己写的应用程序日志）。没有就返回 null
+  async function crashes(exe, minutes = 3) {
+    if (!WIN || !/^[\w .\-()\[\]+&']{1,80}$/.test(exe)) return null;
+    const r = await ps(`$e = Get-WinEvent -FilterHashtable @{LogName='Application'; Id=1000,1002; StartTime=(Get-Date).AddMinutes(-${Number(minutes) || 3})} -ErrorAction SilentlyContinue | Where-Object { $_.Properties[0].Value -like '${exe.replace(/'/g, "''").replace(/[[\]]/g, '?')}*' } | Select-Object -First 1
+if ($e) { @{ id = $e.Id; module = [string]$e.Properties[3].Value } | ConvertTo-Json -Compress }`, { timeout: 15000 });
+    try { const j = JSON.parse(r.out.trim().replace(/^\uFEFF/, '')); return { hang: j.id === 1002, module: j.id === 1000 ? j.module : '' }; } catch { return null; }
+  }
+
   // Mac：空闲时间读 IOHIDSystem 的 HIDIdleTime（纳秒），前台程序用 lsappinfo；都是系统自带命令，不用申请任何权限。
   // 锁屏时前台是 loginwindow，直接当成人不在。Mac 上没有 Windows 那种"请勿打扰"状态，state 恒为 0。
   async function macForeground() {
@@ -250,5 +258,5 @@ $n = ''; try { $n = (Get-Process -Id $p -ErrorAction Stop).ProcessName } catch {
     return { state: 0, pid: 0, name, idle };
   }
 
-  return { screenOff, screenshot, shotFile, lock, sleep, procs, kill, foreground };
+  return { screenOff, screenshot, shotFile, lock, sleep, procs, kill, foreground, crashes };
 }

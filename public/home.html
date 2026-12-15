@@ -153,13 +153,13 @@ button.small{padding:6px 13px;font-size:13.5px;background:var(--btn);border:1px 
 .srow{display:flex;align-items:center;gap:14px;padding:12px 14px;border-top:1px solid var(--line)}.srow:first-child{border-top:0}.srow[hidden]{display:none}
 .srow .sl{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.srow .sl b{font-weight:500}
 .srow .sl small{color:var(--dim);font-size:12px;line-height:1.55}
-.srow .sl small a,#officebox a{color:var(--acct);text-decoration:none;margin:0 2px}#officebox a:hover{text-decoration:underline}
+.srow .sl small a,#officebox a,#carebox a{color:var(--acct);text-decoration:none;margin:0 2px}#officebox a:hover{text-decoration:underline}
 .srow select{background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;max-width:240px}
 .srow .sl select{margin-top:6px;align-self:flex-start;max-width:100%}
 .setp .lm:empty{display:none}
 .srow>button,.srow>select,.srow>.sc{flex:none}
 .srow>.chav{flex:none;width:38px;height:38px;border-radius:50%;object-fit:cover;margin:-4px 0;border:1px solid var(--line)}.srow>.chav[hidden]{display:none}
-#officebox{color:var(--dim);font-size:12px;line-height:1.55}#officebox:empty{display:none}
+#officebox,#carebox{color:var(--dim);font-size:12px;line-height:1.55}#officebox:empty,#carebox:empty{display:none}#caresub .srow:first-child{border-top:1px solid var(--line)}
 .sw{position:relative;width:44px;height:26px;border-radius:13px;border:0;background:var(--swoff);cursor:pointer;padding:0;transition:background .15s}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
 .sw[data-on="1"]{background:var(--acc)}.sw[data-on="1"]::after{transform:translateX(18px)}.sw:disabled{opacity:.5;cursor:default}
@@ -645,6 +645,17 @@ function i18nDom(r){ if(!EN) return; r=r||document; r.querySelectorAll('[data-en
   <div class="srow"><div class="sl"><b data-en="Phone notifications">手机推送</b><small data-en="When you're away from the PC, task completions, approval requests and errors are sent to your phone">离开电脑时，把任务完成、待确认和出错的通知推送到手机</small></div><button class="small" id="t_push"></button></div>
   <div id="pushbox" hidden><button class="small" id="wpbtn">📱 在此设备接收通知</button><span id="wpst"></span><button class="small" id="pushtest" data-en="Send a test">发送测试通知</button><button class="small" id="pushoff"></button>
     <details id="barkd"><summary data-en="Or use the Bark app (iPhone)">或使用 Bark App（iPhone）</summary><input id="pushkey" placeholder="粘贴 Bark App 首页中的网址：https://api.day.app/…" autocomplete="off"><button class="small" id="pushsave" data-en="Save">保存</button></details><span id="pushmsg"></span></div>
+</div>
+<div class="sh" data-en="Companion">陪伴提醒</div>
+<div class="sgrp">
+  <div class="srow"><div class="sl"><b id="t_care_l" data-en="Look out for me">陪着我</b><small data-en="Speaks up, a few times a day at most, when you've been sitting too long, are up much later than usual, or a program crashes. Only sees which program you use and for how long, never window titles or content">坐太久、比平时晚很多还没睡、程序闪退时说一声，一天最多几次。只看你在用哪个程序、用了多久，不看窗口标题和内容</small><div id="carebox"></div></div><button class="sw" id="t_care" role="switch" aria-labelledby="t_care_l"></button></div>
+  <div id="caresub" hidden>
+  <div class="srow"><div class="sl"><b id="t_care_rest_l" data-en="Sitting too long">坐太久</b></div><button class="sw" data-care="rest" role="switch" aria-labelledby="t_care_rest_l"></button></div>
+  <div class="srow"><div class="sl"><b id="t_care_late_l" data-en="Up too late">太晚没睡</b><small data-en="Judged by your own usual hours, not a fixed time">按你自己平时的作息判断，不是固定几点</small></div><button class="sw" data-care="late" role="switch" aria-labelledby="t_care_late_l"></button></div>
+  <div class="srow" id="r_care_crash"><div class="sl"><b id="t_care_crash_l" data-en="Program crashes">程序闪退</b></div><button class="sw" data-care="crash" role="switch" aria-labelledby="t_care_crash_l"></button></div>
+  </div>
+  <div class="srow"><div class="sl"><b id="t_care_rain_l" data-en="Rain and snow ahead">快下雨、下雪时</b><small data-en="Uses the location set on the weather tile. Told a few hours before, while you're usually awake">用天气格子里设的位置，提前几小时说，只在你醒着的时段说</small></div><button class="sw" data-care="rain" role="switch" aria-labelledby="t_care_rain_l"></button></div>
+  <div class="srow"><div class="sl"><b id="t_care_disk_l" data-en="System disk almost full">系统盘快满时</b></div><button class="sw" data-care="disk" role="switch" aria-labelledby="t_care_disk_l"></button></div>
 </div>
 <div class="sh" data-en="Files">文件</div>
 <div class="sgrp"><div class="srow"><div class="sl"><b id="t_office_l" data-en="Office auto-archive">Office 自动存档</b><small data-en="While Word, Excel or PowerPoint is open, every save is also kept as a history version, so mistakes can be undone">Word、Excel、PowerPoint 开着时，每次保存都另存一份历史版本，误删、存错时可以找回</small><div id="officebox"></div></div><button class="sw" id="t_office" role="switch" aria-labelledby="t_office_l"></button></div></div>
@@ -2642,6 +2653,23 @@ async function officePaint(body){ try{
   if(c) c.onclick=e=>{ e.preventDefault(); if(confirm(L('清空所有 Office 历史版本？原文件不受影响，但清空后无法再找回之前的版本。','Clear all Office history versions? Your original files are not affected, but earlier versions can no longer be recovered.'))) officePaint({clear:true}) };
 }catch(_){} }
 officePaint();
+// 陪伴提醒：开关 + 她记下了什么（都在这台电脑上，随时能清空）
+async function carePaint(q){ try{
+  const r=await (await fetch('/api/care'+(q?'?silent=1&'+q:''),q?{method:'POST'}:{})).json();
+  const set=(b,on)=>{ b.dataset.on=on?'1':''; b.setAttribute('aria-checked',on?'true':'false') };
+  set(document.getElementById('t_care'),r.on); document.querySelectorAll('[data-care]').forEach(b=>set(b,r[b.dataset.care]));
+  document.getElementById('caresub').hidden=!r.on; document.getElementById('r_care_crash').hidden=!/Windows/.test(navigator.userAgent)&&THISPC;
+  const t=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`, dur=m=>m<60?L(`${Math.round(m)} 分钟`,`${Math.round(m)} min`):L(`${(m/60).toFixed(1)} 小时`,`${(m/60).toFixed(1)} h`);
+  const days=Object.keys(r.use||{}).sort(), week=days.slice(-7), sum={}; week.forEach(d=>Object.entries(r.use[d]).forEach(([k,v])=>sum[k]=(sum[k]||0)+v));
+  const top=Object.entries(sum).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]).slice(0,6), rh=r.rhythm||{}, box=document.getElementById('carebox');
+  const line=[ rh.ready?(rh.regular?L(`平时约 ${t(rh.start)} 开始用电脑，${t(rh.end)} 停`,`Usually on from about ${t(rh.start)} to ${t(rh.end)}`):L(`作息不固定，一天大约 ${dur(rh.length/6e4)}`,`Hours vary; about ${dur(rh.length/6e4)} a day`)):(r.on?L(`正在了解你的作息（已记 ${rh.days||0} 天，满 4 天开始判断）`,`Learning your hours (${rh.days||0} of 4 days)`):''),
+    top.length?L('最近 7 天：','Last 7 days: ')+top.map(([k,v])=>`${esc(k)} ${dur(v)}`).join(L('、',', ')):'' ].filter(Boolean);
+  box.innerHTML=(line.length?`<small>${line.join('<br>')}</small> `:'')+(days.length||(r.spans||[]).length?`<a href="#" id="careclr">${L('清空记录','Clear records')}</a>`:'');
+  const c=document.getElementById('careclr'); if(c) c.onclick=e=>{ e.preventDefault(); if(confirm(L('清空她记下的程序使用时间和作息？清空后无法恢复，会从今天重新开始了解。','Clear the recorded program times and daily hours? This cannot be undone; learning starts over today.'))) carePaint('clear=1') };
+}catch(_){} }
+window.carePaint=carePaint; carePaint();
+document.getElementById('t_care').onclick=e=>carePaint('on='+(e.currentTarget.dataset.on?0:1));
+document.querySelectorAll('[data-care]').forEach(b=>b.onclick=()=>carePaint(b.dataset.care+'='+(b.dataset.on?0:1)));
 document.getElementById('t_office').onclick=()=>officePaint({on:!document.getElementById('t_office').dataset.on});
 document.getElementById('t_vfix').onclick=()=>vfixPaint({on:!document.getElementById('t_vfix').dataset.on});
 document.getElementById('t_tun').onclick=()=>{
@@ -2755,9 +2783,14 @@ function renderNotice(ev, live){
     syncNoticeBtn(same,ev); return }
   if(same) same.remove();
   const d=document.createElement('div'); d.className='ev notice'; d.dataset.id=ev.id; if(ev.ref) d.dataset.ref=ev.ref;
-  d.innerHTML=`<span class="ntx">${esc(ev.text)}</span>`+(ev.ref?`<span class="nupd">${esc(nupdText(ev))}</span>`:'')
-    +(ev.procs?`<div class="nbtns"><button class="small nc">${L('📈 负载趋势','📈 Load over time')}</button><button class="small np">${L('📊 占用','📊 Usage')}</button></div><div class="lchart" hidden></div><div class="iprocs" hidden></div>`
+  d.innerHTML=`<span class="ntx">${esc(ev.text)}</span>`+(ev.ref&&!ev.plain?`<span class="nupd">${esc(nupdText(ev))}</span>`:'')
+    +(ev.buttons?`<div class="nbtns">${ev.buttons.map((b,i)=>`<button class="small nx" data-i="${i}">${esc(b.label)}</button>`).join('')}</div>`:ev.procs?`<div class="nbtns"><button class="small nc">${L('📈 负载趋势','📈 Load over time')}</button><button class="small np">${L('📊 占用','📊 Usage')}</button></div><div class="lchart" hidden></div><div class="iprocs" hidden></div>`
       :(ev.button?` <button class="small nb">${esc(ev.button.label)}</button>`:''));
+  // 几个按钮的卡片（陪伴提醒）：点了一个就都收起，免得重复点
+  if(ev.buttons) d.querySelectorAll('.nx').forEach(b=>b.onclick=async()=>{ const bar=b.parentElement; bar.querySelectorAll('button').forEach(x=>x.disabled=true);
+    const ok=await fetch(ev.buttons[+b.dataset.i].post,{method:'POST'}).then(r=>r.ok,()=>false);
+    if(ok){ bar.remove(); try{ localStorage.setItem('nx:'+ev.id,'1') }catch(_){} if(window.carePaint) carePaint() } else bar.querySelectorAll('button').forEach(x=>x.disabled=false) });
+  if(ev.buttons) try{ if(localStorage.getItem('nx:'+ev.id)) d.querySelector('.nbtns').remove() }catch(_){}
   if(ev.procs){
     const box=d.querySelector('.iprocs');
     const ch=d.querySelector('.lchart'), showChart=on=>{ ch.hidden=!on; if(on) loadChart(ch) };

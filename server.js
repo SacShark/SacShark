@@ -32,6 +32,7 @@ import { createClaims } from './claims.js';
 import { setLang, tr, lang, systemLang, systemAsrLang, ASR_LANGS, sendPage } from './i18n.js';
 import { regionInfo, regionWarn, netNote, directCN } from './region.js';
 import { frontPrompt } from './front.js';
+import { carePrompt } from './care.js';
 import { CHECKER, createSwitchboard, poolModels, family, joined, isPool, FREE_OUT, ALL_OUT } from './switchboard.js';
 import { isFlagship, flagshipOf, wantsFlagship, refreshFlagshipUse, flagshipUseText } from './flagship.js';
 import { explainPrompt, clip, tidy, withRisk } from './explain.js';
@@ -2196,7 +2197,10 @@ const files = createFiles({ dataDir: DATA_DIR, isSensitive: p => SENSITIVE_RE.te
 const skills = createSkills({ dataDir: DATA_DIR, logFile: HISTORY_FILE, oneShot, log: s => console.log(`[快捷指令] ${s}`) });
 const front = createFastModel(() => frontPrompt(assistant.getPack(loadConfig().character).name));
 const explainer = createFastModel(explainPrompt, { idle: 5 * 60e3, turnsMax: 12 });   // 批准卡片的说明（见 explain.js）
+const carer = createFastModel(() => carePrompt(assistant.persona(loadConfig().character), memoryLines()), { idle: 30e3, turnsMax: 1 });   // 陪伴提醒那句话的口吻（见 care.js）；很少用，说完就关
+function memoryLines() { return assistant.loadMemory().filter(m => m.status !== 'replaced').slice(-25).map(m => `- ${m.text}`).join('\n').slice(0, 2500); }
 const home = createHome({
+  carer, careReady: () => isReady(loadConfig()),
   ui: () => ui, getHome: () => tabs.get(ASSISTANT_ID), getSessions: () => [...tabs.values()].filter(t => t.kind !== 'assistant'),
   sendMessage, stopTurn, injectMessage, getSlots: () => slots, freshSlot, getResumes: () => resumes, cancelResumes, emit, loadConfig, saveConfig, getProvider: () => current(), setMode: setTabMode, assistant, readJson, send, voice, system, skills, front, files, appDir: __dirname, dataDir: DATA_DIR,
 });

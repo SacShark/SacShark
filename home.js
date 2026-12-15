@@ -29,6 +29,9 @@ import { parseRoute, sanitize, bareText, acceptFix, YES_RE, NO_RE, SHORT_REPLY_R
 import { isFlagship, flagshipOf, wantsFlagship, dropFlagship } from './flagship.js';
 import { createWatch } from './watch.js';
 import { createBattery } from './battery.js';
+import { createCare, scene as careScene } from './care.js';
+import { createGames, wantsGameEdit, gameRules } from './games.js';
+import { createRemind, nowLine, fmtWhen, describe as describeRemind, span } from './remind.js';
 import { createIsland } from './island.js';
 import { createPtt, PTT_ID } from './ptt.js';
 import { directCN } from './region.js';
@@ -41,7 +44,7 @@ export function fromPC(req) {
   return !req.viaTunnel && /^(::1|127\.|::ffff:127\.)/.test(req.socket?.remoteAddress || '') && /^(127\.0\.0\.1|localhost)(:\d+)?$/i.test(String(req.headers?.host || ''));
 }
 
-export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, injectMessage, getSlots, freshSlot, getResumes, cancelResumes, front, emit, loadConfig, saveConfig, getProvider, setMode, assistant, readJson, send, voice, system, skills, files, appDir, dataDir }) {
+export function createHome({ carer, careReady = () => false, ui, getHome, getSessions, sendMessage, stopTurn, injectMessage, getSlots, freshSlot, getResumes, cancelResumes, front, emit, loadConfig, saveConfig, getProvider, setMode, assistant, readJson, send, voice, system, skills, files, appDir, dataDir }) {
   const clients = new Set();
   const wss = new WebSocketServer({ noServer: true });
 
@@ -124,6 +127,9 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       case 'resume': return { ...b, kind: 'notice', ref: `resume-${ev.rid}`, text: `${{ wait: '⏳', ask: '❔', go: '▶', done: '✓' }[ev.st] || '·'} ${ev.text}`,   // 同一个 ref 的新卡片换掉旧的
         ...(ev.st === 'wait' ? { button: { label: tr('取消', 'Cancel'), post: `/api/resume?do=cancel&id=${ev.rid}` } } : ev.st === 'ask' ? { button: { label: tr('接着做', 'Continue'), post: `/api/resume?do=go&id=${ev.rid}` } } : {}) };
       case 'aiInfo': return { ...b, kind: 'notice', text: ev.text };
+      case 'care': return { ...b, kind: 'notice', text: ev.text, ...(ev.ref ? { ref: ev.ref, plain: true } : {}), buttons: ev.ask ? [{ label: tr('好，开着', 'Sure, turn it on'), post: '/api/care?on=1&asked=1' }, { label: tr('不用', 'No thanks'), post: '/api/care?on=0&asked=1' }]
+        : [...(ev.offer ? [{ label: ev.offer, post: `/api/care/go?e=${encodeURIComponent(ev.eid)}` }] : []), ...(['rest', 'late'].includes(ev.what) ? [{ label: tr('今天别说了', 'Not today'), post: '/api/care?quiet=12' }] : []), { label: tr('不再提醒这类', "Don't mention this again"), post: `/api/care?${ev.what}=0` }] };
+      case 'remind': return { ...b, kind: 'notice', text: `⏰ ${ev.text}`, button: { label: tr('10 分钟后再提醒', 'Remind me again in 10 min'), post: `/api/remind/snooze?e=${encodeURIComponent(ev.eid)}` } };
       case 'watch': return { ...b, kind: 'notice', text: `⚠ ${ev.text}`, ...(ev.key ? { button: { label: tr('不再提醒', "Don't remind me again"), post: `/api/watch/ignore?key=${encodeURIComponent(ev.key)}` } } : {}),
         ...(ev.ref ? { ref: ev.ref, silent: !!ev.silent, procs: true, ...(ev.muted ? { button: { label: tr('恢复播报', 'Resume alerts'), post: '/api/watch/announce?on=1' } } : {}) } : {}) };
       default: return null;
@@ -136,8 +142,9 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     if (p) push(p);
     phoneFor(t, ev);
     // 回复 / 要确认 / 出错：念出来；iOS 快捷指令在等的话交给它
-    const say = ev.type === 'text' || ev.type === 'ack' || ev.type === 'watch' ? ev.text : ev.type === 'perm' ? tr(`需要确认：${ev.title}。可以吗？`, `Needs your OK: ${ev.title}. Allow?`) : ev.type === 'error' ? ev.text : ev.type === 'sessionNote' ? tr(`「${ev.title}」`, `"${ev.title}"`) + ((tr({ done: '做完了', error: '出错停下了', perm: '在等你确认' }, { done: ' is done', error: ' stopped with an error', perm: ' is waiting for your OK' }))[ev.kind] || '') : null;
+    const say = ev.type === 'text' || ev.type === 'ack' || ev.type === 'watch' || ev.type === 'remind' || ev.type === 'care' ? ev.text : ev.type === 'perm' ? tr(`需要确认：${ev.title}。可以吗？`, `Needs your OK: ${ev.title}. Allow?`) : ev.type === 'error' ? ev.text : ev.type === 'sessionNote' ? tr(`「${ev.title}」`, `"${ev.title}"`) + ((tr({ done: '做完了', error: '出错停下了', perm: '在等你确认' }, { done: ' is done', error: ' stopped with an error', perm: ' is waiting for your OK' }))[ev.kind] || '') : null;
     if (!say) return;
+    if (ev.type === 'remind' || ev.type === 'care') { speak(say, { target: '*' }); return; }
     if (ev.type === 'watch') { if (!ev.ref) speak(say, { target: '*' }); return; } // 主动提醒：所有打开的主界面都念（内存满的那张卡片 memFull 自己管）
     const w = shortcutWait.get(origin);
     if (w && ev.type === 'ack') return; // iOS 快捷指令在等：前台的"收到"不用念，等结果
@@ -357,6 +364,41 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       memAck(); if (on) mem.at = 0;
       return send(res, 200, { ok: true, on }), true;
     }
+    // ---- 陪伴提醒（见 care.js）和单机游戏调简单（见 games.js）
+    if (p === '/api/care' && m === 'GET') return send(res, 200, care.state()), true;
+    if (p === '/api/care' && m === 'POST') return send(res, 200, careSet(url.searchParams)), true;
+    if (p === '/api/care/go' && m === 'POST') {   // 卡片上的「好，帮我看看」
+      const ev = getHome()?.log.find(e => e.type === 'care' && e.eid === url.searchParams.get('e'));
+      if (!ev?.offer) return send(res, 404, { ok: false }), true;
+      emit(getHome(), { type: 'user', text: ev.offer });
+      await dispatch(ev.offer, gameSafe('', '', ev.what === 'rest') + tr(`（这是在回答你刚才主动跟用户说的：${ev.text}${ev.note ? `\n${ev.note}` : ''}）\n用户说：${ev.offer}`, `(This is a reply to what you just told the user: ${ev.text}${ev.note ? `\n${ev.note}` : ''})\nThe user says: ${ev.offer}`), 'medium', tr('收到，我去看看。', 'Got it, taking a look.'));
+      proactive = null;
+      return send(res, 200, { ok: true }), true;
+    }
+    if (p === '/api/game' && m === 'GET') {
+      const g = care.lastGame(), dir = url.searchParams.get('dir') || g?.dir;
+      return send(res, 200, dir ? { ...(await games.check(dir)), playing: !!g && g.dir === dir && care.current()?.dir === dir } : { ok: false, error: tr('不知道是哪个游戏：没有开陪伴提醒，或最近没在玩。问用户是哪个，找到它的文件夹再带上 dir 查', "Don't know which game: Companion is off or nothing was played recently. Ask the user, find its folder and pass dir") }), true;
+    }
+    if (p === '/api/game/backups' && m === 'GET') return send(res, 200, { items: games.list() }), true;
+    if (p === '/api/game/backup' && m === 'POST') {
+      if (!fromPC(req)) return send(res, 403, { ok: false }), true;
+      const b = await readJson(req);
+      try { return send(res, 200, games.backup(b)), true; } catch (e) { return send(res, 200, { ok: false, error: e.message }), true; }
+    }
+    if (p === '/api/game/restore' && m === 'POST') {
+      if (!fromPC(req)) return send(res, 403, { ok: false }), true;
+      try { return send(res, 200, games.restore(url.searchParams.get('id') || '')), true; } catch (e) { return send(res, 200, { ok: false, error: e.message }), true; }
+    }
+    // ---- 定时提醒（见 remind.js）。助手也用这个：{ op:'add', text, in | at, repeat, id } / { op:'cancel', id }
+    if (p === '/api/remind' && m === 'GET') return send(res, 200, { now: nowLine(), items: remind.list().map(r => ({ ...r, when: describeRemind(r) })) }), true;
+    if (p === '/api/remind' && m === 'POST') { const b = await readJson(req); return send(res, 200, doRemind(b)), true; }
+    if (p === '/api/remind/snooze' && m === 'POST') {
+      const ev = getHome()?.log.find(e => e.type === 'remind' && e.eid === url.searchParams.get('e'));
+      if (!ev) return send(res, 404, { ok: false }), true;
+      const r = remind.set({ in: 600, text: ev.what });
+      if (r.ok) emit(getHome(), { type: 'ack', text: tr('好，10 分钟后再提醒你。', "OK, I'll remind you again in 10 minutes.") });
+      return send(res, 200, { ok: r.ok }), true;
+    }
     if (p === '/api/battery' && m === 'GET') return send(res, 200, { items: await battery.read() }), true;   // 现在读得到的无线设备电量
     if (p === '/api/watch' && m === 'GET') return send(res, 200, { ignore: loadConfig().watchIgnore || [], baseline: watch.baseline() }), true;
     if (p === '/api/procs/kill' && m === 'POST') { const b = await readJson(req); return send(res, 200, await system.kill(b.key, b.pids)), true; }
@@ -400,7 +442,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     const a = getHome();
     if (!a) return { route: 'none' };
     origin = client || origin;
-    lastActivity = Date.now();
+    lastActivity = Date.now(); care.talked();
     const c = assistant.getCharacter(loadConfig().character);
     const b = skills.bare(text, [c.name]);
     let say = null;
@@ -413,7 +455,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       emit(a, { type: 'text', text: say });
       return { route: 'quick', say };
     }
-    if (loadConfig().front === false) { await sendMessage(a, text); return { route: 'model' }; }
+    if (loadConfig().front === false) { await sendMessage(a, gameSafe(text, text)); return { route: 'model' }; }
     return frontRoute(a, text, b, fromVoice);
   }
   // 语音来的话交给前台时附上：最近几句对话、常见名字，让它顺手修正同音错字和专有名词
@@ -451,6 +493,97 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     },
   });
   battery.start();
+  // ---------------------------------------------------------------- 陪伴提醒（见 care.js）
+  const games = createGames({ dataDir, log: m => console.log(`[游戏] ${m}`) });
+  const care = createCare({
+    dataDir, appDir, loadConfig, system, log: m => console.log(`[陪伴] ${m}`),
+    place: () => { const w = island.store('weather').get(); return w.lat == null ? null : { lat: w.lat, lon: w.lon }; },   // 和天气格子用同一个位置；没设过位置就不看下雨
+    say: async x => {
+      const a = getHome();
+      if (!a) return false;
+      let offer = '', note = '';
+      if (x.kind === 'rest' && x.game) {   // 同一个单机游戏连着玩了很久：可以提议帮他调简单（同一个游戏两周内只提一次）
+        const asked = loadConfig().care?.easier || {}, g = await games.check(x.game.dir).catch(() => null);
+        if (g?.ok && ['yes', 'solo'].includes(g.verdict) && Date.now() - (asked[g.name] || 0) > 14 * 86400e3) {
+          x = { ...x, app: g.name, easier: true }; offer = tr('帮我调简单点', 'Make it easier');
+          note = tr(`游戏：${g.name}，文件夹：${g.dir}。照说明里「单机游戏调简单」做；先问清楚是哪里难、想要什么效果。`, `Game: ${g.name}, folder: ${g.dir}. Follow "Making a single-player game easier"; first ask what is hard and what they'd like.`);
+          saveConfig({ ...loadConfig(), care: { ...(loadConfig().care || {}), easier: { ...asked, [g.name]: Date.now() } } });
+        }
+      }
+      if (x.kind === 'crash') { offer = tr('查查原因', 'Find out why'); note = tr(`程序：${x.exe}.exe${x.mod ? `，出错的模块：${x.mod}` : ''}。在 Windows 事件查看器的「应用程序」日志、游戏自己的日志和崩溃文件里找原因，只查不改，用大白话告诉用户怎么办。`, `Program: ${x.exe}.exe${x.mod ? `, faulting module: ${x.mod}` : ''}. Look in the Windows Application event log, the program's own logs and crash files. Investigate only, change nothing, and explain in plain words what to do.`); }
+      if (x.kind === 'disk') { offer = tr('看看能清什么', 'See what can go'); note = tr('只看不删：列出占地方的、可以清的给用户挑，用户点头才删。', 'Look only: list what takes space and could go, and delete nothing until the user agrees.'); }
+      const s = careScene(x);
+      let text = s.plain;
+      if (s.facts && carer) {
+        const r = String(await Promise.race([carer.ask(s.facts), new Promise(k => setTimeout(k, 20e3, ''))]).catch(() => '') || '').trim().replace(/^["“「]|["”」]$/g, '').split('\n')[0];
+        if (r && r.length <= 160) text = r;
+      }
+      if (!text) return false;
+      emit(a, { type: 'care', what: x.kind, text, ...(offer ? { offer, note } : {}) });
+      proactive = { text: offer ? `${text}${note ? `\n${note}` : ''}` : text + tr('（只是关心一句，用户应一声就行，不用去做什么）', ' (just a caring remark; if the user simply acknowledges it, nothing needs doing)'), at: Date.now() };
+      return true;
+    },
+  });
+  // 开关和指令：on / rest / late / crash / rain / disk = 1 或 0；quiet = 安静几小时；clear = 清空记录
+  function careSet(q) {
+    const cfg = loadConfig(), c = { ...(cfg.care || {}) }; let msg = '';
+    for (const k of ['on', 'rest', 'late', 'crash', 'rain', 'disk']) if (q.has(k)) c[k] = q.get(k) === '1';
+    if (q.has('asked') || q.has('on')) c.asked = true;
+    saveConfig({ ...cfg, care: c });
+    if (q.has('on')) msg = c.on ? tr('好，我陪着你。平时不出声，觉得该说的时候才说一句。想看我记了什么或者关掉，在「设置 → 陪伴提醒」。', "OK, I'm here. I'll stay quiet and only speak up when it matters. To see what I've recorded or turn it off, go to Settings → Companion.") : tr('好，不开。以后想开，在「设置 → 陪伴提醒」。', "OK, leaving it off. You can turn it on later in Settings → Companion.");
+    else if (q.has('quiet')) { const h = Math.max(0, Math.min(24 * 30, Number(q.get('quiet')) || 0)); care.quiet(h); msg = h ? tr(`好，${h} 小时内我不出声。`, `OK, I'll stay quiet for ${h} hours.`) : tr('好，我恢复提醒。', "OK, I'll speak up again when needed."); }
+    else if (['rest', 'late', 'crash', 'rain', 'disk'].some(k => q.get(k) === '0')) msg = tr('好，这类以后不说了。想恢复在「设置 → 陪伴提醒」。', "OK, I won't mention this kind again. You can turn it back on in Settings → Companion.");
+    if (q.get('clear') === '1') care.clear();
+    care.apply();
+    if (msg && !q.has('silent')) emit(getHome(), { type: 'ack', text: msg });
+    return { ok: true, say: msg, ...care.state() };
+  }
+  // 第一次：聊过一阵子以后问一次要不要开（只问一次，没点就当不用）
+  function careAsk() {
+    const a = getHome(), c = loadConfig().care || {};
+    if (!a || c.asked || c.on || !['win32', 'darwin'].includes(process.platform) || !careReady() || getSlots().some(x => x.running) || a.log.filter(e => e.type === 'user').length < 10) return;
+    if (![...clients].some(ws => ws.readyState === 1 && ws.visible !== false)) return;   // 页面开着、看得到的时候才问
+    saveConfig({ ...loadConfig(), care: { ...c, asked: true } });
+    emit(a, { type: 'care', ask: true, ref: 'care-ask', text: tr('我可以多陪着你一点：你坐太久、比平时晚很多还没睡、或者程序闪退的时候，我说一声。平时不打扰，一天最多几次。\n这需要知道你在用哪个程序、用了多久，只看程序名，不看窗口里的内容。记录存在这台电脑上，随时能看、能清空；跟你说话时，正在用的程序名会一起发给你选的 AI。要开吗？', "I can look out for you a bit more: I'll say something when you've been sitting too long, when it's much later than your usual bedtime, or when a program crashes. Otherwise I stay quiet, a few times a day at most.\nFor this I need to know which program you're using and for how long. I only see program names, never what's in the window. The records are kept on this computer, where you can view or erase them; when we talk, the name of the program you're using is sent along to your AI provider. Turn it on?") });
+  }
+  setInterval(careAsk, Number(process.env.AGENT_DESK_CARE_ASK_MS) || 5 * 60e3).unref();   // 环境变量只给测试用
+  setTimeout(() => care.start(), 3000).unref?.();
+  // ---------------------------------------------------------------- 定时提醒（见 remind.js）
+  const remind = createRemind({
+    dataDir, log: m => console.log(`[提醒] ${m}`), changed: () => island?.changed(),
+    notify: (r, late) => {
+      const a = getHome();
+      if (!a) return;
+      const what = r.text || tr('时间到了', "Time's up");
+      if (r.run && r.text) {   // 到点去办：交给助手，做完照常念出来 / 推到手机
+        emit(a, { type: 'user', text: tr(`⏰ 定时：${r.text}`, `⏰ Scheduled: ${r.text}`) });
+        const body = tr(`（这是用户之前定好、现在到点要做的事，原定${fmtWhen(r.at)}${late ? `，因为电脑没开晚了 ${span(late)}` : ''}。用户现在不一定在电脑前。直接去做，做完说结果。）\n${r.text}`, `(The user scheduled this earlier and it's now due; it was set for ${fmtWhen(r.at)}${late ? `, ${span(late)} late because the computer was off` : ''}. The user may not be at the computer. Just do it and report the result.)\n${r.text}`);
+        dispatch(r.text, gameSafe(r.text, body), pickEffort(r.text, 'low'), null).catch(e => console.error('定时任务没派出去', e));
+        return;
+      }
+      emit(a, { type: 'remind', what: r.text, text: tr(`提醒你：${what}`, `Reminder: ${what}`) + (late ? tr(`（原定${fmtWhen(r.at)}，晚了 ${span(late)}）`, ` (set for ${fmtWhen(r.at)}, ${span(late)} late)`) : '') });
+    },
+  });
+  // 前台模型、助手（走 /api/remind）都从这里办；返回 { ok, say }，say 直接说给用户听
+  function doRemind(d) {
+    const items = remind.list();
+    if (d.op === 'list') return { ok: true, say: items.length ? tr(`现在有 ${items.length} 个提醒：`, `You have ${items.length} reminder${items.length === 1 ? '' : 's'}: `) + items.slice(0, 8).map(r => describeRemind(r)).join(tr('；', '; ')) + (items.length > 8 ? tr('……', '…') : tr('。', '.')) : tr('现在没有提醒。', 'You have no reminders.') };
+    if (d.op === 'cancel') {
+      const gone = remind.cancel(d.id);
+      return gone.length ? { ok: true, say: gone.length > 1 ? tr(`好，${gone.length} 个提醒都取消了。`, `OK, cancelled all ${gone.length} reminders.`) : tr(`好，取消了：${describeRemind(gone[0])}。`, `OK, cancelled: ${describeRemind(gone[0])}.`) }
+        : { ok: false, err: 'none', say: items.length ? tr('没找到那个提醒。', "I couldn't find that reminder.") : tr('现在没有提醒。', 'You have no reminders.') };
+    }
+    const todo = Array.isArray(d.items) && d.items.length ? d.items.slice(0, 10) : [d], done = [], bad = [];
+    for (const x of todo) { const r = remind.set(x); (r.ok ? done : bad).push(r); }
+    const why = { past: tr('那个时间已经过了，要改成什么时候？', 'That time has already passed. When should I remind you?'), none: tr('没找到那个提醒。', "I couldn't find that reminder."), far: tr('那个时间太远了，五年以内的我才能记。', "That's too far away. I can set reminders up to five years ahead."), full: tr('提醒太多了，先取消几个吧。', 'There are too many reminders. Cancel a few first.'), bad: tr('我没听清是什么时候，再说一次时间？', "I didn't catch the time. When should I remind you?") };
+    const ok = done.length ? tr('好，', 'OK, ') + done.map(({ r }) => {
+      const soon = r.at - Date.now(), rel = !r.repeat && soon < 3 * 3600e3 ? tr(`（${span(soon)}后）`, ` (in ${span(soon)})`) : '';
+      if (r.run && r.text) return tr(`${describeRemind({ ...r, text: '' })}${rel}我去办：${r.text}`, `${describeRemind({ ...r, text: '' })}${rel} I'll do this: ${r.text}`);
+      return tr(`${describeRemind(r).split('：')[0]}${rel}提醒你${r.text ? `：${r.text}` : ''}`, `I'll remind you ${describeRemind({ ...r, text: '' })}${rel}${r.text ? `: ${r.text}` : ''}`);
+    }).join(tr('；', '; ')) + tr('。', '.') : '';
+    return { ok: !bad.length, ...(bad.length ? { err: bad[0].err } : {}), say: [ok, bad.length ? why[bad[0].err] : ''].filter(Boolean).join(' '), reminders: done.map(x => x.r) };
+  }
+  remind.start();
   // 内存快满：同一件事只占一张卡片（ref=memfull），之后只刷新上面的数字。
   // 上次提醒了、用户一直没理（没说话、没点格子），下次就说一句「我会接着盯着，之后不再播报」，从此只静默刷新数字；
   // 用户点卡片上的「恢复播报」或者跟助手说，就恢复（config.watchMemQuiet）。返回 true = 已处理，不走普通的念出来 / 推送
@@ -504,6 +637,8 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
         text: `${run.length > 1 ? tr(`任务${t.slot} · `, `Task ${t.slot} · `) : ''}${what.replace(/\s+/g, ' ').slice(0, 30)}`,
         sub: `${lastStep?.text || tr('思考中…', 'Thinking…')}${t.effort ? ` · ${EFFORT_CN[t.effort] || ''}` : ''}`, since: runSince.get(t.id), actions: [{ label: tr('停止', 'Stop'), act: 'stop' }] });
     }
+    for (const r of remind.list().filter(x => x.at - Date.now() < 3600e3).slice(0, 2)) out.push({ id: `remind:${r.id}`, icon: '⏰', priority: 45, text: `${fmtWhen(r.at).replace(/^(今天|today at )/, '')} ${r.text || ''}`.trim().slice(0, 30), sub: tr('提醒', 'Reminder'),
+      actions: [{ label: r.repeat ? tr('取消（以后都不提醒）', 'Cancel (all future ones)') : tr('取消', 'Cancel'), act: 'cancel' }] });
     if (taskQ.length) out.push({ id: 'queue', icon: '⏳', priority: 40, text: tr(`${taskQ.length} 个任务排队中`, `${taskQ.length} more queued`), sub: taskQ.map(x => x.text.slice(0, 12)).join(tr('、', ', ')) });
     // 示例：告诉新用户这一行放什么可以让助手自己加（点「知道了」或加过一个以后就不显示）
     if (!loadConfig().hintDone) out.push({ id: 'hint', icon: '✏️', priority: 1, text: tr('Tips: 自定义此行内容', 'Tips: Customize this row'), sub: tr('例如智能家居状态、电脑温度和负载', 'e.g. smart home status, PC temperature and load'),
@@ -537,6 +672,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       }
       return { ok: true };
     }
+    if (id.startsWith('remind:')) { const r = doRemind({ op: 'cancel', id: id.slice(7) }); return { ok: r.ok, msg: r.say }; }
     if (id.startsWith('done:')) { island.remove(id); return { ok: true }; }
     if (id.startsWith('battery:')) {
       island.remove(id);
@@ -624,11 +760,12 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     return idleCache.v >= (loadConfig().awaySecs ?? AWAY_SECS);
   }
   // 通知都从这里发：电脑上窗口没在看 → 弹系统通知（桌面版，见 desknotify.js）；人不在电脑前 → 再推到手机
-  async function notifyPhone(title, body, { urgent = false, force = false, link = '' } = {}) {
+  // anywhere：人在电脑前也推到手机（定时提醒：可能在全屏玩游戏、人在屋里但没看屏幕）
+  async function notifyPhone(title, body, { urgent = false, force = false, link = '', anywhere = false } = {}) {
     const cfg = loadConfig();
     if (!force) desk.show({ title, body, urgent, link });
     if (!canPush() || cfg.push === false) return false;
-    if (!force && !(await away())) return false;
+    if (!force && !anywhere && !(await away())) return false;
     const [a, b] = await Promise.all([
       pusher.configured() ? pusher.send({ title, body, urgent, url: cfg.pushUrl ? cfg.pushUrl + '/' : undefined, group: cname() }) : false,
       wpush.count() ? wpush.send({ title, body: String(body || '').slice(0, 400), url: '/' }, { urgent }) : 0,
@@ -644,6 +781,8 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     if (ev.type === 'text' && ev.text) { turnText.set(t, { ...turnText.get(t), text: ev.text }); return; }
     if (ev.type === 'perm') notifyPhone(tr(`${n}：待确认`, `${n}: approval needed`), ev.title + (ev.detail && !ev.shell ? `\n${String(ev.detail).slice(0, 200)}` : ''), { urgent: true });
     else if (ev.type === 'error') { turnText.set(t, { ...turnText.get(t), err: true }); notifyPhone(tr(`${n}：运行出错`, `${n}: error`), ev.text); }
+    else if (ev.type === 'care' && !ev.ask) { if (ev.what === 'rain') notifyPhone(n, ev.text); else desk.show({ title: n, body: ev.text }); }   // 下雨：人不在电脑前也推到手机；别的只在电脑上说
+    else if (ev.type === 'remind') notifyPhone(tr(`${n}：提醒`, `${n}: reminder`), ev.text, { urgent: true, anywhere: true });
     else if (ev.type === 'watch' && !ev.ref) notifyPhone(n, ev.text);
     else if (ev.type === 'sessionNote' && ev.kind) notifyPhone(tr(`「${ev.title}」`, `"${ev.title}"`) + ((tr({ done: '已完成', error: '因出错已停止', perm: '待确认' }, { done: ' completed', error: ' stopped with an error', perm: ' needs approval' }))[ev.kind] || ''), ev.text || '', { urgent: ev.kind === 'perm', link: `/session#tab=${encodeURIComponent(ev.ref)}` });
   }
@@ -709,6 +848,8 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       island.changed();
       return say;
     }
+    const cur = care.current();
+    if (cur) body = tr(`[用户现在，系统自动附上，跟这件事无关就忽略] 在用「${cur.name}」${cur.game ? '（游戏）' : ''}，用了 ${span(cur.ms)}\n\n`, `[What the user is doing now, attached automatically; ignore if unrelated] using "${cur.name}"${cur.game ? ' (a game)' : ''} for ${span(cur.ms)}\n\n`) + body;
     const busy = getSlots().some(x => x.running);
     if (say) emit(a, { type: 'ack', text: busy && /^(收到|Got it)/.test(say) ? tr(`${say.replace(/。$/, '')}，和手上的同时做。`, `${say.replace(/\.$/, '')} — alongside the other tasks.`) : say });
     taskText.set(t.slot, text);
@@ -756,6 +897,9 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     dispatch(x.text, x.body, x.effort, null, x.model).catch(e => console.error(e));
   }
 
+  // 这件事要改游戏（前台模型判断，关键词兜底）：任务前面附上硬规矩，见 games.js
+  const gameSafe = (text, body, flag = false) => (flag || wantsGameEdit(text, !!care.current()?.game) ? gameRules(assistant.guideFile, Number(process.env.PORT) || 3725) + body : body);
+
   // ---------------------------------------------------------------- 前台快速应答（见 front.js）
   function allPending() {
     const out = [];
@@ -777,6 +921,10 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     const pend = allPending();
     lines.push(pend.length ? tr('等用户确认：', 'Waiting for user approval: ') + pend.map(x => tr(`${x.t.kind === 'assistant' ? '助手' : `会话「${path.basename(x.t.folder)}」`}要${x.p.title || '做一步操作'}`, `${x.t.kind === 'assistant' ? 'assistant' : `session "${path.basename(x.t.folder)}"`} wants to ${x.p.title || 'do a step'}`)).join(tr('；', '; ')) : tr('等用户确认：无', 'Waiting for user approval: none'));
     if (proactive && Date.now() - proactive.at < 30 * 60e3) lines.push(`[刚才主动提醒用户、在等用户回复]` + tr(`（${Math.round((Date.now() - proactive.at) / 60e3)} 分钟前）`, ` (${Math.round((Date.now() - proactive.at) / 60e3)} min ago) `) + proactive.text);
+    const cur = care.current();
+    if (cur) lines.push(tr(`用户现在：在用「${cur.name}」${cur.game ? '（游戏）' : ''}，用了 ${span(cur.ms)}`, `User right now: using "${cur.name}"${cur.game ? ' (a game)' : ''} for ${span(cur.ms)}`));
+    const rs = remind.list();
+    if (rs.length) lines.push(tr('提醒：', 'Reminders: ') + rs.slice(0, 12).map(r => `[${r.id}] ${describeRemind(r)}`).join(tr('；', '; ')));
     const ss = sessionList();
     if (ss.length) lines.push(tr('会话：', 'Sessions: ') + ss.map(s => tr(`「${s.title}」${s.state}${s.last ? `（最近：${s.last.slice(0, 40)}）` : ''}`, `"${s.title}" ${s.state}${s.last ? ` (latest: ${s.last.slice(0, 40)})` : ''}`)).join(tr('；', '; ')));
     return lines.join('\n');
@@ -792,7 +940,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       const uev = { type: 'user', text };
       emit(a, uev); // 先显示用户这句，前台想的这一两秒页面上已经有了
       const fix = fromVoice && loadConfig().voiceFix !== false;
-      const raw = await front.ask(`[状态]\n${statusText(a)}\n${fix ? voiceHints(a) : ''}[用户] ${text}`).catch(() => null);
+      const raw = await front.ask(`[现在] ${nowLine()}\n[状态]\n${statusText(a)}\n${fix ? voiceHints(a) : ''}[用户] ${text}`).catch(() => null);
       const pr = raw == null ? null : parseRoute(raw);
       const fixed = pr && fix ? acceptFix(text, pr.fixed) : '';
       if (fixed) {   // 前台顺手把识别错的字改了：页面上那句换成改好的，之后都按改好的办
@@ -827,8 +975,10 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       island.changed();
     } else if (d.route === 'add') {
       const t = slotOf(d.task) || run[0];
-      const ok = await injectMessage(t, d.text || text);
+      const ok = await injectMessage(t, gameSafe(text, d.text || text, d.game));
       d.say = ok ? (run.length > 1 ? tr(`好，跟任务${t.slot}说了。`, `OK, passed that on to task ${t.slot}.`) : tr('好，我跟它说。', "OK, I'll pass that on.")) : tr(`好，等任务${t.slot}这一步做完就跟它说。`, `OK, I'll pass it on to task ${t.slot} once its current step is done.`);
+    } else if (d.route === 'remind') {
+      d.say = doRemind(d).say;
     } else if (d.route === 'task') {
       let body = text;
       // 用户在回刚才的主动提醒（"好，查一下"）：带上提醒的内容交给助手，它才知道说的是什么
@@ -837,6 +987,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
         proactive = null;
       }
       if (askFlag) body = dropFlagship(body);   // 模型由系统换，话里留着「用 Fable」干活的 AI 会去找叫 Fable 的工具
+      body = gameSafe(text, body, d.game);
       const proj = d.project && findProject(d.project);
       if (proj) {   // 这件事属于某个项目：直接交给那个项目自己的对话（在它的文件夹里，接着之前的进度）
         const say = await dispatchProject(proj, text, body, d.effort || pickEffort(text, 'low'), flag || null, askFlag && !flag);
@@ -927,7 +1078,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     const list = att.map(x => `- ${x.path}（${x.sizeText}）`).join('\n');
     const body = tr(`[用户附上的文件，已保存在你的工作目录里]\n${list}\n\n${text}`, `[Files the user attached, already saved in your working folder]\n${list}\n\n${text}`);
     const flag = wantsFlagship(text) ? flagship() : '';
-    await dispatch(text, body, pickEffort(text, 'low'), flag ? tr('收到，这件事用 Fable 来办。', 'Got it. Using Fable for this one.') : tr('收到，我去看看。', 'Got it, taking a look.'), flag || null);
+    await dispatch(text, gameSafe(text, body), pickEffort(text, 'low'), flag ? tr('收到，这件事用 Fable 来办。', 'Got it. Using Fable for this one.') : tr('收到，我去看看。', 'Got it, taking a look.'), flag || null);
   }
   // 边说边出字：页面按住说话时每半秒左右送来新录到的一段（16kHz、16 位 PCM），这里把这次按键到目前为止的整段
   // 重新识别一遍，回给页面显示成灰字。松手后照旧上传整段（/api/voice）做最终识别，不靠这里的结果。

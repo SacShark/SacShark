@@ -169,7 +169,7 @@ export function createIsland({ dataDir, appDir, derive = () => [], onAct = async
   }
 
   return {
-    start, list, act, changed,
+    start, list, act, changed, store: storeOf,
     set(id, item) { runtime.set(id, { ...item, id }); changed(); },
     remove(id) { if (runtime.delete(id)) changed(); },
     onChange(f) { listeners.push(f); },

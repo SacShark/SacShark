@@ -6,6 +6,7 @@
 //   cancel  让它停下 → 打断（可以指定任务几）
 //   add     给正在跑的某个任务补充要求 → 直接并进那个任务
 //   clarify 听不出停哪个 / 补给哪个 → 问一句
+//   remind  定时提醒（到点叫我 / 看看有哪些 / 取消）→ 直接办，不惊动助手（见 remind.js）
 //   chat    纯寒暄（你好 / 谢谢 / 听得到吗）→ 直接回一句，不惊动助手
 // task 另带 effort（后台想得多深）：low / medium / high；用户话里明说了（"仔细点""快点"）以用户为准。
 // 确认类短句（好 / 可以 / 不行）用正则判断，不过模型：0 秒、不会判错。
@@ -27,6 +28,7 @@ route 取值：
   另加 "effort"（后台想得多深）："low"=查个东西、开关程序、看状态、简单一步的事（大多数）；
   "medium"=要几步排查、整理比较信息、改一处小东西；"high"=写/改代码、改你自己的界面或程序、复杂的排查或要反复验证的事。
   用户说"仔细/认真/好好想/深入"就用 "high"，说"快点/简单弄/大概"就用 "low"。
+  要动某个电子游戏的（改存档、改数值、调简单、加钱加血、装 mod、用修改器），另加 "game": true（"把老头环的卢恩改多点"也算）；只是问攻略、问玩法不算。
   [状态] 里的"会话"就是用户的各个项目（每个在自己的文件夹里干活，记得之前做到哪）。用户这句明确是某个项目的事（说了项目名，或明显在接着那个项目说），
   另加 "project": "项目名"（照 [状态] 里的名字原样写）。拿不准、和项目无关、或是要新建一个项目，都不要加。
   [状态] 里有 [刚才主动提醒用户、在等用户回复] 时，用户这句如果是在回应那条提醒（"好""查一下""怎么回事""关掉它"），走 "task" 并另加 "reply": true。不想管（"不用""别管它"）就走 "chat"，say 简短回应。
@@ -40,6 +42,14 @@ route 取值：
   没有任务在跑时不要用 "add"，用 "task"。
 - "clarify"：有几个任务在跑，听不出用户要停/补充哪一个，或分不清是补充给在跑的任务还是一件新事时，用 say 问一句（不超过 30 字，
   如"是加到整理下载那个里，还是另开一个？"），不要猜。用户下一句回答后再按上面的规则输出（add 要带上之前那句补充的 text）。
+- "remind"：用户要你到某个时间提醒/叫他（"20分钟后提醒我关火""明早8点叫我""每个工作日10点提醒我走走"），或者查看、修改、取消已有的提醒。say 留空。
+  另加 "op"："add"（新加或修改）/ "list"（看有哪些）/ "cancel"（取消）。
+  op 为 add 时另加 "text"：到点要对用户说的内容（"关火""起床"，没说就留空），时间二选一：说的是"多久以后"就用 "in": 秒数（"半小时后"=1800）；
+  说的是钟点就用 "at": "YYYY-MM-DD HH:MM"（24小时制，按 [现在] 换算；没说上下午就取接下来最近的那个，比如现在下午3点说"5点"就是今天17:00）。
+  重复的另加 "repeat"："daily"=每天，"weekdays"=工作日，"weekly"=每周，at 写第一次的时间。修改已有的要加 "id": 编号。一句话里有几个提醒，就用 "items": [{…},{…}] 各写各的。
+  op 为 cancel 时另加 "id": 编号（见 [状态] 里的提醒列表）；全部取消用 "id": "all"；听不出是哪个就用 "clarify" 问。
+  到点要你去查、去做的事（"每天8点帮我查天气""今晚11点把电脑关机"）也用 remind，另加 "do": true，text 用用户的口气写成到时候能直接照做的完整一句（"查一下今天的天气"，不要写"告诉用户"）。
+  没说时间的（"等下载完提醒我"）、只是让你回忆或告诉他什么的（"提醒我一下昨天说到哪了"），用 "task"。
 - "chat"：只限纯寒暄或测试（你好/谢谢/听得到吗/晚安）和不需要回答的感叹。只要是问句或像在问事，就不是 chat。say 简短回应（不超过 20 字），不引用任何数据。
 拿不准时用 "task"。
 
@@ -61,6 +71,7 @@ route values:
   Also add "effort" (how hard the background should think): "low" = look something up, open/close a program, check a status, one simple step (most cases);
   "medium" = a few steps of troubleshooting, collecting/comparing information, a small change; "high" = writing/changing code, changing your own interface or program, complex troubleshooting that needs repeated checking.
   If the user says "carefully / thoroughly / in depth / think hard", use "high"; "quickly / roughly / just a quick look", use "low".
+  If it involves changing a video game (editing saves or values, making it easier, more money or health, mods, trainers), also add "game": true ("give me more runes in Elden Ring" counts); only asking for tips or a walkthrough doesn't.
   The "sessions" in [状态] are the user's projects (each works in its own folder and remembers where it left off). If this message is clearly about one of them
   (the user names it, or is obviously continuing it), also add "project": "name" (exactly as written in [状态]). If unsure, unrelated, or the user wants a new project, don't add it.
   If [状态] contains [刚才主动提醒用户、在等用户回复] (you just proactively alerted the user and are waiting), and this message responds to that alert ("ok", "check it", "what's going on", "close it"), use "task" and add "reply": true. If they don't care ("never mind", "leave it"), use "chat" with a short reply.
@@ -74,6 +85,14 @@ route values:
   When nothing is running, don't use "add"; use "task".
 - "clarify": several tasks run and you can't tell which one the user wants to stop/add to, or whether it's an addition or a new thing: ask in say (at most 20 words,
   e.g. "Add this to the downloads task, or start a new one?"), don't guess. After the user answers, output by the rules above (for add, include the earlier text).
+- "remind": the user wants to be reminded or called at a certain time ("remind me in 20 minutes to turn off the stove", "wake me at 8", "every weekday at 10 remind me to walk"), or wants to see, change or cancel reminders. Leave say empty.
+  Also add "op": "add" (new or changed) / "list" / "cancel".
+  For add: "text" = what to tell the user at that time ("turn off the stove"; empty if not said), plus one of: "in": seconds, when they say how long from now ("half an hour" = 1800);
+  or "at": "YYYY-MM-DD HH:MM" for a clock time (24-hour, worked out from [现在] (now); if AM/PM isn't said, take the next one coming up: at 3 PM, "at 5" means 17:00 today).
+  For repeating ones add "repeat": "daily", "weekdays" or "weekly", with at = the first time. To change an existing one add "id": number. Several reminders in one message: "items": [{…},{…}].
+  For cancel: "id": number (see the reminder list in [状态]); "id": "all" for all of them; if you can't tell which, use "clarify".
+  If you have to look something up or do something at that time ("check the weather every day at 8", "shut the PC down at 11 tonight"), also use remind and add "do": true, with text as a complete instruction in the user's own voice ("check today's weather").
+  If no time is given ("tell me when the download is done") or they only want you to recall something ("remind me where we left off"), use "task".
 - "chat": only pure small talk or tests (hi / thanks / can you hear me / good night) and exclamations that need no answer. Anything that is or sounds like a question is not chat. say is a short reply (at most 15 words), no data.
 When unsure, use "task".
 
@@ -81,7 +100,7 @@ If [语音] (voice) appears before [用户]: this line came from speech recognit
 Also add "fixed": the corrected full sentence. Fix only obvious recognition errors (homophones, proper nouns, technical terms, punctuation); don't rephrase, add, or polish.
 You may use the conversation in [最近] (recent) and the names in [名词] (names). If nothing needs fixing, don't add "fixed". Base all other decisions (route, text, …) on the corrected sentence.`;
 
-const ROUTES = new Set(['task', 'approve', 'deny', 'status', 'cancel', 'chat', 'add', 'clarify']);
+const ROUTES = new Set(['task', 'approve', 'deny', 'status', 'cancel', 'chat', 'add', 'clarify', 'remind']);
 // 档位的显示名（跟着界面语言）
 export const EFFORT_CN = {
   get low() { return tr('低档', 'low effort'); }, get medium() { return tr('中档', 'medium effort'); }, get high() { return tr('高档', 'high effort'); },
@@ -124,6 +143,7 @@ export function parseRoute(raw) {
   d.text = String(d.text || '').trim();
   d.effort = String(d.effort || '').trim().toLowerCase();
   d.fixed = String(d.fixed || '').trim();
+  d.game = d.game === true;
   d.project = String(d.project || '').trim();
   return d;
 }
@@ -138,6 +158,7 @@ export function sanitize(d, text, name) {
   if (d.route === 'status' && d.say.length > long * 2) d.say = d.say.slice(0, long * 2);
   if (d.route === 'add' && !d.say) d.say = tr('好，我跟它说。', "OK, I'll pass that on.");
   if (d.route === 'task') d.effort = pickEffort(text, d.effort);
+  if (d.route === 'remind') return d;   // 回什么由 home.js 按算出来的时间写，不用模型的
   if (!d.say) d.say = d.route === 'task' ? SAY_DO() : tr('好。', 'OK.');
   return d;
 }

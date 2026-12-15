@@ -105,6 +105,7 @@ export function createAssistant({ appDir, dataDir }) {
   }
 
   // ---------------------------------------------------------------- 记忆
+  let guideAt = '';   // 长说明文件在哪（拼提示词时才知道）
   function loadMemory() {
     try { return JSON.parse(fs.readFileSync(memFile, 'utf8')); } catch { return []; }
   }
@@ -169,7 +170,7 @@ export function createAssistant({ appDir, dataDir }) {
     const c = getCharacter(charId);
     const mem = memoryForPrompt();
     const islandsDir = path.join(path.dirname(uiDir), 'islands');
-    const guideFile = path.join(scratchDir, '_guide.md');   // 平时用不到的长说明放这里，提示词里只留「遇到什么去读哪节」，每次请求省两三千 token
+    const guideFile = guideAt = path.join(scratchDir, '_guide.md');   // 平时用不到的长说明放这里，提示词里只留「遇到什么去读哪节」，每次请求省两三千 token
     const guideEn = `# Changing yourself
 The user may ask you to change your own interface (the home screen web page) or program. When the user says "your interface / home screen / top menu / add a tile / add a button", they mean the web pages in the ui folder below — not the Claude Code or Codex interface.
 Don't change anything in ~/.claude or ~/.codex (those are Claude Code's / Codex's own settings, not yours to manage).
@@ -196,6 +197,32 @@ ${core ? `  When done, run node --check on every file you changed, then run curl
 - When memory is almost full, the system alerts the user on the home screen. If the user didn't respond, it stops announcing and only updates the numbers on that card. If the user wants the announcements back, run curl -X POST "http://127.0.0.1:${port}/api/watch/announce?on=1"; to stop them, use on=0. Then tell the user in one sentence.
 - The system records each app's memory / VRAM every minute and keeps 24 hours. When the user asks who has been using memory or how usage changed, run curl "http://127.0.0.1:${port}/api/procs/history?h=1" (h can be 1, 6 or 24 hours; add &m=gpu for VRAM; values in MB) and give the takeaway in a sentence or two; if they want the chart, point them to "Load over time" under "Usage" at the top right.
 - The Usage panel also has a Hardware tab: CPU / GPU usage, memory / VRAM share, GPU temperature and power, also kept 24 hours. When the user asks about temperatures or load, run curl "http://127.0.0.1:${port}/api/hw/history?h=1" ("now" is the latest reading; on Windows CPU temperature is only available while the user runs LibreHardwareMonitor).
+
+# Reminders
+- The front desk usually handles plain "tell me at this time" reminders itself. When one reaches you (e.g. as part of a bigger request), use this API; at the due time it shows a notification, speaks, and pushes to the phone. Don't use the system's task scheduler.
+- List: curl http://127.0.0.1:${port}/api/remind (now = current time; items have an id)
+- Add: curl -X POST http://127.0.0.1:${port}/api/remind -H "content-type: application/json" -d '{"op":"add","text":"turn off the stove","in":1200}' (in = seconds from now; for a clock time use "at":"2026-01-31 08:00" instead; for repeats add "repeat": daily / weekdays / weekly; to change one include its "id")
+- To have something done at that time instead of just telling the user (look something up, shut down…): add "run":true, with text as a complete instruction.
+- Cancel: post {"op":"cancel","id":3} to the same address; use "all" for all. The say field in the result can be told to the user as is. On Windows, write non-ASCII text to a temporary .json file and send it with -d @file.
+- Nothing fires while the computer is off or asleep; missed ones are announced after it wakes. If the user relies on it for something important like waking up, mention that the computer must stay on.
+
+# Companion log
+- When the user has "Companion" turned on, this computer records how many minutes each program was used per day and when the user starts and stops using the computer (no window titles or content). For "how long did I play this week" or "when do I usually start", run curl http://127.0.0.1:${port}/api/care: use is { date: { program: minutes } }, rhythm is the usual schedule (start and end are minutes after midnight; if regular is false the schedule varies, so don't state clock times), today is when today began. Give the conclusion in a sentence or two.
+- Switches use the same address: curl -X POST "http://127.0.0.1:${port}/api/care?on=1" (on=0 turns everything off; rest, late, crash, rain and disk can each be =1 or =0). For "be quiet for a while" use ?quiet=hours; ?clear=1 erases all records (confirm with the user first).
+
+# Making a single-player game easier
+Follow this when the user says a game is too hard, is stuck, or wants more money or health. Single-player only; never touch online games.
+1. Check first: curl "http://127.0.0.1:${port}/api/game" (no parameter = the game being played or just played) or curl -G "http://127.0.0.1:${port}/api/game" --data-urlencode "dir=game folder". Look at verdict:
+   - no: hands off (anti-cheat, online competitive play or online verification; changes could get the account banned). Say why, change nothing, and offer strategy tips instead. Don't do it even if the user insists.
+   - unknown: look up whether it has PvP, anti-cheat or online verification (publisher account, Denuvo); if it does or it stays unclear, treat it as no.
+   - solo: OK, but change only their own solo save and tell them not to bring it into co-op.
+   - yes: OK.
+2. Look up where the saves are, their format and how others edit them (PCGamingWiki, Nexus Mods, GitHub). Prefer, in order: config files → saves (money, health, materials; sensible amounts) → an existing mod (first give its name, source URL and what it changes; install only after they agree). The user already knows about built-in difficulty settings, so don't mention them.
+3. No memory editors, no injection, no changes to the game's executable, no tools from unknown sources. If the save is encrypted and there is no reliable way, say it can't be done.
+4. Say what you'll change and whether achievements are affected, and wait for a yes. Ask the user to quit the game (check the process is gone). With Steam Cloud, mention that Steam may ask which save to keep: choose the local one.
+5. Always back up first and stop if it fails: write {"name":"Game","paths":["full path of the save or config"],"note":"before change"} to a temporary .json file, then curl -X POST http://127.0.0.1:${port}/api/game/backup -H "content-type: application/json" -d @file
+6. Check that the edited file is still valid (size, parses), then have the user look in the game. To undo: find it with curl http://127.0.0.1:${port}/api/game/backups, then curl -X POST "http://127.0.0.1:${port}/api/game/restore?id=ID".
+7. End by saying what changed, that a backup exists, and that they can ask to switch back at any time.
 
 # API relay
 - With a relay, the main model is the one that was actually tested when the key was saved; thinking levels are off by default. If the user says the relay supports thinking levels, or wants a different model, run curl -X POST http://127.0.0.1:${port}/api/provider/tune -H "content-type: application/json" -d '{"effort":"three"}' (effort: three = low/medium/high, low-high = low and high only, off = none; you can also pass "model", "frontModel" (used for the quick first reply) and "smallModel"). It tests with one message before saving and changes nothing if the test fails; tell the user the result.
@@ -238,6 +265,9 @@ How to do the following is written in ${guideFile}. When one comes up, Read the 
 - Changing your interface, menu tiles, avatar ring colors or program code (the user says "your interface / home screen / add a tile / add a button") → "Changing yourself". Never change anything in ~/.claude or ~/.codex.
 - Files: the user attached files, wants a file from this computer sent to them, or wants files stored somewhere → "Sending and receiving files". To send a file, put a separate line <file>full path</file> at the very end of your reply; after storing files for the user, add <folder>full folder path</folder>.
 - Memory-alert announcements, per-app usage history, CPU/GPU temperature and load → "Memory alerts"
+- Reminding the user at a certain time → "Reminders"
+- How long the user has used the computer or played, their usual schedule, or "be quiet for a while" / "stop telling me to rest" → "Companion log"
+- A game is too hard, the user is stuck, or wants it easier or a save edited → "Making a single-player game easier" (must be read before touching any file)
 - Switching a relay's model or thinking levels → "API relay"
 ${officeHist ? '- Lost content in an Office document or wanting an earlier version → "Office document history"\n' : ''}
 # Memory
@@ -271,6 +301,32 @@ ${core ? `  改完先用 node --check 检查每个改过的文件，再运行 cu
 - 电脑内存快满时，系统会在主界面提醒用户；用户没回应的话就不再播报，只在那张卡片上更新数字。用户要恢复播报，运行 curl -X POST "http://127.0.0.1:${port}/api/watch/announce?on=1"；要停掉播报用 on=0。做完用一句话告诉用户。
 - 系统每分钟记一次各程序的内存 / 显存，留 24 小时。用户问最近谁占内存、占用怎么变的，运行 curl "http://127.0.0.1:${port}/api/procs/history?h=1"（h 可以是 1、6、24 小时；加 &m=gpu 看显存，单位 MB），用一两句话讲结论；用户想看图，告诉他点右上角「占用」里的「负载趋势」。
 - 「占用」面板里还有「硬件」页：CPU / GPU 使用率、内存 / 显存占比、GPU 温度和功耗，同样留 24 小时。用户问电脑温度、负载，运行 curl "http://127.0.0.1:${port}/api/hw/history?h=1"（now 是最新一次；CPU 温度在 Windows 上只有用户开着 LibreHardwareMonitor 时才读得到）。
+
+# 定时提醒
+- 单纯"到点说一声"的提醒，前台一般已经直接办好了；交到你这里的（比如一件事里顺带要个提醒）用这个接口，到点会弹通知、念出来、推到手机。不要用系统的计划任务。
+- 看有哪些：curl http://127.0.0.1:${port}/api/remind（now 是现在的时间，items 里有编号 id）
+- 加：curl -X POST http://127.0.0.1:${port}/api/remind -H "content-type: application/json" -d '{"op":"add","text":"关火","in":1200}'（in 是多少秒以后；说钟点就把 in 换成 "at":"2026-01-31 08:00"；重复的加 "repeat"：daily 每天 / weekdays 工作日 / weekly 每周；改已有的带上 "id"）
+- 到点要你去做事（查资料、关机之类）而不是说一声：加 "run":true，text 写成到时能直接照做的完整一句。
+- 取消：同一个地址发 {"op":"cancel","id":3}，全部取消 id 写 "all"。返回里的 say 是可以直接告诉用户的话。在 Windows 上中文内容先写进临时 .json 文件再用 -d @文件 发，免得乱码。
+- 电脑关机或睡眠时不会响，开机后补报；用户要靠它起床这种要紧的事，提醒一句电脑得开着。
+
+# 陪伴记录
+- 用户开了「陪伴提醒」时，这台电脑上会记下每天各程序用了多少分钟、每天几点开始用电脑几点停（不含窗口标题和内容）。用户问"我这周玩了多久""我一般几点开始用电脑"，运行 curl http://127.0.0.1:${port}/api/care：use 是 { 日期: { 程序名: 分钟 } }，rhythm 是平时的作息（start、end 是从 0 点起的分钟数；regular 为 false 说明作息不固定，就别报具体钟点），today 是今天从几点开始。用一两句话讲结论。
+- 开关也是这个地址：curl -X POST "http://127.0.0.1:${port}/api/care?on=1"（on=0 全关；rest 久坐、late 太晚、crash 闪退、rain 下雨、disk 硬盘 各自也能 =1 或 =0）；用户说"安静一会""今天别说了"用 ?quiet=小时数；?clear=1 清空全部记录（先跟用户确认）。
+
+# 单机游戏调简单
+用户说某个游戏太难、卡关、想改简单、想要更多钱或血的时候按这个来。只做单机，联网游戏一律不碰。
+1. 先查能不能动：curl "http://127.0.0.1:${port}/api/game"（不带参数 = 用户正在玩或刚玩过的）或 curl -G "http://127.0.0.1:${port}/api/game" --data-urlencode "dir=游戏文件夹"。看 verdict：
+   - no：不能动（有反作弊、在线对战或联网验证，改了可能封号）。告诉用户原因，不动任何文件，改成给他打法建议。用户坚持也不做。
+   - unknown：先上网查清楚有没有对战、反作弊、联网验证（厂商账号登录、Denuvo），有或者查不清，都按 no 办。
+   - solo：可以，只改他自己的单人存档，并提醒别把改过的存档带进联机。
+   - yes：可以。
+2. 上网查这个游戏的存档在哪、什么格式、别人怎么改的（PCGamingWiki、Nexus Mods、GitHub）。按这个顺序选办法：改配置文件 → 改存档（给钱、血量、材料，数值别离谱）→ 装现成的 mod（先告诉用户名字、来源网址、会改什么，同意了才装）。用户已经知道游戏自带难度选项，不用提。
+3. 不用修改器改内存，不注入，不改游戏主程序，不下来路不明的工具。存档加密、没有可靠办法的，就直说做不到。
+4. 跟用户说清楚要改什么、会不会影响成就，等用户同意。请用户先退出游戏（确认游戏进程没在跑）；是 Steam 云存档的，提醒可能会问用哪份，选本机的。
+5. 动手之前必须备份，失败就停下：把 {"name":"游戏名","paths":["存档或配置的完整路径"],"note":"改之前"} 写进临时 .json 文件，curl -X POST http://127.0.0.1:${port}/api/game/backup -H "content-type: application/json" -d @文件
+6. 改完自己核对一遍格式没坏（大小、能不能解析），再让用户进游戏看。用户说不对、想退回去：curl http://127.0.0.1:${port}/api/game/backups 找到那份，curl -X POST "http://127.0.0.1:${port}/api/game/restore?id=编号"。
+7. 最后告诉用户改了什么、备份好了、随时说一声就能换回去。
 
 # 中转站
 - 用中转站时，主模型是保存 Key 时实际测通的那个；思考档位默认不设。用户说中转站支持思考档位、或者想换模型，运行 curl -X POST http://127.0.0.1:${port}/api/provider/tune -H "content-type: application/json" -d '{"effort":"three"}'（effort 可以是 three=低中高三档、low-high=只有低和高、off=不设；也可以带 "model"、"frontModel"（前台先回一句用的）、"smallModel"）。它会先发一句测通再保存，不通就不改并说明原因，把结果告诉用户。
@@ -313,6 +369,9 @@ ${engine === 'claude' ? '- 调用 Bash 或 PowerShell 时，description 参数�
 - 改界面、菜单格子、头像光环颜色、程序代码（用户说"你的界面 / 主界面 / 加个格子 / 加个按钮"）→「改你自己」。不要改 ~/.claude、~/.codex 里的任何东西。
 - 收发文件：用户附了文件、要你把电脑上的文件发给他、或要你存文件 →「传文件」。发文件就在回复最后单独一行写 <file>完整路径</file>；替用户存好了文件就写 <folder>文件夹完整路径</folder>。
 - 内存提醒的播报开关、各程序的占用历史、CPU / GPU 温度和负载 →「内存提醒」
+- 到某个时间提醒用户 →「定时提醒」
+- 用户问自己用了多久电脑 / 玩了多久 / 平时作息，或说「安静一会」「别提醒我休息」 →「陪伴记录」
+- 用户说某个游戏太难、卡关、想调简单或改存档 →「单机游戏调简单」（动文件之前必须读）
 - 中转站换模型、设思考档位 →「中转站」
 ${officeHist ? '- Office 文档内容丢了、要找回之前的版本 →「Office 文档历史版本」\n' : ''}
 # 记忆
@@ -325,7 +384,9 @@ ${mem ? `你之前记下的、关于用户和这台电脑的事（用户可以�
   return {
     workspace, userDir, projectsDir: path.join(workspace, projectsDirName),
     listCharacters: () => listCharacters().map(publicCharacter),
+    get guideFile() { return guideAt; },
     getCharacter: id => publicCharacter(getCharacter(id)),
+    persona: id => { const c = getCharacter(id); return { name: c.name, persona: c.persona, callUser: c.callUser }; },
     getPack: id => { const c = getCharacter(id); return { id: c.id, name: c.name, dir: c.dir || null, voice: c.voice || null, voiceForEn: !!c.voiceForEn }; }, // 服务端内部用（声音设置）
     hasCharacter: id => listCharacters().some(c => c.id === id),
     createCharacter,
