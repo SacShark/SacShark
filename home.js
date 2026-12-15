@@ -795,7 +795,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
         console.log(`[语音修正] ${text} → ${fixed}`);
         text = fixed; b = skills.bare(fixed, [cname()]);
       }
-      d = pr == null ? { route: 'task', say: tr('收到，我去办。', 'Got it, on it.') } : sanitize(pr, text);
+      d = pr == null ? { route: 'task', say: tr('收到，我去办。', 'Got it, on it.') } : sanitize(pr, text, cname());
       d.shown = true;
     }
     const run = getSlots().filter(x => x.running);

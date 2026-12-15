@@ -5,13 +5,15 @@
     "zh": {
       "summary": "设置里会显示当前角色的头像。",
       "items": [
-        "设置的「角色」一栏新增当前角色的头像。"
+        "设置的「角色」一栏新增当前角色的头像。",
+        "修复对助手说「早上好」「你好吗」等问候时，被当成任务去查的问题，现在会直接回应。"
       ]
     },
     "en": {
       "summary": "Settings now shows your current character's picture.",
       "items": [
-        "The Character row in Settings now shows your current character's picture."
+        "The Character row in Settings now shows your current character's picture.",
+        "Fixed greetings like \"Good morning\" or \"How are you?\" being treated as a task to look into. The assistant now just answers."
       ]
     }
   },

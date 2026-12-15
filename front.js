@@ -105,6 +105,14 @@ const DATA_RE = /\d|天气|气温|度|日程|安排|显卡|内存|硬盘|文件|
 // 测试/打招呼的问句，可以当寒暄直接回
 const HELLO_RE = /^(?:你好|您好|嗨|hi|hello|hey|喂)?[，,\s]*(?:在吗|在不在|听得到吗|听得见吗|能听到吗|听到了吗|能听见吗|can you hear me|are you there|you there)?$/i;
 
+// 纯问候：前台常回「早上好！有什么要帮忙的？」，带问号也算寒暄，别派给后台。只认整句都是问候的，后面跟了正事的不算
+const GREET_RE = /^(?:(?:hi|hello|hey|yo)(?:[\s,]+(?:there|again|everyone))?|(?:(?:hi|hello|hey)[\s,]+)?(?:good\s+(?:morning|afternoon|evening|night)|how are you(?: doing)?(?: today)?|how'?s it going|what'?s up|nice to meet you)|morning|(?:(?:你|您|大家)好[，,\s]*)?(?:早|早安|早上好|上午好|中午好|下午好|晚上好|晚安|你好|您好|大家好|你好吗|最近怎么样))$/i;
+// 去掉句首或句尾对助手的称呼（"Good morning, Iris" → "Good morning"）
+const dropName = (t, name) => { const n = String(name || '').trim().toLowerCase(); let x = bareText(t); if (!n) return x;
+  const sep = /^[\s,，、.。!！]+|[\s,，、.。!！]+$/g;
+  if (x.toLowerCase().endsWith(n)) x = x.slice(0, -n.length).replace(sep, ''); else if (x.toLowerCase().startsWith(n)) x = x.slice(n.length).replace(sep, '');
+  return bareText(x); };
+
 export function frontPrompt(name) { return (lang() === 'en' ? FRONT_PROMPT_EN : FRONT_PROMPT).replaceAll('{name}', name || tr('助手', 'assistant')); }
 
 export function parseRoute(raw) {
@@ -121,9 +129,10 @@ export function parseRoute(raw) {
 }
 
 // 前台的判断再过一遍保险
-export function sanitize(d, text) {
+export function sanitize(d, text, name) {
   const long = lang() === 'en' ? 120 : 30;
   if (d.route === 'chat' && HELLO_RE.test(bareText(text)) && d.say.length <= long) return d;
+  if (d.route === 'chat' && GREET_RE.test(dropName(text, name)) && d.say && d.say.length <= 80 && !DATA_RE.test(d.say)) return d;
   if (d.route === 'chat' && (ASKISH_RE.test(text) || ASKISH_RE.test(d.say) || d.say.length > long || DATA_RE.test(d.say))) return { route: 'task', say: SAY_LOOK() };
   if (d.route === 'task' && d.say !== SAY_LOOK() && d.say !== SAY_DO()) d.say = /查|问|看|look|check|find|search/i.test(d.say) ? SAY_LOOK() : SAY_DO();
   if (d.route === 'status' && d.say.length > long * 2) d.say = d.say.slice(0, long * 2);
