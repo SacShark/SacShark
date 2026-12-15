@@ -33,10 +33,19 @@ export function createSystem({ dataDir, log = console.log }) {
   // 关显示器：Windows 起一个守护（tools/screen_off.ps1），1 秒后关，等点按钮的那下触摸/鼠标先过去
   async function screenOff() {
     if (WIN) {
+      // 不能用 detached: true：那样 PowerShell 没有控制台，脚本一行都不跑就退出，退出码还是 0（2026-12-15 实测）
       const p = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File',
-        path.join(APP, 'tools', 'screen_off.ps1'), '-Delay', '1', '-Log', path.join(dataDir, 'screen_off.log')], { detached: true, stdio: 'ignore', windowsHide: true });
-      p.unref();
-      return { ok: true };
+        path.join(APP, 'tools', 'screen_off.ps1'), '-Delay', '1', '-Log', path.join(dataDir, 'screen_off.log')], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+      return new Promise(resolve => {
+        let out = '', err = '', done = false;
+        const end = r => { if (done) return; done = true; clearTimeout(timer); if (!r.ok) log('关显示器失败：' + r.error); p.unref(); p.stdout.unref?.(); p.stderr.unref?.(); resolve(r); };
+        const fail = why => end({ ok: false, error: (why || tr('关屏脚本没有启动', "The display-off script didn't start")).slice(0, 300) });
+        const timer = setTimeout(() => { fail(tr('关屏脚本启动超时', 'The display-off script timed out')); p.kill(); }, 15000);
+        p.stdout.on('data', d => { out = (out + d).slice(-2000); if (/\bready\b/.test(out)) end({ ok: true }); });   // 脚本编译好、马上要关屏时输出 ready
+        p.stderr.on('data', d => { err = (err + d).slice(-2000); });
+        p.on('error', e => fail(e.message));
+        p.on('close', () => fail(err.trim()));
+      });
     }
     if (MAC) { const r = await run('pmset', ['displaysleepnow']); return r.ok ? { ok: true } : { ok: false, error: r.err }; }
     const r = await run('xset', ['dpms', 'force', 'off']);

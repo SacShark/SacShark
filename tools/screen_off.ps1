@@ -120,5 +120,6 @@ public static class AdScreenOff {
   }
 }
 "@
-Add-Type -TypeDefinition $src -Language CSharp
+Add-Type -TypeDefinition $src -Language CSharp -ErrorAction Stop
+[Console]::Out.WriteLine("ready"); [Console]::Out.Flush()   # 告诉服务：脚本真的跑起来了
 [AdScreenOff]::Run($Delay, $Log)

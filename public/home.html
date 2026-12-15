@@ -1510,7 +1510,7 @@ document.getElementById('p_discard').onclick=()=>profCmd('discard');
 profLoad(); setInterval(profLoad, 10*60*1000);
 document.getElementById('t_screen').onclick=async e=>{
   const b=e.currentTarget, old=b.textContent;
-  try{ const r=await fetch('/api/screen_off',{method:'POST'}); b.textContent=r.ok?L('✓ 已关闭（移动鼠标或按键唤醒）','✓ Off (move the mouse or press a key to wake)'):L('失败','Failed') }
+  try{ const r=await (await fetch('/api/screen_off',{method:'POST'})).json(); b.title=r.error||''; b.textContent=r.ok?L('✓ 已关闭（移动鼠标或按键唤醒）','✓ Off (move the mouse or press a key to wake)'):L('失败','Failed') }
   catch(_){ b.textContent=L('失败','Failed') }
   setTimeout(()=>b.textContent=old,3000);
 };

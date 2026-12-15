@@ -11,7 +11,8 @@
         "设置中下载新版本时，状态会自动刷新，下载完成后无需重新打开设置。",
         "直接从源代码运行的开发版，版本一栏显示「开发版，不自动更新」，不再提示下载安装包。",
         "「选择 AI 服务提供商」页面文字精简，去掉重复说明；思考档位、响应速度和后台模型合并为一行。「取消」改为「关闭页面」，右上角新增 ×；修复从主界面打开时关闭按钮偶尔不显示的问题。",
-        "会话页左上角返回主界面的按钮加大，更容易找到；项目页和项目详情页下方也有「返回主界面」按钮，还没有项目文件夹时这个按钮更醒目。"
+        "会话页左上角返回主界面的按钮加大，更容易找到；项目页和项目详情页下方也有「返回主界面」按钮，还没有项目文件夹时这个按钮更醒目。",
+        "修复 Windows 上点「关闭显示器」没有反应的问题；如果没关成，按钮会显示「失败」，不再误报「已关闭」。"
       ]
     },
     "en": {
@@ -23,7 +24,8 @@
         "While a new version downloads, its status in Settings refreshes on its own; no need to reopen Settings.",
         "Development builds run from source now say \"Development build, no automatic updates\" instead of offering an installer.",
         "The \"Choose AI provider\" page is shorter, with repeated notes removed and thinking levels, response time and task model on one line. \"Cancel\" is now \"Close\", there's a × at the top right, and the close buttons no longer go missing when opened from the home screen.",
-        "The back-to-home button at the top left of the Sessions page is bigger and easier to spot, and the Projects and project pages now also have a \"Back to home\" button below the list, made more prominent when you have no project folders yet."
+        "The back-to-home button at the top left of the Sessions page is bigger and easier to spot, and the Projects and project pages now also have a \"Back to home\" button below the list, made more prominent when you have no project folders yet.",
+        "Fixed \"Turn off display\" doing nothing on Windows. If it can't turn the display off, the button now says \"Failed\" instead of wrongly showing \"Off\"."
       ]
     }
   },
