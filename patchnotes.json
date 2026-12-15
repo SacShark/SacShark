@@ -1,0 +1,70 @@
+{
+  "_说明": "每个版本一条：summary 是一句话简述（更新后直接显示），items 是详细列表（默认收起）。发版前在最上面加新版本。中英文都要写。",
+  "0.2.5": {
+    "date": "",
+    "zh": {
+      "summary": "更新后会告诉你这次改了什么；顶部菜单支持鼠标滚轮横向滚动。",
+      "items": [
+        "更新完成后，主界面会显示这次更新的简述；详细内容默认收起，点「查看更新内容」展开。跨多个版本更新时按版本分组列出。",
+        "「新版本已就绪」的提示同样先显示简述，详细内容默认收起。",
+        "顶部菜单，以及窄窗口下的右上角按钮，可以用鼠标滚轮横向滚动；滚到头后滚轮交还给页面。",
+        "设置中下载新版本时，状态会自动刷新，下载完成后无需重新打开设置。",
+        "直接从源代码运行的开发版，版本一栏显示「开发版，不自动更新」，不再提示下载安装包。"
+      ]
+    },
+    "en": {
+      "summary": "See what changed after every update; the top menu now scrolls sideways with the mouse wheel.",
+      "items": [
+        "After an update, the home screen shows a one-line summary of what changed. Tap \"What's new\" to see the full list; updates that skip versions are grouped by version.",
+        "The \"New version is ready\" tip also shows a short summary first, with details collapsed.",
+        "The top menu, and the buttons at the top right on narrow windows, scroll sideways with the mouse wheel. At either end the wheel scrolls the page again.",
+        "While a new version downloads, its status in Settings refreshes on its own; no need to reopen Settings.",
+        "Development builds run from source now say \"Development build, no automatic updates\" instead of offering an installer."
+      ]
+    }
+  },
+  "0.2.4": {
+    "date": "2026-12-15",
+    "zh": {
+      "summary": "新的思考动画：一个会锁定的 HDR 小光点，颜色和速度随思考档位变化。",
+      "items": [
+        "「思考中」改为一个小光点：从下方升起，一路不规则闪烁、逐渐亮起，到顶后熄灭片刻再常亮，并以外围光晕的扩散来呼吸。",
+        "光点颜色和升起速度随思考档位变化：低档蓝、中档蒂芙尼蓝、高档红；档位越高升得越快，高档光晕更大。",
+        "在支持 HDR 的屏幕上，光点中心比普通白色更亮；不支持的设备自动使用普通效果。",
+        "光点稳定后才显示「思考中…」，文字颜色和扫光速度随档位变化。",
+        "会话页不再显示每轮费用估算：该数值按 Claude 官方价格计算，使用 DeepSeek、Kimi 等服务时偏差较大。"
+      ]
+    },
+    "en": {
+      "summary": "A new thinking animation: an HDR lock-on light whose color and speed follow the effort level.",
+      "items": [
+        "\"Thinking\" is now a small light that rises with an irregular warm-up flicker, goes dark for a moment, then holds steady and breathes through its outer glow.",
+        "Color and rise speed follow the effort level: blue, Tiffany blue and red. Higher levels rise faster, and the high level has a wider glow.",
+        "On HDR screens the core glows brighter than white; other screens get the standard look.",
+        "The \"Thinking…\" label appears once the light is steady, with color and shimmer speed matching the level.",
+        "The session page no longer shows a per-turn cost estimate. It priced every model at Claude rates and was far off for DeepSeek, Kimi and others."
+      ]
+    }
+  },
+  "0.2.3": {
+    "date": "2026-12-15",
+    "zh": {
+      "summary": "支持自动更新：只下载变化的文件，空闲时自动换上，可随时回滚。",
+      "items": [
+        "新版本在后台自动下载，且只下载有变化的文件，通常只有几 MB。",
+        "没有任务进行、离开电脑一会儿时自动换上；也可以在提示中点「立即更新」。有任务进行时会先提醒，确认后才更新。",
+        "旧版本完整保留，可在「设置 → 版本」随时回滚；新版本无法启动时自动退回上一个可用版本。",
+        "安装包和更新改由 sacshark.com 提供，中国大陆也更容易访问；GitHub 作为备用。"
+      ]
+    },
+    "en": {
+      "summary": "Automatic updates: only changed files are downloaded, installed while you're away, with rollback anytime.",
+      "items": [
+        "New versions download in the background, and only the files that changed, usually a few MB.",
+        "They install when nothing is running and you've stepped away, or right away from the tip. If a task is running you're asked first.",
+        "Previous versions are kept so you can roll back in Settings → Version; a version that fails to start is rolled back automatically.",
+        "Installers and updates are now served from sacshark.com, with GitHub as a fallback."
+      ]
+    }
+  }
+}

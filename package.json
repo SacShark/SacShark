@@ -65,6 +65,8 @@
       "tunnel.js",
       "brand.js",
       "update.js",
+      "patchnotes.json",
+      "patchnotes.js",
       "appver.cjs",
       "migrate.js",
       "fsx.js",

@@ -66,6 +66,10 @@
 .ev.notice{color:var(--fg);border-left:3px solid var(--acc);white-space:pre-line}.ev.notice button{margin-left:8px}
 .ev.notice .nbtns{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}.ev.notice .nbtns button{margin-left:0}
 .ev.notice .nupd{color:var(--dim);font-size:12px;margin-left:6px}
+.psum{margin-top:6px;white-space:normal}
+.pdet{margin-top:6px;white-space:normal}.pdet>summary{cursor:pointer;color:var(--acc);font-size:13px;list-style:none}.pdet>summary::-webkit-details-marker{display:none}
+.pdet>summary::before{content:'▸ ';display:inline-block;transition:transform .15s}.pdet[open]>summary::before{transform:rotate(90deg)}
+.pdet ul{margin:6px 0 2px;padding-left:20px;color:var(--dim);font-size:13.5px;line-height:1.6}.pdet li{margin:2px 0}.pdet .pv{margin-top:8px;font-size:12px;color:var(--dim);font-weight:600}
 .ev.notice .iprocs{margin-top:8px;white-space:normal}.ev.notice .iprocs .ptot{color:var(--dim);font-size:12.5px;margin-bottom:4px}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","SacSans SC","Microsoft YaHei",sans-serif;
   display:flex;flex-direction:column;height:100dvh}
@@ -911,6 +915,7 @@ function render_(ev, live){
   if(ev.kind==='file'){ renderFile(ev, live); return }
   if(ev.kind==='folder'){ renderFolder(ev, live); return }
   if(ev.kind==='notice'){ renderNotice(ev, live); return }
+  if(ev.kind==='patch'){ renderPatch(ev, live); return }
   const d=document.createElement('div'); d.className='ev '+ev.kind;
   let h=(ev.task?`<span class="tno">${/^\d+$/.test(String(ev.task))?L('任务','Task ')+ev.task:'📁 '+esc(ev.task)}</span>`:'')+esc(ev.text);
   if(ev.kind==='ask'&&ev.pending_id){
@@ -2171,19 +2176,25 @@ wheelX(document.getElementById('apps')); document.querySelectorAll('.hbtns').for
 let UPD=null;
 function updLoad(){ fetch('/api/update').then(r=>r.json()).then(u=>{ UPD=u; drawIsl() }).catch(()=>{}) }
 updLoad(); setInterval(updLoad,3600e3);
+// 提示格子里的更新说明：有结构化说明就显示简述 + 收起的列表；只有一段文字时（旧格式）也收起
+function updNotes(U){
+  const p=U.patch&&(EN?(U.patch.en||U.patch.zh):(U.patch.zh||U.patch.en));
+  if(p&&(p.summary||(p.groups||[]).length)) return `<div class="ipatch">${patchHtml(p.summary,p.groups)}</div>`;
+  return U.notes?`<details class="pdet"><summary>${L('查看更新内容','What\'s new')}</summary><div class="dim" style="white-space:pre-wrap;max-height:180px;overflow:auto;margin-top:6px">${esc(U.notes)}</div></details>`:'';
+}
 function updTile(){
   const U=UPD; if(!U||!U.desktop) return null;   // 开发版（直接从源代码运行）不提示更新
   if(U.ready&&!tipDone('update-ready:'+U.ready)) return { id:'tip:update-ready:'+U.ready, local:true, icon:'⬆️', priority:17, text:L(`新版本 v${U.ready} 已就绪`,`v${U.ready} is ready`), sub:L('点按立即更新','Tap to update now'),
     html:L(`<div>新版本已在后台下载好。没有任务进行、你离开电脑一会儿时会自动换上；也可以现在更新，程序会自动重启，大约几秒钟。</div><div class="dim">旧版本会完整保留，可在「设置 → 版本」回滚。</div>`,
            `<div>The new version has been downloaded. It installs automatically when no tasks are running and you're away for a bit, or you can update now — ${'SacShark'} restarts in a few seconds.</div><div class="dim">The previous version is kept; you can roll back in Settings → Version.</div>`)
-      +(U.notes?`<div class="dim" style="white-space:pre-wrap;max-height:180px;overflow:auto">${esc(U.notes)}</div>`:''),
+      +updNotes(U),
     actions:[{ label:L('⬆️ 立即更新','⬆️ Update now'), upd:'apply' },{ label:L('稍后','Later'), dismiss:true }] };
   if(U.newer&&U.held&&!tipDone('update-held:'+U.latest)) return { id:'tip:update-held:'+U.latest, local:true, icon:'⬆️', priority:17, text:L(`新版本 v${U.latest}`,`New version v${U.latest}`), sub:L('你之前回滚过这个版本','You rolled back from this version'),
     html:L(`<div>你之前从 v${esc(U.latest)} 回滚了，所以它不会自动更新。想再试一次可以重新更新。</div>`,`<div>You rolled back from v${esc(U.latest)}, so it won't update automatically. You can try it again.</div>`),
     actions:[{ label:L('重新更新','Update again'), upd:'unhold' },{ label:L('暂不更新','Not now'), dismiss:true }] };
   if(U.auto&&U.newer&&!U.stageError) return null;   // 能自动更新：在后台下载，好了再提示
   if(!U.newer||!U.latest||tipDone('update:'+U.latest)) return null;
-  const notes=U.notes?`<div class="dim" style="white-space:pre-wrap;max-height:180px;overflow:auto">${esc(U.notes)}</div>`:'';
+  const notes=updNotes(U);
   return { id:'tip:update:'+U.latest, local:true, icon:'⬆️', priority:17, text:L(`新版本 v${U.latest}`,`New version v${U.latest}`), sub:L(`当前 v${U.current} · 点按查看`,`You have v${U.current} · Tap to view`),
     html:L(`<div>v${esc(U.latest)} 已发布，当前版本为 v${esc(U.current)}。下载新安装包后直接安装即可，设置和聊天记录会保留。</div>`,
            `<div>v${esc(U.latest)} is out. You have v${esc(U.current)}. Download the new installer and run it. Your settings and chats are kept.</div>`)+notes,
@@ -2479,6 +2490,20 @@ function renderNotice(ev, live){
     syncNoticeBtn(d,ev);
   } else if(ev.button) d.querySelector('.nb').onclick=async e=>{ e.target.disabled=true; await fetch(ev.button.post,{method:'POST'}).catch(()=>{}) };
   if(old){ old.replaceWith(d); return }
+  const stick=!live||nearBottom(); log.appendChild(d); if(stick) log.scrollTop=log.scrollHeight;
+}
+// 更新说明：一句简述 + 默认收起的详细列表（跨多个版本时按版本分组）
+function patchHtml(summary, groups){
+  groups=(groups||[]).filter(g=>g&&g.items&&g.items.length);
+  const n=groups.reduce((a,g)=>a+g.items.length,0);
+  return (summary?`<div class="psum">${esc(summary)}</div>`:'')
+    +(n?`<details class="pdet"><summary>${L(`查看更新内容（${n} 项）`,`What's new (${n})`)}</summary>`
+      +groups.map(g=>(groups.length>1?`<div class="pv">v${esc(g.v)}</div>`:'')+`<ul>${g.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join('')+`</details>`:'');
+}
+function renderPatch(ev, live){
+  const d=document.createElement('div'); d.className='ev notice patch'; d.dataset.id=ev.id;
+  d.innerHTML=`<span class="ntx">${esc(ev.text)}</span>`+patchHtml(ev.summary, ev.groups);
+  const old=log.querySelector(`.ev.patch[data-id="${ev.id}"]`); if(old){ old.replaceWith(d); return }
   const stick=!live||nearBottom(); log.appendChild(d); if(stick) log.scrollTop=log.scrollHeight;
 }
 // 卡片上的第二个按钮（比如「恢复播报」）：有就显示，没有就去掉

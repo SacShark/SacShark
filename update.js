@@ -46,11 +46,20 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
     const dl = (j.downloads || {})[platKey];
     const url = okUrl(dl) ? dl : okUrl(j.page) ? j.page : 'https://sacshark.com/';
     const notes = typeof j.notes === 'object' && j.notes ? String(j.notes.zh || j.notes.en || '') : String(j.notes || '');
+    const patch = cleanPatch(j.patch);   // 结构化的更新说明：{ zh: { summary, groups: [{ v, items }] }, en: {...} }
     // 自动更新的文件清单按系统分开：app: { "win-x64": {manifest, compat}, "mac-arm64": {...} }（也兼容只写一份）
     const plat = `${process.platform === 'darwin' ? 'mac' : process.platform === 'win32' ? 'win' : process.platform}-${process.arch}`;
     const a = j.app && (j.app[plat] || (j.app.manifest ? j.app : null));
     const appInfo = a && okUrl(a.manifest) ? { manifest: a.manifest, compat: String(a.compat || '') } : null;
-    return { latest, url, notes: notes.slice(0, 1500), appInfo };
+    return { latest, url, notes: notes.slice(0, 1500), patch, appInfo };
+  }
+  // 只留下需要的字段，并限制长度（说明来自网上，按纯文本显示）
+  function cleanPatch(p) {
+    if (!p || typeof p !== 'object') return null;
+    const one = x => x && typeof x === 'object' ? { summary: String(x.summary || '').slice(0, 300),
+      groups: (Array.isArray(x.groups) ? x.groups : []).slice(0, 20).map(g => ({ v: String(g && g.v || '').slice(0, 20), items: (Array.isArray(g && g.items) ? g.items : []).slice(0, 30).map(i => String(i).slice(0, 400)) })) } : null;
+    const out = { zh: one(p.zh), en: one(p.en) };
+    return out.zh || out.en ? out : null;
   }
   async function fromGitHub() {
     const r = await fetch(`https://api.github.com/repos/${UPDATE_REPO}/releases/latest`, {
@@ -58,7 +67,7 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
     if (r.status === 404) return { latest: '', url: '', notes: '', appInfo: null };   // 还没发布过
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const j = await r.json();
-    return { latest: String(j.tag_name || '').replace(/^v/i, ''), url: okUrl(j.html_url) ? j.html_url : `https://github.com/${UPDATE_REPO}/releases`, notes: String(j.body || '').slice(0, 1500), appInfo: null };
+    return { latest: String(j.tag_name || '').replace(/^v/i, ''), url: okUrl(j.html_url) ? j.html_url : `https://github.com/${UPDATE_REPO}/releases`, notes: String(j.body || '').slice(0, 1500), patch: null, appInfo: null };
   }
 
   // ── 下载新版程序文件（只下有变化的）──

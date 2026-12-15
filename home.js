@@ -114,6 +114,8 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       case 'shot': return { ...b, kind: 'shot', url: `/shots/${ev.name}`, text: ev.text || tr('屏幕截图', 'Screenshot') };
       case 'file': return { ...b, kind: 'file', file: ev.file };
       case 'upgrade': return { ...b, kind: 'memory', text: ev.text };
+      case 'patch': { const en = tr('zh', 'en') === 'en', n = ev.notes && (en ? ev.notes.en : ev.notes.zh);   // 更新完成：一句话 + 简述 + 默认收起的详细列表
+        return { ...b, kind: 'patch', text: en ? ev.head.en : ev.head.zh, summary: n ? n.summary : '', groups: n ? n.groups : [] }; }
       case 'notice': return { ...b, kind: 'progress', text: ev.text };
       case 'aiInfo': return { ...b, kind: 'notice', text: ev.text };
       case 'watch': return { ...b, kind: 'notice', text: `⚠ ${ev.text}`, ...(ev.key ? { button: { label: tr('不再提醒', "Don't remind me again"), post: `/api/watch/ignore?key=${encodeURIComponent(ev.key)}` } } : {}),

@@ -20,6 +20,7 @@ import { createAssistant } from './assistant.js';
 import { APP_NAME, APP_VERSION } from './brand.js';
 import { runMigrations } from './migrate.js';
 import { createUpdater, newer as verNewer } from './update.js';
+import { between as patchBetween } from './patchnotes.js';
 import { createFiles } from './files.js';
 import { createOfficeKeep } from './officekeep.js';
 import { createHome } from './home.js';
@@ -1812,9 +1813,12 @@ setTimeout(() => {
     : M.from && M.from !== 'unknown' && verNewer(M.from, M.to)   // 回滚到了旧版本
     ? tr(`↩️ 已切换到 v${M.to}（之前是 v${M.from}）。设置、角色、菜单、会话、记忆和聊天记录都保留着；切换前的数据另外备份在 ${M.backup}。`,
       `↩️ Switched to v${M.to} (from v${M.from}). Your settings, characters, menus, sessions, memory and chat history are all kept; a backup from before the switch is in ${M.backup}.`)
-    : tr(`⬆️ 已升级到 v${M.to}${M.from && M.from !== 'unknown' ? `（之前是 v${M.from}）` : ''}。设置、角色、菜单、会话、记忆和聊天记录都保留着；升级前的数据另外备份在 ${M.backup}。`,
-      `⬆️ Updated to v${M.to}${M.from && M.from !== 'unknown' ? ` (from v${M.from})` : ''}. Your settings, characters, menus, sessions, memory and chat history are all kept; a backup from before the update is in ${M.backup}.`);
-  emit(a, { type: 'upgrade', text });
+    : null;
+  if (text) return emit(a, { type: 'upgrade', text });
+  const from = M.from && M.from !== 'unknown' ? M.from : '';
+  emit(a, { type: 'patch', notes: patchBetween(from, M.to), head: {
+    zh: `⬆️ 已升级到 v${M.to}${from ? `（之前是 v${from}）` : ''}。设置、角色、菜单、会话、记忆和聊天记录都保留着；升级前的数据另外备份在 ${M.backup}。`,
+    en: `⬆️ Updated to v${M.to}${from ? ` (from v${from})` : ''}. Your settings, characters, menus, sessions, memory and chat history are all kept; a backup from before the update is in ${M.backup}.` } });
 }, 3000);
 
 // ---------------------------------------------------------------- 外网访问（Cloudflare 临时隧道 + 扫码配对）
@@ -2186,9 +2190,9 @@ if (process.env.AGENT_DESK_CORE) {
 setTimeout(() => {
   const e = updater.takeEvent(); const a = tabs.get(ASSISTANT_ID);
   if (!e || !a || Date.now() - e.at > 30 * 60e3) return;
-  if (e.type === 'updated') emit(a, { type: 'step', text: tr(
-    `✓ 已自动更新到 v${e.to}（原来是 v${e.from}）。旧版本完整保留${e.modified && e.modified.length ? `，你对旧版本程序做的改动（${e.modified.length} 个文件）也都还在旧版本里` : ''}；需要的话，可在「设置 → 版本」回滚。`,
-    `✓ Updated automatically to v${e.to} (was v${e.from}). The previous version is kept in full${e.modified && e.modified.length ? `, including your changes to its program files (${e.modified.length} files)` : ''}. You can roll back in Settings → Version.`) });
+  if (e.type === 'updated') emit(a, { type: 'patch', notes: patchBetween(e.from, e.to), head: {
+    zh: `✓ 已自动更新到 v${e.to}（原来是 v${e.from}）。旧版本完整保留${e.modified && e.modified.length ? `，你对旧版本程序做的改动（${e.modified.length} 个文件）也都还在旧版本里` : ''}；需要的话，可在「设置 → 版本」回滚。`,
+    en: `✓ Updated automatically to v${e.to} (was v${e.from}). The previous version is kept in full${e.modified && e.modified.length ? `, including your changes to its program files (${e.modified.length} files)` : ''}. You can roll back in Settings → Version.` } });
   else if (e.type === 'fallback') emit(a, { type: 'error', text: tr(`v${e.from} 连续两次没能启动，已自动退回 v${e.to}。`, `v${e.from} failed to start twice, so ${APP_NAME} went back to v${e.to}.`) });
   else if (e.type === 'rollback') emit(a, { type: 'step', text: tr(`✓ 已回滚到 v${e.to}。v${e.from} 不会再自动装回来；以后有更新的版本时仍会提醒。`, `✓ Rolled back to v${e.to}. v${e.from} won't be reinstalled automatically; you'll still be told about newer versions.`) });
 }, 4000).unref?.();
