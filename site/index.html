@@ -21,7 +21,10 @@
   h1 { font-size:44px; margin:18px 0 4px; letter-spacing:.5px; }
   .tag { color:var(--dim); margin:0; font-size:18px; }
   .tag b { color:var(--fg); font-weight:600; }
-  .soon { display:inline-block; margin-top:22px; padding:10px 22px; border-radius:999px; background:var(--acc); color:#fff; font-weight:600; }
+  .dl { margin-top:22px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:10px 22px; border-radius:999px; background:var(--acc); color:#fff; font-weight:600; text-decoration:none; }
+  .btn.ghost { background:transparent; border:1px solid var(--acc); color:var(--fg); }
+  .note { margin-top:10px; font-size:13px; color:var(--dim); }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:48px; }
   .card { background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:18px 20px; }
   .card h3 { margin:0 0 6px; font-size:16px; }
@@ -42,7 +45,11 @@
     <h1>SacShark</h1>
     <p class="tag"><b>装在口袋里的 AI 助手</b>：一秒左右先回你一句，再接管 Claude Code / Codex 去把事办完。</p>
     <p class="tag en">A shark in your pocket. Answers in a sec.</p>
-    <span class="soon">即将发布 · Coming soon</span>
+    <div class="dl">
+      <a class="btn" href="https://github.com/SacShark/SacShark/releases/latest">下载 Windows 版 · Download</a>
+      <a class="btn ghost" href="https://github.com/SacShark/SacShark">GitHub</a>
+    </div>
+    <p class="note">Mac 版即将推出 · macOS coming soon<br>安装时如果提示「Windows 已保护你的电脑」，点「更多信息」→「仍要运行」</p>
   </header>
 
   <section class="grid">
@@ -62,7 +69,7 @@
 
   <footer>
     <p>问题和建议：<a href="mailto:feedback@sacshark.com">feedback@sacshark.com</a> · 其他事情：<a href="mailto:hi@sacshark.com">hi@sacshark.com</a></p>
-    <p>Windows · macOS　|　免费 · 源码公开（PolyForm Perimeter）</p>
+    <p>Windows　|　免费 · 源码公开（PolyForm Perimeter）</p>
   </footer>
 </main>
 </body>
