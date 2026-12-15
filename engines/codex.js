@@ -55,14 +55,14 @@ function describeItem(it) {
 
 /**
  * 启动一个 Codex 会话。
- * opts:  { exe, cwd, model, mode, threadId, instructions, env, writableRoots, guard(cmd) → 要问的原因或 '',
+ * opts:  { exe, args（启动参数；用 ChatGPT 账号直接登录时由 chatgpt.js 给，不给就是普通的 app-server）, cwd, model, mode, threadId, instructions, env, writableRoots, guard(cmd) → 要问的原因或 '',
  *          protect() → 工作文件夹里要设成只读的文件（相对路径），自动模式用；guardFiles(paths) → 要问的原因或 '' }
  * hooks: { emit(ev), ask({title, detail, canAlways}) → Promise<{allow, always}>,
  *          onThreadId(id), onTurnEnd(), onCommand(itemId, 命令；null = 跑完了), log(msg) }
  * opts.claimFiles(files) / opts.claimCommand(cmd, cwd)：别的任务正在改同一个文件时返回要告诉它的话（先等一会儿），可以改返回 ''
  */
 export async function startCodex(opts, hooks) {
-  const proc = spawn(opts.exe, ['app-server'], { cwd: opts.cwd, env: opts.env, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
+  const proc = spawn(opts.exe, opts.args || ['app-server'], { cwd: opts.cwd, env: opts.env, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
   const rl = readline.createInterface({ input: proc.stdout });
   let nextId = 1, closed = false, killed = false, interruptPending = false;
   const waiting = new Map();
@@ -199,7 +199,7 @@ export async function startCodex(opts, hooks) {
     }
   });
 
-  await req('initialize', { clientInfo: { name: 'agent_desk', title: APP_NAME, version: '0.1.0' }, capabilities: { experimentalApi: false, requestAttestation: false } });
+  await req('initialize', { clientInfo: { name: opts.args ? APP_NAME : 'agent_desk', title: APP_NAME, version: '0.1.0' }, capabilities: { experimentalApi: false, requestAttestation: false } });
   send({ method: 'initialized', params: {} });
 
   const pol = () => codexPolicy(mode, opts.writableRoots || []);
