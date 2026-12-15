@@ -379,12 +379,12 @@ body.dragging footer::after{content:attr(data-drop);flex-basis:100%;text-align:c
 .prow .pv b{color:var(--fg);font-weight:500}
 .prow button{background:#3a2226;color:#ff9b94;padding:4px 10px;font-size:13px}
 .bar{height:4px;border-radius:2px;background:#222;margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
-/* 思考动画：鲨鱼鳍绕着水面游（FinOrb） */
+/* 思考动画：锁定光点（ThinkOrb，HDR）；画布比占位大一圈，留出光晕的位置 */
 #thinking{display:none;align-items:center;gap:10px;padding:4px 4px;margin:14px 0;color:var(--dim);font-size:13px}
 #thinking.on{display:flex;animation:thinkIn .3s ease-out}
 @keyframes thinkIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 #thinking span{transition:opacity .22s}#thinking.fading span{opacity:0}
-#thinking canvas{width:20px;height:20px}
+#thinking canvas{width:28px;height:28px;margin:-4px}
 /* 「思考中…」的扫光：字色冷灰，遮罩平时 60% 不透明，一道亮带从左往右扫（遮罩宽 2×字宽，1 秒一轮）；字长时 shimmerFit 把遮罩宽封顶在 12 个字 → 一行两道 */
 #thinking span,#askwait .aw{color:#9aa3ad;
   -webkit-mask-image:linear-gradient(90deg,#0009 0% 25%,#000 60%,#0009 75% 100%);mask-image:linear-gradient(90deg,#0009 0% 25%,#000 60%,#0009 75% 100%);
@@ -392,7 +392,7 @@ body.dragging footer::after{content:attr(data-drop);flex-basis:100%;text-align:c
 @keyframes shimmer{from{-webkit-mask-position:var(--gx,200%) 0;mask-position:var(--gx,200%) 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 /* 问问大家的思考条：「Claude Gemini ChatGPT Grok DeepSeek 正在思考」，谁答完就从名单里淡出去 */
 #askwait{display:flex;align-items:center;gap:10px;padding:4px;margin:14px 0;font-size:13px;animation:thinkIn .3s ease-out;transition:opacity .3s}
-#askwait canvas{width:20px;height:20px;flex:none}
+#askwait canvas{width:28px;height:28px;margin:-4px;flex:none}
 #askwait .nm{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:bottom;max-width:90px;margin-right:.35em;transition:max-width .35s ease,opacity .3s,margin .35s}
 #askwait .nm.gone{max-width:0;opacity:0;margin-right:0}
 #askwait.bye{opacity:0}
@@ -1071,7 +1071,7 @@ function showState(s){
   if(s.askall) effs.push(s.askall);   // 12-11 用户：问问大家时也按档位转（Claude 那路是 medium）
   document.body.classList.toggle('working',(s.devices||[]).some(d=>d.online&&d.busy)||!!s.askall);
   document.body.dataset.effort=effs.sort((a,b)=>RANK[b]-RANK[a])[0]||'low';
-  if(typeof FinOrb!=='undefined') FinOrb.speed=document.body.classList.contains('working')?({low:.8,medium:1,high:1.2}[document.body.dataset.effort]||1):1;   // 12-11 用户：思考小球也按档位整体变速
+  if(typeof ThinkOrb!=='undefined') ThinkOrb.speed=document.body.classList.contains('working')?({low:.8,medium:1,high:1.2}[document.body.dataset.effort]||1):1;   // 12-11 用户：思考小球也按档位整体变速
   document.getElementById('devs').innerHTML=(s.devices||[]).map(d=>
     `<span class="dev ${d.online?(d.busy?'busy':'on'):''}">${esc(d.name)} · ${d.online?(d.busy?L('忙','busy'):L('在线','online')):L('离线','offline')}</span>`).join('');
 }
@@ -1791,61 +1791,101 @@ talk.addEventListener('pointercancel',stop);
 </script>
 
 <script>
-// ---------- 思考动画：鲨鱼鳍 ----------
-function FinOrb(cv){
-  // 思考动画：一片鲨鱼背鳍绕着一圈水面游（从斜上方看，水面是椭圆），身后拖一道渐淡的水纹。
-  // 游到两侧时鳍是侧对着你的，所以变窄；游到后面时变小变淡，像在远处。出场从水里冒出来，退场沉回水里。
-  // 按 20px 的虚拟画布计算，再按实际大小缩放。
-  const V=20, TAU=2*Math.PI;
-  const CX=10, CY=15, RX=6.4, RY=2.5;          // 水面椭圆
-  const PERIOD=1.9;                               // 绕一圈的秒数（档位越高越快）
-  const FW=8.2, FH=11;                           // 鳍在正前方时的宽、高
-  const WAKE=1.5;                                 // 水纹拖多长（弧度）
-  const FIN='#e9eef6', WATER='120,170,255';
-  const cl=x=>Math.min(1,Math.max(0,x)), sm5=x=>{x=cl(x);return x*x*x*(x*(6*x-15)+10)};
-  const over=(t,e)=>{const l=cl(t),s=Math.sin(Math.PI*l);return sm5(l)+.44*e*l*l*l*s*s};
-  const IN_T=0.6, OUT_T=0.32;
-  let ctx,S=0,raf=0,mode='off',tA=0,tt=0,last=0,onOut=null;
-  function size(){const d=devicePixelRatio||1;S=cv.clientWidth||22;cv.width=cv.height=Math.round(S*d);ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0)}
-  const at=a=>[CX+RX*Math.cos(a),CY+RY*Math.sin(a)];
-  function fin(a,rise,k){
-    const [x,y0]=at(a), depth=(Math.sin(a)+1)/2;            // 1=正前方，0=最远处
-    const y=y0+0.25*Math.sin(tt*5.3);                        // 随水轻轻起伏
-    const sc=(0.72+0.28*depth);
-    const dir=-Math.sin(a)>=0?1:-1;                          // 往屏幕右边游为 1
-    const wx=FW*sc*(0.55+0.45*Math.abs(Math.sin(a)))*dir, h=FH*sc*rise;
-    if(h<0.15)return;
-    ctx.globalAlpha=0.7+0.3*depth;
-    ctx.fillStyle=FIN;ctx.beginPath();
-    ctx.moveTo((x+wx*0.5)*k,y*k);                                        // 前缘根部
-    ctx.quadraticCurveTo((x+wx*0.28)*k,(y-h*0.92)*k,(x-wx*0.3)*k,(y-h)*k);   // 前缘向后上方弯到鳍尖
-    ctx.quadraticCurveTo((x-wx*0.12)*k,(y-h*0.38)*k,(x-wx*0.5)*k,y*k);       // 后缘往里凹
-    ctx.closePath();ctx.fill();
+// ---------- 思考动画：锁定光点（HDR） ----------
+// 一个小光点从下方升上来、淡入；上升时高频闪烁，越来越稳，到位后一圈光环收缩「锁定」并亮一下，之后稳定地轻轻呼吸。
+// 颜色跟自动模式的三档一致：低档蓝、中档蒂芙尼蓝、高档红；没在后台干活时用蓝色。
+// 支持 WebGPU 时用 HDR 画布（rgba16float + extended），光芯亮度可超过普通白色；不支持就用普通 2D 画布画同样的东西。
+function ThinkOrb(cv){
+  const COLS={low:[.302,.639,1],medium:[.506,.847,.816],high:[.863,0,.071]}, BASE=COLS.low;
+  const PEAK=4;                                   // HDR 下光芯最亮是普通白色的几倍（显示器不够亮会自动压到它的上限）
+  const cl=x=>Math.min(1,Math.max(0,x)), ease=x=>1-Math.pow(1-cl(x),3), sm=x=>{x=cl(x);return x*x*(3-2*x)};
+  const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+  const RISE=.75, SETTLE=1.7, LOCK=.32, OUT_T=.3; // 上升、闪烁到稳定、锁定光环、退场 的秒数
+  let mode='off',raf=0,last=0,tt=0,tA=0,onOut=null,ph=0,col=BASE.slice(),gpu=null,c2=null;
+  function target(){const b=document.body;return COLS[cv.dataset.level]||b.classList.contains('working')&&COLS[b.dataset.effort]||BASE}   // canvas 上写 data-level 可固定档位（设置里的预览用）
+  // 每帧算出光点的状态：位置(0=中间，正数=往下)、亮度、透明度、锁定光环
+  function state(dt){
+    const e=tt-tA, T=target(); for(let i=0;i<3;i++) col[i]+=(T[i]-col[i])*Math.min(1,dt*6);
+    let y=0,a=1,inten=1,ringR=0,ringA=0;
+    if(mode==='in'||mode==='on'){
+      y=.42*(1-ease(e/RISE)); a=sm(e/.35);
+      const s=sm(e/SETTLE), f=18-15*s, amp=.85*(1-s);   // 闪烁：一开始 18 次/秒、很深，逐渐慢下来、变浅
+      ph+=dt*f; inten=1-amp*(hash(Math.floor(ph))>.45?1:.15)*(.6+.4*hash(Math.floor(ph)+.5));
+      const l=(e-SETTLE)/LOCK;                          // 锁定：光环从外往里收，同时亮一下
+      if(l>=0&&l<1){ringR=.46-.3*ease(l);ringA=Math.sin(Math.PI*l);inten*=1+.9*Math.sin(Math.PI*l)}
+      if(e>SETTLE+LOCK){mode='on';inten*=1+.08*Math.sin((e-SETTLE)*TAU*.55)}
+    } else if(mode==='out'){const r=cl((tt-tA)/OUT_T);a=1-sm(r);y=.12*sm(r)}
+    return {y,a,inten,ringR,ringA,done:mode==='out'&&tt-tA>=OUT_T};
   }
+  const TAU=2*Math.PI;
+  // ---- WebGPU（HDR） ----
+  const WGSL=`struct U{res:vec2f,y:f32,a:f32,col:vec3f,inten:f32,ringR:f32,ringA:f32,peak:f32,pad:f32};
+@group(0) @binding(0) var<uniform> u:U;
+@vertex fn vs(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{let p=array(vec2f(-1,-1),vec2f(3,-1),vec2f(-1,3));return vec4f(p[i],0,1);}
+@fragment fn fs(@builtin(position) fc:vec4f)->@location(0) vec4f{
+  let p=(fc.xy/u.res-vec2f(.5,.5+u.y));let d=length(p);
+  let core=exp(-d*d/(2.*.06*.06));let glow=exp(-d/.14)*.55;
+  let streak=exp(-abs(p.y)/.022)*exp(-abs(p.x)/.2)*.45;
+  let ring=exp(-pow((d-u.ringR)/.022,2.))*u.ringA*.9;
+  let hot=exp(-d*d/(2.*.022*.022));
+  var c=u.col*(glow+streak+ring+core*u.peak)*u.inten + vec3f(1.)*hot*u.inten*u.peak*.3;
+  let fade=1.-smoothstep(.36,.5,max(abs(fc.x/u.res.x-.5),abs(fc.y/u.res.y-.5)));
+  c=c*u.a*fade;let al=clamp(max(c.r,max(c.g,c.b)),0.,1.);
+  return vec4f(c,al);}`;
+  async function initGPU(){
+    const dev=await ThinkOrb.device(); if(!dev) return false;
+    const ctx=cv.getContext('webgpu'); if(!ctx) return false;
+    try{ctx.configure({device:dev,format:'rgba16float',alphaMode:'premultiplied',toneMapping:{mode:'extended'},colorSpace:'srgb'})}
+    catch(e){return false}
+    const mod=dev.createShaderModule({code:WGSL});
+    const pipe=dev.createRenderPipeline({layout:'auto',vertex:{module:mod,entryPoint:'vs'},fragment:{module:mod,entryPoint:'fs',targets:[{format:'rgba16float'}]},primitive:{topology:'triangle-list'}});
+    const buf=dev.createBuffer({size:48,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
+    const bg=dev.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:buf}}]});
+    const hdr=matchMedia('(dynamic-range: high)').matches;
+    gpu={dev,ctx,pipe,buf,bg,peak:hdr?PEAK:1.4};
+    return true;
+  }
+  function drawGPU(s){
+    const {dev,ctx,pipe,buf,bg,peak}=gpu;
+    dev.queue.writeBuffer(buf,0,new Float32Array([cv.width,cv.height,s.y,s.a,col[0],col[1],col[2],s.inten,s.ringR,s.ringA,peak,0]));
+    const enc=dev.createCommandEncoder();
+    const pass=enc.beginRenderPass({colorAttachments:[{view:ctx.getCurrentTexture().createView(),loadOp:'clear',clearValue:{r:0,g:0,b:0,a:0},storeOp:'store'}]});
+    pass.setPipeline(pipe);pass.setBindGroup(0,bg);pass.draw(3);pass.end();dev.queue.submit([enc.finish()]);
+  }
+  // ---- 普通画布 ----
+  function draw2D(s){
+    const W=cv.width,H=cv.height,k=Math.min(W,H),x=W/2,y=H/2+s.y*H,ctx=c2;
+    ctx.clearRect(0,0,W,H);if(s.a<=0)return;
+    const rgb=a=>`rgba(${col.map(v=>Math.round(v*255)).join(',')},${a})`;
+    ctx.globalCompositeOperation='lighter';ctx.globalAlpha=s.a;
+    let g=ctx.createRadialGradient(x,y,0,x,y,k*.42);g.addColorStop(0,rgb(.75*Math.min(1,s.inten)));g.addColorStop(.35,rgb(.25*s.inten));g.addColorStop(1,rgb(0));
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    g=ctx.createLinearGradient(x-k*.45,0,x+k*.45,0);g.addColorStop(0,rgb(0));g.addColorStop(.5,rgb(.5*Math.min(1,s.inten)));g.addColorStop(1,rgb(0));
+    ctx.fillStyle=g;ctx.fillRect(0,y-k*.03,W,k*.06);
+    if(s.ringA>0){ctx.strokeStyle=rgb(.8*s.ringA);ctx.lineWidth=k*.05;ctx.beginPath();ctx.arc(x,y,s.ringR*k,0,TAU);ctx.stroke()}
+    g=ctx.createRadialGradient(x,y,0,x,y,k*.1);g.addColorStop(0,`rgba(255,255,255,${Math.min(1,s.inten)})`);g.addColorStop(1,rgb(0));
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  }
+  function size(){const d=devicePixelRatio||1,S=cv.clientWidth||28;cv.width=cv.height=Math.round(S*d)}
   function frame(ts){
     raf=requestAnimationFrame(frame);
-    tt+=(ts-last)/1000*(cv._spd||FinOrb.speed||1);last=ts;
-    let rise=1,ring=1,gone=false;
-    if(mode==='in'){const r=cl((tt-tA)/IN_T);rise=over(r,.6);ring=sm5(r/.6);if(r>=1)mode='on'}
-    else if(mode==='out'){const r=cl((tt-tA)/OUT_T);rise=1-sm5(r);ring=1-sm5(r);if(r>=1)gone=true}
-    const k=S/V, a=tt/PERIOD*TAU+Math.PI/2;
-    ctx.clearRect(0,0,S,S);ctx.lineCap='butt';
-    ctx.globalAlpha=0.22*ring;ctx.strokeStyle=`rgb(${WATER})`;ctx.lineWidth=1.1*k;           // 整圈水面，很淡
-    ctx.beginPath();ctx.ellipse(CX*k,CY*k,RX*k,RY*k,0,0,TAU);ctx.stroke();
-    const N=40;for(let i=0;i<N;i++){                                                       // 身后的水纹：越远越淡越细
-      const a0=a-WAKE*i/N, a1=a-WAKE*(i+1)/N, f=1-i/N;
-      ctx.globalAlpha=0.75*f*f*ring;ctx.lineWidth=(0.9+1.2*f)*k;
-      ctx.beginPath();ctx.ellipse(CX*k,CY*k,RX*k,RY*k,0,a1,a0);ctx.stroke()}
-    fin(a,rise,k);
-    ctx.globalAlpha=1;
-    if(gone){cancelAnimationFrame(raf);raf=0;mode='off';ctx.clearRect(0,0,S,S);const cb=onOut;onOut=null;cb&&cb()}
+    const dt=Math.min(.1,(ts-last)/1000)*(cv._spd||ThinkOrb.speed||1);last=ts;tt+=dt;
+    const s=state(dt);
+    if(gpu) drawGPU(s); else if(c2) draw2D(s);
+    if(s.done){cancelAnimationFrame(raf);raf=0;mode='off';
+      if(gpu) drawGPU({y:0,a:0,inten:0,ringR:0,ringA:0}); else if(c2) c2.clearRect(0,0,cv.width,cv.height);
+      const cb=onOut;onOut=null;cb&&cb()}
   }
+  let ready=(async()=>{size();if(!(await initGPU().catch(()=>false))) c2=cv.getContext('2d')})();
   return {
     start(){if(mode==='in'||mode==='on')return;
-      if(mode==='off'){size();tt=0;last=performance.now();raf=requestAnimationFrame(frame)}
+      if(mode==='off'){tt=0;ph=0;col=target().slice();ready.then(()=>{if(!raf&&mode!=='off'){size();last=performance.now();raf=requestAnimationFrame(frame)}})}
       mode='in';tA=tt;onOut=null},
     stop(cb){if(mode==='off'){cb&&cb();return}onOut=cb||onOut;if(mode!=='out'){mode='out';tA=tt}}};
 }
+// 所有光点共用一个 GPU 设备；不支持 WebGPU 时返回 null
+ThinkOrb.device=()=>ThinkOrb._dev||(ThinkOrb._dev=(async()=>{try{if(!navigator.gpu)return null;const a=await navigator.gpu.requestAdapter();return a?await a.requestDevice():null}catch(e){return null}})());
 // 字长（>6 个字宽）时把遮罩宽封顶在 12 个字，速度和短字一样；短字用 CSS 默认值
 function shimmerFit(e){const em=parseFloat(getComputedStyle(e).fontSize)||13,w=e.getBoundingClientRect().width;
   if(w>6*em){const T=12*em;e.style.setProperty('--gt',T+'px');e.style.setProperty('--gx',(-T)+'px');e.style.setProperty('--gd',(T/(8*em))+'s')}
@@ -1858,7 +1898,7 @@ function askWait(ev){
   if(Date.now()/1000-(ev.t||0)>150) return;   // 刷新页面时回放到的老事件
   if(!AW.row){const r=document.createElement('div');r.id='askwait';
     r.innerHTML='<canvas></canvas><span class="aw"><span class="nms"></span><span class="tx"></span></span>';
-    AW.row=r;AW.cube=FinOrb(r.firstChild);document.body.classList.add('asking')}
+    AW.row=r;AW.cube=ThinkOrb(r.firstChild);document.body.classList.add('asking')}
   const r=AW.row, box=r.querySelector('.nms'), names=ev.names||[], stick=nearBottom();
   if(r.parentNode!==log||log.lastChild!==r){log.appendChild(r);AW.cube.start()}
   if(!box.children.length) names.forEach(n=>{const s=document.createElement('span');s.className='nm';s.textContent=n;s.dataset.n=n;box.appendChild(s)});
@@ -1868,10 +1908,10 @@ function askWait(ev){
   if(stick) log.scrollTop=log.scrollHeight;
 }
 // 思考/干活时显示：发出的话还没回(思考中)，或有设备在忙(干活中)
-const THINK={pend:0,busy:false,row:null,cube:null,hc:FinOrb(document.getElementById('hcube'))};
+const THINK={pend:0,busy:false,row:null,cube:null,hc:ThinkOrb(document.getElementById('hcube'))};
 (function(){
   const row=document.createElement('div');row.id='thinking';
-  row.innerHTML='<canvas></canvas><span>'+L('思考中…','Thinking…')+'</span>';THINK.row=row;THINK.cube=FinOrb(row.firstChild);
+  row.innerHTML='<canvas></canvas><span>'+L('思考中…','Thinking…')+'</span>';THINK.row=row;THINK.cube=ThinkOrb(row.firstChild);
 })();
 function thinkUpdate(){
   const demo=/[?&]cube=1/.test(location.search);
