@@ -6,6 +6,7 @@
       "summary": "软件里可以直接给开发者发反馈；搜索、改名、写反馈等输入框都能用语音输入；无线设备快没电时会提醒。",
       "items": [
         "设置里新增「写反馈」：写完直接发给开发者，留了联系方式就能收到回复。没发出去时内容会保留，也可以改用邮件发送。",
+        "反馈窗口里新增「分享」：喜欢的话，分享给朋友；讨厌的话，分享给你讨厌的人。",
         "搜索、起名字、改记忆、新建项目、写反馈等输入框旁边新增麦克风按钮：按住说话，或点一下开始、再点一下结束。",
         "光标在这些输入框里时，电脑上按住说话键（默认 End）或主界面的「按住说话」，会把内容填进当前输入框，不再发给助手。",
         "Windows：正在使用的蓝牙设备和罗技无线设备（需运行 G HUB）电量降到 10% 时提醒一次，充到 20% 以上后重新计算。玩游戏或全屏时不打扰，也可以对某台设备选择「不再提醒」。",
@@ -18,6 +19,7 @@
       "summary": "Send feedback to the developer from inside the app, use voice input in search, naming and feedback boxes, and get a reminder when a wireless device is low on battery.",
       "items": [
         "New \"Feedback\" window in Settings: what you write goes straight to the developer, and you can leave contact info to get a reply. If sending fails, your text is kept and you can email it instead.",
+        "New \"Share\" button in the Feedback window: love it? Share it with a friend. Hate it? Share it with someone you can't stand.",
         "A mic button next to search, naming, memory, new project and feedback boxes: hold to talk, or click to start and click again to stop.",
         "When the cursor is in one of these boxes, the push-to-talk key on the PC (End by default) and the \"Hold to talk\" button fill that box instead of talking to the assistant.",
         "Windows: a one-time reminder when a connected Bluetooth device or Logitech wireless device (needs G HUB running) drops to 10% battery. It resets once charged above 20%, stays quiet during games and full-screen apps, and can be turned off per device.",

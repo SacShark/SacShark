@@ -134,6 +134,7 @@ button.small{padding:5px 12px;font-size:13px;background:#1a1a20;border:1px solid
 .fbp label.fbi{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;color:var(--dim);font-size:12px;line-height:1.55;cursor:pointer}.fbp label.fbi input{margin:3px 0 0;flex:none}
 .fbp .fbb{display:flex;align-items:center;gap:10px;margin-top:16px}.fbp .fbb span{flex:1;font-size:13px;line-height:1.5}.fbp .fbb span.bad{color:var(--bad)}.fbp .fbb span a{color:#7fb2ff}
 .fbp .go{background:var(--acc);border-color:var(--acc);color:#000;padding:8px 22px;font-size:14px}.fbp .go:disabled{opacity:.5}
+.fbp .fbs{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;line-height:1.6}.fbp .fbs span{flex:1}.fbp .fbs button{flex:none;min-width:76px}
 .fbp .fbx{position:absolute;top:10px;right:10px;width:32px;height:32px;padding:0;border-radius:50%;background:transparent;color:var(--dim);font-size:20px;line-height:1}.fbp .fbx:hover{background:#1f1f27;color:var(--fg)}
 #pickov{position:fixed;inset:0;z-index:80}#pickov[hidden]{display:none}#pickov iframe{width:100%;height:100%;border:0;background:transparent;color-scheme:dark}
 .setp{max-width:620px;margin:0 auto;display:flex;flex-direction:column}
@@ -1342,7 +1343,8 @@ async function openFeedback(){
     <textarea maxlength="5000" aria-label="${L('反馈内容','Your feedback')}" placeholder="${L('写在这里，也可以用右下角的麦克风说','Write here, or speak with the mic button')}"></textarea>
     <input type="text" maxlength="200" autocomplete="email" aria-label="${L('联系方式','Contact')}" placeholder="${L('邮箱或其他联系方式（选填，需要回复时填写）','Email or other contact (optional, if you want a reply)')}">
     <label class="fbi" hidden><input type="checkbox" checked><span></span></label>
-    <div class="fbb"><span role="status"></span><button type="button" class="small go">${L('发送','Send')}</button></div></div>`;
+    <div class="fbb"><span role="status"></span><button type="button" class="small go">${L('发送','Send')}</button></div>
+    <div class="fbs"><span>${L('SacShark 对所有人免费。喜欢的话，分享给朋友；讨厌的话，分享给你讨厌的人。','SacShark is free for everyone. Love it? Share it with a friend. Hate it? Share it with someone you can\'t stand.')}</span><button type="button" class="small">${L('分享','Share')}</button></div></div>`;
   document.body.appendChild(ov);
   const ta=ov.querySelector('textarea'), ct=ov.querySelector('input[type=text]'), inf=ov.querySelector('.fbi'), st=ov.querySelector('.fbb span'), go=ov.querySelector('.go');
   ta.value=fbDraft; try{ ct.value=localStorage.getItem('fbContact')||'' }catch(_){}
@@ -1352,13 +1354,23 @@ async function openFeedback(){
   if(window.VoiceIn) VoiceIn.attach(ta);
   ta.focus();
   fetch('/api/feedback').then(r=>r.json()).then(j=>{ inf.querySelector('span').textContent=L('附上版本信息，方便排查：','Include version info to help track down problems: ')+j.info.join(L('，',', ')); inf.hidden=false }).catch(()=>{});
+  // 分享：手机上弹系统的分享菜单，电脑上复制一句介绍加网址
+  const sh=ov.querySelector('.fbs button'); let sht=0;
+  sh.onclick=async()=>{
+    const url='https://sacshark.com', text=L('SacShark：免费的桌面 AI 助手，说一句话，事情就在后台办好。','SacShark: a free desktop AI assistant. Ask once, and it gets done in the background.');
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){ try{ await navigator.share({title:'SacShark',text,url}); return }catch(e){ if(e.name==='AbortError') return } }
+    const ok=await copyText(text+' '+url); clearTimeout(sht);
+    sh.textContent=ok?L('✓ 已复制','✓ Copied'):'sacshark.com'; sht=setTimeout(()=>{ sh.textContent=L('分享','Share') },2500);
+  };
+  let sent=false;
   go.onclick=async()=>{
+    if(sent) return close();
     const text=ta.value.trim(), contact=ct.value.trim(); st.className='';
     if(!text){ st.textContent=L('请先写点内容','Please write something first'); ta.focus(); return }
     go.disabled=true; st.textContent=L('正在发送…','Sending…');
     let r; try{ r=await (await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,contact,info:inf.querySelector('input').checked})})).json() }catch(_){ r={ok:false,mail:true,error:L('未连接','Not connected')} }
     go.disabled=false;
-    if(r.ok){ try{ localStorage.setItem('fbContact',contact) }catch(_){} ta.value=''; fbDraft=''; st.textContent=L('✓ 已发送，谢谢！','✓ Sent. Thank you!'); go.hidden=true; setTimeout(()=>{ if(ov.isConnected) close() },1800); return }
+    if(r.ok){ try{ localStorage.setItem('fbContact',contact) }catch(_){} ta.value=''; fbDraft=''; st.textContent=L('✓ 已发送，谢谢！','✓ Sent. Thank you!'); sent=true; ta.disabled=ct.disabled=true; go.textContent=L('关闭','Close'); return }
     st.className='bad'; st.textContent=r.error||L('发送失败','Couldn\'t send');
     if(r.mail){ const a=document.createElement('a'); a.href='mailto:feedback@sacshark.com?subject='+encodeURIComponent(L('SacShark 反馈','SacShark feedback'))+'&body='+encodeURIComponent(text.slice(0,1500)); a.textContent=L('改用邮件发送','Email it instead'); st.append(L('。','. '),a) }
   };
