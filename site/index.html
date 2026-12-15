@@ -45,6 +45,7 @@
   .btn { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; padding:11px 26px; border-radius:14px; background:var(--acc); color:var(--acc-fg); font-weight:600; text-decoration:none; min-width:210px; }
   .btn small { font-weight:400; font-size:12px; opacity:.85; }
   .btn.ghost { background:transparent; border:1px solid var(--acc); color:var(--fg); }
+  button.btn { font:inherit; font-weight:600; cursor:pointer; min-width:120px; }
   .note { margin:14px auto 0; font-size:13px; color:var(--dim); max-width:660px; }
   section { margin-top:76px; }
   .eyebrow { text-align:center; color:var(--eye); font-size:13px; letter-spacing:2px; text-transform:uppercase; font-weight:600; margin:0; }
@@ -152,7 +153,7 @@
     <p class="lead en">SacShark runs on your computer, on your terms.</p>
     <p class="lead zh">SacShark 运行在你的电脑上，一切由你掌控。</p>
     <div class="privacy">
-      <div><h3 class="en">No servers, no tracking</h3><h3 class="zh">不设服务器，不做追踪</h3>
+      <div><h3 class="en">Local data, no tracking</h3><h3 class="zh">数据在本机，不做追踪</h3>
         <p class="en">Settings, keys and chat history stay on your computer. We collect no usage data.</p>
         <p class="zh">设置、Key 与聊天记录都保存在你的电脑上，我们不收集任何使用数据。</p></div>
       <div><h3 class="en">Your accounts, your control</h3><h3 class="zh">你的账号，你来掌控</h3>
@@ -185,11 +186,13 @@
   </section>
 
   <section class="cta">
-    <h2 class="en">Ready when you are</h2><h2 class="zh">随时待命</h2>
-    <p class="lead en">Free for Windows and macOS.</p><p class="lead zh">Windows 与 macOS 均可免费使用。</p>
+    <h2 class="en">Love it? Share it with a friend.<br>Hate it? Share it with someone you can't stand.</h2>
+    <h2 class="zh">喜欢的话，分享给朋友。<br>讨厌的话，分享给你讨厌的人。</h2>
+    <p class="lead en">Either way, it's free for everyone, on Windows and macOS.</p><p class="lead zh">反正对所有人都免费，Windows 和 macOS 都能用。</p>
     <div class="dl" style="margin-top:0">
       <a class="btn dlWin" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Download for Windows</span><span class="zh">下载 Windows 版</span></a>
       <a class="btn dlMac" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Download for Mac</span><span class="zh">下载 Mac 版</span></a>
+      <button type="button" class="btn ghost" id="share"><span class="en">Share</span><span class="zh">分享</span></button>
     </div>
   </section>
 
@@ -215,6 +218,16 @@
       b.title = d ? (zh ? '切换到浅色' : 'Switch to light') : (zh ? '切换到深色' : 'Switch to dark'); b.setAttribute('aria-label', b.title); }
     b.onclick = function(){ var n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); paint(); };
     matchMedia('(prefers-color-scheme: light)').addEventListener('change', paint); paint();
+  })();
+  // 分享：手机上弹系统的分享菜单，电脑上复制一句介绍加网址
+  (function(){
+    var b = document.getElementById('share'), old = b.innerHTML, zh = document.documentElement.className === 'zh', t = 0, url = 'https://sacshark.com';
+    var text = zh ? 'SacShark：免费的桌面 AI 助手，说一句话，事情就在后台办好。' : 'SacShark: a free desktop AI assistant. Ask once, and it gets done in the background.';
+    function say(s){ b.textContent = s; clearTimeout(t); t = setTimeout(function(){ b.innerHTML = old; }, 2500); }
+    b.onclick = function(){
+      if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: 'SacShark', text: text, url: url }).catch(function(){}); return; }
+      (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.reject()).then(function(){ say(zh ? '✓ 已复制' : '✓ Copied'); }, function(){ say('sacshark.com'); });
+    };
   })();
   // 下载按钮：先读本站的 version.json（安装包在 dl.sacshark.com，国内也能下）；读不到再问 GitHub
   function setDl(win, mac, ver){

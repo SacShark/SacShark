@@ -6,10 +6,13 @@
       "summary": "软件里可以直接给开发者发反馈；搜索、改名、写反馈等输入框都能用语音输入；无线设备快没电时会提醒。",
       "items": [
         "设置里新增「写反馈」：写完直接发给开发者，留了联系方式就能收到回复。没发出去时内容会保留，也可以改用邮件发送。",
+        "反馈窗口里新增「分享」：喜欢的话，分享给朋友；讨厌的话，分享给你讨厌的人。",
         "搜索、起名字、改记忆、新建项目、写反馈等输入框旁边新增麦克风按钮：按住说话，或点一下开始、再点一下结束。",
         "光标在这些输入框里时，电脑上按住说话键（默认 End）或主界面的「按住说话」，会把内容填进当前输入框，不再发给助手。",
         "Windows：正在使用的蓝牙设备和罗技无线设备（需运行 G HUB）电量降到 10% 时提醒一次，充到 20% 以上后重新计算。玩游戏或全屏时不打扰，也可以对某台设备选择「不再提醒」。",
         "新增「电脑通知」：窗口不在前台时，任务完成、待确认和出错会弹出系统通知，点按可打开窗口。不需要连接外网，可在「设置 → 语音与通知」中关闭。",
+        "手机访问：二维码生成后直接显示在主界面，不用守着卡片等；手机连上后自动收起。",
+        "手机访问、天气和云图：没连上时自动重试，不再第一次就报错；检测到国内网络时，会提示多等一会儿。首次下载隧道程序会显示进度，断开后接着下载。",
         "修复自己创建角色时，光环预览里的头像显示为裂图的问题。",
         "修复自动更新后，主界面连续显示两张相同的更新说明的问题。",
         "升级前的自动备份不再包含程序文件，只备份你的数据，更快也更省空间。"
@@ -19,10 +22,13 @@
       "summary": "Send feedback to the developer from inside the app, use voice input in search, naming and feedback boxes, and get a reminder when a wireless device is low on battery.",
       "items": [
         "New \"Feedback\" window in Settings: what you write goes straight to the developer, and you can leave contact info to get a reply. If sending fails, your text is kept and you can email it instead.",
+        "New \"Share\" button in the Feedback window: love it? Share it with a friend. Hate it? Share it with someone you can't stand.",
         "A mic button next to search, naming, memory, new project and feedback boxes: hold to talk, or click to start and click again to stop.",
         "When the cursor is in one of these boxes, the push-to-talk key on the PC (End by default) and the \"Hold to talk\" button fill that box instead of talking to the assistant.",
         "Windows: a one-time reminder when a connected Bluetooth device or Logitech wireless device (needs G HUB running) drops to 10% battery. It resets once charged above 20%, stays quiet during games and full-screen apps, and can be turned off per device.",
         "New desktop notifications. When the window isn't in front, you get a system notification for finished tasks, approval requests and errors; click it to open the window. Works without internet access. Turn it off in Settings → Voice and notifications.",
+        "Phone access: the QR code now appears on the home screen as soon as it's ready, so you don't have to keep the card open. It goes away once your phone connects.",
+        "Phone access, weather and the cloud map now retry automatically instead of showing an error on the first try, and tell you to wait a little longer on mainland China networks. The first-time tunnel download shows progress and resumes if interrupted.",
         "Fixed the broken avatar image in the ring preview when creating your own character.",
         "Fixed the home screen showing the same update notes twice after an automatic update.",
         "The automatic backup before each upgrade no longer includes program files, only your data, so it's faster and smaller."
