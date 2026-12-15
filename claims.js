@@ -4,6 +4,8 @@
 //      这样「撤销」只退自己改的，不会把同时在做的另一件事也退掉。
 // 用命令改文件（sed、Python 脚本…）没法事先知道会动哪些文件：只有命令里明写了别人正占着的文件、又像是要写入时才拦；
 // 其余的靠时间对，分不清的标成 unsure（列出来，但撤销时不动它）。
+//   3. 便条：同时在做的另一件事刚改过这个文件、现在轮到我改时，把它改了什么带给我（去掉 / 加上了哪几行 + 它做完时说的话）。
+//      单向的：只在真撞上同一个文件时给一次，不能回。
 // 这里不碰界面和模型，只管账。owner = server.js 里的标签 / 任务槽对象。
 
 import fs from 'node:fs';
@@ -18,6 +20,27 @@ export function fileKey(file) {
   try { p = fs.realpathSync.native(p); }
   catch { try { p = path.join(fs.realpathSync.native(path.dirname(p)), path.basename(p)); } catch { /* 上级文件夹也还没建 */ } }
   return FOLD ? p.toLowerCase() : p;
+}
+
+const NOTE_MAX = 200 * 1024;   // 再大的文件不比内容，只看有没有变
+function peek(file, secret) {
+  try {
+    const st = fs.statSync(file), sig = `${st.size}:${st.mtimeMs}`;
+    if (secret || st.size > NOTE_MAX) return { sig, text: null };
+    const b = fs.readFileSync(file);
+    return { sig, text: b.includes(0) ? null : b.toString('utf8') };
+  } catch { return { sig: '', text: '' }; }   // 还没有这个文件
+}
+// 改前改后比一下：各挑几行去掉的、加上的（给便条用，不求完整）
+function lineDiff(a, b) {
+  const pick = (x, y) => {
+    const left = new Map();
+    for (const l of y.split(/\r?\n/)) { const k = l.trim(); left.set(k, (left.get(k) || 0) + 1); }
+    const out = [];
+    for (const l of x.split(/\r?\n/)) { const k = l.trim(); if (left.get(k) > 0) left.set(k, left.get(k) - 1); else if (k) out.push(k.length > 120 ? k.slice(0, 120) + '…' : k); }
+    return { lines: out.slice(0, 4), more: Math.max(0, out.length - 4) };
+  };
+  return { removed: pick(a, b), added: pick(b, a) };
 }
 
 // 看起来会写文件的命令（只用来判断"提到了别人正占着的文件"时要不要拦）
@@ -43,8 +66,8 @@ function pathsIn(cmd, base) {
   return out;
 }
 
-export function createClaims({ label = o => o.id, asking = () => false, firstWait = 30e3, laterWait = 300e3 } = {}) {
-  const runs = [];             // 每一轮：{ owner, start, end, claims: Map(key → { file, from }), cmds: [{ id, text, from, to }], tries: Map(key → 次数) }
+export function createClaims({ label = o => o.id, asking = () => false, firstWait = 30e3, laterWait = 300e3, secret = () => false } = {}) {
+  const runs = [];             // 每一轮：{ owner, start, end, info, claims: Map(key → { file, from, before, change }), blocked: Map(key → { file, holder }), cmds: [{ id, text, from, to }], tries: Map(key → 次数) }
   const waits = new Map();     // 正在等的：owner → { key, stop }
 
   const active = o => runs.find(r => r.owner === o && !r.end);
@@ -59,17 +82,35 @@ export function createClaims({ label = o => o.id, asking = () => false, firstWai
   }
   function begin(owner) {
     end(owner);
-    runs.push({ owner, start: Date.now(), end: 0, claims: new Map(), cmds: [], tries: new Map() });
+    runs.push({ owner, start: Date.now(), end: 0, info: {}, claims: new Map(), blocked: new Map(), cmds: [], tries: new Map() });
   }
   // 这一轮做完了（或被关掉、清空）：放开所有文件，叫醒在等的
-  function end(owner) {
+  // info：{ doing, summary }，写进便条。返回它真正改过的文件 [{ key, file, change, owner, info }]
+  function end(owner, info = {}) {
     cancel(owner);
     const r = active(owner);
-    if (!r) return;
-    r.end = Date.now();
+    if (!r) return [];
+    r.end = Date.now(); r.info = info;
+    const changed = [];
+    for (const [key, c] of r.claims) {
+      const now = peek(c.file, secret(c.file));
+      if (now.sig !== c.before.sig) {
+        c.change = c.before.text != null && now.text != null ? lineDiff(c.before.text, now.text) : {};
+        changed.push({ key, file: c.file, change: c.change, owner, info });
+      }
+      c.before = null;
+    }
     for (const c of r.cmds) if (!c.to) c.to = r.end;
     prune();
     for (const w of [...waits.values()]) w.check();
+    return changed;
+  }
+  // 我这一轮期间，别人做完的、改过这个文件的（按先后）
+  function notesOn(owner, key) {
+    const me = active(owner);
+    if (!me) return [];
+    return others(me).filter(r => r.end && r.claims.get(key)?.change).sort((a, b) => a.end - b.end)
+      .map(r => ({ key, file: r.claims.get(key).file, change: r.claims.get(key).change, owner: r.owner, info: r.info }));
   }
   function cancel(owner) { waits.get(owner)?.stop(); }
 
@@ -88,7 +129,7 @@ export function createClaims({ label = o => o.id, asking = () => false, firstWai
   }
 
   // 要改这个文件：没人占就登记；有人占就等。第一次等得短（好让它先去做别的），同一个文件再来就多等一会儿。
-  // 返回 { ok:true, first, waitedFor? } 或 { ok:false, holder, why:'busy'|'circular'|'stopped', asking, waited }
+  // 返回 { ok:true, first, waitedFor?, notes:[刚改过它的别人，只在第一次给] } 或 { ok:false, holder, why:'busy'|'circular'|'stopped', asking, waited }
   async function want(owner, file, { signal, onWait, wait } = {}) {
     const key = fileKey(file), me = active(owner);
     let from = holding(key, owner);
@@ -97,7 +138,7 @@ export function createClaims({ label = o => o.id, asking = () => false, firstWai
       const n = me ? (me.tries.get(key) || 0) : 0;
       me?.tries.set(key, n + 1);
       const ms = wait ?? (n ? laterWait : firstWait);
-      const no = why => ({ ok: false, why, holder: holding(key, owner)?.owner || holder, asking: asking(holder), waited: ms });
+      const no = why => { const h = holding(key, owner)?.owner || holder; if (why !== 'stopped') me?.blocked.set(key, { key, file: path.resolve(String(file)), holder: h }); return { ok: false, why, holder: h, asking: asking(holder), waited: ms }; };
       if (circular(owner, key)) return no('circular');
       if (ms <= 0) return no('busy');
       if (waits.has(owner)) return { ...no('busy'), waited: 0 };   // 同一轮里同时改好几个文件：一次只等一个
@@ -113,8 +154,10 @@ export function createClaims({ label = o => o.id, asking = () => false, firstWai
     }
     if (me && me.end) return { ok: false, why: 'stopped', holder };
     const first = !!me && !me.claims.has(key);
-    if (first) me.claims.set(key, { file: path.resolve(String(file)), from: Date.now() });
-    return { ok: true, first, ...(holder ? { waitedFor: holder } : {}) };
+    me?.blocked.delete(key);
+    const abs = path.resolve(String(file));
+    if (first) me.claims.set(key, { file: abs, from: Date.now(), before: peek(abs, secret(abs)) });
+    return { ok: true, first, notes: first ? notesOn(owner, key) : [], ...(holder ? { waitedFor: holder } : {}) };
   }
 
   // 命令里明写了别人正占着的文件、又像是要写入：返回那个文件
@@ -176,7 +219,11 @@ export function createClaims({ label = o => o.id, asking = () => false, firstWai
   }
 
   return {
-    begin, end, cancel, want, commandTarget, cmdStart, cmdEnd, whose, changedByOthers,
+    begin, end, cancel, want, notesOn,
+    blocked: owner => [...(active(owner)?.blocked.values() || [])],   // 这一轮想改、到现在也没轮到的
+    busy: key => holding(key)?.owner || null,
+    holds: (owner, key) => !!active(owner)?.claims.has(key),
+    commandTarget, cmdStart, cmdEnd, whose, changedByOthers,
     held: owner => [...(active(owner)?.claims.values() || [])].map(c => c.file),
     running: except => runs.filter(r => !r.end && r.owner !== except).map(r => r.owner),
     label,

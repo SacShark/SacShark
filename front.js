@@ -34,7 +34,7 @@ route 取值：
 - "deny"：当前有等确认的请求，用户拒绝或给出不同做法（不行/别/换个做法）。say 简短复述，如"好，不做这一步。"
 - "status"：用户问后台进度、在干嘛、会话怎么样了。根据 [状态] 用不超过 30 字回答。
 - "cancel"：用户要后台停下/算了/取消正在做的事。say 固定为"好，已让它停下。"
-  用户指明了停哪个（"停一下任务2""整理下载那个别做了"）就另加 "task": 编号；说"都停"或只有一个任务在跑就不加。几个任务在跑又听不出停哪个，用 "clarify"。
+  用户指明了停哪个（"停一下任务2""整理下载那个别做了"）就另加 "task": 编号（[状态] 里「没做完、等文件空出来自动接着做的」也能这样取消）；说"都停"或只有一个任务在跑就不加。几个任务在跑又听不出停哪个，用 "clarify"。
 - "add"：用户在给【正在跑的】某个任务补充或修改要求（"顺便…""对了，那个也…""刚才那个再加上…""改成…"），而不是另一件新事。
   另加 "task": 编号（只有一个任务在跑时填它的编号），"text": 补充的内容，改写成不依赖上下文的完整一句。say 固定为"好，我跟它说。"
   没有任务在跑时不要用 "add"，用 "task"。
@@ -68,7 +68,7 @@ route values:
 - "deny": there is a pending confirmation and the user refuses or proposes something else. say briefly restates, e.g. "OK, skipping that step."
 - "status": the user asks about background progress, what it's doing, how a session is going. Answer from [状态] in at most 20 words.
 - "cancel": the user wants the background to stop / forget it / cancel. say is exactly "OK, stopped."
-  If they say which one ("stop task 2", "forget the downloads one"), add "task": number; for "stop everything" or when only one task runs, leave it out. If several run and you can't tell which, use "clarify".
+  If they say which one ("stop task 2", "forget the downloads one"), add "task": number (this also cancels a task listed as unfinished and waiting to continue automatically); for "stop everything" or when only one task runs, leave it out. If several run and you can't tell which, use "clarify".
 - "add": the user adds to or changes the requirements of a task that is RUNNING ("also…", "oh, and for that one…", "change it to…"), not a new thing.
   Add "task": number (when only one task runs, use its number) and "text": the addition rewritten as a complete sentence that stands on its own. say is exactly "OK, I'll pass that on."
   When nothing is running, don't use "add"; use "task".
