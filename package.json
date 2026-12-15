@@ -58,6 +58,7 @@
       "skills.js",
       "front.js",
       "watch.js",
+      "battery.js",
       "island.js",
       "ptt.js",
       "push.js",
