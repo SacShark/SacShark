@@ -43,6 +43,7 @@
       "main.cjs",
       "LICENSE",
       "README.md",
+      "README.zh-CN.md",
       "server.js",
       "providers.js",
       "region.js",
