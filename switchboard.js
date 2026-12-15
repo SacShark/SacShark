@@ -17,11 +17,17 @@ const DAY = 86400e3;
 export const family = m => String(m || '').replace(/\[1m\]$/i, '').split('/').pop().toLowerCase().replace(/-\d{4}$/, '');
 const bare = m => String(m || '').replace(/\[1m\]$/i, '');
 
-// 「自动」时每一档先用谁（写同款名，哪家有就用哪家；越靠前越先用）。某一档都用完了就借另外两档的
+// 「自动」时每一档先用谁（写同款名，哪家有就用哪家；越靠前越先用）。某一档都用完了就借另外两档的。
+// 2026-12-15 实测两套共 21 道难题（状态跟踪、计数、对账、时区、排程、读代码、逻辑，程序核对答案）：
+//   高档：deepseek-v4.1-flash 20 对、hy4-flash 20 对（都约 30 秒）；kimi-k3.1-pro 做了 16 道对 14（约 50 秒）；step-5 16 对；
+//   第一套 10 道：minimax-m4 7、mimo 两个 7、minimax-m3.1-flash 6；deepseek-v4-pro、glm-5.3 一道要三分钟，常常答不完。
+//   低档（11 道）：deepseek-v4.1-flash、hy4-flash 各 10 对，step-5、minimax-m3.1-flash 各 5 对。
+// 所以强弱不看价钱：V4.1 Flash 又快又准，中、高档都先用它；简单的事先用 hy4-flash，把 V4.1 Flash 的额度留给难的（每个模型额度分开算）。
+// qwen4-max、qwen3.8-max、glm-5.4、qwen3.8-flash（百炼）没有用这套题测过，按以前小任务的实测排
 export const TIERS = {
-  low: ['deepseek-v4.1-flash'],
-  medium: ['deepseek-v4.1-flash'],
-  high: ['deepseek-v4-pro'],
+  low: ['hy4-flash', 'deepseek-v4.1-flash', 'qwen3.8-flash', 'qwen3.8-27b', 'step-5', 'minimax-m3.1-flash'],
+  medium: ['deepseek-v4.1-flash', 'hy4-flash', 'qwen4-max', 'qwen3.8-27b', 'minimax-m4', 'kimi-k3.1-pro'],
+  high: ['deepseek-v4.1-flash', 'qwen4-max', 'kimi-k3.1-pro', 'hy4-flash', 'qwen3.8-max', 'minimax-m4', 'deepseek-v4-pro', 'qwen3.8-27b'],
 };
 const BORROW = { low: ['low', 'medium', 'high'], medium: ['medium', 'high', 'low'], high: ['high', 'medium', 'low'] };
 
