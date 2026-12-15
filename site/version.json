@@ -1,75 +1,77 @@
 {
-  "version": "0.2.5",
+  "version": "0.2.6",
   "date": "2026-12-15",
   "page": "https://sacshark.com/",
-  "notes_url": "https://github.com/SacShark/SacShark/releases/tag/v0.2.5",
+  "notes_url": "https://github.com/SacShark/SacShark/releases/tag/v0.2.6",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.2.5/SacShark-Setup-0.2.5.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.2.5/SacShark-0.2.5-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.2.6/SacShark-Setup-0.2.6.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.2.6/SacShark-0.2.6-arm64.dmg"
   },
   "notes": {
-    "zh": "以后连程序框架的大更新也能自动安装；更新后会告诉你改了什么；修复 Windows 上「关闭显示器」没有反应。",
-    "en": "Major updates can now install themselves too; see what changed after every update; fixed \"Turn off display\" on Windows."
+    "zh": "软件里可以直接给开发者发反馈；搜索、改名、写反馈等输入框都能用语音输入；任务完成会弹出电脑通知；无线设备快没电时会提醒。",
+    "en": "Send feedback to the developer from inside the app, use voice input in search, naming and feedback boxes, get desktop notifications when tasks finish, and get a reminder when a wireless device is low on battery."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.2.5-win-x64.json",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.2.6-win-x64.json",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.2.5/SacShark-Setup-0.2.5.exe",
-        "sha256": "cb1090fad3d3b03e658a233827851ce09a185b2b60c74135b2b133e765161ec9",
-        "size": 242604939
+        "url": "https://dl.sacshark.com/releases/v0.2.6/SacShark-Setup-0.2.6.exe",
+        "sha256": "5a557f8af9afe9b961a87d969a330ea7745ba861b23418ae25830a77a3b37fae",
+        "size": 242631270
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.2.5-mac-arm64.json",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.2.6-mac-arm64.json",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.2.5/SacShark-0.2.5-arm64.dmg",
-        "sha256": "16b8dcedd9a7917cf53dcebd9a5fae5302414fc7a8ab33df8eba0f131d43dbb9",
-        "size": 312045778
+        "url": "https://dl.sacshark.com/releases/v0.2.6/SacShark-0.2.6-arm64.dmg",
+        "sha256": "8cc21229ac6b2e26ac81533ac9dd119294aafb07e16a3bf9e0e4209673430332",
+        "size": 312073638
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "以后连程序框架的大更新也能自动安装；更新后会告诉你改了什么；修复 Windows 上「关闭显示器」没有反应。",
+      "summary": "软件里可以直接给开发者发反馈；搜索、改名、写反馈等输入框都能用语音输入；任务完成会弹出电脑通知；无线设备快没电时会提醒。",
       "groups": [
         {
-          "v": "0.2.5",
+          "v": "0.2.6",
           "items": [
-            "新增大版本更新：程序框架有变化时，不用再手动下载和运行安装包。点一下「下载更新」，下载好后自动安装并重启，大约 1 分钟；装不成会自动还原到原来的版本。",
-            "第三方组件有变化的更新，现在也能在后台只下载变化的部分。",
-            "更新完成后，主界面会显示这次更新的简述；详细内容默认收起，点「查看更新内容」展开。跨多个版本更新时按版本分组列出。",
-            "「新版本已就绪」的提示同样先显示简述，详细内容默认收起。",
-            "顶部菜单，以及窄窗口下的右上角按钮，可以用鼠标滚轮横向滚动；滚到头后滚轮交还给页面。",
-            "设置中下载新版本时，状态会自动刷新，下载完成后无需重新打开设置。",
-            "直接从源代码运行的开发版，版本一栏显示「开发版，不自动更新」，不再提示下载安装包。",
-            "「选择 AI 服务提供商」页面文字精简，去掉重复说明；思考档位、响应速度和后台模型合并为一行。「取消」改为「关闭页面」，右上角新增 ×；修复从主界面打开时关闭按钮偶尔不显示的问题。",
-            "会话页左上角返回主界面的按钮加大，更容易找到；项目页和项目详情页下方也有「返回主界面」按钮，还没有项目文件夹时这个按钮更醒目。",
-            "修复 Windows 上点「关闭显示器」没有反应的问题；如果没关成，按钮会显示「失败」，不再误报「已关闭」。按钮旁注明：动鼠标或键盘可重新唤醒。"
+            "设置里新增「写反馈」：写完直接发给开发者，留了联系方式就能收到回复。没发出去时内容会保留，也可以改用邮件发送。",
+            "反馈窗口里新增「分享」：喜欢的话，分享给朋友；讨厌的话，分享给你讨厌的人。",
+            "搜索、起名字、改记忆、新建项目、写反馈等输入框旁边新增麦克风按钮：按住说话，或点一下开始、再点一下结束。",
+            "光标在这些输入框里时，电脑上按住说话键（默认 End）或主界面的「按住说话」，会把内容填进当前输入框，不再发给助手。",
+            "Windows：正在使用的蓝牙设备和罗技无线设备（需运行 G HUB）电量降到 10% 时提醒一次，充到 20% 以上后重新计算。玩游戏或全屏时不打扰，也可以对某台设备选择「不再提醒」。",
+            "新增「电脑通知」：窗口不在前台时，任务完成、待确认和出错会弹出系统通知，点按可打开窗口。不需要连接外网，可在「设置 → 语音与通知」中关闭。",
+            "手机访问：二维码生成后直接显示在主界面，不用守着卡片等；手机连上后自动收起。",
+            "手机访问、天气和云图：没连上时自动重试，不再第一次就报错；检测到国内网络时，会提示多等一会儿。首次下载隧道程序会显示进度，断开后接着下载。",
+            "修复自己创建角色时，光环预览里的头像显示为裂图的问题。",
+            "修复自动更新后，主界面连续显示两张相同的更新说明的问题。",
+            "升级前的自动备份不再包含程序文件，只备份你的数据，更快也更省空间。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Major updates can now install themselves too; see what changed after every update; fixed \"Turn off display\" on Windows.",
+      "summary": "Send feedback to the developer from inside the app, use voice input in search, naming and feedback boxes, get desktop notifications when tasks finish, and get a reminder when a wireless device is low on battery.",
       "groups": [
         {
-          "v": "0.2.5",
+          "v": "0.2.6",
           "items": [
-            "New major updates: when the app framework changes, you no longer need to download and run an installer. Tap \"Download update\" and it installs and restarts by itself in about a minute. If it can't be installed, the previous version is restored.",
-            "Updates that change third-party components now download only the changed parts in the background as well.",
-            "After an update, the home screen shows a one-line summary of what changed. Tap \"What's new\" to see the full list; updates that skip versions are grouped by version.",
-            "The \"New version is ready\" tip also shows a short summary first, with details collapsed.",
-            "The top menu, and the buttons at the top right on narrow windows, scroll sideways with the mouse wheel. At either end the wheel scrolls the page again.",
-            "While a new version downloads, its status in Settings refreshes on its own; no need to reopen Settings.",
-            "Development builds run from source now say \"Development build, no automatic updates\" instead of offering an installer.",
-            "The \"Choose AI provider\" page is shorter, with repeated notes removed and thinking levels, response time and task model on one line. \"Cancel\" is now \"Close\", there's a × at the top right, and the close buttons no longer go missing when opened from the home screen.",
-            "The back-to-home button at the top left of the Sessions page is bigger and easier to spot, and the Projects and project pages now also have a \"Back to home\" button below the list, made more prominent when you have no project folders yet.",
-            "Fixed \"Turn off display\" doing nothing on Windows. If it can't turn the display off, the button now says \"Failed\" instead of wrongly showing \"Off\". A note next to the button says how to wake it: move the mouse or press a key."
+            "New \"Feedback\" window in Settings: what you write goes straight to the developer, and you can leave contact info to get a reply. If sending fails, your text is kept and you can email it instead.",
+            "New \"Share\" button in the Feedback window: love it? Share it with a friend. Hate it? Share it with someone you can't stand.",
+            "A mic button next to search, naming, memory, new project and feedback boxes: hold to talk, or click to start and click again to stop.",
+            "When the cursor is in one of these boxes, the push-to-talk key on the PC (End by default) and the \"Hold to talk\" button fill that box instead of talking to the assistant.",
+            "Windows: a one-time reminder when a connected Bluetooth device or Logitech wireless device (needs G HUB running) drops to 10% battery. It resets once charged above 20%, stays quiet during games and full-screen apps, and can be turned off per device.",
+            "New desktop notifications. When the window isn't in front, you get a system notification for finished tasks, approval requests and errors; click it to open the window. Works without internet access. Turn it off in Settings → Voice and notifications.",
+            "Phone access: the QR code now appears on the home screen as soon as it's ready, so you don't have to keep the card open. It goes away once your phone connects.",
+            "Phone access, weather and the cloud map now retry automatically instead of showing an error on the first try, and tell you to wait a little longer on mainland China networks. The first-time tunnel download shows progress and resumes if interrupted.",
+            "Fixed the broken avatar image in the ring preview when creating your own character.",
+            "Fixed the home screen showing the same update notes twice after an automatic update.",
+            "The automatic backup before each upgrade no longer includes program files, only your data, so it's faster and smaller."
           ]
         }
       ]
