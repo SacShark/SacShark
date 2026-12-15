@@ -32,6 +32,7 @@ import { createClaims } from './claims.js';
 import { setLang, tr, lang, systemLang, systemAsrLang, ASR_LANGS, sendPage } from './i18n.js';
 import { regionInfo, reachable, regionWarn, netNote, directCN } from './region.js';
 import { createCodexSetup, DOWNLOAD_MB, DISK_MB } from './codexlogin.js';
+import { createKeyGuide, guides, hasGuide } from './keyguide.js';
 import { frontPrompt } from './front.js';
 import { carePrompt } from './care.js';
 import { CHECKER, createSwitchboard, poolModels, family, joined, isPool, FREE_OUT, ALL_OUT } from './switchboard.js';
@@ -402,6 +403,7 @@ function modelBrief(cfg) {
 }
 function announceModel() {
   const a = tabs.get(ASSISTANT_ID); if (!a) return;
+  if (firstTime) return;   // 第一次接上：只让角色说一句话，不先堆一段模型说明。以后换提供商照常说
   const text = modelBrief(loadConfig()); if (text) emit(a, { type: 'aiInfo', text });
 }
 
@@ -428,7 +430,18 @@ function openWeb(url) {   // 登录网址里有 &，不能走 cmd 的 start
   const c = IS_WIN ? spawn('rundll32.exe', ['url.dll,FileProtocolHandler', url], { detached: true, stdio: 'ignore' }) : spawn(IS_MAC ? 'open' : 'xdg-open', [url], { detached: true, stdio: 'ignore' });
   c.on('error', () => {}); c.unref();
 }
-const codexSetup = createCodexSetup({ dataDir: DATA_DIR, detect: detectCodex, env: cleanEnv, openUrl: openWeb, ready: () => setupProvider({ provider: 'codex' }), log: m => console.log('[codex]', m) });
+// 第一次接上 AI：角色先开口说一句，用户就知道可以用了。之后再换提供商不说
+let firstTime = false;
+async function firstReady(fn) {
+  const was = isReady(loadConfig()); firstTime = !was;
+  let r; try { r = await fn(); } finally { firstTime = false; }
+  if (r?.ok && !was && lang() === 'zh') home.hello('好了，接上了。以后有事直接跟我说就行。要不先试一句：「20 分钟后提醒我喝水」？');
+  else if (r?.ok && !was) home.hello("All set, I'm connected. Just tell me what you need. Want to try one? \"Remind me to drink water in 20 minutes.\"");
+  return r;
+}
+// ---- 「跟着点」拿国内平台的 Key（见 keyguide.js）
+const keyGuide = createKeyGuide({ ready: (id, key) => firstReady(() => setupProvider({ provider: id, apiKey: key })), baseUrl: () => `http://127.0.0.1:${PORT}`, log: m => console.log('[引导]', m) });
+const codexSetup = createCodexSetup({ dataDir: DATA_DIR, detect: detectCodex, env: cleanEnv, openUrl: openWeb, ready: () => firstReady(() => setupProvider({ provider: 'codex' })), log: m => console.log('[codex]', m) });
 async function codexStatus(req) {
   const [of, cx] = await Promise.all([chatgptOffer(), detectCodex()]), { url, ...st } = codexSetup.state();
   return { offer: { ok: of.ok, why: of.why || '' }, installed: cx.installed, loggedIn: cx.loggedIn, mb: DOWNLOAD_MB, disk: DISK_MB, ...st, local: isLocal(req), ...(url && isLocal(req) ? { url } : {}) };
@@ -444,7 +457,7 @@ async function providerList() {
       const s = providerState(cfg, id);
       const o = { id, label: s.label, desc: s.desc, needsKey: !!s.needsKey, needsBaseUrl: !!s.needsBaseUrl,
         keyHint: s.keyHint || '', keyLink: s.keyLink || '', usageLink: s.usageLink || '', freeOnly: s.freeOnly || '', warn: s.warn || '', keyHow: s.keyHow || '', signup: s.signup || '', free: s.free || '', badge: s.badge || '', frontSec: s.frontSec || '', model: s.model === AUTO ? tr('自动选的模型', 'an automatically picked model') : s.model || '', comingSoon: !!s.comingSoon,
-        pool: !!s.pool, joined: joined(cfg, id), joinOff: !!s.joinOff, short: s.short || '',
+        guide: lang() === 'zh' && hasGuide(id), pool: !!s.pool, joined: joined(cfg, id), joinOff: !!s.joinOff, short: s.short || '',
         hasKey: !!s.apiKey, keyMasked: maskKey(s.apiKey), baseUrl: s.needsBaseUrl ? s.baseUrl : '',
         // 后台思考档位：3 = 低 / 中 / 高三档；2 = 只有低 / 高（中档的任务按高档发）；0 = 不能调，用模型自己的默认
         effort: ['claude-code', 'anthropic', 'codex'].includes(id) || s.effortLevels?.includes('medium') ? 3 : s.effortLevels ? 2 : 0 };
@@ -2192,6 +2205,7 @@ async function sendFeedback(b) {
 // ---------------------------------------------------------------- HTTP 服务
 
 const STATIC = {
+  '/keyguide': ['public/keyguide.html', 'text/html; charset=utf-8'],
   '/session': ['public/session.html', 'text/html; charset=utf-8'],
   '/voicein.js': ['public/voicein.js', 'text/javascript; charset=utf-8'],
   '/theme.js': ['public/theme.js', 'text/javascript; charset=utf-8'],
@@ -2496,6 +2510,15 @@ const server = http.createServer(async (req, res) => {
       const of = await chatgptOffer();
       if (!of.ok) return send(res, 400, { error: of.why === 'region' ? tr('ChatGPT 不支持你所在的地区', "ChatGPT isn't available in your region") : tr('连不上 ChatGPT，请检查网络后再试', "Couldn't reach ChatGPT. Check your network and try again") });
       codexSetup.start(); return send(res, 200, await codexStatus(req));
+    }
+    if (p === '/api/keyguide' && req.method === 'GET') return send(res, 200, { ...keyGuide.state(), list: lang() === 'zh' ? guides().map(g => ({ id: g.id, name: g.name })) : [] });
+    if (p.startsWith('/api/keyguide/') && req.method === 'POST') {
+      const b = await readJson(req).catch(() => ({})), what = p.slice(14);
+      if (what === 'start') return send(res, 200, keyGuide.start(String(b.id || ''), { local: isLocal(req) }));
+      if (what === 'key') return send(res, 200, await keyGuide.tryKey(String(b.key || '')));
+      if (what === 'retry') return send(res, 200, await keyGuide.retry());
+      if (what === 'stop') return send(res, 200, keyGuide.stop());
+      return send(res, 404, { error: 'not found' });
     }
     if (p === '/api/codex/cancel' && req.method === 'POST') { codexSetup.cancel(); return send(res, 200, await codexStatus(req)); }
     if (p === '/api/provider' && req.method === 'POST') return send(res, 200, await setupProvider(await readJson(req)));

@@ -1210,5 +1210,6 @@ export function createHome({ carer, careReady = () => false, ui, getHome, getSes
     return assistant.loadMemory().map(x => ({ id: x.id, t: (x.at || 0) / 1000, text: x.text, status: x.seen ? '' : 'new' }));
   }
 
-  return { wss, handle, onEmit, onTurnEnd, pushSessions, push, toHomeEvent, utterance, noteTask: (slot, text) => { taskText.set(slot, text); island.changed(); } };
+  const hello = text => emit(getHome(), { type: 'ack', text });   // 刚接上 AI 时的第一句
+  return { hello, wss, handle, onEmit, onTurnEnd, pushSessions, push, toHomeEvent, utterance, noteTask: (slot, text) => { taskText.set(slot, text); island.changed(); } };
 }

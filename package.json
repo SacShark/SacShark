@@ -49,6 +49,7 @@
       "providers.js",
       "region.js",
       "codexlogin.js",
+      "keyguide.js",
       "assistant.js",
       "home.js",
       "ui.js",

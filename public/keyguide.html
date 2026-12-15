@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跟着点，接上 AI</title>
+<!-- 停在浏览器旁边的引导小窗：一次只显示一步（见 keyguide.js）。图是照官网页面画的示意图，圈出要点的地方 -->
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/fonts/sc.css">
+<style>
+:root{--bg:#fff;--card:#f4f6fa;--text:#16181d;--dim:#5d6470;--line:#e2e6ee;--acc:#1769e0;--on:#fff;--bad:#c0281c;--ok:#15803d;--ring:#e8590c;--pa:#fff;--pl:#dfe4ec;--pt:#8a93a3;--pb:#0052d9}
+[data-theme=dark]{--bg:#0e0f12;--card:#1a1c21;--text:#f1f2f5;--dim:#a2a9b6;--line:#2c3038;--acc:#fff;--on:#000;--bad:#ff8a7a;--ok:#6ee7a0;--ring:#ff9d5c;--pa:#24272e;--pl:#3a3f49;--pt:#9aa2b0;--pb:#3b82f6}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","SacSans SC","Microsoft YaHei",sans-serif}
+body{display:flex;flex-direction:column;padding:16px 18px 14px;gap:12px;max-width:460px;margin:0 auto}
+.who{display:flex;gap:11px;align-items:flex-start}.who img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:var(--card)}
+.say{background:var(--card);border-radius:4px 16px 16px 16px;padding:10px 13px;flex:1;min-width:0;font-size:14.5px}
+.dots{display:flex;gap:6px}.dots i{flex:1;height:4px;border-radius:2px;background:var(--line)}.dots i.on{background:var(--acc)}
+main{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}
+h1{font-size:20px;line-height:1.35;margin:0}h1 small{display:block;font-size:13px;font-weight:400;color:var(--dim)}p{margin:0}.note{font-size:13.5px;color:var(--bad)}.dim{font-size:13px;color:var(--dim)}
+.pic{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}.pic svg{display:block;width:100%;height:auto}
+button,.go{font:inherit;border:0;border-radius:22px;padding:11px 20px;cursor:pointer;background:var(--card);color:var(--text);text-align:center;text-decoration:none}
+.go,.main{background:var(--acc);color:var(--on);font-weight:600;font-size:16px;display:block;width:100%}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.go.b2{background:var(--card);color:var(--text);font-weight:400;font-size:15px}.nav{display:flex;gap:10px}.nav button{flex:1}.lk{background:none;color:var(--dim);padding:4px;font-size:13px;text-decoration:underline;border-radius:6px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.st{border-radius:12px;padding:10px 13px;font-size:14px;background:var(--card)}.st.bad{color:var(--bad)}.st.ok{color:var(--ok)}
+.wait::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px;animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.25}}
+.rg{fill:none;stroke:var(--ring);stroke-width:3;animation:pu 1.5s infinite}@keyframes pu{50%{stroke-width:6;opacity:.55}}
+@media(prefers-reduced-motion:reduce){.rg,.wait::before{animation:none}}
+details{font-size:12px;color:var(--dim);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="who"><img id="av" alt=""><div class="say" id="say" aria-live="polite">…</div></div>
+<div class="dots" id="dots"></div>
+<main id="main"></main>
+<div id="bottom"></div>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const post=(p,b={})=>fetch('/api/keyguide/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+let S=null, i=0, opened=-1, last='';
+// 示意图：灰块是别的内容，只有要点的地方有字
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||13}" fill="${o.c||'var(--pt)'}" text-anchor="${o.a||'start'}" font-weight="${o.w||400}">${t}</text>`;
+const R=(x,y,w,h,c='var(--pl)',r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+const ring=(x,y,w,h)=>`<rect class="rg" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>`;
+const page=b=>R(0,0,360,170,'var(--pa)',0)+R(0,0,360,20,'var(--pl)',0)+R(0,20,56,150,'var(--card)',0)+[34,50,66,82,98].map(y=>R(9,y,36,6)).join('')+b;
+const qr=(x,y)=>{ let s=R(x,y,74,74,'#fff',6); const f=(a,b)=>R(a,b,20,20,'#111',2)+R(a+4,b+4,12,12,'#fff',1)+R(a+7,b+7,6,6,'#111',1); s+=f(x+6,y+6)+f(x+48,y+6)+f(x+6,y+48); for(let k=0;k<81;k++){ const a=k%9, b=(k-a)/9; if((k*k*7+k*3)%11>4||(a<4&&b<4)||(a>5&&b<4)||(a<4&&b>5)) continue; s+=R(x+7+a*6.8,y+7+b*6.8,5.5,5.5,'#111',1) } return s };
+const PIC={
+  wxlogin:()=>R(0,0,360,170,'var(--card)',0)+R(95,6,170,160,'var(--pa)',8)+T(180,27,'微信登录',{a:'middle',c:'var(--pb)',w:600,s:14})+R(150,34,60,2,'var(--pb)')+qr(143,49)+ring(137,43,86,86)+T(180,151,'用手机微信扫这里',{a:'middle',s:12}),
+  wxauth:()=>R(0,0,360,170,'var(--card)',0)+R(24,16,312,138,'var(--pa)',8)+T(44,42,'个人认证',{c:'var(--text)',w:600,s:14})+R(44,56,120,7)+R(44,72,96,7)+R(44,88,108,7)+T(44,128,'微信扫码认证',{c:'var(--pb)',w:600})+qr(232,44)+ring(225,37,88,88),
+  create:()=>page(T(70,42,'API Key 管理',{c:'var(--text)',w:600,s:14})+R(70,58,104,28,'var(--pb)',4)+T(122,77,'创建 API Key',{a:'middle',c:'#fff'})+ring(64,52,116,40)+R(70,104,270,8)+R(70,124,270,8)+R(70,144,200,8)),
+  form:()=>page(R(120,20,240,150,'var(--pa)',0)+R(120,20,1.5,150)+T(134,42,'创建 API Key',{c:'var(--text)',w:600,s:14})+T(134,68,'Key 名称')+R(200,55,140,20,'var(--card)',4)+T(208,70,'iris',{c:'var(--text)'})+ring(194,50,152,30)+T(134,96,'可访问范围')+`<circle cx="212" cy="92" r="6" fill="var(--pb)"/><circle cx="212" cy="92" r="2.4" fill="#fff"/>`+T(223,96,'全选')+R(236,132,54,24,'var(--pb)',4)+T(263,149,'确定',{a:'middle',c:'#fff'})+ring(230,126,66,36)+R(302,132,46,24,'var(--card)',4)+T(325,149,'取消',{a:'middle'})),
+  copy:()=>page(T(70,44,'名称')+T(170,44,'Key')+R(66,54,284,1.5)+T(70,82,'iris',{c:'var(--text)'})+T(170,82,'sk-ab***Xy9z',{c:'var(--text)'})+T(262,82,'复制',{c:'var(--pb)',w:600,s:14})+ring(254,64,44,28)+R(66,104,284,1.5)+R(70,120,200,8)+R(70,140,160,8)),
+};
+const svg=k=>PIC[k]?`<div class="pic"><svg viewBox="0 0 360 170" role="img" aria-label="示意图：橙色圈出要点的位置">${PIC[k]()}</svg></div>`:'';
+function say(t){ if($('say').textContent!==t) $('say').textContent=t }
+function paint(force){
+  const key=JSON.stringify([S.phase,S.error,S.guide&&S.guide.id,S.auto,i,opened]); if(!force&&key===last) return; last=key;
+  const g=S.guide, m=$('main'), b=$('bottom');
+  if(!g||S.phase==='idle'){ $('dots').innerHTML=''; say('引导已经关掉了，想接着弄就再点一下。'); m.innerHTML=''; b.innerHTML='<button class="main">重新开始</button>'; b.querySelector('button').onclick=async()=>{ S=await post('start'); i=0; opened=-1; paint(1) }; return }
+  if(S.phase==='done'){ $('dots').innerHTML=g.steps.map(()=>'<i class="on"></i>').join(''); say('接上了！以后有事直接跟我说。'); m.innerHTML='<h1>好了，可以用了</h1><p>'+(S.warn?esc(S.warn):'回到 SacShark，跟我说第一句话吧。')+'</p>'; b.innerHTML=S.float?'':'<button class="main">回到主界面</button>'; const x=b.querySelector('button'); if(x) x.onclick=()=>{ if(window.opener) window.close(); else location.href='/' }; return }
+  if(S.phase==='checking'){ say('拿到了，我试一下能不能用。'); m.innerHTML='<h1>正在测试…</h1><p class="dim">一般几秒钟，最多等 45 秒。</p>'; b.innerHTML=''; return }
+  const s=g.steps[i], bad=S.phase==='error', n=g.steps.length;
+  $('dots').innerHTML=g.steps.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
+  say(bad?'这次没接上，别急，看看下面。':i===0&&opened<0?`先给我接上大脑，跟着我点就行。这家是${g.name}，${g.why}`:s.copy?(S.auto?'就差这一下。你点完「复制」，我会自己认出来。':'就差这一下。复制好了回到这里，点下面的按钮。'):'做完这一步，就点「下一步」。');
+  const err=bad?`<div class="st bad" role="alert">${esc(S.error)}</div>${S.detail?`<details><summary>技术细节</summary>${esc(S.detail)}</details>`:''}`:'';
+  m.innerHTML=err+`<h1><small>第 ${i+1} 步，共 ${n} 步</small>${esc(s.title)}</h1>${svg(s.pic)}<p>${esc(s.text)}</p>${s.note?`<p class="note">${esc(s.note)}</p>`:''}${i===0?`<p class="dim">要准备：${esc(g.need)}。登录和实名都在${esc(g.name)}自己的网页上，我看不到你的资料。</p>`:''}`;
+  const acts=[], did=opened===i;   // 打开过网页了：「下一步」变成主按钮
+  if(s.link) acts.push(`<a class="go ${did?'b2':''}" id="go" href="${esc(s.link)}" target="_blank" rel="noopener">${did?'再打开一次':esc(s.go)}</a>`);
+  if(s.copy) acts.push(S.auto?'<div class="st wait">正在等你复制 Key…</div>':`<button class="${s.link?'':'main'}" id="pas" ${s.link?'style="width:100%"':''}>我复制好了</button>`);
+  if(bad&&S.kind==='network') acts.push('<button class="main" id="rt">再试一次</button>');
+  b.innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">${acts.join('')}<div class="nav">${i?'<button id="pv">上一步</button>':''}${i<n-1?`<button id="nx" ${s.link&&!did?'':'class="main"'}>${s.link?'做好了，下一步':'下一步'}</button>`:''}</div>
+    <div class="foot">${S.others.length?`<button class="lk" id="ot">换成${esc(S.others[0].name)}</button>`:'<span></span>'}${S.auto?'<span class="dim" style="font-size:12px">只认这家的 Key，复制别的我不看</span>':''}</div></div>`;
+  const on=(id,f)=>{ const e=$(id); if(e) e.onclick=f };
+  on('go',()=>{ opened=i; setTimeout(()=>paint(1),50) });
+  on('nx',()=>step(1)); on('pv',()=>step(-1));
+  on('rt',async()=>{ S.phase='checking'; paint(1); S=await post('retry'); paint(1) });
+  on('ot',async()=>{ S=await post('start',{id:S.others[0].id}); i=0; opened=-1; paint(1) });
+  on('pas',async()=>{ let t=''; try{ t=(await navigator.clipboard.readText()).trim() }catch(_){ } if(!t){ ask(); return } send(t) });
+}
+function step(d){ i=Math.max(0,Math.min(S.guide.steps.length-1,i+d)); if(S.phase==='error') S.phase='open'; $('main').scrollTop=0; paint(1) }
+async function send(t){ S.phase='checking'; paint(1); S=await post('key',{key:t}); paint(1) }
+// 浏览器不让读剪贴板：给个框自己粘贴
+function ask(){ if($('kin')) return; const d=document.createElement('div'); d.innerHTML='<label class="dim" for="kin">浏览器不让我直接读。点一下框，按 Ctrl+V（手机上长按选粘贴）：</label><input id="kin" type="password" autocomplete="off" style="width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)">'; $('main').appendChild(d); $('kin').focus(); $('kin').oninput=e=>{ const v=e.target.value.trim(); if(v.length>20) send(v) }; d.scrollIntoView({block:'nearest'}) }
+async function poll(){ const r=await fetch('/api/keyguide').then(x=>x.json()).catch(()=>null); if(r&&S){ const local=S.phase==='open'&&r.phase==='error'&&r.error===seenErr; if(!local){ if(r.phase==='error'&&r.error!==seenErr){ seenErr=r.error; if(r.kind==='auth'||r.kind==='format') i=r.guide.steps.findIndex(x=>x.copy) } S=r; } paint() } setTimeout(poll,800) }
+let seenErr='';
+(async()=>{
+  fetch('/api/characters').then(r=>r.json()).then(r=>{ const c=(r.list||[]).find(x=>x.id===r.active)||{}; if(c.avatar) $('av').src=c.avatar; $('av').alt=c.name||'' }).catch(()=>{});
+  S=await fetch('/api/keyguide').then(r=>r.json()); if(!S.guide||S.phase==='idle') S=await post('start'); paint(1); poll();
+})();
+</script>
+</body>
+</html>

@@ -240,7 +240,7 @@ body.split #spanel{top:0;right:0;bottom:0;width:var(--spw)}
 .heard{align-self:flex-end;background:var(--me);color:var(--mefg);border-bottom-right-radius:6px}
 /* 点一下消息看发送时间：助手的显示在右边，自己的（靠右）显示在左边 */
 .ev{position:relative}
-.gptgo{display:flex;flex-direction:column;gap:10px;white-space:normal}.gptbtn{align-self:flex-start;border:0;border-radius:22px;padding:11px 22px;font-size:16px;font-weight:600;background:var(--acc);color:var(--bg);cursor:pointer}.gptgo .dim{font-size:13.5px}
+.gptgo{display:flex;flex-direction:column;gap:10px;white-space:normal}.gptbtn{align-self:flex-start;border:0;border-radius:22px;padding:11px 22px;font-size:16px;font-weight:600;background:var(--acc);color:var(--bg);cursor:pointer}.gptgo .dim{font-size:13.5px}.gptbtn.alt{background:none;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
 .ev > .evt{position:absolute;bottom:4px;left:calc(100% + 8px);color:var(--dim);font-size:11.5px;white-space:nowrap;font-style:normal;font-variant-numeric:tabular-nums;pointer-events:none;animation:evtIn .15s ease-out}
 .ev.heard > .evt{left:auto;right:calc(100% + 8px)}
 @keyframes evtIn{from{opacity:0}to{opacity:1}}
@@ -2866,12 +2866,34 @@ function pageUpdated(){
 fetch('/api/characters').then(r=>r.json()).then(r=>{ const c=(r.list||[]).find(x=>x.id===r.active)||{}; document.getElementById('cname').textContent=c.name||L('助手','Assistant'); document.title=c.name||'{{APP}}' }).catch(()=>{});
 fetch('/api/config').then(r=>r.json()).then(c=>{ if(c.ready) return;
   const d=document.createElement('div'); d.className='ev error noprov'; d.innerHTML=L('尚未选择 AI 服务提供商。','No AI provider chosen yet. ')+'<a class="go" style="color:var(--acc)" href="/session#setup">'+L('选择 AI 服务提供商 ›','Choose AI provider ›')+'</a>'; d.querySelector('a').onclick=e=>{ e.preventDefault(); openPicker() }; log.appendChild(d);
-  // 能用 ChatGPT 的地区：直接给登录按钮，其他提供商放在后面
-  fetch('/api/codex').then(r=>r.json()).then(g=>{ if(!g.offer||!g.offer.ok||g.loggedIn||!d.isConnected) return;
-    d.className='ev noprov gptgo'; d.innerHTML='<div>'+L('再登录一下就能开始，免费的 ChatGPT 账号也能用。','One step left: sign in. A free ChatGPT account works too.')+'</div><button class="gptbtn">'+L('用 ChatGPT 登录','Sign in with ChatGPT')+'</button><div class="dim">'+(g.installed?'':L(`会先从 OpenAI 官方下载 Codex：下载约 ${g.mb} MB，装好占约 ${g.disk} MB。`,`Gets OpenAI's Codex first: about ${g.mb} MB to download, ${g.disk} MB on disk. `))+'<a href="/session#setup" style="color:var(--acc)">'+L('用其他 AI 提供商 ›','Use another AI provider ›')+'</a></div>';
+// 第一次用，给一个能直接点的按钮：能用 ChatGPT 的地区是「用 ChatGPT 登录」；中文界面另有「跟着点」，一步步去国内平台拿免费的 Key（见 keyguide.js）
+  const show=()=>{ if(d.isConnected){ if(log.lastElementChild!==d) log.appendChild(d); log.scrollTop=log.scrollHeight } };
+  const draw=(g,kg)=>{ if(!d.isConnected) return;
+    const gpt=g&&g.offer&&g.offer.ok&&!g.loggedIn, kgo=kg&&kg.list&&kg.list.length; if(!gpt&&!kgo) return;
+    d.className='ev noprov gptgo';
+    d.innerHTML='<div>'+(gpt?L('再登录一下就能开始，免费的 ChatGPT 账号也能用。','One step left: sign in. A free ChatGPT account works too.'):'先给我接上大脑，跟着我点几下就行，免费的。')+'</div>'
+      +(gpt?'<button class="gptbtn" data-a="gpt">'+L('用 ChatGPT 登录','Sign in with ChatGPT')+'</button><div class="dim">'+(g.installed?'':L(`会先从 OpenAI 官方下载 Codex：下载约 ${g.mb} MB，装好占约 ${g.disk} MB。`,`Gets OpenAI's Codex first: about ${g.mb} MB to download, ${g.disk} MB on disk. `))+'</div>':'')
+      +(kgo?'<button class="gptbtn'+(gpt?' alt':'')+'" data-a="kg">'+(gpt?'没有 ChatGPT？跟着点，用国内免费的':'跟着点，免费接上')+'</button>'+(gpt?'':'<div class="dim">用'+esc(kg.list[0].name)+'送的免费额度。要用手机微信扫码登录和实名。</div>'):'')
+      +'<div class="dim"><a href="/session#setup" style="color:var(--acc)">'+(gpt||!kgo?L('用其他 AI 提供商 ›','Use another AI provider ›'):'我已经有 Key，或想用别的 ›')+'</a></div>';
     d.querySelector('a').onclick=e=>{ e.preventDefault(); openPicker() };
-    d.querySelector('button').onclick=async()=>{ await openPicker(); const w=pickFr&&pickFr.contentWindow; if(w&&typeof w.gptStart==='function') w.gptStart() };
-    const show=()=>{ if(d.isConnected){ if(log.lastElementChild!==d) log.appendChild(d); log.scrollTop=log.scrollHeight } }; show(); setTimeout(show,900) }).catch(()=>{}) }).catch(()=>{});
+    const a=d.querySelector('[data-a=gpt]'), b=d.querySelector('[data-a=kg]');
+    if(a) a.onclick=async()=>{ await openPicker(); const w=pickFr&&pickFr.contentWindow; if(w&&typeof w.gptStart==='function') w.gptStart() };
+    if(b) b.onclick=()=>keyGuide();
+    show(); setTimeout(show,900) };
+  const J=u=>fetch(u).then(r=>r.json()).catch(()=>null), kgp=J('/api/keyguide'), cxp=J('/api/codex');
+  // 查 ChatGPT 能不能用要联网，国内可能等很久：最多等 3 秒，先把「跟着点」摆出来，查到了再补上
+  Promise.all([kgp,Promise.race([cxp,new Promise(r=>setTimeout(r,3000))])]).then(([kg,g])=>{ draw(g,kg); if(!g) cxp.then(x=>{ if(x&&x.offer&&x.offer.ok) draw(x,kg) }) });
+}).catch(()=>{});
+// 打开「跟着点」小窗：桌面版由程序开一个一直在最前面的小窗，浏览器里开弹出窗口。接好后把首次提示收掉
+let kgT=0;
+async function keyGuide(id){
+  const r=await fetch('/api/keyguide/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id||''})}).then(x=>x.json()).catch(()=>null);
+  if(!r||r.error) return openPicker();
+  if(!r.float){ const w=window.open('/keyguide','keyguide',`popup,width=420,height=700,left=${Math.max(0,screen.availWidth-450)},top=60`); if(!w) location.href='/keyguide' }
+  clearTimeout(kgT); (async function wait(){ const s=await fetch('/api/keyguide').then(x=>x.json()).catch(()=>null);
+    if(s&&s.phase==='done'){ document.querySelectorAll('.ev.noprov').forEach(x=>x.remove()); const el=document.getElementById('aiCur'), c=await fetch('/api/config').then(x=>x.json()).catch(()=>null); if(el&&c) el.textContent=c.label+(c.model?` · ${c.model}`:''); document.getElementById('pickov').hidden=true; return }
+    if(!s||s.phase!=='idle') kgT=setTimeout(wait,1500) })();
+}
 </script>
 </body>
 </html>
