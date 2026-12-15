@@ -1,5 +1,20 @@
 {
   "_说明": "每个版本一条：summary 是一句话简述（更新后直接显示），items 是详细列表（默认收起）。发版前在最上面加新版本。中英文都要写。",
+  "0.2.7": {
+    "date": "",
+    "zh": {
+      "summary": "设置里会显示当前角色的头像。",
+      "items": [
+        "设置的「角色」一栏新增当前角色的头像。"
+      ]
+    },
+    "en": {
+      "summary": "Settings now shows your current character's picture.",
+      "items": [
+        "The Character row in Settings now shows your current character's picture."
+      ]
+    }
+  },
   "0.2.6": {
     "date": "2026-12-15",
     "zh": {
