@@ -19,7 +19,7 @@ export const PROVIDERS = {
     subscription: true,
     // label / desc 用 getter：每次读都按当前界面语言
     get label() { return tr('本机 Claude Code', 'Claude Code on this computer'); },
-    get desc() { return tr('使用你在本机安装并登录的官方 Claude Code，用量计入你的订阅，无需填写 Key。需要 Claude Pro / Max 等订阅，免费账号无法使用。', 'Uses the official Claude Code installed and signed in on this computer. Usage counts toward your subscription. No key required. Requires a Claude Pro / Max (or similar) plan; free accounts aren\'t supported.'); },
+    get desc() { return tr('用本机已登录的官方 Claude Code，用量计入你的订阅，无需 Key。需要 Claude Pro / Max 等订阅，免费账号不可用。', 'Uses the official Claude Code signed in on this computer; usage counts toward your subscription, no key needed. Requires Claude Pro / Max or similar; free accounts aren\'t supported.'); },
     needsKey: false,
     models: ['opus', 'sonnet', 'haiku'],
     defaultModel: 'opus',
@@ -30,7 +30,7 @@ export const PROVIDERS = {
     usageLink: 'https://console.anthropic.com/usage',   // 「管理」按钮：用量 / 余额页
     engine: 'claude',
     label: 'Anthropic API',
-    get desc() { return tr('填写 Anthropic 官方 API Key，按用量计费。', 'Enter an official Anthropic API key. Billed by usage.'); },
+    get desc() { return tr('Anthropic 官方 API，按用量计费。', 'The official Anthropic API, billed by usage.'); },
     needsKey: true,
     baseUrl: 'https://api.anthropic.com',
     authType: 'x-api-key',
@@ -48,7 +48,7 @@ export const PROVIDERS = {
     usageLink: 'https://platform.deepseek.com/usage',   // 「管理」按钮：用量 / 余额页
     engine: 'claude',
     label: 'DeepSeek',
-    get desc() { return tr('国内可直连，无需订阅。填写 DeepSeek API Key，按用量计费，价格较低。复杂任务的效果略逊于 Claude。', 'No subscription required. Enter a DeepSeek API key. Billed by usage at a low price. Less capable than Claude on complex tasks.'); },
+    get desc() { return tr('国内直连，按用量计费，价格低。复杂任务效果略逊于 Claude。', 'Billed by usage at a low price. Less capable than Claude on complex tasks.'); },
     get free() { return tr('官网未注明注册赠送额度，价格较低（2026-12 核实）', ''); },
     signup: 'https://platform.deepseek.com',
     needsKey: true,
@@ -78,7 +78,7 @@ export const PROVIDERS = {
     usageLink: 'https://platform.kimi.com/console/fee-detail',   // 「管理」按钮：用量 / 余额页
     engine: 'claude',
     get label() { return tr('Kimi（月之暗面）', 'Kimi (Moonshot)'); },
-    get desc() { return tr('国内可直连，无需订阅。填写 Kimi 开放平台 API Key，按用量计费。', 'No subscription required. Enter a Kimi (Moonshot) API key. Billed by usage.'); },
+    get desc() { return tr('国内直连，按用量计费。', 'Billed by usage.'); },
     get free() { return tr('用中国大陆手机号注册，充值 1 元即送 15 元代金券（有效期 3 个月，2026-12）。没充值的新账号请求频率上限很低（实测每分钟三四次就会被限流），任务多时会变慢；充值后会提升档位（以官网为准）', ''); },
     needsKey: true,
     baseUrl: 'https://api.moonshot.cn/anthropic',
@@ -105,9 +105,9 @@ export const PROVIDERS = {
     usageLink: 'https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota',   // 「管理」按钮：用量 / 余额页
     engine: 'claude',
     get label() { return tr('通义千问（阿里云百炼）', 'Qwen (Alibaba Cloud Model Studio)'); },
-    get desc() { return tr('国内可直连，无需订阅。填写阿里云百炼的按量付费 API Key，按用量计费。', 'No subscription required. Enter an Alibaba Cloud Model Studio pay-as-you-go API key. Billed by usage.'); },
+    get desc() { return tr('国内直连，使用百炼的按量付费 API Key。', 'Uses an Alibaba Cloud Model Studio pay-as-you-go API key.'); },
     get free() { return tr('实名认证后每个模型约有 100 万 Token 免费额度，有效期 90 天；不是每个模型都有。建议在控制台开启「免费额度用完即停」，避免超额扣费（2026-12 官网）', ''); },
-    get warn() { return tr('要先完成阿里云实名认证才能用：没认证的账号调用模型会失败，也领不到免费额度。登录后在阿里云账号中心按提示认证（几分钟）。', 'Complete Alibaba Cloud real-name verification first: unverified accounts cannot call models and get no free quota.'); },
+    get warn() { return tr('需先完成阿里云实名认证（账号中心按提示操作，几分钟），否则调用会失败，也领不到免费额度。', 'Complete Alibaba Cloud real-name verification first (a few minutes in the account center); unverified accounts can\'t call models and get no free quota.'); },
     get keyHow() { return tr('获取 Key：\n① 点上面的「获取 Key」，打开百炼控制台并登录（还没实名认证的，先按页面提示完成实名认证）\n② 左上角选「模型」\n③ 点右上角的齿轮，在下拉菜单里选「API Key」，创建一个 Key，复制后粘贴到下面\n防止扣费：点这一项右上角的「管理」打开免费额度页，给要用的模型打开「免费额度用完即停」。', 'Get a key:\n1. Click "Get a key" above to open the Model Studio console and sign in\n2. Choose "Models" at the top left\n3. Click the gear icon at the top right, choose "API Key" in the menu, create a key, then copy and paste it below\nTo avoid charges: click "Manage" on this option to open the free-quota page and turn on "Stop when free quota runs out" for the models you use.'); },
     needsKey: true,
     baseUrl: 'https://dashscope.aliyuncs.com/apps/anthropic',
@@ -125,7 +125,7 @@ export const PROVIDERS = {
     models: ['qwen4-max', 'glm-5.4', 'qwen3.8-max', 'deepseek-v4-pro-0813', 'glm-5.3', 'qwen3.8-2.4t-a95b', 'kimi-k3.1-pro', 'MiniMax-M2.5', 'deepseek-v4.1-flash', 'qwen3.8-flash'],
     frontModels: ['qwen3.8-flash', 'qwen3.8-27b', 'qwen4-max'],   // 前台额度用完时按这个顺序换
     strictModels: true,
-    get freeOnly() { return tr('不做额外设置时，SacShark 只会调用有免费额度的模型，不会用到要付费的模型；一个模型的免费额度用完了会自动换下一个（需要在百炼控制台给这些模型打开「免费额度用完即停」，否则用完后会开始扣费）。每个模型还剩多少额度，可以在', 'Unless you change it, SacShark only calls models with free quota and never paid ones; when one model\'s free quota runs out it switches to the next (turn on "Stop when free quota runs out" for these models in the Model Studio console, otherwise you are charged once the quota is used up). See how much quota each model has left on the'); },
+    get freeOnly() { return tr('默认只用有免费额度的模型，一个用完自动换下一个。请在百炼控制台给这些模型打开「免费额度用完即停」，否则用完会开始扣费。剩余额度见', 'By default only models with free quota are used, switching to the next when one runs out. Turn on "Stop when free quota runs out" for them in the Model Studio console, or you\'ll be charged after it\'s used up. Remaining quota: see the'); },
     effortLevels: ['low', 'high'], // 2026-12-15 实测接受 output_config.effort
     defaultModel: 'qwen4-max',
     smallModel: 'qwen3.8-flash',
@@ -143,7 +143,7 @@ export const PROVIDERS = {
     usageLink: 'https://bigmodel.cn/finance/overview',   // 「管理」按钮：用量 / 余额页
     engine: 'claude',
     get label() { return tr('智谱 GLM（智谱开放平台）', 'Zhipu GLM (BigModel)'); },
-    get desc() { return tr('国内可直连，无需订阅。填写智谱开放平台 API Key，按用量计费；部分 Flash 模型免费调用。', 'No subscription required. Enter a Zhipu BigModel API key. Billed by usage; some Flash models are free.'); },
+    get desc() { return tr('国内直连，按用量计费。', 'Billed by usage.'); },
     get free() { return tr('GLM-4-Flash 免费调用（实测可用）；GLM-4.7-Flash 也免费，但高峰期经常繁忙。后台主模型 GLM-5.4 需要充值（2026-12 实测）', ''); },
     needsKey: true,
     baseUrl: 'https://open.bigmodel.cn/api/anthropic',
@@ -167,7 +167,7 @@ export const PROVIDERS = {
     get keyHow() { return tr('Key 和地址在哪：在你购买中转站服务的网站后台，Key 一般在「令牌」或「API Key」页面创建；地址看那家的使用说明（通常形如 https://xxx.com）。', 'Where to find them: in the dashboard of the relay service you signed up for. The key is usually created under "Tokens" or "API Keys"; the URL is in its usage guide (usually like https://xxx.com).'); },
     engine: 'claude',
     get label() { return tr('中转站', 'API relay'); },
-    get desc() { return tr('填写中转站地址和 Key，支持任何兼容 Anthropic 接口的服务。', 'Enter the relay URL and key. Any Anthropic-compatible API is supported.'); },
+    get desc() { return tr('任何兼容 Anthropic 接口的中转站都可以，填地址和 Key。', 'Any Anthropic-compatible relay: enter its URL and key.'); },
     needsKey: true,
     needsBaseUrl: true,
     keyHint: 'sk-...',
@@ -182,7 +182,7 @@ export const PROVIDERS = {
     subscription: true,
     get label() { return tr('本机 Codex', 'Codex on this computer'); },
     get badge() { return tr('', 'Best free option'); },   // 英文界面：装好 Codex、用免费 ChatGPT 账号登录就能用
-    get desc() { return tr('使用你在本机安装并登录的官方 Codex（ChatGPT 账号或 OpenAI Key），无需在此填写 Key。ChatGPT 免费账号也可使用，额度有限。', 'Uses the official Codex installed and signed in on this computer (ChatGPT account or OpenAI key). No key required here. Free ChatGPT accounts are supported with limited usage.'); },
+    get desc() { return tr('用本机已登录的官方 Codex（ChatGPT 账号或 OpenAI Key），无需在此填 Key。ChatGPT 免费账号也能用，额度有限。', 'Uses the official Codex signed in on this computer (ChatGPT account or OpenAI key), no key needed here. Free ChatGPT accounts work with limited usage.'); },
     needsKey: false,
     models: [],
     defaultModel: '',

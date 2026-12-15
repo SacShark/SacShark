@@ -184,6 +184,10 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
   dialog::backdrop { background: rgba(0,0,0,.35); }
   .dlg { padding: 22px 22px 18px; }
   .dlg h2 { margin: 0 0 4px; font-size: 18px; }
+  .dlgx { float: right; position: sticky; top: 0; z-index: 3; margin: -8px -8px 0 8px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--text-2); font-size: 20px; line-height: 1; cursor: pointer; padding: 0; }
+  .dlgx:hover { background: var(--bg-soft); color: var(--text); }
+  .dlgx[hidden] { display: none; }
+  .pmeta { color: var(--text-2); }
   .field { margin-top: 14px; }
   .field label { display: block; font-size: 13px; color: var(--text-2); margin-bottom: 5px; }
   .keyrow { display: flex; gap: 8px; align-items: center; }
@@ -354,9 +358,9 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
 
 <dialog id="settings">
   <form class="dlg" method="dialog" id="setupForm">
+    <button type="button" class="dlgx" id="setX" title="关闭" data-en-title="Close" aria-label="关闭">×</button>
     <h2 data-en="Choose AI provider">选择 AI 服务提供商</h2>
-    <div class="muted" data-en="You can change this anytime from the top right.">可随时在右上角更改。</div>
-    <div class="muted pnote" data-en="Claude Code requires a Claude Pro / Max (or similar) subscription; free accounts aren't supported. Codex signs in with a ChatGPT account; free accounts are supported with limited usage. Without a subscription, use an API key from DeepSeek, Kimi or Qwen: available on sign-up, billed per use at low cost, and new users often get free credit.">Claude Code 需要 Claude Pro / Max 等订阅，不支持免费账号。Codex 使用 ChatGPT 账号登录，支持免费账号，额度有限。没有订阅时，可使用 Kimi、通义千问、DeepSeek 或智谱的 API Key：注册即可获取，按用量计费，费用较低，新用户通常有赠送额度。</div>
+    <div class="muted pnote" data-en="Have a subscription? Use Claude Code or Codex on this computer. No subscription? Use an API key from any provider below: free to sign up, billed by usage, and new users often get free credit. You can change this anytime from the top right.">有订阅就用本机的 Claude Code 或 Codex；没有订阅，用下面任一家的 API Key：注册即可获取，按用量计费，新用户通常有赠送额度。可随时在右上角更改。</div>
     <div class="plist" id="plist"></div>
     <div id="pHome"></div>
     <div id="pInline">
@@ -379,7 +383,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
     </div>
     <div class="test-result" id="testResult"></div>
     <div class="row" style="justify-content:flex-end">
-      <button type="button" class="btn" id="cancelBtn" data-en="Cancel">取消</button>
+      <button type="button" class="btn" id="cancelBtn" data-en="Close">关闭页面</button>
       <button type="submit" class="btn primary" id="saveBtn" data-en="Use">使用</button>
     </div>
     </div>
@@ -945,7 +949,7 @@ function renderProviders() {
     const o = el(`<label class="popt ${p.id === psel ? 'sel' : ''} ${p.comingSoon ? 'off' : ''}">
       <input type="radio" name="prov" value="${esc(p.id)}" ${p.id === psel ? 'checked' : ''} ${p.comingSoon ? 'disabled' : ''}>
       <div><div class="pl">${esc(p.label)}${p.id === plist.active ? ` <span class="tag">${L('当前', 'Current')}</span>` : ''}${p.badge ? ` <span class="tag">${esc(p.badge)}</span>` : ''}${p.usageLink ? `<a class="pmanage" href="${esc(p.usageLink)}" target="_blank" rel="noopener" title="${L('在官网查看用量、余额和账单', 'View usage, balance and billing on the provider\'s site')}">${L('管理 ↗', 'Manage ↗')}</a>` : ''}</div>
-      <div class="pd">${esc(p.desc)}</div>${p.warn ? `<div class="pd" style="color:var(--err-text);font-weight:600">⚠️ ${esc(p.warn)}</div>` : ''}${p.freeOnly ? `<div class="pd" style="color:var(--ok)">✅ ${esc(p.freeOnly)}${p.usageLink ? `${L('', ' ')}<a href="${esc(p.usageLink)}" target="_blank" rel="noopener">${L('免费额度页', 'free-quota page')}</a>` : ''}${L('查看。', '.')}</div>` : ''}${p.id === 'claude-code' && plist.region ? `<div class="pd" style="color:var(--err-text)">⚠️ ${esc(plist.region.warn)}</div>` : ''}${p.comingSoon ? '' : `<div class="pd">${p.effort === 3 ? L('思考档位：低 / 中 / 高三档', 'Thinking levels: low / medium / high') : p.effort === 2 ? L('思考档位：低 / 高两档（中等难度的任务按高档）', 'Thinking levels: low / high (medium tasks use high)') : (p.id === 'relay' ? L('思考档位：默认不设（不确定中转站接的是什么模型）；想打开，直接跟助手说「中转站支持思考档位」，它测通后再打开', "Thinking levels: off by default (we don't know which model the relay serves); to turn them on, tell the assistant \"my relay supports thinking levels\" and it will test before enabling") : L('思考档位：不支持调整（用模型自己的默认）', "Thinking levels: not adjustable (uses the model's default)"))}</div>`}${p.frontSec ? `<div class="pd">${L(`先回一句约 ${esc(p.frontSec)} 秒 · 后台用 ${esc(p.model.replace(/\[1m\]$/, ''))}`, `First reply in about ${esc(p.frontSec)} s · tasks run on ${esc(p.model.replace(/\[1m\]$/, ''))}`)}</div>` : ''}${p.signup && !p.hasKey ? `<div class="pd"><a href="${esc(p.signup)}" target="_blank" rel="noopener">${L('注册', 'Sign up')}</a>${p.free ? ` · ${esc(p.free)}` : ''}</div>` : ''}${st ? `<div class="ps ${cls}">${esc(st)}</div>` : ''}</div></label>`);
+      <div class="pd">${esc(p.desc)}</div>${p.warn ? `<div class="pd" style="color:var(--err-text);font-weight:600">⚠️ ${esc(p.warn)}</div>` : ''}${p.freeOnly ? `<div class="pd" style="color:var(--ok)">✅ ${esc(p.freeOnly)}${p.usageLink ? `${L('', ' ')}<a href="${esc(p.usageLink)}" target="_blank" rel="noopener">${L('免费额度页', 'free-quota page')}</a>` : ''}${L('查看。', '.')}</div>` : ''}${p.id === 'claude-code' && plist.region ? `<div class="pd" style="color:var(--err-text)">⚠️ ${esc(plist.region.warn)}</div>` : ''}${p.comingSoon ? '' : `<div class="pd pmeta">${[p.frontSec ? L(`先回一句约 ${esc(p.frontSec)} 秒`, `First reply ~${esc(p.frontSec)} s`) : '', p.frontSec ? L(`后台用 ${esc(p.model.replace(/\[1m\]$/, ''))}`, `tasks on ${esc(p.model.replace(/\[1m\]$/, ''))}`) : '', p.effort === 3 ? L('思考档位 低 / 中 / 高', 'Thinking: low / medium / high') : p.effort === 2 ? L('思考档位 低 / 高（中等任务按高）', 'Thinking: low / high (medium uses high)') : p.id === 'relay' ? L('思考档位默认关闭，跟助手说「中转站支持思考档位」，测通后开启', 'Thinking levels off by default; tell the assistant "my relay supports thinking levels" to test and enable them') : L('思考档位不可调', 'Thinking level fixed')].filter(Boolean).join(' · ')}</div>`}${p.signup && !p.hasKey ? `<div class="pd"><a href="${esc(p.signup)}" target="_blank" rel="noopener">${L('注册', 'Sign up')}</a>${p.free ? ` · ${esc(p.free)}` : ''}</div>` : ''}${st ? `<div class="ps ${cls}">${esc(st)}</div>` : ''}</div></label>`);
     if (!p.comingSoon) o.querySelector('input').onchange = () => { psel = p.id; ccStage = 0; renderProviders(); requestAnimationFrame(() => $('pInline').scrollIntoView({ block: 'nearest', behavior: 'smooth' })); };
     box.append(o);
   }
@@ -962,19 +966,20 @@ function renderProviders() {
   $('pKeyLabel').innerHTML = L(`${esc(p.label)} 的 Key`, `${esc(p.label)} key`) + (p.keyLink ? ` · <a href="${esc(p.keyLink)}" target="_blank" rel="noopener">${L('获取 Key', 'Get a key')}</a>` : '')
     + (p.keyHow && !p.hasKey ? `<div class="pd" style="font-weight:normal;margin-top:4px;white-space:pre-line">${esc(p.keyHow)}</div>` : '');
   $('sKey').placeholder = p.hasKey ? L('留空则保留当前 Key', 'Leave blank to keep the current key') : (p.keyHint || L('粘贴 Key', 'Paste key'));
-  $('sKeyHelp').textContent = p.hasKey ? L(`当前：${p.keyMasked}`, `Current: ${p.keyMasked}`) : '';
+  $('sKeyHelp').textContent = '';
   if (p.needsBaseUrl && !$('sBase').value) $('sBase').value = p.baseUrl || '';
   $('pNote').textContent = p.id === 'claude-code'
-    ? L('调用本机安装的官方 Claude Code，使用你自己的订阅额度。本应用不读取、不保存你的登录信息。请自行确认使用方式符合 Anthropic 使用条款。运行 SacShark 的这台电脑需要处在合规、稳定的网络环境里（位于 Anthropic 支持的国家和地区，IPv4 和 IPv6 都算）；用手机远程访问时，手机所在的网络不受影响。', 'Runs the official Claude Code installed on this computer, using your own subscription. This app doesn\'t read or store your sign-in details. Make sure your usage complies with Anthropic\'s terms of use. The computer running SacShark needs a compliant, stable network (in a country or region Anthropic supports; this applies to both IPv4 and IPv6); phones that connect remotely are not affected by where they are.')
+    ? L('本应用不读取、不保存你的登录信息，请自行确认使用方式符合 Anthropic 使用条款。运行 SacShark 的这台电脑需处在合规、稳定的网络环境里（位于 Anthropic 支持的国家和地区，IPv4 和 IPv6 都算）；用手机远程访问时，手机所在的网络不受影响。', 'This app doesn\'t read or store your sign-in details. Make sure your usage complies with Anthropic\'s terms of use. The computer running SacShark needs a compliant, stable network (in a country or region Anthropic supports; this applies to both IPv4 and IPv6); phones that connect remotely are not affected by where they are.')
     : p.id === 'codex'
-    ? L('调用本机安装的官方 Codex，用量计入你的 ChatGPT 套餐（或 OpenAI Key）。本应用不读取、不保存你的登录信息。', 'Runs the official Codex installed on this computer; usage counts toward your ChatGPT plan (or OpenAI key). This app doesn\'t read or store your sign-in details.')
+    ? L('本应用不读取、不保存你的登录信息。', 'This app doesn\'t read or store your sign-in details.')
     : '';
 }
 async function openSettings() {
   $('sKey').value = ''; $('sBase').value = '';
   $('testResult').textContent = ''; $('testResult').className = 'test-result';
-  $('cancelBtn').hidden = !config.ready; // 第一次必须选
   plist = await api('/api/providers').catch(() => ({ active: '', list: [] }));
+  // 第一次必须选，不给关。主界面会提前在后台加载这一页，那时的 config 可能还没读到，所以按服务商列表里的「当前」判断
+  $('cancelBtn').hidden = $('setX').hidden = !(config.ready || plist.active);
   psel = plist.active || plist.list.find(p => p.detect?.subscription && !(plist.region && p.id === 'claude-code'))?.id || '';   // 只默认选中订阅登录的；API 类让用户自己挑。地区有风险时不预选 Claude Code
   renderProviders();
   if (!$('settings').open) $('settings').showModal();
@@ -1025,7 +1030,7 @@ $('setupForm').onsubmit = async e => {
   btn.disabled = false;
   if (ccStage === 0) ccGate();
 };
-$('cancelBtn').onclick = () => $('settings').close();
+$('cancelBtn').onclick = $('setX').onclick = () => $('settings').close();
 if (PICKER) $('settings').addEventListener('close', () => { try { parent.postMessage({ type: 'pickerClosed' }, location.origin); } catch {} });
 $('backendBtn').onclick = openSettings;
 

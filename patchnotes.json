@@ -9,7 +9,8 @@
         "「新版本已就绪」的提示同样先显示简述，详细内容默认收起。",
         "顶部菜单，以及窄窗口下的右上角按钮，可以用鼠标滚轮横向滚动；滚到头后滚轮交还给页面。",
         "设置中下载新版本时，状态会自动刷新，下载完成后无需重新打开设置。",
-        "直接从源代码运行的开发版，版本一栏显示「开发版，不自动更新」，不再提示下载安装包。"
+        "直接从源代码运行的开发版，版本一栏显示「开发版，不自动更新」，不再提示下载安装包。",
+        "「选择 AI 服务提供商」页面文字精简，去掉重复说明；思考档位、响应速度和后台模型合并为一行。「取消」改为「关闭页面」，右上角新增 ×；修复从主界面打开时关闭按钮偶尔不显示的问题。"
       ]
     },
     "en": {
@@ -19,7 +20,8 @@
         "The \"New version is ready\" tip also shows a short summary first, with details collapsed.",
         "The top menu, and the buttons at the top right on narrow windows, scroll sideways with the mouse wheel. At either end the wheel scrolls the page again.",
         "While a new version downloads, its status in Settings refreshes on its own; no need to reopen Settings.",
-        "Development builds run from source now say \"Development build, no automatic updates\" instead of offering an installer."
+        "Development builds run from source now say \"Development build, no automatic updates\" instead of offering an installer.",
+        "The \"Choose AI provider\" page is shorter, with repeated notes removed and thinking levels, response time and task model on one line. \"Cancel\" is now \"Close\", there's a × at the top right, and the close buttons no longer go missing when opened from the home screen."
       ]
     }
   },
