@@ -1283,7 +1283,7 @@ document.getElementById('setbtn').onclick=async()=>{
   rb.onclick=async()=>{ rb.disabled=true; try{ const r=await fetch('/api/tips/reset',{method:'POST'}); if(r.ok){ const st2=await (await fetch('/api/lang')).json(); localStorage.setItem('tipsResetSeen',String(st2.tipsResetAt||0)) } }catch(_){} tipsClearLocal(); location.reload() };
   const vr=document.getElementById('verLine'), vb=document.getElementById('verBtn');
   const vpaint=u=>{ if(!u){ vr.textContent=''; return }
-    vr.innerHTML=`v${esc(u.current)}`+(!u.enabled?'':u.ready?` · <b>${L(`v${esc(u.ready)} 已下载好，空闲时自动换上`,`v${esc(u.ready)} is ready and will be installed when idle`)}</b>`
+    vr.innerHTML=`v${esc(u.current)}`+(!u.enabled?'':!u.desktop?` · ${L('开发版，不自动更新','Development build, no automatic updates')}`:u.ready?` · <b>${L(`v${esc(u.ready)} 已下载好，空闲时自动换上`,`v${esc(u.ready)} is ready and will be installed when idle`)}</b>`
       :u.staging?` · ${L(`正在下载 v${esc(u.latest)}…`,`Downloading v${esc(u.latest)}…`)}`
       :u.error?` · ${L('检查更新失败','Update check failed')}`
       :u.newer&&!u.auto?` · <b>${L(`有新版本 v${esc(u.latest)}`,`v${esc(u.latest)} available`)}</b> <a href="${esc(u.url)}" target="_blank" rel="noopener">${L('下载安装包','Download installer')}</a>`
@@ -1302,8 +1302,10 @@ document.getElementById('setbtn').onclick=async()=>{
           msg.textContent=r.ok?L('正在重启…','Restarting…'):(r.error||L('回滚失败','Rollback failed')) }catch(_){ msg.textContent=L('正在重启…','Restarting…') } } }
   };
   let u0=null; try{ u0=await (await fetch('/api/update')).json() }catch(_){} vpaint(u0);
-  if(u0&&u0.enabled){ const cb=document.createElement('button'); cb.className='small'; cb.textContent=L('检查更新','Check for updates');
-    cb.onclick=async()=>{ cb.disabled=true; cb.textContent=L('正在检查…','Checking…'); try{ const u=await (await fetch('/api/update',{method:'POST'})).json(); UPD=u; vpaint(u); drawIsl() }catch(_){} cb.disabled=false; cb.textContent=L('检查更新','Check for updates') };
+  const vpoll=async()=>{ if(!document.body.contains(vr)) return; try{ const u=await (await fetch('/api/update')).json(); UPD=u; vpaint(u); drawIsl(); if(u.staging) setTimeout(vpoll,3000) }catch(_){} };
+  if(u0&&u0.staging) setTimeout(vpoll,3000);
+  if(u0&&u0.enabled&&u0.desktop){ const cb=document.createElement('button'); cb.className='small'; cb.textContent=L('检查更新','Check for updates');
+    cb.onclick=async()=>{ cb.disabled=true; cb.textContent=L('正在检查…','Checking…'); try{ const u=await (await fetch('/api/update',{method:'POST'})).json(); UPD=u; vpaint(u); drawIsl(); if(u.staging) setTimeout(vpoll,3000) }catch(_){} cb.disabled=false; cb.textContent=L('检查更新','Check for updates') };
     vb.appendChild(cb) }
   box.querySelectorAll('select').forEach(sel=>sel.onchange=async()=>{ const m=box.querySelector('.lm'); m.textContent=L('保存中…','Saving…');
     try{ const r=await langSave(box); if(r) m.textContent=L('✓ 已保存','✓ Saved') }catch(_){ m.textContent=L('保存失败','Couldn\'t save') } });
@@ -2162,7 +2164,7 @@ let UPD=null;
 function updLoad(){ fetch('/api/update').then(r=>r.json()).then(u=>{ UPD=u; drawIsl() }).catch(()=>{}) }
 updLoad(); setInterval(updLoad,3600e3);
 function updTile(){
-  const U=UPD; if(!U) return null;
+  const U=UPD; if(!U||!U.desktop) return null;   // 开发版（直接从源代码运行）不提示更新
   if(U.ready&&!tipDone('update-ready:'+U.ready)) return { id:'tip:update-ready:'+U.ready, local:true, icon:'⬆️', priority:17, text:L(`新版本 v${U.ready} 已就绪`,`v${U.ready} is ready`), sub:L('点按立即更新','Tap to update now'),
     html:L(`<div>新版本已在后台下载好。没有任务进行、你离开电脑一会儿时会自动换上；也可以现在更新，程序会自动重启，大约几秒钟。</div><div class="dim">旧版本会完整保留，可在「设置 → 版本」回滚。</div>`,
            `<div>The new version has been downloaded. It installs automatically when no tasks are running and you're away for a bit, or you can update now — ${'SacShark'} restarts in a few seconds.</div><div class="dim">The previous version is kept; you can roll back in Settings → Version.</div>`)
