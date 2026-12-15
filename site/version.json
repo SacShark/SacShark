@@ -1,24 +1,78 @@
 {
-  "version": "0.2.4",
+  "version": "0.2.5",
   "date": "2026-12-15",
   "page": "https://sacshark.com/",
-  "notes_url": "https://github.com/SacShark/SacShark/releases/tag/v0.2.4",
+  "notes_url": "https://github.com/SacShark/SacShark/releases/tag/v0.2.5",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.2.4/SacShark-Setup-0.2.4.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.2.4/SacShark-0.2.4-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.2.5/SacShark-Setup-0.2.5.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.2.5/SacShark-0.2.5-arm64.dmg"
   },
   "notes": {
-    "zh": "新的思考动画：会锁定的 HDR 小光点，颜色和速度随思考档位变化；会话页不再显示不准确的费用估算。",
-    "en": "New thinking animation: an HDR lock-on light whose color and speed follow the effort level; the session page no longer shows an inaccurate cost estimate."
+    "zh": "以后连程序框架的大更新也能自动安装；更新后会告诉你改了什么；修复 Windows 上「关闭显示器」没有反应。",
+    "en": "Major updates can now install themselves too; see what changed after every update; fixed \"Turn off display\" on Windows."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.2.4-win-x64.json",
-      "compat": "7a70179dbcc3cf95"
+      "manifest": "https://dl.sacshark.com/app/manifests/0.2.5-win-x64.json",
+      "compat": "7a70179dbcc3cf95",
+      "electron": "38.8.6",
+      "installer": {
+        "url": "https://dl.sacshark.com/releases/v0.2.5/SacShark-Setup-0.2.5.exe",
+        "sha256": "cb1090fad3d3b03e658a233827851ce09a185b2b60c74135b2b133e765161ec9",
+        "size": 242604939
+      }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.2.4-mac-arm64.json",
-      "compat": "7a70179dbcc3cf95"
+      "manifest": "https://dl.sacshark.com/app/manifests/0.2.5-mac-arm64.json",
+      "compat": "7a70179dbcc3cf95",
+      "electron": "38.8.6",
+      "installer": {
+        "url": "https://dl.sacshark.com/releases/v0.2.5/SacShark-0.2.5-arm64.dmg",
+        "sha256": "16b8dcedd9a7917cf53dcebd9a5fae5302414fc7a8ab33df8eba0f131d43dbb9",
+        "size": 312045778
+      }
+    }
+  },
+  "patch": {
+    "zh": {
+      "summary": "以后连程序框架的大更新也能自动安装；更新后会告诉你改了什么；修复 Windows 上「关闭显示器」没有反应。",
+      "groups": [
+        {
+          "v": "0.2.5",
+          "items": [
+            "新增大版本更新：程序框架有变化时，不用再手动下载和运行安装包。点一下「下载更新」，下载好后自动安装并重启，大约 1 分钟；装不成会自动还原到原来的版本。",
+            "第三方组件有变化的更新，现在也能在后台只下载变化的部分。",
+            "更新完成后，主界面会显示这次更新的简述；详细内容默认收起，点「查看更新内容」展开。跨多个版本更新时按版本分组列出。",
+            "「新版本已就绪」的提示同样先显示简述，详细内容默认收起。",
+            "顶部菜单，以及窄窗口下的右上角按钮，可以用鼠标滚轮横向滚动；滚到头后滚轮交还给页面。",
+            "设置中下载新版本时，状态会自动刷新，下载完成后无需重新打开设置。",
+            "直接从源代码运行的开发版，版本一栏显示「开发版，不自动更新」，不再提示下载安装包。",
+            "「选择 AI 服务提供商」页面文字精简，去掉重复说明；思考档位、响应速度和后台模型合并为一行。「取消」改为「关闭页面」，右上角新增 ×；修复从主界面打开时关闭按钮偶尔不显示的问题。",
+            "会话页左上角返回主界面的按钮加大，更容易找到；项目页和项目详情页下方也有「返回主界面」按钮，还没有项目文件夹时这个按钮更醒目。",
+            "修复 Windows 上点「关闭显示器」没有反应的问题；如果没关成，按钮会显示「失败」，不再误报「已关闭」。按钮旁注明：动鼠标或键盘可重新唤醒。"
+          ]
+        }
+      ]
+    },
+    "en": {
+      "summary": "Major updates can now install themselves too; see what changed after every update; fixed \"Turn off display\" on Windows.",
+      "groups": [
+        {
+          "v": "0.2.5",
+          "items": [
+            "New major updates: when the app framework changes, you no longer need to download and run an installer. Tap \"Download update\" and it installs and restarts by itself in about a minute. If it can't be installed, the previous version is restored.",
+            "Updates that change third-party components now download only the changed parts in the background as well.",
+            "After an update, the home screen shows a one-line summary of what changed. Tap \"What's new\" to see the full list; updates that skip versions are grouped by version.",
+            "The \"New version is ready\" tip also shows a short summary first, with details collapsed.",
+            "The top menu, and the buttons at the top right on narrow windows, scroll sideways with the mouse wheel. At either end the wheel scrolls the page again.",
+            "While a new version downloads, its status in Settings refreshes on its own; no need to reopen Settings.",
+            "Development builds run from source now say \"Development build, no automatic updates\" instead of offering an installer.",
+            "The \"Choose AI provider\" page is shorter, with repeated notes removed and thinking levels, response time and task model on one line. \"Cancel\" is now \"Close\", there's a × at the top right, and the close buttons no longer go missing when opened from the home screen.",
+            "The back-to-home button at the top left of the Sessions page is bigger and easier to spot, and the Projects and project pages now also have a \"Back to home\" button below the list, made more prominent when you have no project folders yet.",
+            "Fixed \"Turn off display\" doing nothing on Windows. If it can't turn the display off, the button now says \"Failed\" instead of wrongly showing \"Off\". A note next to the button says how to wake it: move the mouse or press a key."
+          ]
+        }
+      ]
     }
   }
 }
