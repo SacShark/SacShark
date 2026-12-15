@@ -384,7 +384,7 @@ body.dragging footer::after{content:attr(data-drop);flex-basis:100%;text-align:c
 #thinking.on{display:flex;animation:thinkIn .3s ease-out}
 @keyframes thinkIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 #thinking span{transition:opacity .22s}#thinking.fading span{opacity:0}
-#thinking canvas{width:28px;height:28px;margin:-4px}
+#thinking canvas{width:36px;height:36px;margin:-8px}
 /* 「思考中…」的扫光：字色冷灰，遮罩平时 60% 不透明，一道亮带从左往右扫（遮罩宽 2×字宽，1 秒一轮）；字长时 shimmerFit 把遮罩宽封顶在 12 个字 → 一行两道 */
 #thinking span,#askwait .aw{color:#9aa3ad;
   -webkit-mask-image:linear-gradient(90deg,#0009 0% 25%,#000 60%,#0009 75% 100%);mask-image:linear-gradient(90deg,#0009 0% 25%,#000 60%,#0009 75% 100%);
@@ -392,7 +392,7 @@ body.dragging footer::after{content:attr(data-drop);flex-basis:100%;text-align:c
 @keyframes shimmer{from{-webkit-mask-position:var(--gx,200%) 0;mask-position:var(--gx,200%) 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 /* 问问大家的思考条：「Claude Gemini ChatGPT Grok DeepSeek 正在思考」，谁答完就从名单里淡出去 */
 #askwait{display:flex;align-items:center;gap:10px;padding:4px;margin:14px 0;font-size:13px;animation:thinkIn .3s ease-out;transition:opacity .3s}
-#askwait canvas{width:28px;height:28px;margin:-4px;flex:none}
+#askwait canvas{width:36px;height:36px;margin:-8px;flex:none}
 #askwait .nm{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:bottom;max-width:90px;margin-right:.35em;transition:max-width .35s ease,opacity .3s,margin .35s}
 #askwait .nm.gone{max-width:0;opacity:0;margin-right:0}
 #askwait.bye{opacity:0}
@@ -1797,7 +1797,7 @@ talk.addEventListener('pointercancel',stop);
 // 支持 WebGPU 时用 HDR 画布（rgba16float + extended），光芯亮度可超过普通白色；不支持就用普通 2D 画布画同样的东西。
 function ThinkOrb(cv){
   const COLS={low:[.302,.639,1],medium:[.506,.847,.816],high:[.863,0,.071]}, BASE=COLS.low;
-  const PEAK=4;                                   // HDR 下光芯最亮是普通白色的几倍（显示器不够亮会自动压到它的上限）
+  const PEAK=6;                                   // HDR 下光芯最亮是普通白色的几倍（显示器不够亮会自动压到它的上限）
   const cl=x=>Math.min(1,Math.max(0,x)), ease=x=>1-Math.pow(1-cl(x),3), sm=x=>{x=cl(x);return x*x*(3-2*x)};
   const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
   const RISE=.75, SETTLE=1.7, LOCK=.32, OUT_T=.3; // 上升、闪烁到稳定、锁定光环、退场 的秒数
@@ -1824,11 +1824,12 @@ function ThinkOrb(cv){
 @vertex fn vs(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{let p=array(vec2f(-1,-1),vec2f(3,-1),vec2f(-1,3));return vec4f(p[i],0,1);}
 @fragment fn fs(@builtin(position) fc:vec4f)->@location(0) vec4f{
   let p=(fc.xy/u.res-vec2f(.5,.5+u.y));let d=length(p);
-  let core=exp(-d*d/(2.*.06*.06));let glow=exp(-d/.14)*.55;
-  let streak=exp(-abs(p.y)/.022)*exp(-abs(p.x)/.2)*.45;
-  let ring=exp(-pow((d-u.ringR)/.022,2.))*u.ringA*.9;
-  let hot=exp(-d*d/(2.*.022*.022));
-  var c=u.col*(glow+streak+ring+core*u.peak)*u.inten + vec3f(1.)*hot*u.inten*u.peak*.3;
+  let core=exp(-d*d/(2.*.02*.02));                       // 光点本身：很小
+  let hot=exp(-d*d/(2.*.009*.009));                      // 正中心更亮的白点
+  let halo=exp(-d/.045)*.8+exp(-d/.16)*.28;              // 紧贴的强光晕 + 很淡的大范围泛光
+  let flare=exp(-abs(p.y)/.006)*exp(-abs(p.x)/.3)*.95 + exp(-abs(p.x)/.006)*exp(-abs(p.y)/.1)*.4;   // 十字星芒：长横条 + 短竖条
+  let ring=exp(-pow((d-u.ringR)/.016,2.))*u.ringA*.9;
+  var c=u.col*(halo+flare+ring+core*u.peak)*u.inten + vec3f(1.)*hot*u.inten*u.peak*.45;
   let fade=1.-smoothstep(.36,.5,max(abs(fc.x/u.res.x-.5),abs(fc.y/u.res.y-.5)));
   c=c*u.a*fade;let al=clamp(max(c.r,max(c.g,c.b)),0.,1.);
   return vec4f(c,al);}`;
@@ -1858,16 +1859,19 @@ function ThinkOrb(cv){
     ctx.clearRect(0,0,W,H);if(s.a<=0)return;
     const rgb=a=>`rgba(${col.map(v=>Math.round(v*255)).join(',')},${a})`;
     ctx.globalCompositeOperation='lighter';ctx.globalAlpha=s.a;
-    let g=ctx.createRadialGradient(x,y,0,x,y,k*.42);g.addColorStop(0,rgb(.75*Math.min(1,s.inten)));g.addColorStop(.35,rgb(.25*s.inten));g.addColorStop(1,rgb(0));
+    const I=Math.min(1,s.inten);
+    let g=ctx.createRadialGradient(x,y,0,x,y,k*.32);g.addColorStop(0,rgb(.7*I));g.addColorStop(.15,rgb(.3*I));g.addColorStop(1,rgb(0));   // 光晕
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    g=ctx.createLinearGradient(x-k*.45,0,x+k*.45,0);g.addColorStop(0,rgb(0));g.addColorStop(.5,rgb(.5*Math.min(1,s.inten)));g.addColorStop(1,rgb(0));
-    ctx.fillStyle=g;ctx.fillRect(0,y-k*.03,W,k*.06);
-    if(s.ringA>0){ctx.strokeStyle=rgb(.8*s.ringA);ctx.lineWidth=k*.05;ctx.beginPath();ctx.arc(x,y,s.ringR*k,0,TAU);ctx.stroke()}
-    g=ctx.createRadialGradient(x,y,0,x,y,k*.1);g.addColorStop(0,`rgba(255,255,255,${Math.min(1,s.inten)})`);g.addColorStop(1,rgb(0));
+    g=ctx.createLinearGradient(x-k*.48,0,x+k*.48,0);g.addColorStop(0,rgb(0));g.addColorStop(.5,rgb(.9*I));g.addColorStop(1,rgb(0));   // 横向光条
+    ctx.fillStyle=g;ctx.fillRect(0,y-Math.max(.6,k*.008),W,Math.max(1.2,k*.016));
+    g=ctx.createLinearGradient(0,y-k*.2,0,y+k*.2);g.addColorStop(0,rgb(0));g.addColorStop(.5,rgb(.5*I));g.addColorStop(1,rgb(0));     // 竖向短光条
+    ctx.fillStyle=g;ctx.fillRect(x-Math.max(.5,k*.007),0,Math.max(1,k*.014),H);
+    if(s.ringA>0){ctx.strokeStyle=rgb(.8*s.ringA);ctx.lineWidth=Math.max(1,k*.03);ctx.beginPath();ctx.arc(x,y,s.ringR*k,0,TAU);ctx.stroke()}
+    g=ctx.createRadialGradient(x,y,0,x,y,Math.max(1.5,k*.05));g.addColorStop(0,`rgba(255,255,255,${I})`);g.addColorStop(.5,rgb(I));g.addColorStop(1,rgb(0));   // 光点
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
   }
-  function size(){const d=devicePixelRatio||1,S=cv.clientWidth||28;cv.width=cv.height=Math.round(S*d)}
+  function size(){const d=devicePixelRatio||1,S=cv.clientWidth||36;cv.width=cv.height=Math.round(S*d)}
   function frame(ts){
     raf=requestAnimationFrame(frame);
     const dt=Math.min(.1,(ts-last)/1000)*(cv._spd||ThinkOrb.speed||1);last=ts;tt+=dt;
