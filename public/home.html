@@ -2292,14 +2292,13 @@ function tipItems(){
     html:L(`<div>在下方聊天内容上双击，顶部和菜单将收起，仅显示聊天内容，便于阅读长回复。再次双击即可恢复。</div><div class="dim">双击时，手指所在消息的位置保持不变。</div>`,
            `<div>Double-tap the chat below to hide the header and menus and show only the conversation, which makes long replies easier to read. Double-tap again to restore them.</div><div class="dim">The message under your finger stays in place.</div>`),
     actions:[{ label:L('我知道了','Got it'), dismiss:true }] });
-  // 安卓上先不提示：国内连不上谷歌推送，点了也开不了（设置 → 手机推送 里仍可手动开，国外能用）
-  if(!/Android/.test(navigator.userAgent)&&!tipDone('notify')&&tipWp&&tipWp!=='on'&&tipWp!=='no'&&tipWp!=='app') out.push({ id:'tip:notify', local:true, icon:'🔔', priority:13, text:L('Tips: 启用网页通知','Tips: Turn on web notifications'), sub:tipWp==='home'?L('iPhone 需先添加到主屏幕','iPhone: add to Home Screen first'):L('离开电脑时也能收到提醒','Get alerts when you\'re away from the PC'),
+  if(!tipDone('notify')&&tipWp&&!['on','no','app','google'].includes(tipWp)) out.push({ id:'tip:notify', local:true, icon:'🔔', priority:13, text:L('Tips: 启用网页通知','Tips: Turn on web notifications'), sub:tipWp==='home'?L('iPhone 需先添加到主屏幕','iPhone: add to Home Screen first'):L('离开电脑时也能收到提醒','Get alerts when you\'re away from the PC'),
     html:L(`<div>离开电脑时，任务完成、待确认和出错通知将推送到此设备，点按通知即可返回此页面，无需安装其他应用。</div>
 <div class="tb"><b>iPhone / iPad：</b>请先在 Safari 中点按下方的分享按钮 →「添加到主屏幕」，从主屏幕图标打开一次，再点按此处的「允许」。在 Safari 标签页中无法接收通知（Apple 的限制，需 iOS 16.4 及以上）。</div>
-<div class="dim">电脑：点按「允许」即可。</div>`,
+<div class="dim">安卓手机和电脑：点按「允许」即可。</div>`,
 `<div>When you're away from the PC, task completions, approval requests, and errors are sent to this device. Tap a notification to return here. No extra app needed.</div>
 <div class="tb"><b>iPhone / iPad:</b> in Safari, tap the Share button → "Add to Home Screen", open it once from the Home Screen icon, then tap "Allow" here. Notifications don't work in a Safari tab (an Apple requirement; iOS 16.4 or later).</div>
-<div class="dim">Computers: tap "Allow".</div>`)
+<div class="dim">Android and computers: tap "Allow".</div>`)
       +(tipWp==='home'?`<div class="tb">${L('当前页面在 Safari 中打开，请先按上述步骤添加到主屏幕。','This page is open in Safari. Add it to the Home Screen first, as described above.')}</div>`
        :tipWp==='denied'?`<div class="tb">${L('此设备已拒绝通知。请在系统设置中为此应用（或浏览器）开启通知，然后返回此处点按「允许」。','Notifications are blocked on this device. Turn them on for this app (or browser) in system settings, then come back and tap "Allow".')}</div>`
        :`<div class="dim">${L('点按「允许」后，系统会再次请求权限，请选择「允许」。','After you tap "Allow", the system asks again. Choose Allow.')}</div>`),
@@ -2419,23 +2418,35 @@ const STANDALONE=navigator.standalone||matchMedia('(display-mode: standalone)').
 const u8=s=>{ s=s.replace(/-/g,'+').replace(/_/g,'/'); const b=atob(s+'='.repeat((4-s.length%4)%4)); return Uint8Array.from(b,c=>c.charCodeAt(0)) };
 function devName(){ const u=navigator.userAgent; return (/iPhone/.test(u)?'iPhone':/iPad/.test(u)||IOS?'iPad':/Android/.test(u)?L('安卓手机','Android phone'):/Windows/.test(u)?L('Windows 电脑','Windows PC'):/Mac/.test(u)?'Mac':L('设备','Device'))+(/Edg\//.test(u)?' · Edge':/Chrome\//.test(u)?' · Chrome':/Firefox\//.test(u)?' · Firefox':' · Safari') }
 async function wpSub(){ try{ const reg=await navigator.serviceWorker.getRegistration('/'); return reg&&await reg.pushManager.getSubscription() }catch(_){ return null } }
-// 这台设备：on 在收 / off 没开 / denied 被拒了 / home 要先加到主屏幕 / no 不支持
+// 安卓的网页推送靠手机里的谷歌服务框架，并且手机和电脑都要连得上谷歌。网页查不到有没有框架，所以：先测两头的网络，
+// 都通才给开；点了「允许」却订阅失败（多半是没有框架）就记一天，这段时间也当作不能用
+const ANDROID=/Android/.test(navigator.userAgent);
+let gpP=null, gpAt=0, gpOk=false;
+function googleOk(){
+  try{ if(Date.now()-(+localStorage.getItem('wp:nogoogle')||0)<864e5) return Promise.resolve(false) }catch(_){}
+  if(gpP&&Date.now()-gpAt<(gpOk?600e3:60e3)) return gpP;
+  gpAt=Date.now();
+  return gpP=Promise.all([fetch('/api/push/google').then(r=>r.json()).then(r=>!!r.ok),
+    fetch('https://fcm.googleapis.com/',{mode:'no-cors',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(6000)}).then(()=>true)]).then(a=>gpOk=a.every(Boolean),()=>gpOk=false);
+}
+// 这台设备：on 在收 / off 没开 / denied 被拒了 / home 要先加到主屏幕 / google 安卓但用不了谷歌推送 / no 不支持
 async function wpState(){
   if(/Electron\//.test(navigator.userAgent)) return 'app';   // 电脑上的程序窗口没有推送服务（Electron 不支持 Web Push）：通知要在手机上开
   if(IOS&&!STANDALONE) return 'home';   // iPhone 只有从主屏幕图标打开的才收得到，Safari 标签页里一律先加到主屏幕
   if(!('serviceWorker' in navigator)||!('PushManager' in window)||!window.isSecureContext) return IOS&&!STANDALONE?'home':'no';
   const sub=await wpSub();
   if(sub){ try{ const r=await (await fetch('/api/webpush',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({has:sub.endpoint})})).json(); if(r.has) return 'on' }catch(_){} }
+  if(ANDROID&&!await googleOk()) return 'google';
   return Notification.permission==='denied'?'denied':'off';
 }
-const WPTXT=EN?{app:'The desktop app can\'t receive web notifications. Open SacShark on your phone (Tasks → Phone access) and turn them on there.',on:'Notifications are on for this device ✓',off:'',denied:'Notifications are blocked on this device. Turn them on for this app in system settings',home:'On iPhone, add this page to the Home Screen first, open it once from the icon, then tap "Allow"',no:'This browser doesn\'t support web push. Use the https address or another browser'}
-  :{app:'电脑上的程序窗口收不到网页通知：在手机上打开 SacShark（「任务」→「手机访问」），在手机上开启。',on:'此设备已开启通知 ✓',off:'',denied:'此设备已拒绝通知，请在系统设置中为此应用开启通知',home:'iPhone 需先将此页面「添加到主屏幕」，从主屏幕图标打开一次，再点按「允许」',no:'此浏览器不支持网页推送，请使用 https 地址或更换浏览器'};
+const WPTXT=EN?{app:'The desktop app can\'t receive web notifications. Open SacShark on your phone (Tasks → Phone access) and turn them on there.',on:'Notifications are on for this device ✓',off:'',denied:'Notifications are blocked on this device. Turn them on for this app in system settings',home:'On iPhone, add this page to the Home Screen first, open it once from the icon, then tap "Allow"',google:'This phone can\'t receive notifications right now: Android needs Google Play services, and both the phone and the PC must be able to reach Google',no:'This browser doesn\'t support web push. Use the https address or another browser'}
+  :{app:'电脑上的程序窗口收不到网页通知：在手机上打开 SacShark（「任务」→「手机访问」），在手机上开启。',on:'此设备已开启通知 ✓',off:'',denied:'此设备已拒绝通知，请在系统设置中为此应用开启通知',home:'iPhone 需先将此页面「添加到主屏幕」，从主屏幕图标打开一次，再点按「允许」',google:'此手机暂时无法接收通知：安卓需要谷歌服务框架，并且手机和电脑都能连上谷歌',no:'此浏览器不支持网页推送，请使用 https 地址或更换浏览器'};
 async function pushPaint(r){
   if(!r) try{ r=await (await fetch('/api/push')).json() }catch(_){ return }
   if(r.desk){ const d=document.getElementById('t_desk'); document.getElementById('r_desk').hidden=!r.desk.available; d.textContent=''; d.dataset.on=r.desk.on?'1':''; d.setAttribute('aria-checked',r.desk.on?'true':'false') }
-  const st=await wpState();
   document.getElementById('t_push').textContent=(!r.configured?L('未开启','Off'):!r.on?L('已暂停','Paused'):[r.web?L(`${r.web} 台设备`,`${r.web} device(s)`):'',r.bark?'Bark':''].filter(Boolean).join(' + '))+' ›';
-  const wb=document.getElementById('wpbtn'); wb.hidden=st==='home'||st==='no'||st==='denied'||st==='app'; wb.textContent=st==='on'?L('此设备停止接收','Stop on this device'):L('📱 在此设备接收通知','📱 Get notifications on this device'); wb.dataset.on=st==='on'?'1':'';
+  const st=await wpState();
+  const wb=document.getElementById('wpbtn'); wb.hidden=['home','no','denied','app','google'].includes(st); wb.textContent=st==='on'?L('此设备停止接收','Stop on this device'):L('📱 在此设备接收通知','📱 Get notifications on this device'); wb.dataset.on=st==='on'?'1':'';
   document.getElementById('wpst').textContent=WPTXT[st]||'';
   document.getElementById('pushkey').placeholder=r.bark?L('Bark 已设置（如需更换，请粘贴新网址）','Bark is set (paste a new URL to change it)'):L('粘贴 Bark App 首页中的网址：https://api.day.app/…','Paste the URL from the Bark app: https://api.day.app/…');
   const off=document.getElementById('pushoff'); off.hidden=!r.configured; off.textContent=r.on?L('暂停推送','Pause'):L('恢复推送','Resume'); off.dataset.on=r.on?'1':'';
@@ -2482,7 +2493,13 @@ async function wpEnable(){
   const r=await (await fetch('/api/push')).json();
   let sub=await reg.pushManager.getSubscription();
   if(sub&&r.webKey&&sub.options&&sub.options.applicationServerKey&&btoa(String.fromCharCode(...new Uint8Array(sub.options.applicationServerKey))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')!==r.webKey){ await sub.unsubscribe(); sub=null }
-  if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(r.webKey)});
+  if(!sub){
+    const go=reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(r.webKey)});
+    sub=await(!ANDROID?go:Promise.race([go,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),20e3))]).catch(()=>{
+      try{ localStorage.setItem('wp:nogoogle',Date.now()) }catch(_){}
+      throw new Error(L('连不上谷歌推送，这部手机可能没有谷歌服务框架，暂时无法接收通知','Couldn\'t reach Google push. This phone may not have Google Play services, so it can\'t receive notifications for now'));
+    }));
+  }
   const j=await (await fetch('/api/webpush',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),name:devName()})})).json();
   if(!j.ok) throw new Error(j.msg||L('服务器未接受请求','The server rejected the request'));
   tipWpCheck();

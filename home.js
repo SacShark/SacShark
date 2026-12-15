@@ -280,6 +280,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     }
     // 手机推送设置：GET 看配没配（不返回 key）；POST { bark: '网址或 key', on, test }
     if (p === '/api/push' && m === 'GET') return send(res, 200, pushInfo()), true;
+    if (p === '/api/push/google' && m === 'GET') return send(res, 200, { ok: await googlePush() }), true;   // 这台电脑连不连得上谷歌推送（安卓网页推送都走它）
     // 网页推送：{ sub, name } 这台设备订阅；{ unsubscribe: endpoint } 取消；{ has: endpoint } 问这台设备订阅过没有
     if (p === '/api/webpush' && m === 'POST') {
       const b = await readJson(req);
@@ -598,6 +599,14 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
   const pusher = createPush({ loadConfig, log: m => console.log(`[推送] ${m}`) });
   const wpush = createWebPush({ dataDir, contact: () => loadConfig().pushUrl || '', log: m => console.log(`[推送] ${m}`) });
   const desk = createDeskNotify({ loadConfig, baseUrl: `http://127.0.0.1:${Number(process.env.PORT) || 3725}`, log: m => console.log(`[系统通知] ${m}`) });
+  // 安卓浏览器的网页推送都经谷歌转发，通知是从这台电脑发给谷歌的：电脑连不上（比如在中国大陆），手机开了也收不到。连上记 30 分钟，连不上 2 分钟后再试
+  let gp = { at: 0, ok: false };
+  async function googlePush() {
+    if (Date.now() - gp.at < (gp.ok ? 30 : 2) * 60e3) return gp.ok;
+    const ok = await fetch(process.env.AGENT_DESK_FCM || 'https://fcm.googleapis.com/', { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(5000) }).then(() => true, () => false);
+    gp = { at: Date.now(), ok };
+    return ok;
+  }
   const canPush = () => pusher.configured() || wpush.count() > 0;
   const AWAY_SECS = 300;
   let idleCache = { at: 0, v: null };
