@@ -27,6 +27,7 @@ function level(wav) {
 }
 import { parseRoute, sanitize, bareText, acceptFix, YES_RE, NO_RE, SHORT_REPLY_RE, EFFORT_CN, pickEffort } from './front.js';
 import { createWatch } from './watch.js';
+import { createBattery } from './battery.js';
 import { createIsland } from './island.js';
 import { createPtt, PTT_ID } from './ptt.js';
 import { createPush, parseBark } from './push.js';
@@ -345,6 +346,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       memAck(); if (on) mem.at = 0;
       return send(res, 200, { ok: true, on }), true;
     }
+    if (p === '/api/battery' && m === 'GET') return send(res, 200, { items: await battery.read() }), true;   // 现在读得到的无线设备电量
     if (p === '/api/watch' && m === 'GET') return send(res, 200, { ignore: loadConfig().watchIgnore || [], baseline: watch.baseline() }), true;
     if (p === '/api/procs/kill' && m === 'POST') { const b = await readJson(req); return send(res, 200, await system.kill(b.key, b.pids)), true; }
     // ---- 快捷指令
@@ -426,6 +428,18 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     },
   });
   watch.start();
+  // 无线设备电量低（见 battery.js）：卡片 + 念出来 + 菜单行格子，每台设备只说一次
+  const battery = createBattery({
+    dataDir, system, loadConfig, log: m => console.log(`[电量] ${m}`),
+    notify: ({ key, label, text, pct }) => {
+      const a = getHome();
+      if (!a) return;
+      emit(a, { type: 'watch', key, label, text });
+      island.set(key, { icon: '🪫', tone: 'warn', priority: 70, text: `${label} ${pct}%`, sub: text, until: Date.now() + 30 * 60e3,
+        actions: [{ label: tr('不再提醒', "Don't remind me again"), act: 'ignore' }, { label: tr('我知道了', 'Got it'), act: 'dismiss' }] });
+    },
+  });
+  battery.start();
   // 内存快满：同一件事只占一张卡片（ref=memfull），之后只刷新上面的数字。
   // 上次提醒了、用户一直没理（没说话、没点格子），下次就说一句「我会接着盯着，之后不再播报」，从此只静默刷新数字；
   // 用户点卡片上的「恢复播报」或者跟助手说，就恢复（config.watchMemQuiet）。返回 true = 已处理，不走普通的念出来 / 推送
@@ -513,6 +527,12 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       return { ok: true };
     }
     if (id.startsWith('done:')) { island.remove(id); return { ok: true }; }
+    if (id.startsWith('battery:')) {
+      island.remove(id);
+      const cfg = loadConfig();
+      if (act === 'ignore' && !(cfg.watchIgnore || []).includes(id)) saveConfig({ ...cfg, watchIgnore: [...(cfg.watchIgnore || []), id] });
+      return { ok: true, ...(act === 'ignore' ? { msg: tr('已设为不再提醒', "You won't be reminded about this again.") } : {}) };
+    }
     if (id === 'hint') {
       saveConfig({ ...loadConfig(), hintDone: true });
       if (act === 'add' && String(value || '').trim()) {
