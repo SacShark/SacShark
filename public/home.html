@@ -931,7 +931,7 @@ function renderStep(ev, live){
   if(dv){ row.dataset.dv=dv; row.innerHTML+=`<span class="dv">${esc(dv)}</span>` }
   if(a){ row.classList.add('auto'); row.innerHTML+=`<span class="okt">✓ ${esc(a[1]||'自动放行')}</span><span class="tx">${esc(a[2]||'')}</span>` }
   else if(m){ const tn=m[2].replace(/^桌面\./,'桌面·'); row.dataset.tool=m[2]; row.innerHTML+=`<span class="tl" title="${esc(m[2])}">${esc(TOOLN[tn]||tn)}</span><span class="tx">${esc(m[3])}</span>` }
-  else row.innerHTML+=`<span class="tx">${esc(t)}</span>`;
+  else row.innerHTML+=`<span class="tx">${esc(t.replace(/^✓\s*/,''))}</span>`;   // 前面的圆点已经是勾了
   box.appendChild(row); if(stick) log.scrollTop=log.scrollHeight;
 }
 // 正在做的那一步转圈，其余打勾。同时有几件事在做时，每件事最后一步都算正在做
