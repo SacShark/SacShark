@@ -2145,14 +2145,18 @@ const THINK={pend:0,busy:false,row:null,cube:null,hc:ThinkOrb(document.getElemen
   row.innerHTML='<canvas></canvas><span>'+L('思考中…','Thinking…')+'</span>';THINK.row=row;THINK.cube=ThinkOrb(row.firstChild);
   row.firstChild.addEventListener('orbsteady',()=>{row.classList.add('steady');shimmerRun(row.lastChild)});
 })();
-// 鲨鱼口癖：高档（红光）时固定是「正在狩猎」；其他档位「思考中」「正在执行」偶尔换成一句俏皮话。每次进入思考/执行时抽一次，抽中了这一段就一直是它，不会中途跳来跳去
-const CUTE_ODDS=1/7, CUTE={
+// 鲨鱼口癖：平时是「思考中」「正在执行」，高档（红光）是「正在狩猎」；偶尔换成一句俏皮话，每档各有几句，「目标已锁定」三档都有。
+// 进入思考/执行、换档时抽一次；抽中的显示 15 秒左右换回来，做得久的每分钟再抽一次
+const CUTE_ODDS={think:1/7,low:1/6,medium:1/6,high:1/3}, CUTE={
   think:EN?['Sharking…','Sharking…','Circling the idea…','Sniffing it out…','Diving deep…']:['鲨鲨思考中…','鲨鲨思考中…','绕着圈想…','咕噜咕噜想一想…','潜下去想想…'],
-  work:EN?['Sharking…','Sharking…','Chomping through it…','Fins at work…','Making waves…']:['鲨鲨出动…','鲨鲨出动…','咔嚓咔嚓干活中…','甩着尾巴干活中…','正在奋力游过去…']};
-const CW={phase:'',word:'',last:''};
-function cuteWord(phase){
-  if(CW.phase!==phase){ CW.phase=phase; CW.word='';
-    if(phase&&Math.random()<CUTE_ODDS){ const c=CUTE[phase].filter(w=>w!==CW.last); CW.word=CW.last=c[Math.floor(Math.random()*c.length)] } }
+  low:EN?['Target locked…','Sharking…','Quick bite…','Tail wagging…']:['目标已锁定…','鲨鲨出动…','一小口就好…','甩着尾巴干活中…'],
+  medium:EN?['Target locked…','Sharking…','Chomping through it…','Fins at work…','Making waves…']:['目标已锁定…','鲨鲨出动…','咔嚓咔嚓干活中…','背鳍已出水…','正在奋力游过去…'],
+  high:EN?['Target locked…','Target locked…','Closing in…','On the scent…','Deep dive…']:['目标已锁定…','目标已锁定…','正在逼近目标…','闻到气味了…','深海潜行中…']};
+const CW={k:'',word:'',last:'',next:0};
+function cuteWord(k){
+  if(CW.k!==k||Date.now()>CW.next){ const keep=CW.k===k&&CW.word; CW.k=k; CW.word='';   // 刚显示完一句，先换回正常文字
+    if(k&&!keep&&Math.random()<CUTE_ODDS[k]){ const c=CUTE[k].filter(w=>w!==CW.last); CW.word=CW.last=c[Math.floor(Math.random()*c.length)] }
+    CW.next=Date.now()+(CW.word?13e3:60e3) }
   return CW.word }
 function thinkUpdate(){
   const demo=/[?&]cube=1/.test(location.search);
@@ -2160,7 +2164,8 @@ function thinkUpdate(){
   const on=demo||pend||THINK.busy;
   const log=document.getElementById('log');
   if(on){const stick=log.scrollHeight-log.scrollTop-log.clientHeight<120;
-    const tx=document.body.dataset.flag==='1'&&THINK.busy?L('Fable 正在执行…','Fable is working…'):document.body.dataset.effort==='high'&&(pend||THINK.busy)?L('正在狩猎…','Hunting…'):pend||demo?cuteWord('think')||L('思考中…','Thinking…'):cuteWord('work')||L('正在执行…','Working…');
+    const eff=CUTE[document.body.dataset.effort]?document.body.dataset.effort:'low';
+    const tx=document.body.dataset.flag==='1'&&THINK.busy?L('Fable 正在执行…','Fable is working…'):eff==='high'&&(pend||THINK.busy)?cuteWord('high')||L('正在狩猎…','Hunting…'):pend||demo?cuteWord('think')||L('思考中…','Thinking…'):cuteWord(eff)||L('正在执行…','Working…');
     if(THINK.row.lastChild.textContent!==tx){THINK.row.lastChild.textContent=tx;if(THINK.row.classList.contains('steady'))shimmerRun(THINK.row.lastChild)}
     if(THINK.row.parentNode!==log||log.lastChild!==THINK.row)log.appendChild(THINK.row);
     THINK.row.classList.add('on');THINK.row.classList.remove('fading');THINK.cube.start();
