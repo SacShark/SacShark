@@ -1,0 +1,41 @@
+name: 发布版本
+
+# 由 github-actions[bot] 发布版本，版本页上显示的发布人是机器人，不是个人账号。
+# 用法：先建一个草稿版本，名字叫 staging-<标签>（例如 staging-v0.2.2），把安装包和说明放进去；
+# 然后运行这个流程并填标签。流程会把草稿里的安装包和说明搬到正式版本上，再删掉草稿。
+# 如果这个标签已经有正式版本，会先删掉旧版本再发（标签本身保留）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 版本标签，例如 v0.2.2
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          ID=$(gh api "repos/$R/releases?per_page=100" --jq ".[] | select(.draft and .name==\"staging-$TAG\") | .id" | head -1)
+          [ -n "$ID" ] || { echo "找不到草稿 staging-$TAG"; exit 1; }
+          gh api "repos/$R/releases/$ID" --jq .body > notes.md
+          mkdir assets
+          gh api "repos/$R/releases/$ID/assets?per_page=100" --jq '.[] | "\(.id) \(.name)"' | while read -r aid name; do
+            gh api "repos/$R/releases/assets/$aid" -H "Accept: application/octet-stream" > "assets/$name"
+            echo "取到 $name $(stat -c %s "assets/$name") 字节"
+          done
+          OLD=$(gh api "repos/$R/releases?per_page=100" --jq ".[] | select((.draft|not) and .tag_name==\"$TAG\") | .id" | head -1)
+          [ -z "$OLD" ] || gh api -X DELETE "repos/$R/releases/$OLD"
+          gh release create "$TAG" assets/* --repo "$R" --verify-tag --latest --title "SacShark ${TAG#v}" --notes-file notes.md
+          gh api -X DELETE "repos/$R/releases/$ID"
+          gh release view "$TAG" --repo "$R" --json author,assets --jq '"发布人 \(.author.login)；" + ([.assets[] | "\(.name) \(.size)"] | join("，"))'
