@@ -32,6 +32,7 @@ import { createIsland } from './island.js';
 import { createPtt, PTT_ID } from './ptt.js';
 import { createPush, parseBark } from './push.js';
 import { createWebPush } from './webpush.js';
+import { createDeskNotify } from './desknotify.js';
 
 // 真的是这台电脑上打开的：来源是本机、Host 是 127.0.0.1/localhost，而且不是外网隧道转进来的
 export function fromPC(req) {
@@ -306,7 +307,10 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
         cfg = { ...cfg, bark: k, push: true }; saveConfig(cfg);
       }
       if (typeof b.on === 'boolean') { cfg = { ...cfg, push: b.on }; saveConfig(cfg); }
+      if (typeof b.desk === 'boolean') { cfg = { ...cfg, deskNotify: b.desk }; saveConfig(cfg); }
       let msg = '';
+      if (b.deskTest) msg = (await desk.show({ title: tr(`${cname()}：测试通知`, `${cname()}: test notification`), body: tr('任务完成、待确认和出错时，会在这里提醒你。点按可打开窗口。', "You'll be told here when a task finishes, needs approval or runs into an error. Click to open the window."), force: true }))
+        ? tr('已发送。没看到的话，请检查 Windows「设置 → 系统 → 通知」，以及是否开着「请勿打扰」。', "Sent. If you don't see it, check Windows Settings → System → Notifications, and whether Do not disturb is on.") : tr('没有弹出来，请在 Windows「设置 → 系统 → 通知」中允许此应用', "Couldn't show it. Allow this app in Windows Settings → System → Notifications.");
       if (b.test) msg = (await notifyPhone(tr(`${cname()}：测试通知`, `${cname()}: test notification`), tr('推送已连通。你不在电脑前时，任务完成、待确认和出错的通知将发送到这里。', "Notifications are working. When you're away from the computer, notifications for completed tasks, approvals and errors will appear here."), { force: true })) ? tr('已发送，请查看手机', 'Sent. Check your phone.') : tr('发送失败，请检查网址是否正确、手机是否联网', "Couldn't send. Check the URL and make sure your phone is online.");
       return send(res, 200, { ok: true, msg, ...pushInfo() }), true;
     }
@@ -593,6 +597,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
   // 人不在：5 分钟没碰键盘鼠标，而且手机 / 别的设备上也没开着页面在看。推：任务做完 / 要确认 / 出错 / 主动提醒 / 会话的这几样。
   const pusher = createPush({ loadConfig, log: m => console.log(`[推送] ${m}`) });
   const wpush = createWebPush({ dataDir, contact: () => loadConfig().pushUrl || '', log: m => console.log(`[推送] ${m}`) });
+  const desk = createDeskNotify({ loadConfig, baseUrl: `http://127.0.0.1:${Number(process.env.PORT) || 3725}`, log: m => console.log(`[系统通知] ${m}`) });
   const canPush = () => pusher.configured() || wpush.count() > 0;
   const AWAY_SECS = 300;
   let idleCache = { at: 0, v: null };
@@ -603,8 +608,10 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     if (idleCache.v == null) return ![...clients].some(ws => ws.readyState === 1 && ws.visible !== false); // 拿不到空闲时间：没有在看的页面就算不在
     return idleCache.v >= (loadConfig().awaySecs ?? AWAY_SECS);
   }
-  async function notifyPhone(title, body, { urgent = false, force = false } = {}) {
+  // 通知都从这里发：电脑上窗口没在看 → 弹系统通知（桌面版，见 desknotify.js）；人不在电脑前 → 再推到手机
+  async function notifyPhone(title, body, { urgent = false, force = false, link = '' } = {}) {
     const cfg = loadConfig();
+    if (!force) desk.show({ title, body, urgent, link });
     if (!canPush() || cfg.push === false) return false;
     if (!force && !(await away())) return false;
     const [a, b] = await Promise.all([
@@ -615,7 +622,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     if (ok) console.log(`[推送] ${title}：${String(body).slice(0, 60)}`);
     return ok;
   }
-  const pushInfo = () => ({ configured: canPush(), bark: pusher.configured(), server: pusher.server(), web: wpush.count(), webKey: wpush.publicKey(), devices: wpush.devices(), on: loadConfig().push !== false });
+  const pushInfo = () => ({ configured: canPush(), bark: pusher.configured(), server: pusher.server(), web: wpush.count(), webKey: wpush.publicKey(), devices: wpush.devices(), on: loadConfig().push !== false, desk: { available: desk.available(), on: desk.on() } });
   const turnText = new Map(); // 对话 → 这一轮最后一段回复 / 出过错没有
   function phoneFor(t, ev) {
     const n = cname();
@@ -623,7 +630,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     if (ev.type === 'perm') notifyPhone(tr(`${n}：待确认`, `${n}: approval needed`), ev.title + (ev.detail ? `\n${String(ev.detail).slice(0, 200)}` : ''), { urgent: true });
     else if (ev.type === 'error') { turnText.set(t, { ...turnText.get(t), err: true }); notifyPhone(tr(`${n}：运行出错`, `${n}: error`), ev.text); }
     else if (ev.type === 'watch' && !ev.ref) notifyPhone(n, ev.text);
-    else if (ev.type === 'sessionNote' && ev.kind) notifyPhone(tr(`「${ev.title}」`, `"${ev.title}"`) + ((tr({ done: '已完成', error: '因出错已停止', perm: '待确认' }, { done: ' completed', error: ' stopped with an error', perm: ' needs approval' }))[ev.kind] || ''), ev.text || '', { urgent: ev.kind === 'perm' });
+    else if (ev.type === 'sessionNote' && ev.kind) notifyPhone(tr(`「${ev.title}」`, `"${ev.title}"`) + ((tr({ done: '已完成', error: '因出错已停止', perm: '待确认' }, { done: ' completed', error: ' stopped with an error', perm: ' needs approval' }))[ev.kind] || ''), ev.text || '', { urgent: ev.kind === 'perm', link: `/session#tab=${encodeURIComponent(ev.ref)}` });
   }
   function phoneDone(t) {
     const r = turnText.get(t); turnText.delete(t);

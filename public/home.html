@@ -582,6 +582,7 @@ function i18nDom(r){ if(!EN) return; r=r||document; r.querySelectorAll('[data-en
 <div class="sgrp" id="setmore">
   <div class="srow" id="r_ptt" hidden><div class="sl"><b id="t_ptt_l">电脑上按住按键说话</b><small id="t_ptt_s" data-en="Hold the key on the PC to talk; replies play from the PC speakers, no need to open this page. When the cursor is in a search, settings or feedback box, your words go into that box instead">按住这个键说话，回复从电脑音箱播放，不用打开网页。光标在搜索、设置、反馈等输入框里时，会填进那个框</small><select class="small" id="t_mic" hidden title="电脑按键说话使用的麦克风" data-en-title="Microphone for push-to-talk on the PC"></select></div><button class="sw" id="t_ptt" role="switch" aria-labelledby="t_ptt_l"></button></div>
   <div class="srow"><div class="sl"><b id="t_vfix_l" data-en="Voice auto-correct">语音纠错</b><small data-en="Fixes misheard words, names and app names using the recent conversation, with no added wait">参考最近的对话，自动改正同音错字、人名和软件名，不增加等待时间</small></div><button class="sw" id="t_vfix" role="switch" aria-labelledby="t_vfix_l"></button></div>
+  <div class="srow" id="r_desk" hidden><div class="sl"><b id="t_desk_l" data-en="Desktop notifications">电脑通知</b><small data-en="When this window isn't in front, Windows shows a notification for finished tasks, approval requests and errors. Click it to open the window. Works without internet access">窗口不在前台时，任务完成、待确认和出错会弹出 Windows 通知，点按可打开窗口。不需要连接外网</small><small id="deskmsg"></small></div><button class="small" id="desktest" data-en="Test">测试</button><button class="sw" id="t_desk" role="switch" aria-labelledby="t_desk_l"></button></div>
   <div class="srow"><div class="sl"><b data-en="Phone notifications">手机推送</b><small data-en="When you're away from the PC, task completions, approval requests and errors are sent to your phone">离开电脑时，把任务完成、待确认和出错的通知推送到手机</small></div><button class="small" id="t_push"></button></div>
   <div id="pushbox" hidden><button class="small" id="wpbtn">📱 在此设备接收通知</button><span id="wpst"></span><button class="small" id="pushtest" data-en="Send a test">发送测试通知</button><button class="small" id="pushoff"></button>
     <details id="barkd"><summary data-en="Or use the Bark app (iPhone)">或使用 Bark App（iPhone）</summary><input id="pushkey" placeholder="粘贴 Bark App 首页中的网址：https://api.day.app/…" autocomplete="off"><button class="small" id="pushsave" data-en="Save">保存</button></details><span id="pushmsg"></span></div>
@@ -2430,6 +2431,7 @@ const WPTXT=EN?{app:'The desktop app can\'t receive web notifications. Open SacS
   :{app:'电脑上的程序窗口收不到网页通知：在手机上打开 SacShark（「任务」→「手机访问」），在手机上开启。',on:'此设备已开启通知 ✓',off:'',denied:'此设备已拒绝通知，请在系统设置中为此应用开启通知',home:'iPhone 需先将此页面「添加到主屏幕」，从主屏幕图标打开一次，再点按「允许」',no:'此浏览器不支持网页推送，请使用 https 地址或更换浏览器'};
 async function pushPaint(r){
   if(!r) try{ r=await (await fetch('/api/push')).json() }catch(_){ return }
+  if(r.desk){ const d=document.getElementById('t_desk'); document.getElementById('r_desk').hidden=!r.desk.available; d.textContent=''; d.dataset.on=r.desk.on?'1':''; d.setAttribute('aria-checked',r.desk.on?'true':'false') }
   const st=await wpState();
   document.getElementById('t_push').textContent=(!r.configured?L('未开启','Off'):!r.on?L('已暂停','Paused'):[r.web?L(`${r.web} 台设备`,`${r.web} device(s)`):'',r.bark?'Bark':''].filter(Boolean).join(' + '))+' ›';
   const wb=document.getElementById('wpbtn'); wb.hidden=st==='home'||st==='no'||st==='denied'||st==='app'; wb.textContent=st==='on'?L('此设备停止接收','Stop on this device'):L('📱 在此设备接收通知','📱 Get notifications on this device'); wb.dataset.on=st==='on'?'1':'';
@@ -2489,6 +2491,10 @@ async function pushPost(body,btn){ btn.disabled=true; let r; try{ r=await (await
 document.getElementById('pushsave').onclick=e=>{ const i=document.getElementById('pushkey'); pushPost({bark:i.value.trim()},e.currentTarget); i.value='' };
 document.getElementById('pushtest').onclick=e=>pushPost({test:true},e.currentTarget);
 document.getElementById('pushoff').onclick=e=>pushPost({on:!e.currentTarget.dataset.on},e.currentTarget);
+// 电脑通知（桌面版才显示这一行）
+async function deskPost(body,btn){ btn.disabled=true; const m=document.getElementById('deskmsg'); try{ const r=await (await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json(); m.textContent=r.msg||''; pushPaint(r) }catch(_){ m.textContent=L('未连接','Not connected') } btn.disabled=false }
+document.getElementById('t_desk').onclick=e=>deskPost({desk:!e.currentTarget.dataset.on},e.currentTarget);
+document.getElementById('desktest').onclick=e=>deskPost({deskTest:true},e.currentTarget);
 function closeCard(){ IOPEN=''; document.getElementById('ipanel').hidden=true }
 // 自动更新的按钮：立即更新（有任务在跑要再点一次确认）/ 回滚后重新更新
 async function updAct(c,a,b){

@@ -63,6 +63,7 @@
       "ptt.js",
       "push.js",
       "webpush.js",
+      "desknotify.js",
       "tunnel.js",
       "brand.js",
       "update.js",
