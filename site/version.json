@@ -1,24 +1,24 @@
 {
- "version": "0.2.3",
- "date": "2026-12-15",
- "page": "https://sacshark.com/",
- "notes_url": "https://github.com/SacShark/SacShark/releases/tag/v0.2.3",
- "downloads": {
-  "win-x64": "https://dl.sacshark.com/releases/v0.2.3/SacShark-Setup-0.2.3.exe",
-  "mac-arm64": "https://dl.sacshark.com/releases/v0.2.3/SacShark-0.2.3-arm64.dmg"
- },
- "notes": {
-  "zh": "自动更新：新版本在后台下载，只下载有变化的文件，空闲时自动换上，旧版本可随时回滚；安装包和更新改为从 sacshark.com 提供。",
-  "en": "Auto-update: new versions download in the background (only changed files) and install when you are away; previous versions are kept for rollback. Installers and updates now come from sacshark.com."
- },
- "app": {
-  "win-x64": {
-   "manifest": "https://dl.sacshark.com/app/manifests/0.2.3-win-x64.json",
-   "compat": "7a70179dbcc3cf95"
+  "version": "0.2.4",
+  "date": "2026-12-15",
+  "page": "https://sacshark.com/",
+  "notes_url": "https://github.com/SacShark/SacShark/releases/tag/v0.2.4",
+  "downloads": {
+    "win-x64": "https://dl.sacshark.com/releases/v0.2.4/SacShark-Setup-0.2.4.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.2.4/SacShark-0.2.4-arm64.dmg"
   },
-  "mac-arm64": {
-   "manifest": "https://dl.sacshark.com/app/manifests/0.2.3-mac-arm64.json",
-   "compat": "7a70179dbcc3cf95"
+  "notes": {
+    "zh": "新的思考动画：会锁定的 HDR 小光点，颜色和速度随思考档位变化；会话页不再显示不准确的费用估算。",
+    "en": "New thinking animation: an HDR lock-on light whose color and speed follow the effort level; the session page no longer shows an inaccurate cost estimate."
+  },
+  "app": {
+    "win-x64": {
+      "manifest": "https://dl.sacshark.com/app/manifests/0.2.4-win-x64.json",
+      "compat": "7a70179dbcc3cf95"
+    },
+    "mac-arm64": {
+      "manifest": "https://dl.sacshark.com/app/manifests/0.2.4-mac-arm64.json",
+      "compat": "7a70179dbcc3cf95"
+    }
   }
- }
 }
