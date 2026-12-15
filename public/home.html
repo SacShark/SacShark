@@ -1414,6 +1414,7 @@ document.getElementById('setbtn').onclick=async()=>{
     +`</div><div class="sh">${L('界面与语言','Display and language')}</div><div class="sgrp">`
     +row(L('界面语言','Interface language'),L('更改后页面会刷新','The page reloads after a change'),`<select class="sl_ui"><option value="zh"${st.lang==='zh'?' selected':''}>中文</option><option value="en"${st.lang==='en'?' selected':''}>English</option></select>`)
     +row(L('外观','Appearance'),L('只影响这台设备','Applies to this device only'),`<select id="sl_theme">${[['light',L('浅色','Light')],['dark',L('深色','Dark')],['auto',L('跟随系统','Match system')]].map(([v,n])=>`<option value="${v}"${Theme.get()===v?' selected':''}>${n}</option>`).join('')}</select>`)
+    +row(L('趣味状态文字','Playful status text'),L('思考和执行时，偶尔显示「目标已锁定」这类俏皮话。只影响这台设备','Now and then shows lines like "Target locked" while thinking or working. Applies to this device only'),`<button class="sw" id="t_cute" role="switch" aria-label="${L('趣味状态文字','Playful status text')}" data-on="${cuteOn()?1:''}" aria-checked="${cuteOn()}"></button>`)
     +row(L('语音识别语言','Speech recognition'),L('从下一句起生效。「自动」支持多语言混合，指定单一语言识别更准确','Applies from your next sentence. "Auto" handles mixed languages; a single language is more accurate'),`<select class="sl_asr">${(st.asrLangs||Object.keys(ASR_NAMES)).map(k=>`<option value="${k}"${st.asrLang===k?' selected':''}>${L(...ASR_NAMES[k])}</option>`).join('')}</select>`)
     +`</div><div class="lm dim" style="font-size:12px;margin:4px 6px 0;min-height:1em"></div>`;
   document.getElementById('aiPick').onclick=()=>openPicker();
@@ -1463,6 +1464,7 @@ document.getElementById('setbtn').onclick=async()=>{
     cb.onclick=async()=>{ cb.disabled=true; cb.textContent=L('正在检查…','Checking…'); try{ const u=await (await fetch('/api/update',{method:'POST'})).json(); UPD=u; vpaint(u); drawIsl(); if(updBusy(u)) setTimeout(vpoll,2000) }catch(_){} cb.disabled=false; cb.textContent=L('检查更新','Check for updates') };
     vb.appendChild(cb) }
   document.getElementById('sl_theme').onchange=e=>Theme.set(e.target.value);
+  document.getElementById('t_cute').onclick=e=>{ const b=e.currentTarget, on=!cuteOn(); try{ localStorage.setItem('cuteText',on?'1':'0') }catch(_){} b.dataset.on=on?'1':''; b.setAttribute('aria-checked',String(on)); cuteWord(''); thinkUpdate() };
   box.querySelectorAll('.sl_ui,.sl_asr').forEach(sel=>sel.onchange=async()=>{ const m=box.querySelector('.lm'); m.textContent=L('保存中…','Saving…');
     try{ const r=await langSave(box); if(r) m.textContent=L('✓ 已保存','✓ Saved') }catch(_){ m.textContent=L('保存失败','Couldn\'t save') } });
 };
@@ -2153,7 +2155,9 @@ const CUTE_ODDS={think:1/7,low:1/6,medium:1/6,high:1/3}, CUTE={
   medium:EN?['Target locked…','Sharking…','Chomping through it…','Fins at work…','Making waves…']:['目标已锁定…','鲨鲨出动…','咔嚓咔嚓干活中…','背鳍已出水…','正在奋力游过去…'],
   high:EN?['Target locked…','Target locked…','Closing in…','On the scent…','Deep dive…']:['目标已锁定…','目标已锁定…','正在逼近目标…','闻到气味了…','深海潜行中…']};
 const CW={k:'',word:'',last:'',next:0};
+function cuteOn(){ try{ return localStorage.getItem('cuteText')!=='0' }catch(_){ return true } }   // 设置里可以关（每台设备各自记）；关了全部显示普通文字，高档也是「正在执行」
 function cuteWord(k){
+  if(k&&!cuteOn()) return '';
   if(CW.k!==k||Date.now()>CW.next){ const keep=CW.k===k&&CW.word; CW.k=k; CW.word='';   // 刚显示完一句，先换回正常文字
     if(k&&!keep&&Math.random()<CUTE_ODDS[k]){ const c=CUTE[k].filter(w=>w!==CW.last); CW.word=CW.last=c[Math.floor(Math.random()*c.length)] }
     CW.next=Date.now()+(CW.word?13e3:60e3) }
@@ -2165,7 +2169,7 @@ function thinkUpdate(){
   const log=document.getElementById('log');
   if(on){const stick=log.scrollHeight-log.scrollTop-log.clientHeight<120;
     const eff=CUTE[document.body.dataset.effort]?document.body.dataset.effort:'low';
-    const tx=document.body.dataset.flag==='1'&&THINK.busy?L('Fable 正在执行…','Fable is working…'):eff==='high'&&(pend||THINK.busy)?cuteWord('high')||L('正在狩猎…','Hunting…'):pend||demo?cuteWord('think')||L('思考中…','Thinking…'):cuteWord(eff)||L('正在执行…','Working…');
+    const tx=document.body.dataset.flag==='1'&&THINK.busy?L('Fable 正在执行…','Fable is working…'):eff==='high'&&(pend||THINK.busy)&&cuteOn()?cuteWord('high')||L('正在狩猎…','Hunting…'):pend||demo?cuteWord('think')||L('思考中…','Thinking…'):cuteWord(eff)||L('正在执行…','Working…');
     if(THINK.row.lastChild.textContent!==tx){THINK.row.lastChild.textContent=tx;if(THINK.row.classList.contains('steady'))shimmerRun(THINK.row.lastChild)}
     if(THINK.row.parentNode!==log||log.lastChild!==THINK.row)log.appendChild(THINK.row);
     THINK.row.classList.add('on');THINK.row.classList.remove('fading');THINK.cube.start();
