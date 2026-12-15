@@ -29,7 +29,7 @@ import { createVoice } from './voice.js';
 import { createSystem } from './system.js';
 import { createSkills } from './skills.js';
 import { setLang, tr, lang, systemLang, systemAsrLang, ASR_LANGS, sendPage } from './i18n.js';
-import { regionInfo, regionWarn, netNote } from './region.js';
+import { regionInfo, regionWarn, netNote, directCN } from './region.js';
 import { frontPrompt } from './front.js';
 import {
   PROVIDERS, PROVIDER_IDS, providerState, isReady, maskKey, apiRoot, authHeaders,
@@ -1854,6 +1854,7 @@ const tunnel = createTunnel({
   dataDir: DATA_DIR,
   handler: (req, res) => server.emit('request', req, res),
   upgrade: (req, socket, head) => server.emit('upgrade', req, socket, head),
+  isCN: directCN,
   log: s => console.log(`  ${s}`),
 });
 if (loadConfig().tunnel) tunnel.start();

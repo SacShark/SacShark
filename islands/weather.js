@@ -13,7 +13,8 @@
 //               autoGeo：页面打开时自动拿一次位置（每个浏览器只问一次），交给这个 act
 //               priority 越大越靠前；等确认是 100、在干活 60、刚做完 50，天气这种常驻信息用 10 左右
 //   action(act, value, ctx)  用户点了 actions 里的按钮时调用（input 不为空时 value 是用户填的字），返回一句提示
-// ctx 里有：store.get() / store.set(对象)  存取这个小组件自己的设置；fetch(url)  带 10 秒超时的 fetch；log(文字)
+// ctx 里有：store.get() / store.set(对象)  存取这个小组件自己的设置；fetch(url)  带超时的 fetch，没连上会自动再试一次；log(文字)
+//   cn：这台电脑是不是在国内直接上网（访问国外服务会慢，可以提示用户多等一会儿）
 //   lang：界面语言 'zh' / 'en'；tr('中文', 'English')：按界面语言取文字（给人看的字都这样写，英文用户也能看懂）
 //
 // 天气数据来自 Open-Meteo（https://open-meteo.com）；卫星云图和雷达动画是自带的 /cloudmap 页面
@@ -63,8 +64,8 @@ export default {
       icon: now.is_day === 0 && icon === '☀️' ? '🌙' : icon,
       text: `${city.name} ${Math.round(now.temperature_2m)}°`,
       sub: tr(`体感 ${Math.round(now.apparent_temperature)}° · 湿度 ${now.relative_humidity_2m}%`, `Feels like ${Math.round(now.apparent_temperature)}° · Humidity ${now.relative_humidity_2m}%`),
-      detail: tr(`${desc} · ${city.name} · 当地时间 ${now.time.slice(11, 16)} 更新${city.isDefault ? '（未设置位置，暂时显示斐济天气）' : ''}。国内访问云图可能不稳定：第一次没反应的话，稍等一会儿就能用`,
-        `${desc} · ${city.name} · updated ${now.time.slice(11, 16)} local time${city.isDefault ? ' (location not set, showing Fiji)' : ''}`),
+      detail: tr(`${desc} · ${city.name} · 当地时间 ${now.time.slice(11, 16)} 更新${city.isDefault ? '（未设置位置，暂时显示斐济天气）' : ''}${ctx.cn ? '。国内加载云图较慢，请多等一会儿，加载好会自动显示' : ''}`,
+        `${desc} · ${city.name} · updated ${now.time.slice(11, 16)} local time${city.isDefault ? ' (location not set, showing Fiji)' : ''}${ctx.cn ? '. The cloud map loads slowly from mainland China. It will appear once loaded' : ''}`),
       priority: 10,
       frame: frameOf(city, ov, ctx.lang),
       ...(city.isDefault ? { autoGeo: 'here' } : {}),
@@ -88,7 +89,7 @@ export default {
     if (act !== 'city') return '';
     const q = String(value || '').trim();
     if (!q) throw new Error(tr('请输入城市名称', 'Enter a city name'));
-    const r = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?count=5&language=${ctx.lang === 'en' ? 'en' : 'zh'}&name=${encodeURIComponent(q)}`)).json();
+    const r = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?count=5&language=${ctx.lang === 'en' ? 'en' : 'zh'}&name=${encodeURIComponent(q)}`, { tries: 3 })).json();
     const list = r.results || [];
     if (!list.length) throw new Error(tr(`未找到「${q}」，请尝试其他写法（支持中文或英文）`, `Couldn't find "${q}". Try a different spelling.`));
     const best = [...list].sort((a, b) => (b.population || 0) - (a.population || 0))[0]; // 同名的取人口最多的那个

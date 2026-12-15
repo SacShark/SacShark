@@ -15,7 +15,7 @@ import { lang, tr } from './i18n.js';
 
 const sha = b => crypto.createHash('sha1').update(b).digest('hex');
 
-export function createIsland({ dataDir, appDir, derive = () => [], onAct = async () => null, log = () => {} }) {
+export function createIsland({ dataDir, appDir, derive = () => [], onAct = async () => null, isCN = async () => false, log = () => {} }) {
   const DIR = path.join(dataDir, 'islands');
   const BASE = path.join(DIR, '.base');
   const SRC = path.join(appDir, 'islands');
@@ -45,25 +45,48 @@ export function createIsland({ dataDir, appDir, derive = () => [], onAct = async
       set: v => fs.writeFileSync(f, JSON.stringify(v, null, 2)),
     };
   }
-  const fetchT = (url, opts = {}) => fetch(url, { ...opts, signal: AbortSignal.timeout(opts.timeout || 10000) });
+  // 没连上就自动再试一次，等得更久（10 秒 → 20 秒）：国内访问国外的天气服务，第一次常常超时
+  let cn = false;
+  async function fetchT(url, opts = {}) {
+    const ms = opts.timeout || 10000, tries = opts.tries || 2;
+    for (let i = 1; ; i++) {
+      try { return await fetch(url, { ...opts, signal: AbortSignal.timeout(i > 1 ? ms * 2 : ms) }); } catch (e) {
+        if (i < tries) continue;
+        throw Object.assign(new Error(cn ? tr('国内网络连接较慢，这次没连上，请稍等一会儿再试', "The connection from mainland China is slow and didn't go through. Wait a moment and try again") : tr('没连上，请检查网络后再试', "Couldn't connect. Check your network and try again")), { net: true, cause: e });
+      }
+    }
+  }
   // lang：'zh' / 'en'；tr('中文', 'English') 按界面语言取文字（小组件文件在数据目录里，没法 import i18n.js，所以从这里给）
-  const ctxOf = id => ({ store: storeOf(id), fetch: fetchT, log: m => log(`[${id}] ${m}`), lang: lang(), tr });
+  const ctxOf = id => ({ store: storeOf(id), fetch: fetchT, log: m => log(`[${id}] ${m}`), lang: lang(), tr, cn });
 
   async function runWidget(w) {
+    clearTimeout(w.again);
     try {
+      const q = isCN().then(v => { cn = v; }, () => {});
+      await Promise.race([q, new Promise(r => setTimeout(r, 1500))]);   // 查得慢就不等，先去拿内容
       const it = await w.mod.run(ctxOf(w.mod.id));
       w.item = it ? { priority: 10, ...it, id: w.mod.id, widget: true } : null;
-      w.err = null;
+      w.err = null; w.miss = 0; w.wait = false;
     } catch (e) {
       w.err = e.message;
-      log(`小组件 ${w.mod.id} 出错：${e.message}`);
-      if (!w.item) w.item = null; // 出错时保留上一次的结果
+      log(`小组件 ${w.mod.id} 出错：${e.message}${e.cause ? `（${e.cause.cause?.code || e.cause.name}）` : ''}`);
+      // 出错时保留上一次的结果。连不上网的：不用等到下一轮，过一会儿自动再试；还没有过结果就先占个格子，告诉用户在连
+      if (e.net && widgets.get(w.mod.id) === w) {
+        w.miss = (w.miss || 0) + 1;
+        if (!w.item || w.wait) {
+          w.wait = true;
+          const n = w.mod.name, name = Array.isArray(n) ? tr(...n) : n || w.mod.id;
+          w.item = { id: w.mod.id, widget: true, priority: 10, icon: '⏳', text: name, sub: tr('正在连接…', 'Connecting…'),
+            detail: cn ? tr('国内网络连接较慢，请多等一会儿，连上后会自动显示。', 'The connection from mainland China is slow. Please wait a little longer; it will show up once connected.') : tr('暂时没连上，正在自动重试。', "Couldn't connect yet. Retrying automatically.") };
+        }
+        w.again = setTimeout(() => runWidget(w), [10, 20, 40, 60][Math.min(w.miss - 1, 3)] * 1000); w.again.unref?.();
+      }
     }
     changed();
   }
 
   async function loadAll() {
-    for (const w of widgets.values()) clearInterval(w.timer);
+    for (const w of widgets.values()) { clearInterval(w.timer); clearTimeout(w.again); }
     widgets.clear();
     let files = [];
     try { files = fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !f.startsWith('_')); } catch { files = []; }

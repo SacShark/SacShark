@@ -101,6 +101,21 @@ export async function regionInfo({ fresh = false } = {}) {
   return cache;
 }
 
+// 这台电脑直接上网（不走代理）时在不在中国大陆：只用来决定要不要提示「国内网络可能要多等一会儿」。
+// 天气、云图、二维码通道都是直连的，所以这里也查直连的出口；查不到就按系统时区猜。结果缓存 6 小时
+let direct = null;
+export function directCN() {
+  if (direct && Date.now() - direct.at < 6 * 3600e3) return direct.p;
+  const tz = () => /^Asia\/(Shanghai|Urumqi|Chongqing|Harbin|Kashgar)$|^PRC$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+  const p = (async () => {
+    if (process.env.AGENT_DESK_REGION_TEST !== undefined) return process.env.AGENT_DESK_REGION_TEST.split(',')[0] === 'CN';
+    const c = cache && !cache.proxy && cache.ip4 && Date.now() - cache.at < 6 * 3600e3 ? cache.ip4 : await country(4, null).catch(() => null);
+    return c ? c === 'CN' : tz();
+  })().catch(() => tz());
+  direct = { at: Date.now(), p };
+  return p;
+}
+
 export function netNote() {
   return tr('Claude Code 是从运行 SacShark 的这台电脑访问 Anthropic 的：这台电脑需要处在合规、稳定的网络环境里（位于 Anthropic 支持的国家和地区，IPv4 和 IPv6 都算）。用手机远程访问时，手机在哪、用什么网络都不受影响。',
     'Claude Code reaches Anthropic from the computer running SacShark, so that computer needs a compliant, stable network (in a country or region Anthropic supports; this applies to both IPv4 and IPv6). Phones that connect remotely are not affected, wherever they are and whatever network they use.');

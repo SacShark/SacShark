@@ -30,6 +30,7 @@ import { createWatch } from './watch.js';
 import { createBattery } from './battery.js';
 import { createIsland } from './island.js';
 import { createPtt, PTT_ID } from './ptt.js';
+import { directCN } from './region.js';
 import { createPush, parseBark } from './push.js';
 import { createWebPush } from './webpush.js';
 
@@ -219,6 +220,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       return sendPage(res, path.join(appDir, 'public', 'cloudmap.html')), true;
     }
     if (p === '/api/maptile' && m === 'GET') return mapTile(req, res), true;
+    if (p === '/api/net' && m === 'GET') return send(res, 200, { cn: await directCN() }), true;   // 在不在国内：页面上决定要不要提示「多等一会儿」
     if (p === '/api/volume') {
       const cfg = loadConfig();
       if (m === 'POST') {
@@ -546,7 +548,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     }
     return { ok: false, msg: tr('不支持该操作', 'Unsupported action') };
   }
-  const island = createIsland({ dataDir, appDir, derive: islandDerived, onAct: islandAct, log: m => console.log(`[状态格子] ${m}`) });
+  const island = createIsland({ dataDir, appDir, derive: islandDerived, onAct: islandAct, isCN: directCN, log: m => console.log(`[状态格子] ${m}`) });
   island.onChange(items => push({ kind: 'island', items }));
   island.start().catch(e => console.error('状态格子启动失败', e));
 
@@ -568,7 +570,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       if (c && Date.now() - c.at < 120e3) { res.writeHead(200, { 'content-type': c.type, 'cache-control': 'no-store' }); res.end(c.body); return; }
     }
     try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
+      const r = await fetch(url, { signal: AbortSignal.timeout(isImg ? 25000 : 30000) });   // 国内连得慢，多等一会儿；没连上页面会自己再试
       const body = Buffer.from(await r.arrayBuffer());
       const type = r.headers.get('content-type') || 'application/octet-stream';
       if (!r.ok) { res.writeHead(r.status, { 'content-type': type, 'cache-control': 'no-store' }); res.end(body); return; }

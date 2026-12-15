@@ -49,7 +49,9 @@
 .icard .ihtml ul.tl{margin:4px 0;padding-left:18px}
 .ev.heard.live{opacity:.5;font-style:italic}.ev.heard.live::after{content:' …'}.ev.heard.live.wait::after{content:' ⋯ 识别中'}
 .ev.heard.fixed::after{content:' ✎';opacity:.45;font-size:.85em}
-.icard .tqr{margin:12px auto 4px;width:190px;background:#fff;border-radius:10px;padding:6px}.icard .tqr svg{display:block;width:100%;height:auto}.icard .ihtml ul.tl li{margin:2px 0}
+.tqr{margin:12px auto 4px;width:190px;background:#fff;border-radius:10px;padding:6px}.tqr svg{display:block;width:100%;height:auto}
+#tunq{border-left:3px solid var(--ok);white-space:normal;padding:12px 40px 12px 14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}#tunq .tqr{margin:0;width:170px;flex:none}#tunq .tqt{flex:1;min-width:190px;line-height:1.6}#tunq .tqt .dim{color:var(--dim);font-size:12.5px;margin-top:4px}#tunq .tqx{position:absolute;top:6px;right:6px;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;color:var(--dim);font-size:18px;line-height:1}
+.icard .ihtml ul.tl li{margin:2px 0}
 #apps a.isl.leaving{border-color:#4da3ff88}#apps a.isl.leaving .st{color:#9cc9ff}
 #apps a.isl .icd{position:absolute;left:0;bottom:0;height:3px;background:var(--acc);transition:width .25s linear}
 #apps a.isl.gone{opacity:0;transform:scale(.92);transition:opacity .3s,transform .3s}
@@ -2185,12 +2187,33 @@ const tipDone=id=>{ try{ return localStorage.getItem('tip:'+id)==='1' }catch(_){
 const autoOn=()=>document.body.classList.contains('auto');
 // 外网访问（Cloudflare 临时隧道）：状态从 /api/tunnel 来；开着的时候格子一直在（电脑重启后要回来扫码）
 let TUN=null, tunT=null;
+// 点了「显示二维码」后不用守着卡片：好了就直接放到主界面的对话里（卡片正开着就在卡片里显示）；手机扫完自动收起
+let tunWait=false, tunDev=0;
+function tunInline(){
+  let d=document.getElementById('tunq'); const T=TUN||{}, qr=T.pc&&T.state==='on'&&T.qr, open=IOPEN==='tip:tunnel';
+  if(T.state==='off'){ tunWait=false; d&&d.remove(); return }
+  if(qr&&tunWait){ tunWait=false; tunDev=T.devices||0;
+    if(!open&&!d){ d=document.createElement('div'); d.className='ev'; d.id='tunq'; const stick=nearBottom(); log.appendChild(d); if(stick||!document.hidden) setTimeout(()=>d.scrollIntoView({block:'nearest'}),30) } }
+  if(!d) return;
+  if(open){ d.remove(); return }
+  if((T.devices||0)>tunDev){ d.innerHTML=`<div class="tqt"><b>${L('✓ 手机已连接','✓ Phone connected')}</b><div class="dim">${L('以后要连接别的手机，点顶部的「手机访问」。','To add another phone, tap "Phone access" at the top.')}</div></div>`; d.id=''; return }
+  if(!qr){ d.innerHTML=`<div class="tqt">${esc(T.msg||L('正在重新连接…','Reconnecting…'))}</div>`; return }
+  if(d.dataset.code!==T.code){ d.dataset.code=T.code;
+    d.innerHTML=`<div class="tqr">${T.qr}</div><div class="tqt"><b>${L('二维码已生成，用手机相机扫描即可连接','Your QR code is ready. Scan it with your phone camera')}</b>
+<div class="dim">${L('刷新倒计时','Refreshes in')} <span class="tqrcd">${tunLeft()}</span></div>
+<div class="dim">${L('无法扫描时，在手机浏览器打开','Can\'t scan? Open this in your phone\'s browser:')} <span style="user-select:all;word-break:break-all">${esc(T.url||'')}</span>${L('，输入配对码',' and enter')} <b style="letter-spacing:2px;user-select:all">${esc(T.code||'')}</b></div>
+${T.cn?`<div class="dim">${L('国内网络打开较慢：扫码后第一次没反应的话，多等一会儿再刷新。','Loading is slow from mainland China. If nothing happens at first, wait a little and refresh.')}</div>`:''}</div>
+<button type="button" class="tqx" title="${L('收起','Hide')}" aria-label="${L('收起','Hide')}">×</button>`;
+    d.querySelector('.tqx').onclick=()=>d.remove() }
+}
 async function tunLoad(body){
-  try{ TUN=await (await fetch('/api/tunnel',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})).json() }catch(_){ return }
-  drawIsl();
+  if(body&&body.on){ tunWait=true }
+  try{ TUN=await (await fetch('/api/tunnel',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})).json() }catch(_){ clearTimeout(tunT); if(tunWait||document.getElementById('tunq')||IOPEN==='tip:tunnel') tunT=setTimeout(()=>tunLoad(),3000); return }   // 服务正在重启：过一会儿再看
+
+  tunInline(); drawIsl();
   if(IOPEN==='tip:tunnel'){ const it=tipItems().find(x=>x.id==='tip:tunnel'); if(it) openCard(it) }
   clearTimeout(tunT);   // 正在下载 / 连接中，或者卡片开着（二维码会换）：一会儿再看
-  if(TUN&&(['downloading','starting','error'].includes(TUN.state)||IOPEN==='tip:tunnel')) tunT=setTimeout(()=>tunLoad(),TUN.state==='on'?15000:2000);
+  if(TUN&&(['downloading','starting','error'].includes(TUN.state)||IOPEN==='tip:tunnel'||document.getElementById('tunq'))) tunT=setTimeout(()=>tunLoad(),TUN.state==='on'?4000:2000);
 }
 tunLoad();
 function tunTile(){
@@ -2203,11 +2226,11 @@ function tunTile(){
     h+=`<div class="tqr">${T.qr}</div><div style="text-align:center">${L('使用手机相机扫描二维码即可连接','Scan with your phone camera to connect')}</div>
 <div class="dim" style="text-align:center">${L(`二维码 <b id="tqrcd">${tunLeft()}</b> 后自动刷新`,`QR code refreshes in <b id="tqrcd">${tunLeft()}</b>`)}</div>
 <div class="tb">${L(`无法扫描时，请在手机浏览器中打开<br>${U}<br>输入 6 位配对码 ${C}。配对码随二维码刷新，仅可使用一次。`,`Can't scan? Open this in your phone's browser:<br>${U}<br>Enter the 6-digit pairing code ${C}. The code refreshes with the QR code and can be used once.`)}</div>`;
-  } else if(T.pc&&on) h+=`<div class="tb" style="text-align:center">${T.state==='error'?esc(T.msg||L('出现错误','Something went wrong')):esc(T.msg||L('正在生成二维码…','Creating the QR code…'))}</div>`;
+  } else if(T.pc&&on) h+=`<div class="tb" style="text-align:center">${T.state==='error'?esc(T.msg||L('出现错误','Something went wrong')):esc(T.msg||L('正在生成二维码…','Creating the QR code…'))}</div>${T.hint?`<div class="dim" style="text-align:center">${esc(T.hint)}</div>`:''}<div class="dim" style="text-align:center">${L('可以先关掉这个卡片去忙别的，二维码好了会直接显示在主界面。','You can close this card in the meantime. The QR code will show up on the home screen when it\'s ready.')}</div>`;
   else if(!T.pc) h+=`<div class="tb">${L('如需连接新手机，请在电脑上打开此卡片并扫描二维码。','To add a phone, open this tile on the PC and scan the QR code.')}${T.here==='tunnel'?L('当前设备正通过此方式连接。',' This device is connected this way.'):''}</div>`;
   if(T.pc&&on&&navigator.maxTouchPoints>0) h+=`<div class="dim" style="text-align:center">${L('请用另一台手机扫描二维码，或在要连接的手机上输入配对码。','Scan the QR code with another phone, or enter the pairing code on the phone you want to connect.')}</div>`;
-  const TS=`<a href="https://tailscale.com/download" target="_blank" rel="noopener">${L('下载 Tailscale','Get Tailscale')}</a>`;
-  if(!EN) h+=`<div class="tb">国内网络访问可能不稳定：扫码后如果第一次没反应，稍等一会儿再刷新就能用。</div>`;
+  const TS=`<a style="color:var(--acc)" href="https://tailscale.com/download" target="_blank" rel="noopener">${L('下载 Tailscale','Get Tailscale')}</a>`;
+  if(T.cn&&T.state==='on') h+=`<div class="tb">${L('国内网络打开较慢：扫码后第一次没反应的话，多等一会儿再刷新就能用。','Loading is slow from mainland China. If nothing happens after scanning, wait a little and refresh.')}</div>`;
   h+=L(`<div class="tb">注意：电脑或${nm}每次重启后，二维码都会变更，需返回此处重新扫描。</div>
 <div class="tb">此方式使用 Cloudflare 公共测试通道，手机与电脑之间的聊天内容会在 Cloudflare 解密后转发，存在泄露风险。<b>传文件例外</b>：扫码配对的手机传 200 MB 以内的文件时会端到端加密，Cloudflare 看不到内容。未配对的设备无法访问；如有顾虑，请改用 Tailscale。</div>
 <div class="dim">使用 Tailscale（免费）：在手机和电脑上安装并登录同一账号。内容全程加密，且地址固定，重启后无需重新扫码。 ${TS}</div>`,
@@ -2221,12 +2244,13 @@ function tunTile(){
   if(T.pc&&!on) acts.push({label:L('📱 显示二维码','📱 Show QR code'),tun:{on:true}});
   if(T.pc&&T.devices) acts.push({label:L('解除所有已配对设备','Unpair all devices'),tun:{revoke:true}});
   acts.push({label:L('我知道了','Got it'),dismiss:true});
-  return { id:'tip:tunnel', local:true, icon:'📱', priority:16, text:L('Tips: 手机访问','Tips: Phone access'), sub:T.state==='error'?L('出现错误，点按查看','Something went wrong. Tap to view'):L('用手机远程控制','Control it from your phone'), tone:T.state==='error'?'warn':'', html:h, actions:acts, onOpen:()=>{ if(T.pc&&T.state==='off') tunLoad({on:true}); else tunLoad() } };   // 点开就出二维码（没开就顺手打开）
+  return { id:'tip:tunnel', local:true, icon:'📱', priority:16, text:L('Tips: 手机访问','Tips: Phone access'), sub:T.state==='error'?L('暂时连不上，点按查看','Not connected. Tap to view'):T.state==='starting'||T.state==='downloading'?L('正在连接，请稍候…','Connecting, please wait…'):document.getElementById('tunq')?L('二维码已生成','QR code is ready'):L('用手机远程控制','Control it from your phone'), tone:T.state==='error'?'warn':document.getElementById('tunq')?'ok':'', html:h, actions:acts, onOpen:()=>{ if(T.pc&&T.state==='off') tunLoad({on:true}); else tunLoad() } };   // 点开就出二维码（没开就顺手打开）
 }
 // 二维码还剩多久刷新（mm:ss）；卡片开着时每秒更新，到点自动换新码
 function tunLeft(){ const s=Math.max(0,Math.round(((TUN&&TUN.until)||0)-Date.now())/1000|0); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}` }
 setInterval(()=>{
-  if(IOPEN!=='tip:tunnel'||!TUN||TUN.state!=='on'||!TUN.until) return;
+  if((IOPEN!=='tip:tunnel'&&!document.getElementById('tunq'))||!TUN||TUN.state!=='on'||!TUN.until) return;
+  document.querySelectorAll('.tqrcd').forEach(x=>x.textContent=tunLeft());
   const e=document.getElementById('tqrcd'); if(e) e.textContent=tunLeft();
   if(Date.now()>TUN.until+1000){ TUN.until=0; tunLoad() }
 },1000);
@@ -2524,9 +2548,12 @@ function iInput(c,it,a){
   ok.onclick=e=>{ e.stopPropagation(); go() }; inp.onkeydown=e=>{ if(e.key==='Enter') go(); if(e.key==='Escape') closeCard() };
   ia.append(inp,ok); if(window.VoiceIn) VoiceIn.attach(inp); inp.focus();
 }
+let NETCN=false; fetch('/api/net').then(r=>r.json()).then(j=>{ NETCN=!!j.cn },()=>{});
 async function iAct(c,it,a,value,btn){
   btn.disabled=true;
+  const slow=setTimeout(()=>c&&iMsg(c,!it.widget?L('正在处理，请稍候…','Working on it, please wait…'):NETCN?L('正在连接，国内网络较慢，请多等一会儿…','Connecting. This is slow from mainland China, please wait a little longer…'):L('正在连接，请稍候…','Connecting, please wait…')),2500);   // 网慢时别让人以为没点上
   let r; try{ r=await (await fetch('/api/island/act',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:it.id,act:a.act,value})})).json() }catch(_){ r={ok:false,msg:L('未连接','Not connected')} }
+  clearTimeout(slow); const om=c&&c.querySelector('.imsg'); if(om) om.remove();
   btn.disabled=false; document.activeElement?.blur?.();
   if(c&&r.msg){ let m=c.querySelector('.imsg'); if(!m){ m=document.createElement('div'); m.className='imsg'; c.appendChild(m) } m.textContent=r.msg; m.style.color=r.ok?'':'var(--bad)' }
   else if(r.ok&&c&&!a.stay) setTimeout(closeCard,300);

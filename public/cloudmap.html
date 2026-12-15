@@ -61,9 +61,17 @@ for (let ty = Math.floor((PY - 180) / 256); ty <= Math.floor((PY + 180) / 256); 
     if (ty >= 0 && ty < N) TILES.push({ tx, ty, x: ((tx % N) + N) % N });
 
 const imgs = new Map();
-function img(url) { // 同一张图只加载一次
+// 同时最多加载 4 张：浏览器对同一个地址只给 6 条连接，网慢时全占了，主界面的按钮也会跟着卡住
+let busy = 0; const queue = [];
+function pump() { while (busy < 4 && queue.length) { const e = queue.shift(); busy++; e.im.src = e.url; } }
+function img(url) { // 同一张图只加载一次；没加载到的过一会儿自动再试，先把别的画出来
   let e = imgs.get(url);
-  if (!e) { e = { im: new Image(), ok: false, done: false }; e.p = new Promise(r => { e.im.onload = () => { e.ok = e.done = true; r() }; e.im.onerror = () => { e.done = true; r() }; }); e.im.src = url; imgs.set(url, e); }
+  if (!e) {
+    e = { im: new Image(), url, ok: false, done: false, tries: 0 };
+    e.im.onload = () => { e.ok = e.done = true; busy--; pump(); };
+    e.im.onerror = () => { e.done = true; busy--; pump(); if (++e.tries < 5) setTimeout(() => { if (imgs.get(url) === e) { queue.push(e); pump(); } }, [3, 8, 20, 40][e.tries - 1] * 1000); };
+    imgs.set(url, e); queue.push(e); pump();
+  }
   return e;
 }
 const layerFrame = (fn) => TILES.map(t => ({ ...t, e: img(fn(t)) }));
@@ -76,11 +84,13 @@ let frames = [], base = null, cur = 0, hold = 0, paused = false, credit = '';
 const fmt = t => new Date(t).toLocaleTimeString(L('zh-CN', 'en-US'), { hour: '2-digit', minute: '2-digit', hour12: false });
 const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? L(`${m} 分钟前`, `${m} min ago`) : L(`${Math.floor(m / 60)} 小时 ${m % 60} 分钟前`, `${Math.floor(m / 60)} h ${m % 60} min ago`); };
 
+const getText = async u => { const r = await fetch(u); if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { net: true }); return r.text(); };
+
 // 卫星图实际有哪些时间点（NASA 偶尔缺几张）
 async function satTimes() {
   const iso = d => new Date(d).toISOString().slice(0, 19) + 'Z';
   const now = Date.now();
-  const xml = await (await fetch(tileUrl('gibs', `1.0.0/${SAT.layer}/default/GoogleMapsCompatible_Level${SAT.lvl}/all/${iso(now - 6 * 3600e3)}--${iso(now)}.xml`))).text();
+  const xml = await getText(tileUrl('gibs', `1.0.0/${SAT.layer}/default/GoogleMapsCompatible_Level${SAT.lvl}/all/${iso(now - 6 * 3600e3)}--${iso(now)}.xml`));
   const dom = (/<Domain>([^<]*)<\/Domain>/.exec(xml) || [])[1] || '';
   const out = [];
   for (const part of dom.split(',')) {
@@ -97,28 +107,40 @@ const satFrame = t => layerFrame(x => tileUrl('gibs', `${SAT.layer}/default/${ne
 async function load() {
   try {
     if (MODE === 'sat') {
-      if (!SAT) { $('msg').textContent = L('此位置暂无静止卫星云图（NASA 仅覆盖美洲、太平洋及东亚、澳洲）。可查看雷达或云量预报。', 'No satellite cloud imagery for this location (NASA covers only the Americas, the Pacific, East Asia and Australia). Use radar or the cloud forecast instead.'); return; }
+      if (!SAT) { noSat = true; $('msg').textContent = L('此位置暂无静止卫星云图（NASA 仅覆盖美洲、太平洋及东亚、澳洲）。可查看雷达或云量预报。', 'No satellite cloud imagery for this location (NASA covers only the Americas, the Pacific, East Asia and Australia). Use radar or the cloud forecast instead.'); return; }
       const ts = await satTimes();
       if (!ts.length) throw new Error(L('卫星图暂不可用', 'Satellite imagery unavailable'));
-      frames = ts.map(t => ({ t, tiles: satFrame(t) }));
+      frames = ts.reverse().map(t => ({ t, tiles: satFrame(t) })).reverse();   // 先加载最新的，网慢时也能尽快看到
       credit = `NASA GIBS · ${SAT.name}`;
     } else {
-      const j = await (await fetch(tileUrl('rvapi', 'weather-maps.json'))).json();
+      const j = JSON.parse(await getText(tileUrl('rvapi', 'weather-maps.json')));
       if (j.host !== 'https://tilecache.rainviewer.com') throw new Error(L('雷达数据源地址已变更', 'Radar data source has changed'));
       const past = (j.radar?.past || []).slice(-13);
       if (!past.length) throw new Error(L('雷达图暂不可用', 'Radar unavailable'));
-      frames = past.map(f => ({ t: f.time * 1000, tiles: layerFrame(x => tileUrl('rv', `${f.path.slice(1)}/256/${Z}/${x.x}/${x.ty}/4/1_1.png`)) }));
+      frames = past.reverse().map(f => ({ t: f.time * 1000, tiles: layerFrame(x => tileUrl('rv', `${f.path.slice(1)}/256/${Z}/${x.x}/${x.ty}/4/1_1.png`)) })).reverse();
       if (SAT) { const ts = await satTimes().catch(() => []); if (ts.length) base = satFrame(ts[ts.length - 1]); } // 底图：最新一张卫星图
       credit = `RainViewer${base ? ' · NASA GIBS' : ''}`;
     }
     $('cr').textContent = credit;
-    const keep = new Set([...REF, ...(base || []), ...frames.flatMap(f => f.tiles)].map(x => x.e.im.src)); // 过时的帧不留在内存里
-    for (const [u, e] of imgs) if (!keep.has(e.im.src)) imgs.delete(u);
+    const keep = new Set([...REF, ...(base || []), ...frames.flatMap(f => f.tiles)].map(x => x.e)); // 过时的帧不留在内存里
+    for (const [u, e] of imgs) if (!keep.has(e)) imgs.delete(u);
     if (cur >= frames.length) cur = frames.length - 1;
     if (!started) { cur = frames.length - 1; started = true; }
-  } catch (e) { if (!frames.length) $('msg').textContent = L('云图加载失败：', 'Couldn\'t load cloud map: ') + e.message; }
+    miss = 0;
+  } catch (e) {   // 没连上：不用等到下一轮，过一会儿自动再试
+    miss++; clearTimeout(again); again = setTimeout(load, [5, 10, 20, 40, 60][Math.min(miss - 1, 4)] * 1000);
+    if (!frames.length) waiting();
+  }
 }
-let started = false;
+let started = false, miss = 0, again = 0, CN = false; const T0 = Date.now();
+fetch('/api/net').then(r => r.json()).then(j => { CN = !!j.cn; if (!canvasReady()) waiting(); }).catch(() => {});
+const canvasReady = () => frames.some(ready);
+// 还没画出来时的提示：国内直接说要多等一会儿；别的地方等久了才说
+function waiting() {
+  const slow = CN ? L('国内网络连接较慢，请多等一会儿，加载好会自动显示', 'The connection from mainland China is slow. Please wait a little longer; the map will appear once loaded')
+    : miss || Date.now() - T0 > 12e3 ? L('比平时慢一些，正在自动重试', 'Taking longer than usual. Retrying automatically') : '';
+  $('msg').innerText = L('云图加载中…', 'Loading cloud map…') + (slow ? '\n' + slow : '') + (miss > 4 ? '\n' + L('暂时连不上云图服务，天气数据不受影响', "Can't reach the map service right now. Weather data isn't affected") : '');
+}
 
 const ready = f => f.tiles.every(x => x.e.done) && f.tiles.some(x => x.e.ok);
 
@@ -145,10 +167,12 @@ function draw() {
   }
 }
 
+let noSat = false;
 function tick() {
-  if (!frames.length) return;
+  if (noSat) return;
+  if (!frames.length) { waiting(); return; }
   const ok = frames.map(ready);
-  if (!ok.some(Boolean)) { $('msg').textContent = L(`云图加载中…`, 'Loading cloud map…'); return; }
+  if (!ok.some(Boolean)) { waiting(); return; }
   if (!ok[cur]) cur = ok.lastIndexOf(true);
   if (!paused) {
     if (cur === frames.length - 1 && hold < HOLD) hold++;
