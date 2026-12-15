@@ -46,7 +46,10 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
     const dl = (j.downloads || {})[platKey];
     const url = okUrl(dl) ? dl : okUrl(j.page) ? j.page : 'https://sacshark.com/';
     const notes = typeof j.notes === 'object' && j.notes ? String(j.notes.zh || j.notes.en || '') : String(j.notes || '');
-    const appInfo = j.app && okUrl(j.app.manifest) ? { manifest: j.app.manifest, compat: String(j.app.compat || '') } : null;
+    // 自动更新的文件清单按系统分开：app: { "win-x64": {manifest, compat}, "mac-arm64": {...} }（也兼容只写一份）
+    const plat = `${process.platform === 'darwin' ? 'mac' : process.platform === 'win32' ? 'win' : process.platform}-${process.arch}`;
+    const a = j.app && (j.app[plat] || (j.app.manifest ? j.app : null));
+    const appInfo = a && okUrl(a.manifest) ? { manifest: a.manifest, compat: String(a.compat || '') } : null;
     return { latest, url, notes: notes.slice(0, 1500), appInfo };
   }
   async function fromGitHub() {
