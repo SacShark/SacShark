@@ -216,14 +216,20 @@
     b.onclick = function(){ var n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); paint(); };
     matchMedia('(prefers-color-scheme: light)').addEventListener('change', paint); paint();
   })();
-  // 下载按钮直接指向最新版本的安装包；取不到就留在版本页
-  fetch('https://api.github.com/repos/SacShark/SacShark/releases/latest').then(function(r){ return r.json(); }).then(function(j){
-    (j.assets || []).forEach(function(a){
-      if (/\.exe$/i.test(a.name)) document.querySelectorAll('.dlWin').forEach(function(e){ e.href = a.browser_download_url; });
-      if (/arm64\.dmg$/i.test(a.name)) document.querySelectorAll('.dlMac').forEach(function(e){ e.href = a.browser_download_url; });
-    });
-    if (j.tag_name) document.querySelectorAll('.ver').forEach(function(e){ e.textContent = ' · ' + j.tag_name; });
-  }).catch(function(){});
+  // 下载按钮：先读本站的 version.json（安装包在 dl.sacshark.com，国内也能下）；读不到再问 GitHub
+  function setDl(win, mac, ver){
+    if (win) document.querySelectorAll('.dlWin').forEach(function(e){ e.href = win; });
+    if (mac) document.querySelectorAll('.dlMac').forEach(function(e){ e.href = mac; });
+    if (ver) document.querySelectorAll('.ver').forEach(function(e){ e.textContent = ' · v' + String(ver).replace(/^v/, ''); });
+  }
+  fetch('version.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+    var d = j.downloads || {}; setDl(d['win-x64'], d['mac-arm64'], j.version);
+  }).catch(function(){
+    fetch('https://api.github.com/repos/SacShark/SacShark/releases/latest').then(function(r){ return r.json(); }).then(function(j){
+      var w, m; (j.assets || []).forEach(function(a){ if (/\.exe$/i.test(a.name)) w = a.browser_download_url; if (/arm64\.dmg$/i.test(a.name)) m = a.browser_download_url; });
+      setDl(w, m, j.tag_name);
+    }).catch(function(){});
+  });
 </script>
 </body>
 </html>

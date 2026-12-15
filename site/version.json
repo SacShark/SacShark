@@ -1,0 +1,14 @@
+{
+  "version": "0.2.2",
+  "date": "2026-12-15",
+  "page": "https://sacshark.com/",
+  "notes_url": "https://github.com/SacShark/SacShark/releases/tag/v0.2.2",
+  "downloads": {
+    "win-x64": "https://dl.sacshark.com/releases/v0.2.2/SacShark-Setup-0.2.2.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.2.2/SacShark-0.2.2-arm64.dmg"
+  },
+  "notes": {
+    "zh": "许可证改为 PolyForm Perimeter；新的鲨鱼鳍思考动画；手机访问不再触发防火墙提示；新增 Mac 版（Apple 芯片）。",
+    "en": "License changed to PolyForm Perimeter; new shark-fin thinking animation; phone access no longer triggers a firewall prompt; new Mac build (Apple silicon)."
+  }
+}

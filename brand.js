@@ -12,3 +12,6 @@ export const APP_VERSION = String(pkg.version || '0.0.0');
 // 环境变量 AGENT_DESK_UPDATE_REPO 可以临时换一个仓库（测试用）
 const repo = process.env.AGENT_DESK_UPDATE_REPO || pkg.updateRepo || '';
 export const UPDATE_REPO = /^[\w.-]+\/[\w.-]+$/.test(repo) ? repo : '';
+// 版本信息文件（官网上的 version.json）：检查更新先看它，国内也能访问；看不到再去 GitHub。环境变量 AGENT_DESK_UPDATE_FEED 可临时替换（测试用）
+const feed = process.env.AGENT_DESK_UPDATE_FEED || pkg.updateFeed || '';
+export const UPDATE_FEED = /^https:\/\/[^\s"'<>]+$/.test(feed) ? feed : '';
