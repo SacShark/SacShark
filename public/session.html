@@ -169,6 +169,15 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
   textarea::placeholder { color: var(--text-3); }
   .composer-bar { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
   select { font: inherit; font-size: 13px; color: var(--text-2); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 9px; padding: 4px 8px; max-width: 230px; }
+  /* 旗舰模型 Fable：选中时菜单和输入框一圈金色，刚选上时亮一下 */
+  select.flag { color: #a87508; border-color: #d9a52b; }
+  .composer.flag, .composer.flag:focus-within { border-color: #d9a52b; box-shadow: 0 0 0 1px #d9a52b55, 0 2px 18px #d9a52b33; }
+  :root[data-theme="dark"] select.flag { color: #f2c14e; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) select.flag { color: #f2c14e; } }
+  @keyframes flagIn { 0% { box-shadow: 0 0 0 0 #f2c14e00; } 30% { box-shadow: 0 0 0 4px #f2c14e88, 0 0 46px #f2c14e88; } 100% { box-shadow: 0 0 0 1px #d9a52b55, 0 2px 18px #d9a52b33; } }
+  .composer.flagin { animation: flagIn 1.1s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .composer.flagin { animation: none; } }
+  .flaguse { font-size: 12px; color: #b5820f; white-space: nowrap; }
   select.danger { color: var(--danger); border-color: var(--danger); }
   .ctx { font-size: 12px; color: var(--text-3); white-space: nowrap; display: flex; align-items: center; gap: 6px; }
   .ctx .meter { width: 46px; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
@@ -345,6 +354,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
     <textarea id="input" rows="1" placeholder="输入任务（Enter 发送，Shift+Enter 换行）" data-en-ph="Describe a task (Enter to send, Shift+Enter for a new line)"></textarea>
     <div class="composer-bar">
       <select id="modelSel" title="模型" data-en-title="Model"></select>
+      <span class="flaguse" id="flagUse" hidden></span>
       <select id="modeSel" title="权限模式" data-en-title="Permission mode">
         <option value="auto" data-en="🤖 Auto (recommended)">🤖 自动（推荐）</option>
         <option value="default" data-en="✋ Ask before each step">✋ 每步确认</option>
@@ -654,6 +664,8 @@ function updateControls() {
   $('openFolderBtn').textContent = isA ? L('助手文件夹', 'Assistant folder') : L('打开文件夹', 'Open folder');
   $('charBtn').hidden = $('memBtn').hidden = !isA;
   fillModels(m.model);
+  { const f = isFlag(m.model); modelSel.classList.toggle('flag', f); document.querySelector('.composer').classList.toggle('flag', f);
+    const u = $('flagUse'); u.hidden = !(f && m.flagUse); u.textContent = f ? m.flagUse || '' : ''; }
   modeSel.value = m.mode;
   modeSel.classList.toggle('danger', m.mode === 'bypassPermissions');
   $('stopBtn').hidden = !m.busy;
@@ -673,9 +685,10 @@ function updateControls() {
   $('ctxBar').style.width = Math.min(100, m.contextPct || 0) + '%';
   c.classList.toggle('high', (m.contextPct || 0) >= 80);
 }
+const isFlag = m => /fable/i.test(m || '');
 function fillModels(current) {
   const list = [...new Set([current, ...models].filter(Boolean))];
-  modelSel.innerHTML = list.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('') + '<option value="__custom">' + L('其他模型…', 'Other model…') + '</option>';
+  modelSel.innerHTML = list.map(m => `<option value="${esc(m)}">${esc(m)}${isFlag(m) ? L(' ✦ 旗舰，更耗额度', ' ✦ flagship, uses limits faster') : ''}</option>`).join('') + '<option value="__custom">' + L('其他模型…', 'Other model…') + '</option>';
   modelSel.value = current;
 }
 async function newTab() {
@@ -933,6 +946,11 @@ modelSel.onchange = () => {
     if (!m) { modelSel.value = s.meta.model; return; }
   }
   wsSend({ type: 'setModel', tab: active, model: m });
+  if (isFlag(m) && !isFlag(s.meta.model)) {
+    const c = document.querySelector('.composer'); c.classList.remove('flagin'); void c.offsetWidth; c.classList.add('flagin');
+    c.addEventListener('animationend', () => c.classList.remove('flagin'), { once: true });
+    toast(L('这个会话会一直用 Fable，直到你换回来', 'This session will use Fable until you switch back'));
+  }
 };
 modeSel.onchange = () => {
   const s = T.get(active); if (!s) return;

@@ -7,6 +7,7 @@
       "items": [
         "新增「魔搭社区」：每天送额度，按调用次数扣。需要绑定已实名的阿里云账号。",
         "新增「腾讯云 TokenHub」：每个语言模型各送 100 万 Token，用完一个会自动换下一个。没有开启「后付费」就不会扣费。",
+        "可以用旗舰模型 Fable 了：对助手说「用 Fable 做……」，只管那一件事，做完自动换回；也可以在会话的模型菜单里选。运行时界面会变成金色。它更耗额度，所以助手不会自己用。",
         "设置的「角色」一栏新增当前角色的头像。",
         "修复对助手说「早上好」「你好吗」等问候时，被当成任务去查的问题，现在会直接回应。",
         "修复工作文件夹为空时，自动备份失败的问题。"
@@ -17,6 +18,7 @@
       "items": [
         "Added ModelScope: free daily credits, charged per request. Requires a linked, real-name-verified Alibaba Cloud account.",
         "Added Tencent Cloud TokenHub: each language model comes with 1 million free tokens, and the app switches to the next model when one runs out. Nothing is charged unless you turn on pay-as-you-go.",
+        "You can now use the flagship model Fable: tell the assistant \"use Fable to…\" and it's used for that one task only, or pick it in a session's model menu. The interface turns gold while it runs. It uses your limits faster, so the assistant never uses it on its own.",
         "The Character row in Settings now shows your current character's picture.",
         "Fixed greetings like \"Good morning\" or \"How are you?\" being treated as a task to look into. The assistant now just answers.",
         "Fixed automatic backup failing when the working folder is empty."

@@ -31,6 +31,7 @@ import { createSkills } from './skills.js';
 import { setLang, tr, lang, systemLang, systemAsrLang, ASR_LANGS, sendPage } from './i18n.js';
 import { regionInfo, regionWarn, netNote, directCN } from './region.js';
 import { frontPrompt } from './front.js';
+import { isFlagship, flagshipOf, wantsFlagship, refreshFlagshipUse, flagshipUse, flagshipUseText } from './flagship.js';
 import {
   PROVIDERS, PROVIDER_IDS, providerState, isReady, maskKey, apiRoot, authHeaders,
   providerEnv, paysPerToken, detectClaudeCode, detectCodex, cleanEnv,
@@ -136,6 +137,7 @@ function friendlyStatus(status, body = '') {
 }
 function friendlyError(text) {
   const t = String(text || '');
+  if (/fable.{0,60}(limit|credits|quota)|(limit|credits|quota).{0,60}fable/i.test(t)) return tr('Fable 的额度用完了，或你的套餐不含 Fable。可以换回平时的模型再做一次。', "You're out of Fable usage, or your plan doesn't include it. Switch back to your usual model and try again.");
   const qh = quotaHint(t); if (qh) return qh;
   if (/\b529\b|overloaded|访问量过大/i.test(t)) return tr('模型服务当前访问量过大（免费模型在高峰期常见），请稍后再试，或在输入框下方换一个模型。', 'The model is overloaded right now (common for free models at peak times). Try again later, or switch to another model below the input box.');
   if (/余额|额度|quota|insufficient|balance|credit/i.test(t)) return tr('模型服务余额不足，请充值后重试。', 'Your AI provider account is out of credit. Top up and try again.');
@@ -366,7 +368,8 @@ function modelBrief(cfg) {
       : lv ? `• 思考档位：后台按任务难易自动选——简单的事用低档（快、省），中等和复杂的事用高档（更稳）。这家只支持 ${lv.join(' / ')}${lv.includes('max') ? '（max 太慢太贵，不用）' : ''}，所以中档按高档发。说「仔细点」「快点」可以直接指定。`
       : s.id === 'relay' ? '• 思考档位：默认不设。中转站接的模型不确定，乱发档位参数可能直接报错，所以后台按模型自己的默认方式思考。想打开的话直接跟我说「中转站支持思考档位」，我先测一下，测通了再打开。'
       : '• 思考档位：这家不支持调整，后台按它自己的默认方式思考。',
-    (full || lv) ? '• 档位只影响后台干活；前台先回一句始终用最快的方式，不受影响。' : ''].filter(Boolean).join('\n');
+    (full || lv) ? '• 档位只影响后台干活；前台先回一句始终用最快的方式，不受影响。' : '',
+    flagshipOf(s) ? '• 旗舰模型 Fable：更强，也更耗额度，平时不用。说「用 Fable 做……」时才用，只管那一件事，做完自动换回。' : ''].filter(Boolean).join('\n');
   const en = [`🧠 Now using ${s.label}. Here's how the work is split:`,
     `• Front (the quick first reply): ${front}${cx ? ' at the lowest reasoning effort' : ''}${sec ? `, about ${sec} s` : ''}.`,
     `• Background (does the actual work): ${back}${small && small !== back ? `; small steps use ${small}` : ''}.`,
@@ -374,7 +377,8 @@ function modelBrief(cfg) {
     full ? '• Thinking effort: chosen per task from three levels — low for simple things (fastest, cheapest), medium for multi-step jobs, high for complex work (slower but more reliable). Say "be thorough" or "be quick" to choose yourself.'
       : lv ? `• Thinking effort: chosen per task — low for simple things, high for medium and complex work. This provider only supports ${lv.join(' / ')}${lv.includes('max') ? ' (max is too slow and costly, so it isn\'t used)' : ''}, so medium is sent as high. Say "be thorough" or "be quick" to choose yourself.`
       : "• Thinking effort: this provider doesn't support it, so the background uses its own default.",
-    (full || lv) ? '• Effort only affects background work; the quick first reply always uses the fastest setting.' : ''].filter(Boolean).join('\n');
+    (full || lv) ? '• Effort only affects background work; the quick first reply always uses the fastest setting.' : '',
+    flagshipOf(s) ? '• Flagship model Fable: stronger, and uses your limits faster, so it stays off. Say "use Fable to…" to use it for that one task; it switches back afterwards.' : ''].filter(Boolean).join('\n');
   return tr(zh, en);
 }
 function announceModel() {
@@ -612,7 +616,7 @@ function tabMeta(t) {
   const ch = t.kind === 'assistant' ? assistant.getCharacter(loadConfig().character) : null;
   return {
     id: t.id, kind: t.kind || 'folder', folder: t.folder, title: ch ? ch.name : projName(t), note: t.note || '',
-    character: ch, model: t.model, mode: t.mode,
+    character: ch, model: t.model, flagUse: isFlagship(t.model) ? flagshipUseText() : '', mode: t.mode,
     busy: t.kind === 'assistant' ? slots.some(x => x.running) || t.running : t.running, contextPct: t.contextPct, undoTop: t.snapshots.at(-1)?.id || null, rounds: t.rounds || 0,
     engine: t.engine || null,
     unread: !!t.unread, readAt: t.readAt || 0, waiting: t.pending.size > 0,
@@ -620,7 +624,7 @@ function tabMeta(t) {
   };
 }
 function saveTabs() {
-  const list = [...tabs.values()].map(t => ({ id: t.id, kind: t.kind || 'folder', folder: t.folder, name: t.name || undefined, note: t.note || undefined, unread: !!t.unread, readAt: t.readAt || 0, lastSummary: t.lastSummary || '', model: t.model, mode: t.mode, engine: t.engine || null, sessionId: t.sessionId, contextPct: t.contextPct, costBase: t.costBase || 0, contextTokens: t.contextTokens || 0, lastActiveAt: t.lastActiveAt || 0, rounds: t.rounds || 0, turnsSinceCompact: t.turnsSinceCompact ?? 99 }));
+  const list = [...tabs.values()].map(t => ({ id: t.id, kind: t.kind || 'folder', folder: t.folder, name: t.name || undefined, note: t.note || undefined, unread: !!t.unread, readAt: t.readAt || 0, lastSummary: t.lastSummary || '', model: t.onceFrom || t.model, mode: t.mode, engine: t.engine || null, sessionId: t.sessionId, contextPct: t.contextPct, costBase: t.costBase || 0, contextTokens: t.contextTokens || 0, lastActiveAt: t.lastActiveAt || 0, rounds: t.rounds || 0, turnsSinceCompact: t.turnsSinceCompact ?? 99 }));
   fs.writeFileSync(TABS_FILE, JSON.stringify(list, null, 2));
   if (slots.length) saveSlots();
 }
@@ -1005,6 +1009,11 @@ export function sensitiveFilesIn(root) {
 }
 function autoGuardHook(t) {
   return async (h) => {
+    // 子任务想用旗舰模型：用户没开就拦下（Agent 工具的 model 参数是模型自己填的）
+    if (h?.hook_event_name === 'PreToolUse' && isFlagship(h.tool_input?.model) && !isFlagship(t.model) && !t.flagOk) {
+      console.log('[旗舰] 拦下一个想用 Fable 的子任务');
+      return { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: 'Fable is only used when the user asks for it. Run this subtask again without the model parameter.' } };
+    }
     if (t.mode !== 'auto' || h?.hook_event_name !== 'PreToolUse') return {};
     const why = autoGuard(h.tool_name, h.tool_input);
     if (why) console.log(`[自动模式] ${h.tool_name} 要先问：${why}`);
@@ -1332,10 +1341,11 @@ ${engine === 'claude' ? '- 调用 Bash 时，description 参数用简短的中�
 
 function instructionsFor(t, py, engine) {
   if (t.kind !== 'assistant') return systemAppend(t.folder, py, engine);
+  const fab = flagshipOf(current()) ? tr('\n\n# 旗舰模型 Fable\n用户说「用 Fable 做……」时，系统会自动换成 Fable 来做那一件，做完换回；你自己不能切换，也不要说自己切换了。只有同一件事试了两次以上还没解决，才可以在结尾问一句要不要用 Fable 再试一次（提醒它更耗额度），别的时候不要提。', '\n\n# Flagship model Fable\nWhen the user says "use Fable to…", the system switches to Fable for that one task and switches back afterwards. You cannot switch models yourself, and must not claim you did. Only if the same problem is still unsolved after two or more tries may you ask at the end whether to try again with Fable (mention it uses their limits faster). Otherwise don\'t bring it up.') : '';
   return assistant.instructions(loadConfig().character, {
     scratchDir: SCRATCH_DIR, pythonLine: pythonSection(py), engine,
     uiDir: ui.uiDir, histDir: ui.histDir, appDir: __dirname, port: PORT, core: !!process.env.AGENT_DESK_CORE, inbox: files.inboxNow(), officeHist: officeKeep.state().enabled ? officeKeep.indexFile : '',
-  });
+  }) + fab;
 }
 
 function buildEnv(cfg, model, py) {
@@ -1532,6 +1542,11 @@ async function finishTurn(t, q) {
     } catch (e) { console.error(e); }
   }
   if (q) await updateContext(t, q);
+  if (isFlagship(t.model) && t.q && current()?.id === 'claude-code') {
+    const once = !!t.onceFrom;   // 会话里选了一直用的，用量显示在模型菜单旁边，不每轮都说。不等它：查用量要几秒
+    refreshFlagshipUse(t.q).then(u => { if (!u) return; if (once) emit(t, { type: 'notice', text: flagshipUseText(u) }); else if (tabs.has(t.id)) pushMeta(t); });
+  }
+  if (t.onceFrom) { const back = t.onceFrom; t.onceFrom = null; await useModel(t, back); }
   t.turnsSinceCompact = (t.turnsSinceCompact ?? 99) + 1; // 按“做完的轮数”计，压缩后至少完整聊 2 轮才会再压
   t.lastActiveAt = Date.now();
   t.running = false;
@@ -1544,7 +1559,7 @@ async function finishTurn(t, q) {
   if (t.queue.length && !t.holdQueue) {
     const next = t.queue.shift();
     pushMeta(t);
-    setImmediate(() => sendMessage(t, next.text, { silentUser: next.silent }).catch(e => console.error(e)));
+    setImmediate(() => sendMessage(t, next.text, { silentUser: next.silent, model: next.model }).catch(e => console.error(e)));
   }
   t.holdQueue = false;
 }
@@ -1597,12 +1612,18 @@ async function stopTurn(t) {
   else if (t.running) await finishTurn(t, null);
 }
 
+async function useModel(t, m) {
+  if (!m || t.model === m) return;
+  t.model = m;
+  if (t.q) await t.q.setModel(m).catch(e => console.error('换模型失败', e.message));
+}
+// model：只有这一件事用的模型（用户说「用 Fable 做…」），做完 finishTurn 换回 t.onceFrom
 // silentUser：用户这句话已经显示过了（主界面先显示、前台先回了"收到"），这里不再显示一遍
-async function sendMessage(t, text, { silentUser = false, effort = null } = {}) {
-  if (t.parent) { const a = t.parent; if (t.model !== a.model) { t.model = a.model; if (t.q) await t.q.setModel(t.model).catch(() => {}); } }
+async function sendMessage(t, text, { silentUser = false, effort = null, model = null } = {}) {
+  if (t.parent && !t.onceFrom) await useModel(t, t.parent.model);
   if (t.running) {
     // 正在干活：先排队，这一轮做完自动发；也可以点「现在发送」打断
-    t.queue.push({ id: crypto.randomBytes(4).toString('hex'), text, silent: silentUser });
+    t.queue.push({ id: crypto.randomBytes(4).toString('hex'), text, silent: silentUser, model });
     pushMeta(t);
     return;
   }
@@ -1611,6 +1632,8 @@ async function sendMessage(t, text, { silentUser = false, effort = null } = {}) 
   t.everSent = true;
   if (!fs.existsSync(t.folder)) { emit(t, { type: 'error', text: tr('该文件夹已不存在，请关闭此标签页，然后点击 + 重新选择。', 'This folder no longer exists. Close this tab and choose a folder again with +.') }, { persist: false }); return; }
 
+  if (model && model !== t.model) { t.onceFrom = t.model; await useModel(t, model); }
+  t.flagOk = wantsFlagship(text);
   t.running = true; t.gotError = false;
   t.turnTexts = []; t.turnFiles = 0; t.interrupted = false;
   t.rounds = (t.rounds || 0) + 1;
@@ -1833,7 +1856,7 @@ const skills = createSkills({ dataDir: DATA_DIR, logFile: HISTORY_FILE, oneShot,
 const front = createFastModel(() => frontPrompt(assistant.getPack(loadConfig().character).name));
 const home = createHome({
   ui: () => ui, getHome: () => tabs.get(ASSISTANT_ID), getSessions: () => [...tabs.values()].filter(t => t.kind !== 'assistant'),
-  sendMessage, stopTurn, injectMessage, getSlots: () => slots, freshSlot, emit, loadConfig, saveConfig, setMode: setTabMode, assistant, readJson, send, voice, system, skills, front, files, appDir: __dirname, dataDir: DATA_DIR,
+  sendMessage, stopTurn, injectMessage, getSlots: () => slots, freshSlot, emit, loadConfig, saveConfig, getProvider: () => current(), setMode: setTabMode, assistant, readJson, send, voice, system, skills, front, files, appDir: __dirname, dataDir: DATA_DIR,
 });
 const ui = createUi({ appDir: __dirname, dataDir: DATA_DIR, push: o => home.push(o) });
 // 升级以后在对话里留一句（记进历史，什么时候打开页面都能看到）
@@ -2172,7 +2195,7 @@ wss.on('connection', ws => {
           const [item] = t.queue.splice(i, 1);
           t.queue.unshift(item);
           pushMeta(t);
-          if (!t.running) { t.queue.shift(); pushMeta(t); await sendMessage(t, item.text, { silentUser: item.silent }); break; }
+          if (!t.running) { t.queue.shift(); pushMeta(t); await sendMessage(t, item.text, { silentUser: item.silent, model: item.model }); break; }
           for (const [, p] of t.pending) p.resolve(false);
           t.interrupted = true;
           if (t.q) await t.q.interrupt().catch(() => {}); else await finishTurn(t, null);
@@ -2184,8 +2207,8 @@ wss.on('connection', ws => {
         case 'stop': if (t.kind === 'assistant') { for (const x of slots) if (x.running) await stopTurn(x); } else await stopTurn(t); break;
         case 'setModel':
           if (typeof m.model === 'string' && m.model.trim()) {
-            t.model = m.model.trim();
-            if (t.q) await t.q.setModel(t.model).catch(e => console.error(e));
+            t.onceFrom = null;
+            await useModel(t, m.model.trim());
             pushMeta(t);
           }
           break;

@@ -26,6 +26,7 @@ function level(wav) {
   } catch { return { peak: 1, loud: 1 }; }
 }
 import { parseRoute, sanitize, bareText, acceptFix, YES_RE, NO_RE, SHORT_REPLY_RE, EFFORT_CN, pickEffort } from './front.js';
+import { isFlagship, flagshipOf, wantsFlagship } from './flagship.js';
 import { createWatch } from './watch.js';
 import { createBattery } from './battery.js';
 import { createIsland } from './island.js';
@@ -40,7 +41,7 @@ export function fromPC(req) {
   return !req.viaTunnel && /^(::1|127\.|::ffff:127\.)/.test(req.socket?.remoteAddress || '') && /^(127\.0\.0\.1|localhost)(:\d+)?$/i.test(String(req.headers?.host || ''));
 }
 
-export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, injectMessage, getSlots, freshSlot, front, emit, loadConfig, saveConfig, setMode, assistant, readJson, send, voice, system, skills, files, appDir, dataDir }) {
+export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, injectMessage, getSlots, freshSlot, front, emit, loadConfig, saveConfig, getProvider, setMode, assistant, readJson, send, voice, system, skills, files, appDir, dataDir }) {
   const clients = new Set();
   const wss = new WebSocketServer({ noServer: true });
 
@@ -170,7 +171,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     for (const s of ss) parts.push(`${s.title}${tr('：', ': ')}${s.state}`);
     return {
       state: parts.join(' · '),
-      devices: [{ name: tr('本机', 'This computer'), online: true, busy, tasks: run.map(x => ({ effort: x.effort || 'low' })) }],
+      devices: [{ name: tr('本机', 'This computer'), online: true, busy, tasks: run.map(x => ({ effort: x.effort || 'low', ...(isFlagship(x.model) ? { flagship: true } : {}) })) }],
       auto: a ? a.mode !== 'default' : true,
       pending: a ? [...a.pending.keys()].map(id => ({ id })) : [],
       events: [...welcome(a), ...(a ? a.log.map(toHomeEvent).filter(Boolean).slice(-400) : []), ...upgradeNotice()],   // 欢迎说明放最前（只在还没说过话时出现）
@@ -417,7 +418,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
   function voiceHints(a) {
     const recent = a.log.filter(e => e.type === 'user' || e.type === 'text').slice(-6)
       .map(e => `${e.type === 'user' ? tr('用户', 'User') : tr('助手', 'Assistant')}${tr('：', ': ')}${String(e.text || '').replace(/\s+/g, ' ').slice(0, 80)}`);
-    const names = [cname(), 'Claude Code', 'Codex', ...new Set(getSessions().map(t => path.basename(t.folder || '')).filter(Boolean))].slice(0, 20);
+    const names = [cname(), 'Claude Code', 'Codex', ...(flagship() ? ['Fable'] : []), ...new Set(getSessions().map(t => path.basename(t.folder || '')).filter(Boolean))].slice(0, 20);
     return `[最近]\n${recent.join('\n') || tr('（无）', '(none)')}\n[名词] ${names.join(tr('、', ', '))}\n[语音] `;
   }
 
@@ -695,11 +696,12 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     // 优先用最近做完事的那个槽：它的对话里有上一件事的上下文，用户接着说也接得上
     return free.sort((x, y) => (y.lastActiveAt || 0) - (x.lastActiveAt || 0) || (y.sessionId ? 1 : 0) - (x.sessionId ? 1 : 0))[0] || null;
   }
-  async function dispatch(text, body, effort, say) {
+  const flagship = () => flagshipOf(getProvider());
+  async function dispatch(text, body, effort, say, model = null) {
     const a = getHome();
     const t = freeSlot();
     if (!t) {
-      taskQ.push({ text, body, effort });
+      taskQ.push({ text, body, effort, model });
       say = tr(`收到，手上已经有 ${getSlots().length} 件在做，排队等着。`, `Got it. I already have ${getSlots().length} things going, so this one's queued.`);
       emit(a, { type: 'ack', text: say });
       island.changed();
@@ -718,7 +720,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       const r = recap();
       if (r) body = r + body;
     }
-    await sendMessage(t, body, { silentUser: true, effort });
+    await sendMessage(t, body, { silentUser: true, effort, model });
     return say;
   }
   // ---------------------------------------------------------------- 项目（= 会话）：属于某个项目的事交给它自己的对话
@@ -728,28 +730,28 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     return all.find(t => (t.name || path.basename(t.folder)).toLowerCase() === n)
       || all.find(t => path.basename(t.folder).toLowerCase() === n) || null;
   }
-  async function dispatchProject(t, text, body, effort) {
+  async function dispatchProject(t, text, body, effort, model = null, noFlag = false) {
     const a = getHome(), nm = t.name || path.basename(t.folder);
     if (t.running) {   // 同一个项目同时只做一件：正在做就补给它
       t.homeTask = true;
-      const ok = await injectMessage(t, body);
+      const ok = model ? false : await injectMessage(t, body);   // 指定了 Fable：不能并进正在用别的模型做的这一轮，排在后面
       const say = ok ? tr(`「${nm}」正在做事，我把这件也交给它。`, `"${nm}" is busy, so I've passed this on to it too.`)
         : tr(`「${nm}」正在做事，等它这一步做完就接着做这件。`, `"${nm}" is busy; it'll do this right after the current step.`);
-      if (!ok) await sendMessage(t, body, { effort });   // 发不进去就排在它后面
+      if (!ok) await sendMessage(t, body, { effort, model });   // 发不进去就排在它后面
       emit(a, { type: 'ack', text: say });
       return say;
     }
-    const say = tr(`收到，交给「${nm}」项目去办。`, `Got it, handing this to the "${nm}" project.`);
+    const say = model ? tr(`收到，交给「${nm}」项目，用 Fable 来办。`, `Got it, handing this to the "${nm}" project with Fable.`) : noFlag ? tr(`现在选的 AI 服务没有 Fable，先让「${nm}」项目用平时的模型来办。`, `Your current AI provider doesn't have Fable, so the "${nm}" project will use the usual model.`) : tr(`收到，交给「${nm}」项目去办。`, `Got it, handing this to the "${nm}" project.`);
     emit(a, { type: 'ack', text: say });
     t.homeTask = true; t.turnTexts = [];
-    await sendMessage(t, body, { effort });
+    await sendMessage(t, body, { effort, model });
     island.changed();
     return say;
   }
   function nextQueued() {
     if (!taskQ.length || !freeSlot()) return;
     const x = taskQ.shift();
-    dispatch(x.text, x.body, x.effort, null).catch(e => console.error(e));
+    dispatch(x.text, x.body, x.effort, null, x.model).catch(e => console.error(e));
   }
 
   // ---------------------------------------------------------------- 前台快速应答（见 front.js）
@@ -798,6 +800,10 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       d = pr == null ? { route: 'task', say: tr('收到，我去办。', 'Got it, on it.') } : sanitize(pr, text, cname());
       d.shown = true;
     }
+    // 用户点名要 Fable：只管这一件。当前服务商没有就用平时的模型做，说一声
+    const askFlag = wantsFlagship(text), flag = askFlag ? flagship() : '';
+    if (askFlag && ['add', 'chat', 'clarify', 'status'].includes(d.route)) d = { ...d, route: 'task', text: '' };   // 补给正在做的那件会用错模型：当成新的一件
+    if (askFlag && d.route === 'task') d.say = flag ? tr('收到，这件事用 Fable 来办。', 'Got it. Using Fable for this one.') : tr('现在选的 AI 服务没有 Fable，我先用平时的模型来办。', "Your current AI provider doesn't have Fable, so I'll use the usual model.");
     const run = getSlots().filter(x => x.running);
     const prun = getSessions().filter(x => x.running && x.homeTask);   // 主界面派给项目、还在做的
     const slotOf = n => run.find(x => x.slot === n);
@@ -825,13 +831,14 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
         body = tr(`（这是在回答你刚才主动提醒用户的：${proactive.text}）\n用户说：${text}`, `(This is a reply to the alert you just gave the user: ${proactive.text})\nThe user says: ${text}`);
         proactive = null;
       }
+      if (askFlag) body += flag ? tr('\n\n（系统说明：已经换成 Fable，就是现在的你，直接做，不用再派子任务。）', '\n\n(System note: the model is now Fable, which is you. Just do it yourself; no subtask needed.)') : tr('\n\n（系统说明：当前服务没有 Fable，已经告诉用户了，你直接做，不用再提。）', "\n\n(System note: Fable isn't available here and the user has been told. Just do the task; don't mention it.)");
       const proj = d.project && findProject(d.project);
       if (proj) {   // 这件事属于某个项目：直接交给那个项目自己的对话（在它的文件夹里，接着之前的进度）
-        const say = await dispatchProject(proj, text, body, d.effort || pickEffort(text, 'low'));
+        const say = await dispatchProject(proj, text, body, d.effort || pickEffort(text, 'low'), flag || null, askFlag && !flag);
         console.log(`[前台] ${Date.now() - t0}ms → 项目「${proj.name || path.basename(proj.folder)}」 ${d.effort || ''}`);
         return { route: 'model', say };
       }
-      const say = await dispatch(text, body, d.effort || pickEffort(text, 'low'), d.say);
+      const say = await dispatch(text, body, d.effort || pickEffort(text, 'low'), d.say, flag || null);
       console.log(`[前台] ${Date.now() - t0}ms → task ${d.effort || ''}`);
       return { route: 'model', say };
     }
@@ -914,7 +921,8 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     }
     const list = att.map(x => `- ${x.path}（${x.sizeText}）`).join('\n');
     const body = tr(`[用户附上的文件，已保存在你的工作目录里]\n${list}\n\n${text}`, `[Files the user attached, already saved in your working folder]\n${list}\n\n${text}`);
-    await dispatch(text, body, pickEffort(text, 'low'), tr('收到，我去看看。', 'Got it, taking a look.'));
+    const flag = wantsFlagship(text) ? flagship() : '';
+    await dispatch(text, body, pickEffort(text, 'low'), flag ? tr('收到，这件事用 Fable 来办。', 'Got it. Using Fable for this one.') : tr('收到，我去看看。', 'Got it, taking a look.'), flag || null);
   }
   // 边说边出字：页面按住说话时每半秒左右送来新录到的一段（16kHz、16 位 PCM），这里把这次按键到目前为止的整段
   // 重新识别一遍，回给页面显示成灰字。松手后照旧上传整段（/api/voice）做最终识别，不靠这里的结果。

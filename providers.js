@@ -21,7 +21,7 @@ export const PROVIDERS = {
     get label() { return tr('本机 Claude Code', 'Claude Code on this computer'); },
     get desc() { return tr('用本机已登录的官方 Claude Code，用量计入你的订阅，无需 Key。需要 Claude Pro / Max 等订阅，免费账号不可用。', 'Uses the official Claude Code signed in on this computer; usage counts toward your subscription, no key needed. Requires Claude Pro / Max or similar; free accounts aren\'t supported.'); },
     needsKey: false,
-    models: ['opus', 'sonnet', 'haiku'],
+    models: ['opus', 'sonnet', 'haiku', 'fable'],   // fable 是旗舰，只由用户来开，见 flagship.js
     defaultModel: 'opus',
     frontSec: '1',   // 前台用 Sonnet，同 Anthropic API
   },
@@ -36,7 +36,7 @@ export const PROVIDERS = {
     authType: 'x-api-key',
     keyHint: 'sk-ant-...',
     keyLink: 'https://console.anthropic.com/settings/keys',
-    models: ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'],
+    models: ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-fable-5-2'],
     defaultModel: 'claude-opus-5-5',
     smallModel: 'claude-haiku-5-5',
     frontModel: 'claude-sonnet-5-5',   // 前台快回复：sonnet 和 haiku 一样快、判断更稳（和订阅模式一致）

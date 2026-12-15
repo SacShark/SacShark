@@ -396,6 +396,12 @@ body.dragging footer::after{content:attr(data-drop);flex-basis:100%;text-align:c
 .prow .pv b{color:var(--fg);font-weight:500}
 .prow button{background:#3a2226;color:#ff9b94;padding:4px 10px;font-size:13px}
 .bar{height:4px;border-radius:2px;background:#222;margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+/* 旗舰模型 Fable：金色。干活时头像一圈淡金边、思考光点和文字变金；刚启动时从头像扩开一圈金光（flagIntro，只放一次） */
+.avwrap .avatar{transition:box-shadow .6s}
+body.working[data-flag="1"] .avwrap .avatar{box-shadow:0 0 0 2px #f2c14ecc,0 0 16px #f2c14e55}
+body.working[data-flag="1"][data-effort] #thinking span{color:#f2c14e;--gm:.75}
+.flagwave{position:fixed;pointer-events:none;z-index:60;border-radius:50%;border:2px solid #f2c14e;box-shadow:0 0 22px #f2c14eaa,inset 0 0 14px #f2c14e66}
+.flagwash{position:fixed;inset:0;pointer-events:none;z-index:59}
 /* 思考动画：锁定光点（ThinkOrb，HDR）；画布比占位大一圈，留出光晕的位置 */
 #thinking{display:none;align-items:center;gap:16px;padding:4px 4px;margin:14px 0;color:var(--dim);font-size:13px}
 #thinking.on{display:flex;animation:thinkIn .3s ease-out}
@@ -704,14 +710,14 @@ stateEl.style.display=stateOpen?'':'none';
       wave.animate([{transform:`scale(${k})`,opacity:0},{transform:`scale(${(k+1)/2})`,opacity:.7,offset:.4},{transform:'scale(1)',opacity:0}],{duration:520,easing:'ease-in'});
     } };
   const retarget=()=>{ const b=document.body, on=b.classList.contains('auto'), working=on&&b.classList.contains('working');
-    const tc=working?(COL[b.dataset.effort]||BLUE):BLUE;
+    const tc=working?(b.dataset.flag==='1'?'#f2c14e':COL[b.dataset.effort]||BLUE):BLUE;
     if(on&&!wasOn&&tc!==BLUE){ setRing(BLUE); curCol=BLUE; morphT.push(setTimeout(()=>morph(tc),160)) }   // 刚打开自动模式：外环先蓝着出来再蜕变
     else if(tc!==curCol) morph(tc);
     wasOn=on;
     const target=9/(working?(SEC[b.dataset.effort]||SEC.low):SEC.idle); if(Math.abs(target-rate)<1e-3) return;
     clearInterval(ramp); const from=rate, steps=8; let k=0;
     ramp=setInterval(()=>{ k++; const e=k/steps; rate=from+(target-from)*(1-(1-e)*(1-e)); setRate(rate); if(k>=steps) clearInterval(ramp) },75) };
-  new MutationObserver(retarget).observe(document.body,{attributes:true,attributeFilter:['class','data-effort']});
+  new MutationObserver(retarget).observe(document.body,{attributes:true,attributeFilter:['class','data-effort','data-flag']});
   retarget();
   // 呼吸光效（12-11）：平时一明一暗；开自动模式时不打断，把正在呼的这一口呼完再停；关掉自动模式 3 秒后再开始新的呼吸
   const DIM='0 0 0 2px #4da3ff55,0 0 8px #4da3ff22,0 0 0 0 #9b7bff00', BRIGHT='0 0 0 2px #7cc0ffcc,0 0 22px #4da3ff88,0 0 38px #9b7bff33';
@@ -1077,6 +1083,17 @@ function renderMedia(ev, live){
   }
   const stick=!live||nearBottom(); log.appendChild(d); if(stick) log.scrollTop=log.scrollHeight;
 }
+// Fable 启动：头像处扩开两圈金光，画面边上带一层淡金，1.5 秒收掉。系统设了「减少动态效果」就不放
+function flagIntro(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.hidden) return;
+  const av=document.querySelector('.avwrap .avatar'); if(!av) return;
+  const r=av.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
+  const add=(cls,css,kf,o)=>{ const e=document.createElement('div'); e.className=cls; e.style.cssText=css; document.body.appendChild(e); const a=e.animate(kf,{fill:'both',...o}); a.onfinish=a.oncancel=()=>e.remove() };
+  for(const [delay,k,op] of [[0,9,.95],[220,16,.6]])
+    add('flagwave',`left:${x-22*k}px;top:${y-22*k}px;width:${44*k}px;height:${44*k}px`,[{transform:`scale(${.6/k})`,opacity:0},{transform:`scale(${1.5/k})`,opacity:op,offset:.15},{transform:'scale(1)',opacity:0}],{duration:1250,delay,easing:'cubic-bezier(.2,.7,.3,1)'});
+  add('flagwash',`background:radial-gradient(circle at ${x}px ${y}px,#f2c14e33,#f2c14e0d 35%,transparent 70%)`,[{opacity:0},{opacity:1,offset:.25},{opacity:0}],{duration:1500,easing:'ease-out'});
+  av.animate([{transform:'scale(1)'},{transform:'scale(1.12)',offset:.25},{transform:'scale(1)'}],{duration:700,easing:'ease-out'});
+}
 async function approve(id,ok,btn){
   btn.parentElement.querySelectorAll('button').forEach(b=>b.disabled=true);
   try{ const r=await (await fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,ok})})).json();
@@ -1096,6 +1113,8 @@ function showState(s){
   if(s.askall) effs.push(s.askall);   // 12-11 用户：问问大家时也按档位转（Claude 那路是 medium）
   document.body.classList.toggle('working',(s.devices||[]).some(d=>d.online&&d.busy)||!!s.askall);
   document.body.dataset.effort=effs.sort((a,b)=>RANK[b]-RANK[a])[0]||'low';
+  { const f=(s.devices||[]).some(d=>d.online&&(d.tasks||[]).some(t=>t.flagship)), was=document.body.dataset.flag;
+    document.body.dataset.flag=f?'1':'0'; if(f&&was==='0') flagIntro(); if(f!==(was==='1')&&typeof THINK!=='undefined') thinkUpdate() }   // 刷新页面时已经在跑的不重放
   try{if(THINK.row.classList.contains('steady')) requestAnimationFrame(()=>shimmerRun(THINK.row.lastChild))}catch(e){}   // 换档：扫光速度跟着变（页面刚加载时 THINK 可能还没建好）
   if(typeof ThinkOrb!=='undefined') ThinkOrb.speed=document.body.classList.contains('working')?({low:.8,medium:1,high:1.2}[document.body.dataset.effort]||1):1;   // 12-11 用户：思考小球也按档位整体变速
   document.getElementById('devs').innerHTML=(s.devices||[]).map(d=>
@@ -1880,13 +1899,13 @@ talk.addEventListener('pointercancel',stop);
 // 颜色跟自动模式的三档一致：低档蓝、中档蒂芙尼蓝、高档红；没在后台干活时用蓝色。
 // 支持 WebGPU 时用 HDR 画布（rgba16float + extended），光芯亮度可超过普通白色；不支持就用普通 2D 画布画同样的东西。
 function ThinkOrb(cv){
-  const COLS={low:[.302,.639,1],medium:[.506,.847,.816],high:[.863*.75,0,.071*.75]}, BASE=COLS.low;   // 红光比另外两档暗一些
+  const COLS={low:[.302,.639,1],medium:[.506,.847,.816],high:[.863*.75,0,.071*.75],flag:[.95,.68,.2]}, BASE=COLS.low;   // 红光比另外两档暗一些
   const PEAK=4.5;   // 光芯最亮是普通白色的 4.5 倍（显示器到不了会压到它的上限）                                   // HDR 下光芯最亮是普通白色的几倍（显示器不够亮会自动压到它的上限）
   const cl=x=>Math.min(1,Math.max(0,x)), ease=x=>1-Math.pow(1-cl(x),3), sm=x=>{x=cl(x);return x*x*(3-2*x)};
   const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
-  const RISES={low:1.4,medium:1,high:.65}, DARK=1, OUT_T=.3;   // 升起秒数（按档位）、停下后全灭多久、退场秒数
+  const RISES={low:1.4,medium:1,high:.65,flag:1}, DARK=1, OUT_T=.3;   // 升起秒数（按档位）、停下后全灭多久、退场秒数
   let mode='off',raf=0,last=0,tt=0,tA=0,onOut=null,ph=0,riseT=1.4,lit=true,nextT=0,steady=false,litV=.15,col=BASE.slice(),gpu=null,c2=null;
-  function level(){const b=document.body;return COLS[cv.dataset.level]?cv.dataset.level:b.classList.contains('working')&&COLS[b.dataset.effort]?b.dataset.effort:'low'}   // canvas 上写 data-level 可固定档位（预览用）
+  function level(){const b=document.body;return COLS[cv.dataset.level]?cv.dataset.level:b.classList.contains('working')&&b.dataset.flag==='1'?'flag':b.classList.contains('working')&&COLS[b.dataset.effort]?b.dataset.effort:'low'}   // canvas 上写 data-level 可固定档位（预览用）
   function target(){return COLS[level()]}
   // 每帧算出光点的状态：位置(0=中间，正数=往下)、亮度、透明度、锁定光环
   function state(dt){
@@ -2021,7 +2040,7 @@ function thinkUpdate(){
   const on=demo||pend||THINK.busy;
   const log=document.getElementById('log');
   if(on){const stick=log.scrollHeight-log.scrollTop-log.clientHeight<120;
-    const tx=pend||demo?L('思考中…','Thinking…'):L('正在执行…','Working…');
+    const tx=document.body.dataset.flag==='1'&&THINK.busy?L('Fable 正在执行…','Fable is working…'):pend||demo?L('思考中…','Thinking…'):L('正在执行…','Working…');
     if(THINK.row.lastChild.textContent!==tx){THINK.row.lastChild.textContent=tx;if(THINK.row.classList.contains('steady'))shimmerRun(THINK.row.lastChild)}
     if(THINK.row.parentNode!==log||log.lastChild!==THINK.row)log.appendChild(THINK.row);
     THINK.row.classList.add('on');THINK.row.classList.remove('fading');THINK.cube.start();
