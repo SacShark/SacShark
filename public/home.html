@@ -1821,7 +1821,7 @@ function ThinkOrb(cv){
         if(tt>=nextT){lit=!lit;nextT=tt+(.35+1.3*Math.random())/(2*(30-27*ease(r)));litV=(.15+.75*ease(r))*(.65+.55*Math.random())}   // 每次亮/灭多久随机，平均越来越长
         inten=lit?litV:0;                         // 亮的那一下也不一样亮：一开始很暗，逐渐启动
       } else if(e<R+DARK){ inten=0 }             // 停下后短暂全灭
-      else { mode='on'; spread=1+.35*Math.sin((e-R-DARK)*TAU*.45-Math.PI/2);   // 呼吸：中心亮度不变，外围光晕和光条在 ±35% 之间扩散、收缩
+      else { mode='on'; const [b0,amp]=level()==='high'?[1.2,.5]:[1,.35]; spread=b0+amp*Math.sin((e-R-DARK)*TAU*.45-Math.PI/2);   // 高档的光铺得更开、呼吸幅度更大   // 呼吸：中心亮度不变，外围光晕和光条在 ±35% 之间扩散、收缩
         if(!steady){steady=true;cv.dispatchEvent(new Event('orbsteady'))} }   // 常亮以后通知外面（再显示文字）   // 常亮，然后慢慢呼吸（从最暗开始，接得上）
     } else if(mode==='out'){const r=cl((tt-tA)/OUT_T);a=1-sm(r);y=.12*sm(r)}
     return {y,a,inten,spread,ringR:0,ringA:0,done:mode==='out'&&tt-tA>=OUT_T};
