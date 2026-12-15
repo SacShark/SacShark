@@ -3,6 +3,12 @@
   "name": "sacshark",
   "main": "worker.js",
   "compatibility_date": "2026-12-08",
+  // 部署时会用这份清单整体替换线上的域名：两个都要留着，少写哪个哪个就掉线。DNS 记录和证书由 Cloudflare 自动建。
+  "routes": [
+    { "pattern": "sacshark.com", "custom_domain": true },
+    { "pattern": "www.sacshark.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "send_email": [{ "name": "EMAIL", "destination_address": "feedback@sacshark.com" }],
   "ratelimits": [
