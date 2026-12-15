@@ -33,7 +33,7 @@
         "修复对助手说「早上好」「你好吗」等问候时，被当成任务去查的问题，现在会直接回应。",
         "修复英文界面下，任务步骤偶尔显示为中文的问题。",
         "修复工作文件夹为空时，自动备份失败的问题。",
-        "「思考中」偶尔会变成「鲨鲨思考中」「目标已锁定」之类的话；高档思考（红光）时是「正在狩猎」。"
+        "「思考中」偶尔会变成「鲨鲨思考中」「目标已锁定」之类的话；高档思考（红光）时是「正在狩猎」。不喜欢可以在设置里关掉「趣味状态文字」。"
       ]
     },
     "en": {
@@ -67,7 +67,7 @@
         "Fixed greetings like \"Good morning\" or \"How are you?\" being treated as a task to look into. The assistant now just answers.",
         "Fixed task steps sometimes appearing in Chinese when you use the app in English.",
         "Fixed automatic backup failing when the working folder is empty.",
-        "Now and then, \"Thinking\" turns into \"Sharking\" or \"Target locked\". At high effort (red light) it says \"Hunting\"."
+        "Now and then, \"Thinking\" turns into \"Sharking\" or \"Target locked\". At high effort (red light) it says \"Hunting\". You can turn this off with Playful status text in Settings."
       ]
     }
   },
