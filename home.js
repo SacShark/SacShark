@@ -720,7 +720,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       const r = recap();
       if (r) body = r + body;
     }
-    await sendMessage(t, body, { silentUser: true, effort, model });
+    await sendMessage(t, body, { silentUser: true, effort, model, title: text });
     return say;
   }
   // ---------------------------------------------------------------- 项目（= 会话）：属于某个项目的事交给它自己的对话
@@ -737,14 +737,14 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       const ok = model ? false : await injectMessage(t, body);   // 指定了 Fable：不能并进正在用别的模型做的这一轮，排在后面
       const say = ok ? tr(`「${nm}」正在做事，我把这件也交给它。`, `"${nm}" is busy, so I've passed this on to it too.`)
         : tr(`「${nm}」正在做事，等它这一步做完就接着做这件。`, `"${nm}" is busy; it'll do this right after the current step.`);
-      if (!ok) await sendMessage(t, body, { effort, model });   // 发不进去就排在它后面
+      if (!ok) await sendMessage(t, body, { effort, model, title: text });   // 发不进去就排在它后面
       emit(a, { type: 'ack', text: say });
       return say;
     }
     const say = model ? tr(`收到，交给「${nm}」项目，用 Fable 来办。`, `Got it, handing this to the "${nm}" project with Fable.`) : noFlag ? tr(`现在选的 AI 服务没有 Fable，先让「${nm}」项目用平时的模型来办。`, `Your current AI provider doesn't have Fable, so the "${nm}" project will use the usual model.`) : tr(`收到，交给「${nm}」项目去办。`, `Got it, handing this to the "${nm}" project.`);
     emit(a, { type: 'ack', text: say });
     t.homeTask = true; t.turnTexts = [];
-    await sendMessage(t, body, { effort, model });
+    await sendMessage(t, body, { effort, model, title: text });
     island.changed();
     return say;
   }

@@ -28,6 +28,7 @@ import { createUi } from './ui.js';
 import { createVoice } from './voice.js';
 import { createSystem } from './system.js';
 import { createSkills } from './skills.js';
+import { createClaims } from './claims.js';
 import { setLang, tr, lang, systemLang, systemAsrLang, ASR_LANGS, sendPage } from './i18n.js';
 import { regionInfo, regionWarn, netNote, directCN } from './region.js';
 import { frontPrompt } from './front.js';
@@ -508,22 +509,36 @@ async function pruneSnapshots(folder) {
   } catch { /* ignore */ }
 }
 
-async function restoreSnapshot(folder, dir) {
-  const manifest = JSON.parse(await fsp.readFile(path.join(dir, 'manifest.json'), 'utf8'));
-  const keep = new Set(manifest.files);
-  const { files } = await listFiles(folder);
-  // 这一步新建出来的文件：先挪进备份目录的 removed/ 里，再从文件夹里删掉（以防万一还能找回）
-  for (const rel of files.keys()) {
-    if (keep.has(rel)) continue;
-    const src = path.join(folder, rel);
-    try { await copyInto(src, path.join(dir, 'removed', rel)); await fsp.rm(src, { force: true }); } catch { /* ignore */ }
+async function hashOf(file) {
+  try { return crypto.createHash('sha1').update(await fsp.readFile(file)).digest('hex'); }
+  catch (e) { return e.code === 'ENOENT' ? null : '?'; }   // null = 没有这个文件；'?' = 有但读不了（被别的程序锁住）
+}
+// 一步改动里的每个文件现在是什么情况：todo=还是这一步改完的样子；later=之后又被改过；done=已经是改动前的样子；lost=当时没备份上
+async function checkStep(folder, step) {
+  const out = { todo: [], later: [], done: [], lost: [] };
+  const created = new Set(step.created);
+  for (const rel of [...step.created, ...step.modified, ...step.deleted]) {
+    const now = await hashOf(path.join(folder, rel));
+    const before = created.has(rel) ? null : await hashOf(path.join(step.dir, 'files', rel));
+    if (!created.has(rel) && before === null) out.lost.push(rel);
+    else if (now === before) out.done.push(rel);
+    else if (now === step.after[rel] || now === '?') out.todo.push(rel);
+    else out.later.push(rel);
   }
-  for (const rel of manifest.files) {
-    const src = path.join(dir, 'files', rel);
-    if (fs.existsSync(src)) {
-      try { await copyInto(src, path.join(folder, rel)); } catch { /* ignore */ }
-    }
+  return out;
+}
+// 把这些文件退回到这一步之前。现在的内容先挪一份到备份目录的 removed/（以防万一还能找回）。返回没退成的
+async function restoreFiles(folder, step, rels) {
+  const failed = [], created = new Set(step.created);
+  for (const rel of rels) {
+    const cur = path.join(folder, rel);
+    try {
+      if (fs.existsSync(cur)) await copyInto(cur, path.join(step.dir, 'removed', rel));
+      if (created.has(rel)) await fsp.rm(cur, { force: true });
+      else await copyInto(path.join(step.dir, 'files', rel), cur);
+    } catch (e) { console.error('撤销时没退成', rel, e.message); failed.push(rel); }
   }
+  return failed;
 }
 
 function diffFiles(before, after) {
@@ -568,6 +583,12 @@ const clients = new Set();
 const SLOT_MAX = 3;
 const SLOTS_FILE = path.join(DATA_DIR, 'assistant', 'slots.json');
 const slots = [];
+// 谁在改哪个文件（3 个任务槽 + 各会话共用，见 claims.js）
+const claims = createClaims({ asking: t => !!t?.pending?.size });
+function whoIs(t) {
+  if (!t || t.undo) return tr('撤销操作', 'An undo');
+  return t.kind === 'assistant' ? tr(`任务${t.slot}`, `Task ${t.slot}`) : tr(`会话「${projName(t)}」`, `Session "${projName(t)}"`);
+}
 function initSlots() {
   const a = tabs.get(ASSISTANT_ID);
   a.slot = 1;
@@ -576,7 +597,7 @@ function initSlots() {
   slots.length = 0; slots.push(a);
   for (let i = 2; i <= SLOT_MAX; i++) {
     const s = saved.find(x => x.slot === i) || {};
-    const w = newTabObject({ ...s, id: `assistant-${i}`, kind: 'assistant', folder: assistant.workspace, model: s.model || a.model, mode: a.mode });
+    const w = newTabObject({ ...s, id: `assistant-${i}`, kind: 'assistant', folder: assistant.workspace, model: s.model || usualModel(a), mode: a.mode });
     w.parent = a; w.slot = i;
     slots.push(w);
   }
@@ -925,7 +946,7 @@ function resumeSession({ folder, id, sessionId }) {
 
 function closeTab(t) {
   if (t.kind === 'assistant') return clearTab(t); // 助手标签关不掉，只能清空
-  stopQuery(t);
+  stopQuery(t); claims.end(t);
   archiveTab(t);
   tabs.delete(t.id);
   fs.rm(path.join(LOG_DIR, `${t.id}.jsonl`), { force: true }, () => {});
@@ -934,6 +955,7 @@ function closeTab(t) {
 }
 
 function clearTab(t) {
+  for (const x of t.kind === 'assistant' && !t.parent ? slots : [t]) claims.end(x);
   if (t.kind === 'assistant' && !t.parent) for (const w of slots.slice(1)) { stopQuery(w); w.sessionId = null; w.contextPct = null; w.contextTokens = 0; w.costBase = 0; w.running = false; }
   stopQuery(t);
   t.sessionId = null; t.contextPct = null; t.contextTokens = 0; t.rounds = 0; t.turnsSinceCompact = 99; t.costBase = 0; t.snapshots = []; t.log = []; t.undoNote = false; t.running = false;
@@ -1041,6 +1063,53 @@ function autoGuardHook(t) {
   };
 }
 
+// 改文件前先登记（见 claims.js）：别的任务正在改同一个文件就等它；等不到返回要告诉模型的话，可以改返回 ''
+async function claimFile(t, file, signal) {
+  const r = await claims.want(t, file, { signal, onWait: h => emit(t, { type: 'step', text: tr(`「${path.basename(file)}」正被${whoIs(h)}修改，等它改完`, `"${path.basename(file)}" is being edited by ${whoIs(h)}; waiting`) }) });
+  if (r.ok) {
+    if (r.first) await refreshBackup(t, file);
+    return { ok: true, waitedFor: r.waitedFor };
+  }
+  if (r.why === 'stopped') return { ok: false, text: tr('用户停止了这件事。', 'The user stopped this task.') };
+  const who = whoIs(r.holder), doing = r.holder?.doing ? tr(`（在做「${r.holder.doing}」${r.asking ? '，正停下来等用户确认' : ''}）`, ` (working on "${r.holder.doing}"${r.asking ? ', paused for the user\'s approval' : ''})`) : '';
+  console.log(`[文件占用] ${whoIs(t)} 想改 ${file}，${who}占着（${r.why}）`);
+  if (r.why === 'circular') return { ok: false, text: tr(`「${file}」正被${who}${doing}修改，而它又在等你正在改的文件，互相等不会有结果。先不要改这个文件：做完其余部分就结束，并告诉用户这个文件要等${who}做完再改。不要用命令等别的方法绕开。`, `"${file}" is being edited by ${who}${doing}, which is in turn waiting for a file you're editing. Don't edit this file now: finish the rest, then tell the user it has to wait for ${who}. Don't work around this with shell commands.`) };
+  return { ok: false, text: tr(`「${file}」正被${who}${doing}修改，${r.waited ? `等了 ${Math.round(r.waited / 1000)} 秒` : ''}还没改完。先做不涉及这个文件的部分，之后再来改它（再试时系统会等更久）。改之前重新读一遍。再试还是等不到，就结束并告诉用户这个文件要等${who}做完再改。不要用命令等别的方法绕开。`, `"${file}" is being edited by ${who}${doing}${r.waited ? `; it wasn't done after ${Math.round(r.waited / 1000)} seconds` : ''}. Do the parts that don't involve this file first, then try again (the system will wait longer). Re-read it before editing. If it's still busy then, finish and tell the user this file has to wait for ${who}. Don't work around this with shell commands.`) };
+}
+// 这一轮开始时备份过整个文件夹；但如果别的任务后来又改过这个文件，备份就旧了：动手之前重新备份这一个，撤销时才不会把它的改动也退掉
+async function refreshBackup(t, file) {
+  const snap = t.curSnap;
+  if (!snap?.dir || !isUnder(t.folder, file) || !claims.changedByOthers(t, file)) return;
+  const abs = path.resolve(t.folder, file), rel = path.relative(t.folder, abs);
+  if (rel.split(path.sep).some(skipName)) return;
+  try {
+    const st = await fsp.stat(abs).catch(() => null), old = snap.files.get(rel);
+    if (!st) { snap.files.delete(rel); return; }
+    if (old && old.size === st.size && old.mtimeMs === st.mtimeMs) return;
+    await copyInto(abs, path.join(snap.dir, 'files', rel));
+    snap.files.set(rel, { size: st.size, mtimeMs: st.mtimeMs });
+  } catch (e) { console.error('重新备份失败', rel, e.message); }
+}
+const EDIT_TOOLS = ['Write', 'Edit', 'MultiEdit', 'NotebookEdit'], SHELL_TOOLS = ['Bash', 'PowerShell'];
+const CLAIM_HOOK_SEC = 360;   // 比 claims.js 里最长的等待（300 秒）长一点
+function claimHook(t) {
+  return async (h, _id, { signal } = {}) => {
+    try {
+      const input = h.tool_input || {}, shell = SHELL_TOOLS.includes(h.tool_name);
+      const raw = EDIT_TOOLS.includes(h.tool_name) ? input.file_path || input.notebook_path : shell ? claims.commandTarget(t, input.command, h.cwd || t.folder) : null;
+      if (raw) {
+        const r = await claimFile(t, path.resolve(h.cwd || t.folder, raw), signal);
+        if (!r.ok) return { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: r.text } };
+      }
+      if (shell) claims.cmdStart(t, h.tool_use_id, input.command);
+    } catch (e) { console.error('登记文件占用出错', e); }
+    return {};
+  };
+}
+function cmdDoneHook(t) {
+  return async h => { claims.cmdEnd(t, h.tool_use_id, { ms: h.duration_ms, background: !!(h.tool_input?.run_in_background || h.tool_response?.backgroundTaskId) }); return {}; };
+}
+
 // Claude Code 自己的自动模式要调用 Anthropic 的安全检查模型，只有官方接口（订阅 / Anthropic API）才有；
 // 换成 DeepSeek、Kimi、通义、中转站时检查调不通，所有要检查的操作都会被拦下（报 auto_mode_unchecked）。
 // 这些后端的自动模式改由我们自己做：交给 Claude Code 的是普通模式，需要确认的操作到 canUseTool 这里，
@@ -1142,11 +1211,25 @@ function noteDone(t) {
   noteToHome(t, t.gotError ? 'error' : 'done', t.lastSummary);
 }
 // 附在用户这句话前面的上下文（用户看不到）：最近传过的文件 + 各会话进度
-function contextBrief() {
-  const s = sessionsBrief(), f = files.brief();
-  if (!f) return s;
+function contextBrief(t) {
+  const s = parallelBrief(t) + (sessionsBrief() || '[用户] '), f = files.brief();
+  if (!f) return s === '[用户] ' ? '' : s;
   const head = `[最近传过的文件]${tr('（系统自动附上，不是用户打的字）', ' (attached automatically by the system, not typed by the user)')}\n${f}\n\n`;
-  return head + (s || '[用户] ');
+  return head + s;
+}
+// 同时在做的别的事：让它开工前就知道该避开哪些文件（和它不相干的会话不提，省 token）
+function parallelBrief(t) {
+  const near = x => isUnder(t.folder, x.folder) || isUnder(x.folder, t.folder);
+  const lines = [];
+  for (const x of claims.running(t)) {
+    if (x.undo) continue;
+    const held = claims.held(x);
+    const here = t.kind === 'assistant' ? (x.kind === 'assistant' || held.length) : (x.kind !== 'assistant' && near(x)) || held.some(f => isUnder(t.folder, f));
+    if (!here) continue;
+    const names = held.slice(0, 8).join(tr('、', ', ')) + (held.length > 8 ? '…' : '');
+    lines.push(tr(`- ${whoIs(x)}：在做「${x.doing || ''}」${names ? `，正在改：${names}` : ''}`, `- ${whoIs(x)}: working on "${x.doing || ''}"${names ? `, editing: ${names}` : ''}`));
+  }
+  return lines.length ? `[同时在做的别的事]${tr('（系统自动附上，不是用户打的字。要改的文件它们也在改时，不用放弃也不用问：先做别的部分，再照常去改，系统会自动等它改完）', " (attached automatically by the system, not typed by the user. If you need to edit a file they're editing, don't give up or ask: do your other parts first, then edit it as usual; the system waits for them automatically)")}\n${lines.join('\n')}\n\n` : '';
 }
 // 给助手看的各会话进度（附在用户这句话前面，用户看不到）
 function sessionsBrief() {
@@ -1226,9 +1309,9 @@ async function oneShot(system, prompt, { timeout = 180e3 } = {}) {
   let out = '';
   try {
     for await (const m of query({ prompt, options: {
-      ...(exe ? { pathToClaudeCodeExecutable: exe } : {}), cwd: SCRATCH_DIR, model: a?.model, maxTurns: 1, tools: [],
+      ...(exe ? { pathToClaudeCodeExecutable: exe } : {}), cwd: SCRATCH_DIR, model: usualModel(a), maxTurns: 1, tools: [],
       canUseTool: async () => ({ behavior: 'deny', message: '这里不能用工具' }), systemPrompt: system, settingSources: [],
-      env: buildEnv(cfg, a?.model, py), abortController: abort,
+      env: buildEnv(cfg, usualModel(a), py), abortController: abort,
     } })) {
       if (m.type === 'assistant') for (const b of m.message?.content || []) if (b.type === 'text') out += b.text;
     }
@@ -1270,7 +1353,7 @@ function createFastModel(system, { idle = 20 * 60e3, turnsMax = 40 } = {}) {
     const exe = sub ? (await detectClaudeCode()).path : null;
     // 前台只做「判断 + 先回一句」，用快模型：订阅用 sonnet（和 haiku 一样快、判断更稳，实测）；
     // API 各家用 providers.js 里的 frontModel（Anthropic sonnet、DeepSeek/通义 flash）；没配的（Kimi、中转站）用主模型
-    const model = sub ? (cfg.frontModel || 'sonnet') : (cfg.frontModel || current(cfg)?.frontModel || a?.model);
+    const model = sub ? (cfg.frontModel || 'sonnet') : (cfg.frontModel || current(cfg)?.frontModel || usualModel(a));
     const input = makeInputStream();
     const abort = new AbortController();
     const q = query({ prompt: input.iter, options: {
@@ -1467,7 +1550,11 @@ async function startQuery(t, cfg) {
       permissionMode: sdkMode(t.mode, cfg),
       allowDangerouslySkipPermissions: true,   // 允许在界面里切到「全部放行」
       canUseTool: makeCanUseTool(t),
-      hooks: { PreToolUse: [{ hooks: [autoGuardHook(t)] }] },
+      hooks: {
+        PreToolUse: [{ hooks: [autoGuardHook(t)] }, { matcher: [...EDIT_TOOLS, ...SHELL_TOOLS].join('|'), hooks: [claimHook(t)], timeout: CLAIM_HOOK_SEC }],
+        PostToolUse: [{ matcher: SHELL_TOOLS.join('|'), hooks: [cmdDoneHook(t)] }],
+        PostToolUseFailure: [{ matcher: SHELL_TOOLS.join('|'), hooks: [cmdDoneHook(t)] }],
+      },
       // 助手不用 Claude Code 自己的技能（曾把"给主界面加个格子"做成了 Claude Code 的插件）
       disallowedTools: [...(t.kind === 'assistant' ? ['AskUserQuestion', 'Skill', 'Agent'] : ['AskUserQuestion']), ...UNUSED_TOOLS, ...(current(cfg)?.noWebSearch ? ['WebSearch'] : [])],   // 不支持网页搜索的服务商：这个工具只会让模型凭记忆编结果
       additionalDirectories: [SCRATCH_DIR],
@@ -1482,6 +1569,15 @@ async function startQuery(t, cfg) {
   consume(t, q).catch(() => {});
 }
 
+// Codex：拒绝时带不了原因，返回的话由引擎插进这一轮告诉它
+async function claimForCodex(t, files) {
+  for (const f of files) {
+    const file = path.resolve(t.folder, f), r = await claimFile(t, file);
+    if (!r.ok) return r.text;
+    if (r.waitedFor) return tr(`你等的时候${whoIs(r.waitedFor)}改过「${file}」，这次修改没有执行。现在轮到你了：重新读一遍这个文件，再按最新内容改。`, `${whoIs(r.waitedFor)} changed "${file}" while you were waiting, so this edit was not applied. It's your turn now: re-read the file and redo the edit against its current content.`);
+  }
+  return '';
+}
 async function startCodexQuery(t, cfg) {
   const py = await findPython();
   const cx = await detectCodex();
@@ -1494,11 +1590,14 @@ async function startCodexQuery(t, cfg) {
     guard: cmd => autoGuard('PowerShell', { command: cmd }),
     protect: () => sensitiveFilesIn(t.folder),
     guardFiles: files => autoGuard('Write', { file_path: files.join(' ') }),
+    claimFiles: files => claimForCodex(t, files),
+    claimCommand: (cmd, cwd) => { const f = claims.commandTarget(t, cmd, cwd || t.folder); return f ? claimForCodex(t, [f]) : ''; },
   }, {
     emit: ev => emit(t, ev),
     ask: req => askUser(t, req),
     onThreadId: id => { t.sessionId = id; saveTabs(); },
     onTurnEnd: () => finishTurn(t, h).catch(e => console.error(e)),
+    onCommand: (id, cmd) => (cmd == null ? claims.cmdEnd(t, id) : claims.cmdStart(t, id, cmd)),
     onExit: () => { if (t.q === h) { t.q = null; t.input = null; t.abort = null; } },
     log: s => process.stderr.write(`[codex ${t.id}] ${s}`),
   });
@@ -1575,6 +1674,16 @@ async function updateContext(t, q) {
   } catch { /* 拿不到就算了 */ }
 }
 
+// 文件夹里的改动，去掉同时在做的别的任务改的；分不清的另外列出来（见 claims.js whose）
+function ownChanges(t, d, after) {
+  const unsure = [];
+  const keep = rel => {
+    const w = claims.whose(t, path.join(t.folder, rel), after.get(rel)?.mtimeMs);
+    if (w === 'unsure') unsure.push(rel);
+    return w !== 'other';
+  };
+  return { d: { created: d.created.filter(keep), modified: d.modified.filter(keep), deleted: d.deleted.filter(keep) }, unsure };
+}
 async function finishTurn(t, q) {
   if (!t.running) return;
   for (const [, p] of t.pending) p.resolve(false);
@@ -1582,16 +1691,24 @@ async function finishTurn(t, q) {
   if (snap) {
     try {
       const after = (await listFiles(t.folder)).files;
-      const d = diffFiles(snap.files, after);
+      const { d, unsure } = ownChanges(t, diffFiles(snap.files, after), after);
       if (d.created.length + d.modified.length + d.deleted.length) {
-        const id = snap.dir ? path.basename(snap.dir) : null;
-        if (snap.dir) t.snapshots.push({ id, dir: snap.dir });
-        emit(t, { type: 'changes', ...d, snapId: id });
+        // 分不清是谁改的（unsure）照样列出来，但撤销时不动它
+        const sure = l => l.filter(x => !unsure.includes(x));
+        const step = { id: snap.dir ? path.basename(snap.dir) : null, dir: snap.dir, created: sure(d.created), modified: sure(d.modified), deleted: sure(d.deleted), after: {} };
+        const can = snap.dir && step.created.length + step.modified.length + step.deleted.length > 0;
+        if (can) {
+          for (const rel of [...step.created, ...step.modified]) step.after[rel] = await hashOf(path.join(t.folder, rel));
+          for (const rel of step.deleted) step.after[rel] = null;
+          t.snapshots.push(step);
+        }
+        emit(t, { type: 'changes', ...d, snapId: can ? step.id : null, ...(unsure.length ? { unsure } : {}) });
       } else if (snap.dir) {
         await fsp.rm(snap.dir, { recursive: true, force: true });
       }
     } catch (e) { console.error(e); }
   }
+  claims.end(t);   // 改动算完了才放开，等着的任务接着改
   if (q) await updateContext(t, q);
   if (isFlagship(t.model) && t.q && current()?.id === 'claude-code') {
     const once = !!t.onceFrom;   // 会话里选了一直用的，用量显示在模型菜单旁边，不每轮都说。不等它：查用量要几秒
@@ -1610,7 +1727,7 @@ async function finishTurn(t, q) {
   if (t.queue.length && !t.holdQueue) {
     const next = t.queue.shift();
     pushMeta(t);
-    setImmediate(() => sendMessage(t, next.text, { silentUser: next.silent, model: next.model }).catch(e => console.error(e)));
+    setImmediate(() => sendMessage(t, next.text, { silentUser: next.silent, model: next.model, title: next.title }).catch(e => console.error(e)));
   }
   t.holdQueue = false;
 }
@@ -1658,11 +1775,14 @@ async function stopTurn(t) {
   if (t.queue.length) t.holdQueue = true; // 停下后排队的消息先不自动发
   if (t.running) t.userStopped = true;
   if (t.running) t.interrupted = true;
+  claims.cancel(t);
   for (const [, p] of t.pending) p.resolve(false);
   if (t.q) await t.q.interrupt().catch(() => {});
   else if (t.running) await finishTurn(t, null);
 }
 
+// 平时用的模型：正临时用着 Fable 时是换之前那个。同时做的别的任务、总结、存盘都按它来，不能跟着用 Fable
+const usualModel = t => t?.onceFrom || t?.model;
 async function useModel(t, m) {
   if (!m || t.model === m) return;
   t.model = m;
@@ -1672,11 +1792,12 @@ async function useModel(t, m) {
 }
 // model：只有这一件事用的模型（用户说「用 Fable 做…」），做完 finishTurn 换回 t.onceFrom
 // silentUser：用户这句话已经显示过了（主界面先显示、前台先回了"收到"），这里不再显示一遍
-async function sendMessage(t, text, { silentUser = false, effort = null, model = null } = {}) {
-  if (t.parent && !t.onceFrom) await useModel(t, t.parent.model);
+// title：给别的任务看的「在做什么」（text 前面可能带了一大段上下文）
+async function sendMessage(t, text, { silentUser = false, effort = null, model = null, title = '' } = {}) {
+  if (t.parent && !t.onceFrom) await useModel(t, usualModel(t.parent));
   if (t.running) {
     // 正在干活：先排队，这一轮做完自动发；也可以点「现在发送」打断
-    t.queue.push({ id: crypto.randomBytes(4).toString('hex'), text, silent: silentUser, model });
+    t.queue.push({ id: crypto.randomBytes(4).toString('hex'), text, silent: silentUser, model, title });
     pushMeta(t);
     return;
   }
@@ -1688,6 +1809,7 @@ async function sendMessage(t, text, { silentUser = false, effort = null, model =
   if (model && model !== t.model) { t.onceFrom = t.model; await useModel(t, model); }
   t.flagOk = wantsFlagship(text);
   t.running = true; t.gotError = false;
+  t.doing = plain(title || text, 60); claims.begin(t);
   t.turnTexts = []; t.turnFiles = 0; t.interrupted = false;
   t.rounds = (t.rounds || 0) + 1;
   pushMeta(t);
@@ -1696,9 +1818,12 @@ async function sendMessage(t, text, { silentUser = false, effort = null, model =
   try { t.curSnap = await takeSnapshot(t.folder); } catch (e) { console.error('备份失败', e); t.curSnap = null; }
 
   let prompt = text;
-  if (t.kind === 'assistant') prompt = contextBrief() + text;
+  if (t.kind === 'assistant') prompt = contextBrief(t) + text;
+  else { const b = parallelBrief(t); if (b) prompt = `${b}[用户] ${text}`; }
   if (t.undoNote) {
-    prompt = tr('（系统说明：用户刚才点了「撤销」，上一步对文件的修改已经全部恢复成原样了。）\n\n', '(System note: the user just clicked "Undo"; all file changes from the previous step have been restored.)\n\n') + text;
+    const before = prompt;
+    prompt = tr('（系统说明：用户刚才点了「撤销」，上一步对文件的修改已经全部恢复成原样了。）\n\n', '(System note: the user just clicked "Undo"; all file changes from the previous step have been restored.)\n\n') + prompt;
+    if (Array.isArray(t.undoNote)) prompt = tr(`（系统说明：用户刚才点了「撤销」，上一步对文件的修改已恢复成原样，但这几个文件没有恢复：${t.undoNote.slice(0, 10).join('、')}。）\n\n`, `(System note: the user just clicked "Undo"; file changes from the previous step were restored, except: ${t.undoNote.slice(0, 10).join(', ')}.)\n\n`) + before;
     t.undoNote = false;
   }
   try {
@@ -1718,19 +1843,34 @@ async function sendMessage(t, text, { silentUser = false, effort = null, model =
   }
 }
 
-async function undo(t, snapId) {
+// choice：这一步之后又被改过的文件怎么办。没给 = 先问（ask）；'keep' = 保留后来的改动，只退其余的；'all' = 一起退
+async function undo(t, snapId, { choice = '', ask = () => {} } = {}) {
+  if (t.kind === 'assistant') t = slots.find(x => x.snapshots.some(s => s.id === snapId)) || t;
   if (t.running) return emit(t, { type: 'notice', text: tr('任务正在运行，请在完成后撤销。', 'Still running. Undo after it finishes.') }, { persist: false });
   const top = t.snapshots.at(-1);
   if (!top || top.id !== snapId) return emit(t, { type: 'notice', text: tr('只能从最近一步开始依次撤销，软件重新打开前的改动无法撤销。', "Undo must start from the latest step. Changes made before the app was reopened can't be undone.") }, { persist: false });
+  const me = { id: `undo-${snapId}`, undo: true };   // 撤销也是在改文件：一样要登记，免得和正在做的任务撞上
+  claims.begin(me);
   try {
-    await restoreSnapshot(t.folder, top.dir);
+    const st = await checkStep(t.folder, top);
+    if (st.later.length && !choice) return ask({ type: 'undoAsk', tab: (t.parent || t).id, snapId, files: st.later, rest: st.todo.length });
+    const rels = choice === 'all' ? [...st.todo, ...st.later] : st.todo;
+    for (const rel of rels) {
+      const r = await claims.want(me, path.join(t.folder, rel), { wait: 0 });
+      if (!r.ok) return emit(t, { type: 'notice', text: tr(`${whoIs(r.holder)}正在修改「${path.basename(rel)}」，等它做完再撤销。`, `${whoIs(r.holder)} is editing "${path.basename(rel)}" right now. Undo after it finishes.`) }, { persist: false });
+    }
+    const failed = await restoreFiles(t.folder, top, rels);
+    if (failed.length) {   // 这一步留着，关掉占用的程序后可以再点一次
+      return emit(t, { type: 'error', text: tr(`有 ${failed.length} 个文件没能恢复：${failed.slice(0, 5).join('、')}。如果正在 Excel/Word 中打开，请关闭后再点一次撤销。`, `Couldn't restore ${failed.length} file${failed.length === 1 ? '' : 's'}: ${failed.slice(0, 5).join(', ')}. If open in Excel/Word, close and undo again.`) }, { persist: false });
+    }
     t.snapshots.pop();
-    t.undoNote = true;
-    emit(t, { type: 'undone', snapId });
+    const kept = [...(choice === 'all' ? [] : st.later), ...st.lost];
+    t.undoNote = kept.length ? kept : true;
+    emit(t, { type: 'undone', snapId, ...(kept.length ? { kept } : {}) });
     pushMeta(t);
   } catch (e) {
     emit(t, { type: 'error', text: tr('撤销失败：' + e.message + '。如果文件正在 Excel/Word 中打开，请关闭后重试。', "Couldn't undo: " + e.message + '. If the file is open in Excel/Word, close it and try again.') }, { persist: false });
-  }
+  } finally { claims.end(me); }
 }
 
 function createTab(folder) {
@@ -2249,9 +2389,9 @@ wss.on('connection', ws => {
           const [item] = t.queue.splice(i, 1);
           t.queue.unshift(item);
           pushMeta(t);
-          if (!t.running) { t.queue.shift(); pushMeta(t); await sendMessage(t, item.text, { silentUser: item.silent, model: item.model }); break; }
+          if (!t.running) { t.queue.shift(); pushMeta(t); await sendMessage(t, item.text, { silentUser: item.silent, model: item.model, title: item.title }); break; }
           for (const [, p] of t.pending) p.resolve(false);
-          t.interrupted = true;
+          t.interrupted = true; claims.cancel(t);
           if (t.q) await t.q.interrupt().catch(() => {}); else await finishTurn(t, null);
           break;
         }
@@ -2273,7 +2413,7 @@ wss.on('connection', ws => {
             pushMeta(t);
           }
           break;
-        case 'undo': await undo(t, m.snapId); break;
+        case 'undo': await undo(t, m.snapId, { choice: ['keep', 'all'].includes(m.later) ? m.later : '', ask: ev => ws.send(JSON.stringify(ev)) }); break;
         case 'clear': if (!t.running) clearTab(t); break;
         case 'close': closeTab(t); break;
       }

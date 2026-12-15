@@ -58,7 +58,8 @@ function describeItem(it) {
  * opts:  { exe, cwd, model, mode, threadId, instructions, env, writableRoots, guard(cmd) → 要问的原因或 '',
  *          protect() → 工作文件夹里要设成只读的文件（相对路径），自动模式用；guardFiles(paths) → 要问的原因或 '' }
  * hooks: { emit(ev), ask({title, detail, canAlways}) → Promise<{allow, always}>,
- *          onThreadId(id), onTurnEnd(), log(msg) }
+ *          onThreadId(id), onTurnEnd(), onCommand(itemId, 命令；null = 跑完了), log(msg) }
+ * opts.claimFiles(files) / opts.claimCommand(cmd, cwd)：别的任务正在改同一个文件时返回要告诉它的话（先等一会儿），可以改返回 ''
  */
 export async function startCodex(opts, hooks) {
   const proc = spawn(opts.exe, ['app-server'], { cwd: opts.cwd, env: opts.env, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
@@ -90,11 +91,18 @@ export async function startCodex(opts, hooks) {
   });
   proc.on('error', e => hooks.log?.(`启动 Codex 失败：${e.message}`));
 
+  // 拒绝这一步，并把原因插进正在跑的这一轮（拒绝本身带不了话）
+  function refuse(reply, why) {
+    reply({ decision: 'decline' });
+    if (running && turnId) req('turn/steer', { threadId, expectedTurnId: turnId, input: [{ type: 'text', text: tr('[系统提示，不是用户说的] ', '[System note, not from the user] ') + why, text_elements: [] }] }).catch(e => hooks.log?.(`插话失败：${e.message}\n`));
+  }
   async function onServerRequest(m) {
     const p = m.params || {};
     const reply = result => send({ id: m.id, result });
     if (m.method === 'item/commandExecution/requestApproval' || m.method === 'execCommandApproval') {
       const cmd = shortCommand(p.command || (Array.isArray(p.command) ? p.command.join(' ') : ''));
+      const held = await opts.claimCommand?.(cmd, p.cwd);
+      if (held) return refuse(reply, held);
       // 自动模式：没申请越界、没要联网、也不是删除/碰密钥这类 → 直接放行（仍在沙箱里跑）
       const why = mode === 'auto' ? (opts.guard?.(cmd) || '') : '';
       if (mode === 'auto' && !why && !p.reason && !p.networkApprovalContext) return reply({ decision: 'accept' });
@@ -106,6 +114,8 @@ export async function startCodex(opts, hooks) {
     if (m.method === 'item/fileChange/requestApproval' || m.method === 'applyPatchApproval') {
       const it = items.get(p.itemId);
       const files = (it?.changes || []).map(c => c.path);
+      const held = files.length ? await opts.claimFiles?.(files) : '';
+      if (held) return refuse(reply, held);
       // 自动模式：改的都在工作文件夹（或额外允许的文件夹）里、又不是密钥类文件 → 直接放行
       if (mode === 'auto' && files.length && !p.reason) {
         const roots = [opts.cwd, ...(opts.writableRoots || [])].map(r => path.resolve(r).toLowerCase() + path.sep);
@@ -134,6 +144,7 @@ export async function startCodex(opts, hooks) {
       case 'item/started': {
         const it = p.item || {};
         items.set(it.id, it);
+        if (it.type === 'commandExecution') hooks.onCommand?.(it.id, it.command || '');
         const s = describeItem(it);
         // cmd：实际跑的命令（不显示，整理"快捷指令"时用）
         const cmd = it.type === 'commandExecution' ? `shell: ${shortCommand(it.command).slice(0, 200)}` : it.type === 'fileChange' ? `edit: ${(it.changes || []).map(c => c.path).join(', ').slice(0, 120)}` : undefined;
@@ -143,6 +154,7 @@ export async function startCodex(opts, hooks) {
       case 'item/completed': {
         const it = p.item || {};
         items.set(it.id, it);
+        if (it.type === 'commandExecution') hooks.onCommand?.(it.id, null);
         if (it.type === 'agentMessage' && it.text?.trim()) hooks.emit({ type: 'text', text: it.text });
         if (it.type === 'contextCompaction') hooks.emit({ type: 'step', text: tr('已把之前的对话压缩成摘要', 'Summarized the earlier conversation') });
         break;
