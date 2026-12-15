@@ -175,6 +175,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       state: parts.join(' · '),
       devices: [{ name: tr('本机', 'This computer'), online: true, busy, tasks: run.map(x => ({ effort: x.effort || 'low', ...(isFlagship(x.model) ? { flagship: true } : {}) })) }],
       auto: a ? a.mode !== 'default' : true,
+      cuteText: loadConfig().cuteText !== false,   // 趣味状态文字：所有设备共用一个开关
       pending: a ? [...a.pending.keys()].map(id => ({ id })) : [],
       events: [...welcome(a), ...(a ? a.log.map(toHomeEvent).filter(Boolean).slice(-400) : []), ...upgradeNotice()],   // 欢迎说明放最前（只在还没说过话时出现）
       island: island.list(),
@@ -238,6 +239,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     }
     if (p === '/api/voice' && m === 'POST') return send(res, 200, await voiceIn(req, url)), true;
     if (p === '/api/voice/partial' && m === 'POST') return send(res, 200, await voicePartial(req, url)), true;
+    if (p === '/api/cutetext' && m === 'POST') { const b = await readJson(req); saveConfig({ ...loadConfig(), cuteText: !!b.on }); pushSessions(); return send(res, 200, { on: !!b.on }), true; }   // 推一下，别的设备马上重取状态
     if (p === '/api/voicefix' && m === 'GET') return send(res, 200, { on: loadConfig().voiceFix !== false }), true;
     if (p === '/api/voicefix' && m === 'POST') { const b = await readJson(req); saveConfig({ ...loadConfig(), voiceFix: !!b.on }); return send(res, 200, { on: !!b.on }), true; }
     if (p === '/api/voice' && m === 'GET') return send(res, 200, { voice: voiceOn(), asr: voice.modelReady(), downloading: voice.isDownloading() }), true;
