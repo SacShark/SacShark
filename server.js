@@ -1815,6 +1815,7 @@ setTimeout(() => {
       `↩️ Switched to v${M.to} (from v${M.from}). Your settings, characters, menus, sessions, memory and chat history are all kept; a backup from before the switch is in ${M.backup}.`)
     : null;
   if (text) return emit(a, { type: 'upgrade', text });
+  if (updater.justUpdated() === M.to) return;   // 自动更新换上的：下面的「已自动更新」会说，不重复
   const from = M.from && M.from !== 'unknown' ? M.from : '';
   emit(a, { type: 'patch', notes: patchBetween(from, M.to), head: {
     zh: `⬆️ 已升级到 v${M.to}${from ? `（之前是 v${from}）` : ''}。设置、角色、菜单、会话、记忆和聊天记录都保留着；升级前的数据另外备份在 ${M.backup}。`,

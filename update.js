@@ -302,6 +302,9 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
     return e;
   }
 
+  // 刚由自动更新换上的版本（还没告诉用户）：升级提示那边看到就不再重复说一遍
+  const justUpdated = () => { const e = av.loadState().event; return e && !e.told && e.type === 'updated' && Date.now() - e.at < 30 * 60e3 ? e.to : ''; };
+
   const state = () => {
     const s = av.loadState(), sh = shell();
     const mode = modeOf(st.appInfo), auto = (mode === 'files' || mode === 'deps') && !(s.bad || []).includes(st.latest);
@@ -313,5 +316,5 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
   };
   setTimeout(() => { check(); setInterval(check, 12 * 3600e3).unref?.(); }, 60e3).unref?.();
   setInterval(() => { maybeApply(); }, 60e3).unref?.();
-  return { check, state, apply, rollback, unhold, takeEvent, bigAct };
+  return { check, state, apply, rollback, unhold, takeEvent, justUpdated, bigAct };
 }

@@ -1,5 +1,20 @@
 {
   "_说明": "每个版本一条：summary 是一句话简述（更新后直接显示），items 是详细列表（默认收起）。发版前在最上面加新版本。中英文都要写。",
+  "0.2.6": {
+    "date": "",
+    "zh": {
+      "summary": "修复更新后重复显示两次更新说明。",
+      "items": [
+        "修复自动更新后，主界面连续显示两张相同的更新说明的问题。"
+      ]
+    },
+    "en": {
+      "summary": "Fixed the update notes showing twice after an update.",
+      "items": [
+        "Fixed the home screen showing the same update notes twice after an automatic update."
+      ]
+    }
+  },
   "0.2.5": {
     "date": "2026-12-15",
     "zh": {
