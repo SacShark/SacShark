@@ -6,7 +6,9 @@
       "summary": "批准提示和任务进度改用一句话说明；新增两家有免费额度的 AI 提供商：魔搭和腾讯云。",
       "items": [
         "新增「魔搭社区」：每天送额度，按调用次数扣。需要绑定已实名的阿里云账号。",
-        "新增「腾讯云 TokenHub」：每个语言模型各送 100 万 Token，用完一个会自动换下一个。没有开启「后付费」就不会扣费。",
+        "新增「腾讯云 TokenHub」：每个语言模型各送 100 万 Token。没有开启「后付费」就不会扣费。",
+        "免费额度可以接力：把百炼、魔搭、腾讯云的 Key 都存上，一家用完或太忙时自动换下一家，优先用同款模型，正在做的任务不会中断。全部用完会先问你，同意后才用付费平台。",
+        "使用这三家时，可以选「自动选模型」：按任务难度挑合适的模型。会话里会显示实际在用的平台和模型。",
         "可以用旗舰模型 Fable 了：对助手说「用 Fable 做……」，只管那一件事，做完自动换回；也可以在会话的模型菜单里选。运行时界面会变成金色。它更耗额度，所以助手不会自己用。",
         "多件事同时做时，不会再改到同一个文件：一件正在改，另一件会等它改完，或先做别的部分。",
         "一件事改完后，会自动给等着改同一个文件的那件事留便条，说明改了什么；两件事的要求互相矛盾时，会停下来问你要哪个。",
@@ -25,7 +27,9 @@
       "summary": "Approval requests and task progress are now written in plain language. Two new AI providers with free quota: ModelScope and Tencent Cloud TokenHub.",
       "items": [
         "Added ModelScope: free daily credits, charged per request. Requires a linked, real-name-verified Alibaba Cloud account.",
-        "Added Tencent Cloud TokenHub: each language model comes with 1 million free tokens, and the app switches to the next model when one runs out. Nothing is charged unless you turn on pay-as-you-go.",
+        "Added Tencent Cloud TokenHub: each language model comes with 1 million free tokens. Nothing is charged unless you turn on pay-as-you-go.",
+        "Free quota can now be combined: save keys for Model Studio, ModelScope and TokenHub, and when one runs out or is busy the next takes over, using the same model where possible, without interrupting your task. When all of it is used up, you're asked before a paid provider is used.",
+        "With these three providers you can choose \"Automatic\", which picks a model by task difficulty. Sessions show the provider and model actually in use.",
         "You can now use the flagship model Fable: tell the assistant \"use Fable to…\" and it's used for that one task only, or pick it in a session's model menu. The interface turns gold while it runs. It uses your limits faster, so the assistant never uses it on its own.",
         "Tasks running at the same time no longer edit the same file at once: one waits for the other to finish, or works on something else first.",
         "When a task finishes, it leaves an automatic note about its changes for any task waiting to edit the same file. If the two requests contradict each other, you're asked which one you want.",

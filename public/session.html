@@ -177,6 +177,9 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
   @keyframes flagIn { 0% { box-shadow: 0 0 0 0 #f2c14e00; } 30% { box-shadow: 0 0 0 4px #f2c14e88, 0 0 46px #f2c14e88; } 100% { box-shadow: 0 0 0 1px #d9a52b55, 0 2px 18px #d9a52b33; } }
   .composer.flagin { animation: flagIn 1.1s ease-out; }
   @media (prefers-reduced-motion: reduce) { .composer.flagin { animation: none; } }
+  .via { font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+  .pool { display: flex; gap: 6px; align-items: flex-start; margin-top: 6px; font-size: 13px; cursor: pointer; }
+  .popt .pool input { margin-top: 3px; }
   .flaguse { font-size: 12px; color: #b5820f; white-space: nowrap; }
   select.danger { color: var(--danger); border-color: var(--danger); }
   .ctx { font-size: 12px; color: var(--text-3); white-space: nowrap; display: flex; align-items: center; gap: 6px; }
@@ -355,6 +358,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
     <div class="composer-bar">
       <select id="modelSel" title="模型" data-en-title="Model"></select>
       <span class="flaguse" id="flagUse" hidden></span>
+      <span class="via" id="viaUse" title="免费额度接力：现在实际在用的平台和模型" data-en-title="Free-quota relay: the provider and model actually in use" hidden></span>
       <select id="modeSel" title="权限模式" data-en-title="Permission mode">
         <option value="auto" data-en="🤖 Auto (recommended)">🤖 自动（推荐）</option>
         <option value="default" data-en="✋ Ask before each step">✋ 每步确认</option>
@@ -399,6 +403,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
     <div class="test-result" id="testResult"></div>
     <div class="row" style="justify-content:flex-end">
       <button type="button" class="btn" id="cancelBtn" data-en="Close">关闭页面</button>
+      <button type="button" class="btn" id="keepBtn" data-en="Save key as backup" title="不切换，只在当前平台的免费额度用完时接着用" data-en-title="Don't switch; use it when the current provider's free quota runs out" hidden>只存 Key，用来接力</button>
       <button type="submit" class="btn primary" id="saveBtn" data-en="Use">使用</button>
     </div>
     </div>
@@ -666,6 +671,7 @@ function updateControls() {
   fillModels(m.model);
   { const f = isFlag(m.model); modelSel.classList.toggle('flag', f); document.querySelector('.composer').classList.toggle('flag', f);
     const u = $('flagUse'); u.hidden = !(f && m.flagUse); u.textContent = f ? m.flagUse || '' : ''; }
+  { const u = $('viaUse'); u.hidden = !m.via; u.textContent = m.via ? L('实际在用：', 'In use: ') + m.via : ''; }
   modeSel.value = m.mode;
   modeSel.classList.toggle('danger', m.mode === 'bypassPermissions');
   $('stopBtn').hidden = !m.busy;
@@ -685,10 +691,12 @@ function updateControls() {
   $('ctxBar').style.width = Math.min(100, m.contextPct || 0) + '%';
   c.classList.toggle('high', (m.contextPct || 0) >= 80);
 }
+let modelOn = {};   // 免费额度接力：模型 → { on: [有这个模型的平台], out: 都用完了 }
+const onText = m => { const x = modelOn[m]; return !x ? '' : `（${x.on.join(L('、', ', '))}${x.out ? L('，免费额度已用完', ', free quota used up') : ''}）`; };
 const isFlag = m => /fable/i.test(m || '');
 function fillModels(current) {
   const list = [...new Set([current, ...models].filter(Boolean))];
-  modelSel.innerHTML = list.map(m => `<option value="${esc(m)}">${esc(m)}${isFlag(m) ? L(' ✦ 旗舰，更耗额度', ' ✦ flagship, uses limits faster') : ''}</option>`).join('') + '<option value="__custom">' + L('其他模型…', 'Other model…') + '</option>';
+  modelSel.innerHTML = list.map(m => `<option value="${esc(m)}">${m === 'sacshark-auto' ? L('自动选模型（按难度）', 'Automatic (by difficulty)') : esc(m)}${isFlag(m) ? L(' ✦ 旗舰，更耗额度', ' ✦ flagship, uses limits faster') : ''}${esc(onText(m))}</option>`).join('') + '<option value="__custom">' + L('其他模型…', 'Other model…') + '</option>';
   modelSel.value = current;
 }
 async function newTab() {
@@ -953,7 +961,7 @@ function send() {
 }
 function refreshBalance() { /* 不显示余额 */ }
 async function loadModels() {
-  ({ models } = await api('/api/models').catch(() => ({ models: [] })));
+  ({ models, on: modelOn = {} } = await api('/api/models').catch(() => ({ models: [] })));
   if (active) updateControls();
 }
 function autoGrow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 240) + 'px'; }
@@ -1004,17 +1012,31 @@ function renderProviders() {
       <input type="radio" name="prov" value="${esc(p.id)}" ${p.id === psel ? 'checked' : ''} ${p.comingSoon ? 'disabled' : ''}>
       <div><div class="pl">${esc(p.label)}${p.id === plist.active ? ` <span class="tag">${L('当前', 'Current')}</span>` : ''}${p.badge ? ` <span class="tag">${esc(p.badge)}</span>` : ''}${p.usageLink ? `<a class="pmanage" href="${esc(p.usageLink)}" target="_blank" rel="noopener" title="${L('在官网查看用量、余额和账单', 'View usage, balance and billing on the provider\'s site')}">${L('管理 ↗', 'Manage ↗')}</a>` : ''}</div>
       <div class="pd">${esc(p.desc)}</div>${p.warn ? `<div class="pd" style="color:var(--err-text);font-weight:600">⚠️ ${esc(p.warn)}</div>` : ''}${p.freeOnly ? `<div class="pd" style="color:var(--ok)">✅ ${esc(p.freeOnly)}${p.usageLink ? `${L('', ' ')}<a href="${esc(p.usageLink)}" target="_blank" rel="noopener">${L('免费额度页', 'free-quota page')}</a>` : ''}${L('查看。', '.')}</div>` : ''}${p.id === 'claude-code' && plist.region ? `<div class="pd" style="color:var(--err-text)">⚠️ ${esc(plist.region.warn)}</div>` : ''}${p.comingSoon ? '' : `<div class="pd pmeta">${[p.frontSec ? L(`先回一句约 ${esc(p.frontSec)} 秒`, `First reply ~${esc(p.frontSec)} s`) : '', p.frontSec ? L(`后台用 ${esc(p.model.replace(/\[1m\]$/, ''))}`, `tasks on ${esc(p.model.replace(/\[1m\]$/, ''))}`) : '', p.effort === 3 ? L('思考档位 低 / 中 / 高', 'Thinking: low / medium / high') : p.effort === 2 ? L('思考档位 低 / 高（中等任务按高）', 'Thinking: low / high (medium uses high)') : p.id === 'relay' ? L('思考档位默认关闭，跟助手说「中转站支持思考档位」，测通后开启', 'Thinking levels off by default; tell the assistant "my relay supports thinking levels" to test and enable them') : L('思考档位不可调', 'Thinking level fixed')].filter(Boolean).join(' · ')}</div>`}${p.signup && !p.hasKey ? `<div class="pd"><a href="${esc(p.signup)}" target="_blank" rel="noopener">${L('注册', 'Sign up')}</a>${p.free ? ` · ${esc(p.free)}` : ''}</div>` : ''}${st ? `<div class="ps ${cls}">${esc(st)}</div>` : ''}</div></label>`);
-    if (!p.comingSoon) o.querySelector('input').onchange = () => { psel = p.id; ccStage = 0; renderProviders(); requestAnimationFrame(() => $('pInline').scrollIntoView({ block: 'nearest', behavior: 'smooth' })); };
+    // 免费额度接力：别家存了 Key 的，勾上就参加；正在用的这家，选全部用完以后怎么办
+    if (p.pool && plist.poolOn && p.hasKey && p.id !== plist.active) {
+      const c = el(`<label class="pool"><input type="checkbox" ${p.joined ? 'checked' : ''}><span>${L('当前平台的免费额度用完时，自动用它接着做（对话内容会发给它）', "When the current provider's free quota runs out, continue with this one automatically (your conversation is sent to it)")}${p.joinOff ? L('。请先在它的控制台打开「免费额度用完即停」，否则会扣费', '. First turn on "Stop when free quota runs out" in its console, or you may be charged') : ''}</span></label>`);
+      c.onclick = e => e.stopPropagation();
+      c.querySelector('input').onchange = async e => { await api('/api/pool', { join: { [p.id]: e.target.checked } }).catch(x => toast(x.message)); p.joined = e.target.checked; loadModels(); };
+      o.children[1].append(c);
+    }
+    if (p.pool && p.id === plist.active) {
+      const c = el(`<label class="pool"><input type="checkbox" ${plist.poolPaid === 'auto' ? 'checked' : ''}><span>${L('所有免费额度都用完时，直接用已存 Key 的付费平台继续。不勾选会先停下来问你', 'When all free quota is used up, continue with a paid provider you have a key for. If unchecked, you are asked first')}</span></label>`);
+      c.onclick = e => e.stopPropagation();
+      c.querySelector('input').onchange = async e => { plist.poolPaid = e.target.checked ? 'auto' : 'ask'; await api('/api/pool', { paid: plist.poolPaid }).catch(x => toast(x.message)); };
+      o.children[1].append(c);
+    }
+    if (!p.comingSoon) o.querySelector('input[type=radio]').onchange = () => { psel = p.id; ccStage = 0; renderProviders(); requestAnimationFrame(() => $('pInline').scrollIntoView({ block: 'nearest', behavior: 'smooth' })); };
     box.append(o);
   }
   const p = plist.list.find(x => x.id === psel);
   $('pFields').hidden = !p;
   if (!p) return;
   {   // Key 框、说明、取消 / 使用 都挂到选中的卡片正下方，不用翻到最底下
-    const selEl = [...box.children].find(x => x.querySelector('input')?.value === p.id);
+    const selEl = [...box.children].find(x => x.querySelector('input[type=radio]')?.value === p.id);
     if (selEl) { selEl.after($('pInline')); $('pInline').classList.add('pinline'); }
   }
   $('pKeyBox').hidden = !p.needsKey;
+  $('keepBtn').hidden = !(p.pool && plist.poolOn && p.id !== plist.active);
   $('pBaseBox').hidden = !p.needsBaseUrl;
   $('pModelBox').hidden = p.id !== 'relay';
   $('pKeyLabel').innerHTML = L(`${esc(p.label)} 的 Key`, `${esc(p.label)} key`) + (p.keyLink ? ` · <a href="${esc(p.keyLink)}" target="_blank" rel="noopener">${L('获取 Key', 'Get a key')}</a>` : '')
@@ -1083,6 +1105,17 @@ $('setupForm').onsubmit = async e => {
   } catch (err) { r.textContent = err.message; r.className = 'test-result bad'; }
   btn.disabled = false;
   if (ccStage === 0) ccGate();
+};
+$('keepBtn').onclick = async () => {
+  const r = $('testResult'), k = $('sKey').value.trim(), p = plist.list.find(x => x.id === psel);
+  if (!k && !p?.hasKey) { r.textContent = L('请先粘贴 Key', 'Paste a key first'); r.className = 'test-result bad'; return; }
+  r.className = 'test-result'; r.textContent = L('检测中…', 'Checking…'); $('keepBtn').disabled = true;
+  try {
+    const j = await api('/api/provider', { provider: psel, apiKey: k, keep: true });
+    if (j.ok) { $('sKey').value = ''; const was = psel; plist = await api('/api/providers'); psel = was; renderProviders(); loadModels(); }
+    r.innerHTML = esc(j.message) + (j.ok && !j.warn ? '' : techDetail(j.detail)); r.className = 'test-result ' + (j.ok && !j.warn ? 'ok' : 'bad');
+  } catch (err) { r.textContent = err.message; r.className = 'test-result bad'; }
+  $('keepBtn').disabled = false;
 };
 $('cancelBtn').onclick = $('setX').onclick = () => $('settings').close();
 if (PICKER) $('settings').addEventListener('close', () => { try { parent.postMessage({ type: 'pickerClosed' }, location.origin); } catch {} });
