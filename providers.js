@@ -12,6 +12,9 @@ import { tr } from './i18n.js';
 
 const IS_WIN = process.platform === 'win32';
 
+// 「自动」：不指定模型，按任务难度在各免费平台里挑（switchboard.js 的 TIERS）。只有 pool 平台能选
+export const AUTO = 'sacshark-auto';
+
 export const PROVIDERS = {
   'claude-code': {
     usageLink: 'https://claude.ai/settings/usage',   // 「管理」按钮：用量 / 余额页
@@ -101,6 +104,8 @@ export const PROVIDERS = {
     subagentSmall: true,
   },
   bailian: {
+    // pool：参加免费额度接力（switchboard.js）；short：提示里的短名；joinOff：默认不参加，要用户确认开了「用完即停」
+    pool: true, joinOff: true, get short() { return tr('百炼', 'Model Studio'); },
     noWebSearch: true,   // 2026-12 实测：接口会忽略网页搜索工具，模型凭记忆作答（DeepSeek 支持）
     usageLink: 'https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota',   // 「管理」按钮：用量 / 余额页
     engine: 'claude',
@@ -121,13 +126,13 @@ export const PROVIDERS = {
     //   qwen3.8-2.4t 16 秒、qwen3.8-max 18 秒、MiniMax-M2.5 19 秒、kimi-k3.1-pro 28 秒；
     //   前台（low 档）qwen3.8-flash、qwen3.8-27b 4 题全对 1.1~2.1 秒；glm-5.4、deepseek-v4.1-flash、qwen3.5/4-35b 都把「查天气」判成闲聊。
     //   qwen3.7-plus 完全不走缓存（同样的开头每次都按原价算），不用。
-    // 列表顺序 = 免费额度用完后自动换模型的顺序（server.js freeTierRotate）
+    // 列表顺序 = 免费额度用完后自动换模型的顺序（见 switchboard.js）
     models: ['qwen4-max', 'glm-5.4', 'qwen3.8-max', 'deepseek-v4-pro-0813', 'glm-5.3', 'qwen3.8-2.4t-a95b', 'kimi-k3.1-pro', 'MiniMax-M2.5', 'deepseek-v4.1-flash', 'qwen3.8-flash'],
     frontModels: ['qwen3.8-flash', 'qwen3.8-27b', 'qwen4-max'],   // 前台额度用完时按这个顺序换
     strictModels: true,
     get freeOnly() { return tr('默认只用有免费额度的模型，一个用完自动换下一个。请在百炼控制台给这些模型打开「免费额度用完即停」，否则用完会开始扣费。剩余额度见', 'By default only models with free quota are used, switching to the next when one runs out. Turn on "Stop when free quota runs out" for them in the Model Studio console, or you\'ll be charged after it\'s used up. Remaining quota: see the'); },
     effortLevels: ['low', 'high'], // 2026-12-15 实测接受 output_config.effort
-    defaultModel: 'qwen4-max',
+    defaultModel: AUTO,
     smallModel: 'qwen3.8-flash',
     frontModel: 'qwen3.8-flash',
     testModel: 'qwen3.8-flash',
@@ -137,6 +142,7 @@ export const PROVIDERS = {
   // 魔搭社区 API-Inference（阿里）：每天发 250 魔粒，按「次」扣（轻量 0.5 / 主流 1 / 旗舰 2），不按 token。
   // Anthropic 兼容接口，官方标注 beta（modelscope.cn/docs/model-service/API-Inference/intro，2026-12-15 核对）
   modelscope: {
+    pool: true, dailyCredit: true, creditUrl: 'https://modelscope.cn/openapi/v1/magicubes/balance', get short() { return tr('魔搭', 'ModelScope'); },
     noWebSearch: true,
     usageLink: 'https://modelscope.cn/magicube/usage',   // 「管理」按钮：魔粒余额
     engine: 'claude',
@@ -158,7 +164,7 @@ export const PROVIDERS = {
     models: ['Qwen/Qwen3.8-27B', 'deepseek-ai/DeepSeek-V4-Pro-0813', 'Qwen/Qwen4-35B-A3B', 'Qwen/Qwen3.8-Flash-Next'],
     strictModels: true,
     effortLevels: ['low', 'high'],
-    defaultModel: 'Qwen/Qwen3.8-27B',
+    defaultModel: AUTO,
     smallModel: 'Qwen/Qwen4-35B-A3B',
     frontModel: 'Qwen/Qwen4-35B-A3B',
     testModel: 'Qwen/Qwen4-35B-A3B',
@@ -167,6 +173,7 @@ export const PROVIDERS = {
   },
   // 腾讯云 TokenHub：每个语言模型送 100 万 token、领取起 1 年；没开后付费时用完就停（cloud.tencent.com/document/product/1823/130053，2026-12-07 版）
   tokenhub: {
+    pool: true, get short() { return tr('腾讯云', 'TokenHub'); },
     noWebSearch: true,
     usageLink: 'https://console.cloud.tencent.com/tokenhub/models',
     engine: 'claude',
@@ -181,7 +188,7 @@ export const PROVIDERS = {
     keyHint: 'sk-...',
     keyLink: 'https://console.cloud.tencent.com/tokenhub/apikey',
     signup: 'https://console.cloud.tencent.com/tokenhub',
-    // 每个模型各有 100 万 token、互不占用（控制台核对过），所以多放几个，用完按这个顺序自动换（freeTierRotate）。缓存命中的也算额度。
+    // 每个模型各有 100 万 token、互不占用（控制台核对过），所以多放几个，用完按这个顺序自动换（switchboard.js）。缓存命中的也算额度。
     // 2026-12-15 用真 Key 实测同一道题的用时：1214 版 17~27 秒、step-5 20~27、minimax-m4 30~39、m3.1-flash 44、v4-pro 59~71、
     // mimo-pro 68、kimi 77、mimo-flash 87、glm-5.3 102，全部做对。step-5 留给前台用（判断 6/6 对、约 1.4 秒；1017 版 5/6），额度分开，所以排最后。
     // 不放进来的：hy4 没回应；glm-5.4 一个小任务 25 步、30 万 token；glm-5.3-flash 反复检查收不了尾
@@ -189,7 +196,7 @@ export const PROVIDERS = {
     frontModels: ['step-5', 'deepseek-v4.1-flash-1017', 'hy4-flash'],   // 前台额度用完时按这个顺序换
     strictModels: true,
     effortLevels: ['low', 'high'],
-    defaultModel: 'deepseek-v4.1-flash-1214',
+    defaultModel: AUTO,
     smallModel: 'step-5',
     frontModel: 'step-5',
     testModel: 'step-5',
@@ -342,7 +349,7 @@ export function providerState(cfg, id = cfg.provider) {
     baseUrl: saved.baseUrl || p.baseUrl || '',
     authType: saved.authType || p.authType || 'bearer',
     // strictModels：存着的模型已不在列表里（比如换成了有免费额度的模型），就用默认的，免得继续调用会扣费的旧模型
-    model: (saved.model && !(p.strictModels && !p.models.includes(saved.model))) ? saved.model : p.defaultModel,
+    model: (saved.model && !(p.strictModels && saved.model !== AUTO && !p.models.includes(saved.model))) ? saved.model : p.defaultModel,
     smallModel: saved.smallModel || p.smallModel || '',
     frontModel: saved.frontModel || p.frontModel || '',
     // 中转站：默认不设思考档位；用户让助手打开、测通后才存（/api/provider/tune）

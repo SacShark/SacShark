@@ -31,10 +31,11 @@ import { createSkills } from './skills.js';
 import { setLang, tr, lang, systemLang, systemAsrLang, ASR_LANGS, sendPage } from './i18n.js';
 import { regionInfo, regionWarn, netNote, directCN } from './region.js';
 import { frontPrompt } from './front.js';
+import { createSwitchboard, poolModels, family, joined, isPool, FREE_OUT, ALL_OUT } from './switchboard.js';
 import { isFlagship, flagshipOf, wantsFlagship, refreshFlagshipUse, flagshipUseText } from './flagship.js';
 import { explainPrompt, clip, tidy, withRisk } from './explain.js';
 import {
-  PROVIDERS, PROVIDER_IDS, providerState, isReady, maskKey, apiRoot, authHeaders,
+  AUTO, PROVIDERS, PROVIDER_IDS, providerState, isReady, maskKey, apiRoot, authHeaders,
   providerEnv, paysPerToken, detectClaudeCode, detectCodex, cleanEnv,
 } from './providers.js';
 
@@ -107,7 +108,7 @@ function publicConfig(cfg) {
   const s = current(cfg);
   return {
     provider: cfg.provider || '', ready: isReady(cfg),
-    label: s?.label || '', model: s?.model || '',
+    label: s?.label || '', model: s?.model === AUTO ? tr('自动选模型', 'automatic model') : s?.model || '',
     hasKey: !!s?.apiKey, keyMasked: maskKey(s?.apiKey), baseUrl: s?.needsBaseUrl ? s.baseUrl : '',
   };
 }
@@ -116,12 +117,12 @@ function publicConfig(cfg) {
 
 // 阿里云百炼：Arrearage=账号欠费（余额为负）；AllocationQuota.FreeTierOnly=开了「免费额度用完即停」且这个模型的免费额度用完了
 // 腾讯云 TokenHub：401008=这个模型的免费额度用完、401007=没有免费额度，都是因为没开后付费，所以没有扣费（官方错误码文档 1823/132288）
-const FREE_OUT = /FreeTierOnly|CodeEndpointFreeQuotaExhausted|CodeEndpointNoFreePackage|\b40100[78]\b/i;
 function quotaHint(t) {
   if (/Arrearage|overdue-payment/i.test(t)) return tr('阿里云账号欠费，所有模型都暂停调用。请到阿里云「费用中心」充值补上欠款后重试；以后可在百炼控制台给模型打开「免费额度用完即停」，避免再次超额扣费。', 'Your Alibaba Cloud account is overdue, so all models are paused. Top up in the Billing Center and try again. Turn on "Stop when free quota is used up" in Model Studio to avoid this.');
   // 魔搭按次扣魔粒：太快和魔粒用完都可能报 429，接口不分别说明，所以两种都提示（2026-12-15 实测：连发几次就会 429，过一会儿恢复）
   if (current()?.id === 'modelscope' && /\b429\b|魔粒|rate.?limit|too many requests|quota|insufficient|额度/i.test(t)) return tr('魔搭暂时不让调用：可能是请求太快（等一两分钟再试），也可能是今天的魔粒用完了（每天登录魔搭网站会重新发放）。也可以在输入框下方换一个模型。', 'ModelScope is refusing requests right now. Either they came too fast (wait a minute or two), or today\'s free credits are used up (sign in to ModelScope daily to get more). You can also switch models below the input box.');
-  if (FREE_OUT.test(t)) return tr('这个模型的免费额度用完了，没有扣费。', 'This model is out of free quota. Nothing was charged.');   // 接着 freeTierRotate 会自动换模型并提示
+  if (FREE_OUT.test(t)) return tr('这个模型的免费额度用完了，没有扣费。', 'This model is out of free quota. Nothing was charged.');
+  if (t.includes(ALL_OUT)) return tr('免费额度都用完了，任务已停下，没有扣费。可以在设置里再存一家免费平台的 Key，或换成按量付费的服务后继续。', 'All free quota is used up, so the task has stopped. Nothing was charged. Add a key for another free provider in Settings, or switch to a paid one to continue.');
   return '';
 }
 function friendlyStatus(status, body = '') {
@@ -326,11 +327,18 @@ async function setupProvider(body) {
         warn = tr(`Key 已保存，但无法预先验证（${last.message}）。请发送一条消息进行测试。`, `Key saved, but it couldn't be verified in advance (${last.message}). Send a message to test it.`); // 服务不支持模型列表接口之类
       }
     }
+    if (apiKey !== saved.apiKey) { delete saved.exhausted; delete saved.outUntil; }   // 换了 Key（可能是另一个账号）：额度重新算
+    switchboard.reset(id);
     Object.assign(saved, { apiKey, baseUrl: p.needsBaseUrl ? baseUrl : undefined, authType, model: saved.model || model });
+    if (body.keep && before.provider && before.provider !== id) {   // 只存 Key，不切换：留着接力用
+      const cfg = { ...before, providers: { ...before.providers, [id]: saved }, pool: { ...before.pool, join: { ...before.pool?.join, [id]: true } } };
+      saveConfig(cfg);
+      return { ok: true, warn: !!warn, kept: true, detail, message: warn || tr(`Key 已保存。${PROVIDERS[before.provider].label}的免费额度用完时，会自动用${p.short || p.label}接着做。`, `Key saved. When free quota on ${PROVIDERS[before.provider].label} runs out, ${p.short || p.label} takes over.`), config: publicConfig(cfg) };
+    }
     const next = { ...before, provider: id, providers: { ...before.providers, [id]: saved } };
     applyConfig(before, next);
     announceModel();
-    return { ok: true, warn: !!warn, detail, message: warn || tr(`连接成功，默认模型：${saved.model}`, `Connected. Default model: ${saved.model}`), config: publicConfig(next) };
+    return { ok: true, warn: !!warn, detail, message: warn || (saved.model === AUTO ? tr('连接成功，会按任务难度自动选模型。', 'Connected. Models are picked automatically by task difficulty.') : tr(`连接成功，默认模型：${saved.model}`, `Connected. Default model: ${saved.model}`)), config: publicConfig(next) };
   }
   const next = { ...before, provider: id, providers: { ...before.providers, [id]: saved } };
   applyConfig(before, next);
@@ -355,7 +363,7 @@ function applyConfig(before, next) {
 // 选好 AI 以后在主界面说明分工：前台 / 后台各用什么模型、前台大概几秒、后台的思考档位怎么用
 function modelBrief(cfg) {
   const s = current(cfg); if (!s) return '';
-  const nm = m => String(m || '').replace(/\[1m\]$/, '');
+  const nm = m => m === AUTO ? tr('自动，按任务难度挑模型', 'automatic, picked by task difficulty') : String(m || '').replace(/\[1m\]$/, '');
   const sub = s.id === 'claude-code', cx = s.id === 'codex';
   const back = nm(s.model) || tr('默认模型', 'the default model'), front = sub ? nm(cfg.frontModel || 'sonnet') : cx ? back : nm(cfg.frontModel || s.frontModel || s.model);
   const small = sub ? 'haiku' : cx ? '' : nm(s.smallModel || s.model);
@@ -370,7 +378,8 @@ function modelBrief(cfg) {
       : s.id === 'relay' ? '• 思考档位：默认不设。中转站接的模型不确定，乱发档位参数可能直接报错，所以后台按模型自己的默认方式思考。想打开的话直接跟我说「中转站支持思考档位」，我先测一下，测通了再打开。'
       : '• 思考档位：这家不支持调整，后台按它自己的默认方式思考。',
     (full || lv) ? '• 档位只影响后台干活；前台先回一句始终用最快的方式，不受影响。' : '',
-    flagshipOf(s) ? '• 旗舰模型 Fable：更强，也更耗额度，平时不用。说「用 Fable 做……」时才用，只管那一件事，做完自动换回。' : ''].filter(Boolean).join('\n');
+    flagshipOf(s) ? '• 旗舰模型 Fable：更强，也更耗额度，平时不用。说「用 Fable 做……」时才用，只管那一件事，做完自动换回。' : '',
+    isPool(s.id) ? `• 免费额度接力：参加的平台有${PROVIDER_IDS.filter(id => joined(cfg, id)).map(id => PROVIDERS[id].short).join('、')}。一个用完自动换下一个，任务不断；全部用完会${cfg.pool?.paid === 'auto' ? '直接用付费平台继续' : '停下来问你'}。` : ''].filter(Boolean).join('\n');
   const en = [`🧠 Now using ${s.label}. Here's how the work is split:`,
     `• Front (the quick first reply): ${front}${cx ? ' at the lowest reasoning effort' : ''}${sec ? `, about ${sec} s` : ''}.`,
     `• Background (does the actual work): ${back}${small && small !== back ? `; small steps use ${small}` : ''}.`,
@@ -379,7 +388,8 @@ function modelBrief(cfg) {
       : lv ? `• Thinking effort: chosen per task — low for simple things, high for medium and complex work. This provider only supports ${lv.join(' / ')}${lv.includes('max') ? ' (max is too slow and costly, so it isn\'t used)' : ''}, so medium is sent as high. Say "be thorough" or "be quick" to choose yourself.`
       : "• Thinking effort: this provider doesn't support it, so the background uses its own default.",
     (full || lv) ? '• Effort only affects background work; the quick first reply always uses the fastest setting.' : '',
-    flagshipOf(s) ? '• Flagship model Fable: stronger, and uses your limits faster, so it stays off. Say "use Fable to…" to use it for that one task; it switches back afterwards.' : ''].filter(Boolean).join('\n');
+    flagshipOf(s) ? '• Flagship model Fable: stronger, and uses your limits faster, so it stays off. Say "use Fable to…" to use it for that one task; it switches back afterwards.' : '',
+    isPool(s.id) ? `• Free-quota relay: ${PROVIDER_IDS.filter(id => joined(cfg, id)).map(id => PROVIDERS[id].short).join(', ')}. When one runs out, the next takes over without interrupting the task. When all run out, ${cfg.pool?.paid === 'auto' ? 'a paid provider continues' : 'you are asked first'}.` : ''].filter(Boolean).join('\n');
   return tr(zh, en);
 }
 function announceModel() {
@@ -387,16 +397,26 @@ function announceModel() {
   const text = modelBrief(loadConfig()); if (text) emit(a, { type: 'aiInfo', text });
 }
 
+// 接力设置：{ join: { 平台: true/false }, paid: 'ask' | 'auto' }
+function setPool(b) {
+  const cfg = loadConfig(), pool = { ...cfg.pool, join: { ...cfg.pool?.join } };
+  for (const [id, on] of Object.entries(b?.join || {})) if (isPool(id)) pool.join[id] = !!on;
+  if (['ask', 'auto'].includes(b?.paid)) pool.paid = b.paid;
+  saveConfig({ ...cfg, pool });
+  return { ok: true, pool };
+}
+
 async function providerList() {
   const cfg = loadConfig();
   const [cc, cx, rg] = await Promise.all([detectClaudeCode(), detectCodex(), regionInfo().catch(() => null)]);
   const out = {
     region: rg?.flag ? { reasons: rg.reasons, warn: regionWarn(rg) } : null,
-    active: cfg.provider || '',
+    active: cfg.provider || '', poolPaid: cfg.pool?.paid === 'auto' ? 'auto' : 'ask', poolOn: isPool(cfg.provider),
     list: PROVIDER_IDS.map(id => {
       const s = providerState(cfg, id);
       const o = { id, label: s.label, desc: s.desc, needsKey: !!s.needsKey, needsBaseUrl: !!s.needsBaseUrl,
-        keyHint: s.keyHint || '', keyLink: s.keyLink || '', usageLink: s.usageLink || '', freeOnly: s.freeOnly || '', warn: s.warn || '', keyHow: s.keyHow || '', signup: s.signup || '', free: s.free || '', badge: s.badge || '', frontSec: s.frontSec || '', model: s.model || '', comingSoon: !!s.comingSoon,
+        keyHint: s.keyHint || '', keyLink: s.keyLink || '', usageLink: s.usageLink || '', freeOnly: s.freeOnly || '', warn: s.warn || '', keyHow: s.keyHow || '', signup: s.signup || '', free: s.free || '', badge: s.badge || '', frontSec: s.frontSec || '', model: s.model === AUTO ? tr('自动选的模型', 'an automatically picked model') : s.model || '', comingSoon: !!s.comingSoon,
+        pool: !!s.pool, joined: joined(cfg, id), joinOff: !!s.joinOff, short: s.short || '',
         hasKey: !!s.apiKey, keyMasked: maskKey(s.apiKey), baseUrl: s.needsBaseUrl ? s.baseUrl : '',
         // 后台思考档位：3 = 低 / 中 / 高三档；2 = 只有低 / 高（中档的任务按高档发）；0 = 不能调，用模型自己的默认
         effort: ['claude-code', 'anthropic', 'codex'].includes(id) || s.effortLevels?.includes('medium') ? 3 : s.effortLevels ? 2 : 0 };
@@ -419,6 +439,7 @@ async function listModels(cfg) {
   const s = current(cfg);
   if (!s) return [];
   if (s.engine === 'codex') return [...new Set([s.model, ...(await detectCodex()).models].filter(Boolean))];
+  if (isPool(s.id)) return [AUTO, ...poolModels(cfg).map(x => x.model)];   // 按模型列：同款只列一个，哪家有额度就用哪家
   const fallback = [...new Set([s.model, ...s.models].filter(Boolean))];
   if (!s.listModels || !s.apiKey || !s.baseUrl) return fallback;
   try {
@@ -617,7 +638,7 @@ function tabMeta(t) {
   const ch = t.kind === 'assistant' ? assistant.getCharacter(loadConfig().character) : null;
   return {
     id: t.id, kind: t.kind || 'folder', folder: t.folder, title: ch ? ch.name : projName(t), note: t.note || '',
-    character: ch, model: t.model, flagUse: isFlagship(t.model) ? flagshipUseText() : '', mode: t.mode,
+    character: ch, model: t.model, flagUse: isFlagship(t.model) ? flagshipUseText() : '', via: t.via || '', mode: t.mode,
     busy: t.kind === 'assistant' ? slots.some(x => x.running) || t.running : t.running, contextPct: t.contextPct, undoTop: t.snapshots.at(-1)?.id || null, rounds: t.rounds || 0,
     engine: t.engine || null,
     unread: !!t.unread, readAt: t.readAt || 0, waiting: t.pending.size > 0,
@@ -653,24 +674,35 @@ function appendHistory(ev) {
     });
   });
 }
-// 免费额度用完（百炼报 FreeTierOnly，腾讯云报 401008）：记下这个模型用完了，自动换列表里下一个还有额度的（标记 30 天后失效）
-function exhaustedOf(saved) { const ex = saved?.exhausted || {}; const now = Date.now(); return Object.fromEntries(Object.entries(ex).filter(([, at]) => now - at < 30 * 86400e3)); }
-function freeTierRotate(t) {
-  const cfg = loadConfig(); const s = current(cfg);
-  if (!s?.strictModels || !t.model) return;
-  const p = (cfg.providers ||= {})[s.id] ||= {};
-  const used = t.qModel || t.model; const ex = { ...exhaustedOf(p), [used]: Date.now() }; p.exhausted = ex;   // qModel = 进程启动时实际用的模型
-  const next = s.models.find(m => !ex[m]);
-  if (next && (!p.model || p.model === used || ex[p.model])) p.model = next;
-  saveConfig(cfg);
-  const owner = t.parent || t;
-  if (!next) { emit(owner, { type: 'notice', text: tr(`${s.label} 里所有免费模型的额度都用完了。可以换别的 AI 服务提供商，或到它的控制台${s.id === 'tokenhub' ? '开启「后付费」' : '关掉「免费额度用完即停」'}改为付费使用。`, `All free models from ${s.label} are out of quota. Switch to another AI provider, or turn on paid usage in its console.`) }); return; }
-  for (const x of [...tabs.values(), ...slots]) if (x.model === used || x.qModel === used) { x.model = next; if (x.running) x.restartAfterTurn = true; else stopQuery(x); if (!x.parent && tabs.has(x.id)) pushMeta(x); }   // 模型是进程启动时定的：要重开才换得过来
-  console.log(`[免费额度] ${used} 用完了，换成 ${next}`);
-  emit(owner, { type: 'notice', text: tr(`${used} 的免费额度用完了，已自动换成 ${next}（同样有免费额度）。再发一次刚才的话就行。`, `${used} is out of free quota; switched to ${next} (also free). Send your last message again.`) });
-}
+// 免费额度接力：换了平台 / 模型时说一声，全用完时问要不要用按量付费的（见 switchboard.js）
+const tabById = id => tabs.get(id) || slots.find(x => x.id === id);
+const switchboard = createSwitchboard({
+  loadConfig, saveConfig,
+  fastFor: (id, m) => { const t = tabById(id), s = current(); return !!t && m === s?.smallModel && m !== t.model; },
+  tierOf: id => tabById(id)?.effort,
+  onSwitch(id, { from, to, why, want }) {
+    const t = tabById(id); if (!t) return;
+    const pn = x => PROVIDERS[x.id].short || PROVIDERS[x.id].label;
+    t.via = to.id === current()?.id && to.model === want ? '' : `${pn(to)} · ${to.model.split('/').pop()}`;
+    pushMeta(t);
+    if (!from) { if (why === 'paid') emit(t, { type: 'notice', text: tr(`免费额度都用完了，现在用 ${pn(to)} 继续（按量收费）。`, `Free quota is used up. Continuing with ${pn(to)} (paid).`) }); return; }
+    const fm = from.model.split('/').pop(), tm = to.model.split('/').pop(), same = from.id !== to.id && family(from.model) === family(to.model);
+    const reason = why === 'out' ? (PROVIDERS[from.id].dailyCredit ? tr(`${pn(from)}今天的免费额度用完了`, `Today's free credits on ${pn(from)} are used up`) : tr(`${fm} 在${pn(from)}的免费额度用完了`, `${fm} is out of free quota on ${pn(from)}`))
+      : why === 'key' ? tr(`${pn(from)}的 Key 不能用了，请到设置里检查`, `The ${pn(from)} key no longer works; check it in Settings`)
+      : why === 'missing' ? tr(`${pn(from)}现在没有 ${fm}`, `${pn(from)} doesn't offer ${fm} right now`)
+      : tr(`${pn(from)}的 ${fm} 现在太忙`, `${fm} on ${pn(from)} is busy right now`);
+    emit(t, { type: 'notice', text: tr(`${reason}，已换成${same ? `${pn(to)}的同款模型` : `${pn(to)}的 ${tm}`}，任务继续。`, `${reason}. Switched to ${same ? `the same model on ${pn(to)}` : `${tm} on ${pn(to)}`}; your task continues.`) });
+  },
+  async askPaid(id, to) {
+    const t = tabById(id); if (!t) return false;
+    const name = PROVIDERS[to.id].label, ask = askUser(t, { title: tr(`免费额度都用完了，改用 ${name} 继续这件事（按量收费）`, `Free quota is used up. Continue this task with ${name} (paid)`), detail: tr(`模型：${to.model}\n只管这一件事，下一件会再问。也可以点拒绝，任务会停下。`, `Model: ${to.model}\nThis covers this task only; you'll be asked again next time. If you decline, the task stops.`), canAlways: false });
+    const pid = [...t.pending.keys()].at(-1);
+    const timer = setTimeout(() => t.pending.get(pid)?.resolve(false), 8 * 60e3);   // Claude Code 的请求最多等 10 分钟
+    const r = await ask; clearTimeout(timer);
+    return r.allow;
+  },
+});
 function emit(t, ev, { persist = true } = {}) {
-  if (ev.type === 'error' && FREE_OUT.test(String(ev.detail || '') + String(ev.text || ''))) setTimeout(() => freeTierRotate(t), 0);
   if (t.kind === 'assistant' && ev.type === 'text' && /<remember>/i.test(ev.text || '')) {
     // 助手要记的事：存起来，从显示的回复里去掉，换成一行"记下了"
     const { clean, items } = assistant.extractMemories(ev.text);
@@ -1276,7 +1308,7 @@ function createFastModel(system, { idle = 20 * 60e3, turnsMax = 40 } = {}) {
     const q = query({ prompt: input.iter, options: {
       ...(exe ? { pathToClaudeCodeExecutable: exe } : {}), cwd: SCRATCH_DIR, model, tools: [],
       canUseTool: async () => ({ behavior: 'deny', message: '前台不能用工具' }), systemPrompt: sys, settingSources: [],
-      env: buildEnv(cfg, model, py), abortController: abort,
+      env: buildEnv(cfg, model, py, 'front'), abortController: abort,
       ...(current(cfg)?.effortLevels ? { effort: 'low' } : {}), // 前台只回一句：DeepSeek/Kimi 用最低档（Kimi 实测 2.5~3 秒 → 1.4~2 秒）；Claude 前台本来就不思考，保持原样
     } });
     const me = { send: text => input.push(text), close: () => { input.close(); abort.abort(); } };
@@ -1304,15 +1336,7 @@ function createFastModel(system, { idle = 20 * 60e3, turnsMax = 40 } = {}) {
         h.send(text);
       });
       if (r == null) close(); // 超时：这个进程可能卡住了，下次重开
-      else if (FREE_OUT.test(r)) {   // 前台模型的免费额度用完：换下一个快模型，下次重开（用户看不到前台报错，这句照常交给后台）
-        const cfg = loadConfig(); const s = current(cfg);
-        if (s?.frontModels) {
-          const p = (cfg.providers ||= {})[s.id] ||= {}; const ex = { ...exhaustedOf(p), [s.frontModel]: Date.now() }; p.exhausted = ex;
-          const nf = s.frontModels.find(m => !ex[m]); if (nf) { p.frontModel = nf; p.smallModel = nf; }
-          saveConfig(cfg); close(); console.log(`[免费额度] 前台 ${s.frontModel} 用完了${nf ? '，换成 ' + nf : ''}`);
-        }
-        return null;
-      }
+      else if (FREE_OUT.test(r) || r.includes(ALL_OUT)) return null;   // 快模型的免费额度都用完了：这句照常交给后台
       return r;
     });
     lock = run.catch(() => {});
@@ -1398,11 +1422,11 @@ function instructionsFor(t, py, engine) {
   }) + fab;
 }
 
-function buildEnv(cfg, model, py) {
+function buildEnv(cfg, model, py, tab = 'once') {
   const env = cleanEnv();
   Object.assign(env, providerEnv(current(cfg), model, {
     isolatedHome: CLAUDE_HOME, cacheTtl: CACHE_TTL, compactWindow: AUTO_COMPACT_WINDOW,
-  }));
+  }), switchboard.env(cfg, tab));
   env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = '1';
   env.DISABLE_AUTOUPDATER = '1';
   env.DISABLE_TELEMETRY = '1';
@@ -1449,8 +1473,10 @@ async function startQuery(t, cfg) {
   }
   t.engine = engine;
   if (engine === 'codex') return startCodexQuery(t, cfg);
-  { const s = current(cfg); if (s?.strictModels && t.model && (!s.models.includes(t.model) || exhaustedOf(cfg.providers?.[s.id])[t.model])) { t.model = s.model; pushMeta(t); } } // 旧模型已下架或免费额度已用完（见 providers.js strictModels）
-  t.qModel = t.model;
+  {   // 模型已不在列表里（下架、或存的是别家的）：用默认的。免费额度用完不用管，接力会自己找下一家（switchboard.js）
+    const s = current(cfg);
+    if (s?.strictModels && t.model && t.model !== AUTO && !(isPool(s.id) ? poolModels(cfg).some(x => family(x.model) === family(t.model)) : s.models.includes(t.model))) { t.model = s.model; pushMeta(t); }
+  }
   const py = await findPython();
   const input = makeInputStream();
   const abort = new AbortController();
@@ -1473,7 +1499,7 @@ async function startQuery(t, cfg) {
       additionalDirectories: [SCRATCH_DIR],
       systemPrompt: { type: 'preset', preset: 'claude_code', append: instructionsFor(t, py, 'claude') },
       settingSources: [],
-      env: t.kind === 'assistant' ? { ...buildEnv(cfg, t.model, py), ...ASSISTANT_ENV } : buildEnv(cfg, t.model, py),
+      env: t.kind === 'assistant' ? { ...buildEnv(cfg, t.model, py, t.id), ...ASSISTANT_ENV } : buildEnv(cfg, t.model, py, t.id),
       abortController: abort,
       stderr: d => process.stderr.write(`[claude ${t.id}] ${d}`),
     },
@@ -1598,6 +1624,7 @@ async function finishTurn(t, q) {
     refreshFlagshipUse(t.q).then(u => { if (!u) return; if (once) emit(t, { type: 'notice', text: flagshipUseText(u) }); else if (tabs.has(t.id)) pushMeta(t); });
   }
   if (t.onceFrom) { const back = t.onceFrom; t.onceFrom = null; await useModel(t, back); }
+  switchboard.endTurn(t.id);
   t.turnsSinceCompact = (t.turnsSinceCompact ?? 99) + 1; // 按“做完的轮数”计，压缩后至少完整聊 2 轮才会再压
   t.lastActiveAt = Date.now();
   t.running = false;
@@ -2138,7 +2165,8 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/provider' && req.method === 'POST') return send(res, 200, await setupProvider(await readJson(req)));
     if (p === '/api/provider/tune' && req.method === 'POST') return send(res, 200, await tuneRelay(await readJson(req)));
     if (p === '/api/health' && req.method === 'GET') return send(res, 200, await health());
-    if (p === '/api/models' && req.method === 'GET') return send(res, 200, { models: await listModels(loadConfig()) });
+    if (p === '/api/models' && req.method === 'GET') { const c = loadConfig(); return send(res, 200, { models: await listModels(c), ...(isPool(c.provider) ? { on: Object.fromEntries(poolModels(c).map(x => [x.model, { on: x.on, out: !x.left }])) } : {}) }); }
+    if (p === '/api/pool' && req.method === 'POST') return send(res, 200, setPool(await readJson(req)));
     // 从手机等远程设备打开时，电脑上的选择框对方看不到，改成让对方输入路径
     if (p === '/api/pick-folder' && req.method === 'POST') return send(res, 200, isLocal(req) ? await pickFolder() : { unsupported: true });
     if (p === '/api/projects' && req.method === 'GET') return send(res, 200, { list: projectList(), base: assistant.projectsDir });
