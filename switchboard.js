@@ -11,6 +11,7 @@ import { AUTO, PROVIDERS, PROVIDER_IDS, providerState, apiRoot, authHeaders } fr
 export const FREE_OUT = /FreeTierOnly|CodeEndpointFreeQuotaExhausted|CodeEndpointNoFreePackage|\b40100[78]\b/i;
 export const ALL_OUT = 'SACSHARK_ALL_FREE_OUT';
 const NO_MODEL = /no provider supported|model.{0,60}(not (found|exist|support|available)|does ?n.t exist)|invalid.?model|模型.{0,12}(不存在|不支持|未开通)/i;
+const HAS_CONTENT = /"(text|thinking|partial_json|data)"\s*:\s*"[^"]|"type"\s*:\s*"(server_)?tool_use"/;
 const DAY = 86400e3;
 
 // 同款：去掉发布者前缀、[1m] 和结尾的日期（deepseek-ai/DeepSeek-V4-Pro-0813 = deepseek-v4-pro）
@@ -29,6 +30,11 @@ export const TIERS = {
   medium: ['deepseek-v4.1-flash', 'hy4-flash', 'qwen4-max', 'qwen3.8-27b', 'minimax-m4', 'kimi-k3.1-pro'],
   high: ['deepseek-v4.1-flash', 'qwen4-max', 'kimi-k3.1-pro', 'hy4-flash', 'qwen3.8-max', 'minimax-m4', 'deepseek-v4-pro', 'qwen3.8-27b'],
 };
+// 请另一个模型检查（用户说了才用）：检查员的模型名写成这个，由这里分给和主模型不同的模型。
+// 「把一件事拆给几个模型同时做」也试过（2026-12-15，真实任务），没有放进来：三店对账 48 秒 → 160 秒以上，写三份长文 97 秒 → 278 秒还没写完，
+// 额度多用几倍。原因是快的模型一个人就做完了，换成不同的模型反而要等最慢的那个
+export const CHECKER = 'sacshark-checker';
+const CHECK_ORDER = ['hy4-flash', 'deepseek-v4.1-flash', 'qwen4-max', 'minimax-m4', 'step-5', 'qwen3.8-27b', 'kimi-k3.1-pro'];   // kimi 查 26 行的小表要两分多钟，放最后
 const BORROW = { low: ['low', 'medium', 'high'], medium: ['medium', 'high', 'low'], high: ['high', 'medium', 'low'] };
 
 export const isPool = id => !!PROVIDERS[id]?.pool;
@@ -53,6 +59,13 @@ export function candidates(cfg, model, fast = false, tier = 'medium') {
   for (const id of ids) for (const m of [...PROVIDERS[id].models, ...(PROVIDERS[id].frontModels || [])]) if (bare(m) === bare(model)) add(id, m);
   for (const id of ids) for (const m of PROVIDERS[id].models) if (family(m) === fam) add(id, m);
   for (const id of ids) for (const m of fast ? fronts(id) : PROVIDERS[id].models) add(id, m);
+  return out;
+}
+// 检查员用谁：避开主模型那一款（main），没有别的可用才重复
+export function checkerCandidates(cfg, main) {
+  const ids = members(cfg), out = [], fams = [...CHECK_ORDER.filter(f => f !== main), main];
+  for (const f of fams) for (const id of ids) for (const m of PROVIDERS[id].models) if (family(m) === f) out.push({ id, model: m });
+  for (const c of candidates(cfg, AUTO, false, 'medium')) if (!out.some(x => x.id === c.id && x.model === c.model)) out.push(c);
   return out;
 }
 // 模型菜单：按模型列，同款只列一个，写明哪几家有
@@ -81,11 +94,12 @@ function dropThinking(b) {
 }
 
 // onSwitch(tab, { from, to, why, want })：真的换了平台或模型；askPaid(tab, entry) → 用户同意用付费的吗；fastFor(tab, model)：这是不是零碎小步骤
-export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, fastFor, tierOf, log = console.log }) {
+export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, onHelper, fastFor, tierOf, log = console.log }) {
   const secret = crypto.randomBytes(18).toString('hex');
   const cool = new Map();      // 'id|model' 或 'id|*' → 什么时候再试
   const last = new Map();      // tab → { want, id, model, at }：刚才是谁接的，短时间内接着用它，免得来回跳
   const paidOk = new Map();    // tab → 用户对「用付费的继续」的答复，只管这一件事（endTurn 清掉）
+  const inflight = new Map();  // 平台 → 正在跑的请求数（魔搭只保证同时一个）
   const noThink = new Set();   // 不认别家思考记录的 'id|model'
   let port = 0;
 
@@ -125,11 +139,17 @@ export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, f
       r = await go(dropThinking(b)); if (r.ok) noThink.add(ck);
     }
     if (!r.ok) return { status: r.status, text: await r.text().catch(() => ''), headers: r.headers };
-    // 有的平台先回 200，再在流里第一条报错：看一眼开头
-    const rd = r.body.getReader(), first = await rd.read();
-    const head = first.value ? Buffer.from(first.value).toString('utf8') : '';
-    if (/^\s*event:\s*error/.test(head) || (first.done && !head)) { rd.cancel().catch(() => {}); return { status: FREE_OUT.test(head) ? 402 : 529, text: head || 'empty response', headers: r.headers }; }
-    return { ok: true, status: r.status, headers: r.headers, body: (async function* () { if (first.value) yield first.value; for (;;) { const x = await rd.read(); if (x.done) return; yield x.value; } })() };
+    // 回了 200 也不一定成了：有的在流里第一条才报错；魔搭的额度用完时回一条空白（2026-12-15 实测）。
+    // 所以等到第一个真内容（文字 / 思考 / 调用工具）再往回传；最多等 20 秒，免得慢的模型一直没动静
+    const rd = r.body.getReader(), dec = new TextDecoder(), held = []; let head = '', ended = false;
+    const until = Date.now() + 20e3;
+    while (!HAS_CONTENT.test(head) && !/^\s*event:\s*error/.test(head) && Date.now() < until) {
+      const x = await rd.read(); if (x.done) { ended = true; break; }
+      held.push(x.value); head += dec.decode(x.value, { stream: true });
+    }
+    if (/^\s*event:\s*error/.test(head)) { rd.cancel().catch(() => {}); return { status: FREE_OUT.test(head) ? 402 : 529, text: head, headers: r.headers }; }
+    if (ended && !HAS_CONTENT.test(head) && !(b.max_tokens < 16)) return { status: 529, empty: true, text: 'empty response', headers: r.headers };
+    return { ok: true, status: r.status, headers: r.headers, body: (async function* () { yield* held; while (!ended) { const x = await rd.read(); if (x.done) return; yield x.value; } })() };
   }
 
   async function handle(req, res) {
@@ -143,28 +163,39 @@ export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, f
     const ac = new AbortController(); res.on('close', () => ac.abort());   // 用户点了停止：上游也断开，不白花额度
     const headers = Object.fromEntries(Object.entries(req.headers).filter(([k]) => /^(anthropic-|user-agent|x-app|accept$)/.test(k)));
 
+    const kind = body.model === CHECKER;
+    if (kind) body.output_config = { ...body.output_config, effort: 'low' };   // 核对是照着算，不用想太多
+    // 同一个子任务的每次请求第一条消息都一样，拿它认人
+    const slot = kind ? `${tab}#${crypto.createHash('sha1').update(JSON.stringify(body.messages?.[0]?.content ?? '')).digest('hex').slice(0, 12)}` : tab;
     const tier = body.model === AUTO ? tierOf?.(tab) || 'medium' : '', want = body.model + (tier && '/' + tier), fast = tab === 'front' || !!fastFor?.(tab, body.model);
     let why = '', from = null, fail = null;
     const serve = async (c, r) => {
-      const p = last.get(tab);
-      if (!fast) {
+      const p = last.get(slot);
+      if (kind) {
+        last.set(slot, { want, id: c.id, model: c.model, at: Date.now(), tab });
+        if (!p || from) onHelper?.(tab, { to: c, from });
+      } else if (!fast) {
         last.set(tab, { want, id: c.id, model: c.model, at: Date.now(), paid: c.paid });
         if (from || p?.want !== want || p.id !== c.id || p.model !== c.model) onSwitch?.(tab, { from, to: c, why, want: body.model });
       } else if (from) log(`[接力] ${tab} 快模型换成 ${c.id} ${c.model}（${why}）`);
       const h = {}; for (const [k, v] of r.headers) if (!/^(content-encoding|content-length|transfer-encoding|connection|set-cookie)$/i.test(k)) h[k] = v;
       res.writeHead(r.status, h);
       const st = Readable.from(r.body); st.on('error', () => res.destroy()); st.pipe(res);
+      await new Promise(x => res.on('close', x));   // 传完才算空出来
     };
     const attempt = async c => {   // true = 已经回给 Claude Code 了
       for (let n = 0; ; n++) {
         let r;
-        try { r = await send1(c, body, headers, ac.signal); }
-        catch (e) { if (ac.signal.aborted) return true; r = { status: 502, text: `${e.message} ${e.cause?.message || ''}` }; }
-        if (r.ok) { await serve(c, r); return true; }
+        inflight.set(c.id, (inflight.get(c.id) || 0) + 1);
+        try {
+          try { r = await send1(c, body, headers, ac.signal); }
+          catch (e) { if (ac.signal.aborted) return true; r = { status: 502, text: `${e.message} ${e.cause?.message || ''}` }; }
+          if (r.ok) { await serve(c, r); return true; }
+        } finally { inflight.set(c.id, inflight.get(c.id) - 1); }
         fail = r;
         const t = `${r.status} ${r.text}`;
         log(`[接力] ${c.id} ${c.model} → ${t.slice(0, 160).replace(/\s+/g, ' ')}`);
-        if (FREE_OUT.test(t) || (r.status === 429 && await creditGone(c))) { markOut(c); why ||= 'out'; from ||= c; return false; }
+        if (FREE_OUT.test(t) || ((r.status === 429 || r.empty) && await creditGone(c))) { markOut(c); why ||= 'out'; from ||= c; return false; }
         if (r.status === 404 || NO_MODEL.test(r.text)) { rest(c, DAY); why ||= 'missing'; from ||= c; return false; }
         if (r.status === 401 || r.status === 403) { rest(c, 600e3, true); why ||= 'key'; from ||= c; return false; }
         if (r.status === 429 || r.status >= 500) {
@@ -177,10 +208,14 @@ export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, f
     const pass = () => { res.writeHead(fail.status, { 'content-type': fail.headers?.get?.('content-type') || 'application/json' }); res.end(fail.text); return true; };
 
     const cfg = loadConfig();
-    let list = candidates(cfg, body.model, fast, tier).filter(c => !isOut(cfg, c.id, c.model));
-    const p = last.get(tab);
+    let list = (kind ? checkerCandidates(cfg, family(last.get(tab)?.model)) : candidates(cfg, body.model, fast, tier)).filter(c => !isOut(cfg, c.id, c.model));
+    const p = last.get(slot);
     if (!fast && p && p.want === want && Date.now() - p.at < 600e3) { const k = list.findIndex(c => c.id === p.id && c.model === p.model); if (k > 0) list.unshift(list.splice(k, 1)[0]); }
     const ready = list.filter(c => !cooling(c));
+    if (!p || p.want !== want) {   // 一次只接一个请求的平台正忙：先用别家的，做到一半的不换
+      const full = c => PROVIDERS[c.id].oneAtATime && inflight.get(c.id) > 0;
+      ready.sort((a, b) => full(a) - full(b));
+    }
     ready.forEach((c, k) => { c.alone = !ready.slice(k + 1).some(x => family(x.model) === family(c.model)); });
     for (const c of ready) { if (isOut(loadConfig(), c.id, c.model) || cooling(c)) continue; if (await attempt(c)) return; }
     // 还有额度、只是暂时忙（或 Key 有问题）：把原来的报错交回去，Claude Code 自己会隔一会儿重试
@@ -212,7 +247,7 @@ export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, f
       return { ANTHROPIC_BASE_URL: `http://127.0.0.1:${port}`, ANTHROPIC_AUTH_TOKEN: `${tab}.${secret}`, NO_PROXY: no, no_proxy: no };
     },
     via: tab => last.get(tab) || null,
-    endTurn: tab => paidOk.delete(tab),
+    endTurn: tab => { paidOk.delete(tab); for (const [k, v] of last) if (v.tab === tab) last.delete(k); },
     reset: id => { for (const k of [...cool.keys()]) if (k.startsWith(id + '|')) cool.delete(k); },
   };
 }
