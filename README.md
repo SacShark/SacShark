@@ -3,7 +3,7 @@
 <h1 align="center">SacShark</h1>
 
 <p align="center"><b>A voice-first AI assistant for your desktop.</b><br>
-It answers in about a second, then hands the real work to Claude Code or Codex in the background.</p>
+It answers in a second or two, then hands the real work to Claude Code or Codex in the background.</p>
 
 <p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
 
@@ -17,7 +17,7 @@ It answers in about a second, then hands the real work to Claude Code or Codex i
 
 ## Features
 
-- **Instant reply, background execution.** Speak or type. A fast model acknowledges you in about a second, while Claude Code or Codex carries out the task in the background and reports back when it's done. Up to three tasks run in parallel, and you can add instructions while they're running.
+- **Instant reply, background execution.** Speak or type. A fast model acknowledges you in a second or two, while Claude Code or Codex carries out the task in the background and reports back when it's done. Up to three tasks run in parallel, and you can add instructions while they're running.
 - **On-device speech recognition.** Hold to talk; the transcript lands in the input box so you can edit before sending. Recognition runs locally and audio never leaves your computer. Replies can be read aloud.
 - **Remote control from your phone.** Scan a QR code to use the same interface on your phone. Get push notifications when a task finishes or needs your approval, and send files between your phone and computer.
 - **Auto mode.** Routine steps run automatically. Deleting or moving files and anything involving passwords or keys still asks you first. Double-click the avatar to toggle.

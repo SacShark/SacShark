@@ -1,9 +1,9 @@
 {
   "name": "sacshark",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "updateRepo": "SacShark/SacShark",
   "updateFeed": "https://sacshark.com/version.json",
-  "description": "装在口袋里的 AI 助手：一秒左右先回话，再接管 Claude Code / Codex 去干活",
+  "description": "装在口袋里的 AI 助手：一两秒先回话，再接管 Claude Code / Codex 去干活",
   "main": "main.cjs",
   "scripts": {
     "start": "node core.js",

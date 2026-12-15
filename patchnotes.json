@@ -3,7 +3,7 @@
   "0.2.7": {
     "date": "",
     "zh": {
-      "summary": "批准提示和任务进度改用一句话说明；新增两家有免费额度的 AI 提供商：魔搭和腾讯云。",
+      "summary": "她会提醒你了：到点叫你、快下雨、坐太久、太晚没睡。第一次用也更简单：用 ChatGPT 登录，或跟着小窗点几下接上国内免费额度。",
       "items": [
         "会话页输入框下面新增状态行：模型和思考强度、上下文占用、5 小时和每周额度（含重置时间）、Fable 剩余额度，点一下看文字说明。额度只有用 Claude Code 或 Codex 订阅时才有。",
         "免费平台重新排序：魔搭第 1（每天都送），腾讯云第 2（效果最好），百炼第 3（90 天有效，要自己开「用完即停」），说明也更短更清楚。魔搭的额度当天登录过网页才会发；登录后软件会自动发现并接着用。",
@@ -38,7 +38,7 @@
       ]
     },
     "en": {
-      "summary": "Approval requests and task progress are now written in plain language. Two new AI providers with free quota: ModelScope and Tencent Cloud TokenHub.",
+      "summary": "She looks out for you now: timed reminders, rain alerts, and a nudge when you've sat too long or stayed up too late. Getting started is easier too: just sign in with ChatGPT.",
       "items": [
         "Chinese interface: a step-by-step guide that helps first-time users in mainland China get a free key and fills it in automatically.",
         "Say hi or tell her about your day and she actually talks back, instead of \"Got it, I'll look into it.\"",
