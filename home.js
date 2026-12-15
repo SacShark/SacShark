@@ -311,7 +311,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       if (typeof b.desk === 'boolean') { cfg = { ...cfg, deskNotify: b.desk }; saveConfig(cfg); }
       let msg = '';
       if (b.deskTest) msg = (await desk.show({ title: tr(`${cname()}：测试通知`, `${cname()}: test notification`), body: tr('任务完成、待确认和出错时，会在这里提醒你。点按可打开窗口。', "You'll be told here when a task finishes, needs approval or runs into an error. Click to open the window."), force: true }))
-        ? tr('已发送。没看到的话，请检查 Windows「设置 → 系统 → 通知」，以及是否开着「请勿打扰」。', "Sent. If you don't see it, check Windows Settings → System → Notifications, and whether Do not disturb is on.") : tr('没有弹出来，请在 Windows「设置 → 系统 → 通知」中允许此应用', "Couldn't show it. Allow this app in Windows Settings → System → Notifications.");
+        ? tr(`已发送。没看到的话，请检查${NSET[0]}，以及是否开着「${MACOS ? '专注模式' : '请勿打扰'}」。`, `Sent. If you don't see it, check ${NSET[1]}, and whether ${MACOS ? 'a Focus' : 'Do not disturb'} is on.`) : tr(`没有弹出来，请在${NSET[0]}中允许此应用`, `Couldn't show it. Allow this app in ${NSET[1]}.`);
       if (b.test) msg = (await notifyPhone(tr(`${cname()}：测试通知`, `${cname()}: test notification`), tr('推送已连通。你不在电脑前时，任务完成、待确认和出错的通知将发送到这里。', "Notifications are working. When you're away from the computer, notifications for completed tasks, approvals and errors will appear here."), { force: true })) ? tr('已发送，请查看手机', 'Sent. Check your phone.') : tr('发送失败，请检查网址是否正确、手机是否联网', "Couldn't send. Check the URL and make sure your phone is online.");
       return send(res, 200, { ok: true, msg, ...pushInfo() }), true;
     }
@@ -598,6 +598,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
   // 人不在：5 分钟没碰键盘鼠标，而且手机 / 别的设备上也没开着页面在看。推：任务做完 / 要确认 / 出错 / 主动提醒 / 会话的这几样。
   const pusher = createPush({ loadConfig, log: m => console.log(`[推送] ${m}`) });
   const wpush = createWebPush({ dataDir, contact: () => loadConfig().pushUrl || '', log: m => console.log(`[推送] ${m}`) });
+  const MACOS = process.platform === 'darwin', NSET = MACOS ? ['「系统设置 → 通知」', 'System Settings → Notifications'] : ['「设置 → 系统 → 通知」', 'Settings → System → Notifications'];
   const desk = createDeskNotify({ loadConfig, baseUrl: `http://127.0.0.1:${Number(process.env.PORT) || 3725}`, log: m => console.log(`[系统通知] ${m}`) });
   // 安卓浏览器的网页推送都经谷歌转发，通知是从这台电脑发给谷歌的：电脑连不上（比如在中国大陆），手机开了也收不到。连上记 30 分钟，连不上 2 分钟后再试
   let gp = { at: 0, ok: false };
