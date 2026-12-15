@@ -1270,7 +1270,7 @@ function describeTool(name, input = {}) {
 function stepArg(name, input = {}) {
   if (['Read', 'Write', 'Edit', 'MultiEdit', 'NotebookEdit'].includes(name)) return path.basename(String(input.file_path || input.notebook_path || ''));
   if (['Bash', 'PowerShell', 'Task', 'Agent'].includes(name)) return String(input.description || '');
-  if (['Glob', 'Grep'].includes(name)) return String(input.pattern || '');
+  if (['Glob', 'Grep'].includes(name)) return /[^*\/\\.?{}|^$#+\s-]/.test(input.pattern || '') ? String(input.pattern) : '';   // 只有通配符的（**/*）不显示，用户看不懂
   if (name === 'WebSearch') return String(input.query || '');
   if (name === 'WebFetch') { try { return new URL(input.url).hostname; } catch { return ''; } }
   return '';
@@ -1619,6 +1619,7 @@ async function consume(t, q) {
             if (m.error || /^API Error/i.test(block.text.trim())) { t.gotError = true; emit(t, { type: 'error', text: friendlyError(block.text), detail: block.text.slice(0, 800) }); }
             else emit(t, { type: 'text', text: block.text });
           } else if (block.type === 'tool_use') {
+            if (/[\\/]_guide\.md$/.test(block.input?.file_path || block.input?.path || '')) continue;   // 助手翻自己的说明书，不用告诉用户
             const s = describeTool(block.name, block.input);
             const arg = stepArg(block.name, block.input);
             if (s) emit(t, { type: 'step', text: s, ...(arg ? { tool: block.name, arg } : {}), cmd: briefTool(block.name, block.input) });
