@@ -718,7 +718,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       const r = recap();
       if (r) body = r + body;
     }
-    await sendMessage(t, body, { silentUser: true, effort });
+    await sendMessage(t, body, { silentUser: true, effort, title: text });
     return say;
   }
   // ---------------------------------------------------------------- 项目（= 会话）：属于某个项目的事交给它自己的对话
@@ -735,14 +735,14 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       const ok = await injectMessage(t, body);
       const say = ok ? tr(`「${nm}」正在做事，我把这件也交给它。`, `"${nm}" is busy, so I've passed this on to it too.`)
         : tr(`「${nm}」正在做事，等它这一步做完就接着做这件。`, `"${nm}" is busy; it'll do this right after the current step.`);
-      if (!ok) await sendMessage(t, body, { effort });   // 发不进去就排在它后面
+      if (!ok) await sendMessage(t, body, { effort, title: text });   // 发不进去就排在它后面
       emit(a, { type: 'ack', text: say });
       return say;
     }
     const say = tr(`收到，交给「${nm}」项目去办。`, `Got it, handing this to the "${nm}" project.`);
     emit(a, { type: 'ack', text: say });
     t.homeTask = true; t.turnTexts = [];
-    await sendMessage(t, body, { effort });
+    await sendMessage(t, body, { effort, title: text });
     island.changed();
     return say;
   }

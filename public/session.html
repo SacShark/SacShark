@@ -836,7 +836,8 @@ function handle(ev, replay = false) {
       const items = [...ev.created.map(f => [f, L('新建', 'New'), 'new']), ...ev.modified.map(f => [f, L('修改', 'Edited'), '']), ...ev.deleted.map(f => [f, L('已删除', 'Deleted'), 'del'])];
       const c = el(`<div class="card" data-snap="${esc(ev.snapId || '')}">
         <div class="card-title">📄 ${L(`此步骤修改了 ${items.length} 个文件`, `This step changed ${items.length} file${items.length === 1 ? '' : 's'}`)}</div><ul class="files"></ul>
-        <div class="row">${ev.snapId ? `<button class="btn small undo">${L('↶ 撤销此步骤', '↶ Undo this step')}</button>` : `<span class="muted">${L('文件夹过大，此步骤未自动备份。', 'Folder too large; this step wasn\'t backed up.')}</span>`}</div></div>`);
+        ${ev.unsure?.length ? `<div class="muted">${L(`当时还有别的任务在做，其中 ${ev.unsure.length} 个文件分不清是谁改的，撤销时不会动：${esc(ev.unsure.slice(0, 5).join('、'))}${ev.unsure.length > 5 ? '…' : ''}`, `Other tasks were running too. It's unclear which task changed ${ev.unsure.length} of these files, so undo won't touch them: ${esc(ev.unsure.slice(0, 5).join(', '))}${ev.unsure.length > 5 ? '…' : ''}`)}</div>` : ''}
+        <div class="row">${ev.snapId ? `<button class="btn small undo">${L('↶ 撤销此步骤', '↶ Undo this step')}</button>` : ev.unsure?.length ? '' : `<span class="muted">${L('文件夹过大，此步骤未自动备份。', 'Folder too large; this step wasn\'t backed up.')}</span>`}</div></div>`);
       const ul = c.querySelector('.files');
       for (const [f, label, cls] of items.slice(0, 50)) {
         const li = el(`<li><span class="tag ${cls}">${label}</span><span class="fname" title="${esc(f)}">${esc(f)}</span></li>`);
@@ -855,10 +856,21 @@ function handle(ev, replay = false) {
       t.append(c);
       break;
     }
+    case 'undoAsk': {   // 这一步之后有文件又被改过：问要不要一起退
+      const c = t.querySelector(`.card[data-snap="${CSS.escape(ev.snapId)}"]`);
+      if (!c) return;
+      c.querySelector('.later')?.remove();
+      const names = ev.files.slice(0, 5).join(L('、', ', ')) + (ev.files.length > 5 ? '…' : '');
+      const b = el(`<div class="later"><div class="muted" style="margin-top:10px">${L(`这些文件在此步骤之后又被修改过：${esc(names)}`, `These files were changed again after this step: ${esc(names)}`)}</div>
+        <div class="row">${ev.rest ? `<button class="btn small" data-a="keep">${L('保留它们，撤销其余文件', 'Keep them, undo the rest')}</button>` : ''}<button class="btn small" data-a="all">${L('全部撤销（后来的修改也会丢失）', 'Undo all (later changes are lost too)')}</button><button class="btn small" data-a="no">${L('取消', 'Cancel')}</button></div></div>`);
+      b.querySelectorAll('[data-a]').forEach(x => x.onclick = () => { b.remove(); if (x.dataset.a !== 'no') wsSend({ type: 'undo', tab: ev.tab, snapId: ev.snapId, later: x.dataset.a }); });
+      c.append(b);
+      return;
+    }
     case 'undone': {
       const c = t.querySelector(`.card[data-snap="${CSS.escape(ev.snapId)}"]`);
-      if (c) { c.querySelector('.undo')?.remove(); c.querySelector('.row').append(el(`<span class="muted">${L('↶ 已撤销，文件已恢复', '↶ Undone, files restored')}</span>`)); }
-      if (!replay) toast(L('已撤销，文件已恢复', 'Undone, files restored'));
+      if (c) { c.querySelector('.undo')?.remove(); c.querySelector('.later')?.remove(); c.querySelector('.row').append(el(`<span class="muted">${ev.kept?.length ? L(`↶ 已撤销，${ev.kept.length} 个文件未恢复：${esc(ev.kept.slice(0, 5).join('、'))}`, `↶ Undone. ${ev.kept.length} file${ev.kept.length === 1 ? '' : 's'} not restored: ${esc(ev.kept.slice(0, 5).join(', '))}`) : L('↶ 已撤销，文件已恢复', '↶ Undone, files restored')}</span>`)); }
+      if (!replay) toast(ev.kept?.length ? L('已撤销，部分文件未恢复', 'Undone, some files not restored') : L('已撤销，文件已恢复', 'Undone, files restored'));
       break;
     }
     case 'error': {
