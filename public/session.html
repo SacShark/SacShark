@@ -877,6 +877,14 @@ function handle(ev, replay = false) {
       t.append(c);
       break;
     }
+    case 'resume': {   // 等文件空出来自动接着做：一件事一张卡片，状态变了就换掉
+      const old = t.querySelector(`.card[data-rid="${CSS.escape(ev.rid)}"]`);
+      const c = el(`<div class="card" data-rid="${esc(ev.rid)}"><div>${{ wait: '⏳', ask: '❔', go: '▶', done: '✓' }[ev.st] || '·'} ${esc(ev.text)}</div>${ev.st === 'wait' || ev.st === 'ask' ? `<div class="row"><button class="btn small">${ev.st === 'wait' ? L('取消', 'Cancel') : L('接着做', 'Continue')}</button></div>` : ''}</div>`);
+      const b = c.querySelector('button');
+      if (b) b.onclick = () => { b.disabled = true; api(`/api/resume?do=${ev.st === 'wait' ? 'cancel' : 'go'}&id=${ev.rid}`, {}).catch(e => toast(e.message)); };
+      endSteps(s); clearEmpty(s); old?.remove(); t.append(c);
+      break;
+    }
     case 'undoAsk': {   // 这一步之后有文件又被改过：问要不要一起退
       const c = t.querySelector(`.card[data-snap="${CSS.escape(ev.snapId)}"]`);
       if (!c) return;

@@ -41,7 +41,7 @@ export function fromPC(req) {
   return !req.viaTunnel && /^(::1|127\.|::ffff:127\.)/.test(req.socket?.remoteAddress || '') && /^(127\.0\.0\.1|localhost)(:\d+)?$/i.test(String(req.headers?.host || ''));
 }
 
-export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, injectMessage, getSlots, freshSlot, front, emit, loadConfig, saveConfig, getProvider, setMode, assistant, readJson, send, voice, system, skills, files, appDir, dataDir }) {
+export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, injectMessage, getSlots, freshSlot, getResumes, cancelResumes, front, emit, loadConfig, saveConfig, getProvider, setMode, assistant, readJson, send, voice, system, skills, files, appDir, dataDir }) {
   const clients = new Set();
   const wss = new WebSocketServer({ noServer: true });
 
@@ -121,6 +121,8 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       case 'patch': { const en = tr('zh', 'en') === 'en', n = ev.notes && (en ? ev.notes.en : ev.notes.zh);   // 更新完成：一句话 + 简述 + 默认收起的详细列表
         return { ...b, kind: 'patch', text: en ? ev.head.en : ev.head.zh, summary: n ? n.summary : '', groups: n ? n.groups : [] }; }
       case 'notice': return { ...b, kind: 'progress', text: ev.text };
+      case 'resume': return { ...b, kind: 'notice', ref: `resume-${ev.rid}`, text: `${{ wait: '⏳', ask: '❔', go: '▶', done: '✓' }[ev.st] || '·'} ${ev.text}`,   // 同一个 ref 的新卡片换掉旧的
+        ...(ev.st === 'wait' ? { button: { label: tr('取消', 'Cancel'), post: `/api/resume?do=cancel&id=${ev.rid}` } } : ev.st === 'ask' ? { button: { label: tr('接着做', 'Continue'), post: `/api/resume?do=go&id=${ev.rid}` } } : {}) };
       case 'aiInfo': return { ...b, kind: 'notice', text: ev.text };
       case 'watch': return { ...b, kind: 'notice', text: `⚠ ${ev.text}`, ...(ev.key ? { button: { label: tr('不再提醒', "Don't remind me again"), post: `/api/watch/ignore?key=${encodeURIComponent(ev.key)}` } } : {}),
         ...(ev.ref ? { ref: ev.ref, silent: !!ev.silent, procs: true, ...(ev.muted ? { button: { label: tr('恢复播报', 'Resume alerts'), post: '/api/watch/announce?on=1' } } : {}) } : {}) };
@@ -770,6 +772,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       lines.push(tr(`任务${t.slot}（${EFFORT_CN[t.effort] || '默认档'}）：正在做「${String(taskText.get(t.slot) || '').slice(0, 60)}」${lastStep ? `，最近一步：${lastStep.text}` : ''}`, `Task ${t.slot} (${EFFORT_CN[t.effort] || 'default'}): working on "${String(taskText.get(t.slot) || '').slice(0, 60)}"${lastStep ? `, latest step: ${lastStep.text}` : ''}`));
     }
     if (taskQ.length) lines.push(tr(`排队等着的：${taskQ.map(x => `「${x.text.slice(0, 30)}」`).join('、')}`, `Queued: ${taskQ.map(x => `"${x.text.slice(0, 30)}"`).join(', ')}`));
+    for (const r of getResumes()) if (r.t.kind === 'assistant') lines.push(tr(`任务${r.t.slot} 没做完、等文件空出来自动接着做的：「${r.title.slice(0, 40)}」`, `Task ${r.t.slot}, unfinished, will continue automatically when its file is free: "${r.title.slice(0, 40)}"`));
     if (lastText) lines.push(tr('助手上一条回复：', "Assistant's last reply: ") + String(lastText.text).replace(/\s+/g, ' ').slice(0, 80));
     const pend = allPending();
     lines.push(pend.length ? tr('等用户确认：', 'Waiting for user approval: ') + pend.map(x => tr(`${x.t.kind === 'assistant' ? '助手' : `会话「${path.basename(x.t.folder)}」`}要${x.p.title || '做一步操作'}`, `${x.t.kind === 'assistant' ? 'assistant' : `session "${path.basename(x.t.folder)}"`} wants to ${x.p.title || 'do a step'}`)).join(tr('；', '; ')) : tr('等用户确认：无', 'Waiting for user approval: none'));
@@ -808,9 +811,10 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     const prun = getSessions().filter(x => x.running && x.homeTask);   // 主界面派给项目、还在做的
     const slotOf = n => run.find(x => x.slot === n);
     if ((d.route === 'approve' || d.route === 'deny') && !pend.length) d = { ...d, route: 'task', say: tr('收到，我去办。', 'Got it, on it.') };
-    if (d.route === 'cancel' && !run.length && !prun.length) { const n = taskQ.length; taskQ.length = 0; island.changed(); d = { ...d, route: 'chat', say: n ? tr('好，排队的也不做了。', 'OK, cleared the queue too.') : tr('现在没有在做的事。', "Nothing's running right now.") }; }
+    if (d.route === 'cancel' && !run.length && !prun.length) { const n = taskQ.length + cancelResumes(r => (d.task ? r.t.slot === d.task : true)); taskQ.length = 0; island.changed(); d = { ...d, route: 'chat', say: n ? tr('好，等着的也不做了。', 'OK, cancelled what was waiting too.') : tr('现在没有在做的事。', "Nothing's running right now.") }; }
     if (d.route === 'add' && !run.length) d = { ...d, route: 'task', say: tr('收到，我去办。', 'Got it, on it.'), text: '' }; // 没有在跑的：当成新任务
     if (d.route === 'add' && !slotOf(d.task) && run.length > 1) d = { ...d, route: 'clarify', say: tr(`要加到哪个？${run.map(x => `任务${x.slot}「${String(taskText.get(x.slot) || '').slice(0, 10)}」`).join('、')}`, `Add it to which one? ${run.map(x => `Task ${x.slot} "${String(taskText.get(x.slot) || '').slice(0, 10)}"`).join(', ')}`) };
+    if (d.route === 'cancel' && d.task && !slotOf(d.task) && cancelResumes(r => r.t.slot === d.task)) d = { ...d, route: 'chat', say: tr('好，不接着做了。', "OK, it won't continue.") };
     if (d.route === 'cancel' && d.task && !slotOf(d.task)) d = { ...d, route: 'chat', say: tr(`没有在跑的任务${d.task}。`, `There's no running task ${d.task}.`) };
     if (d.route === 'cancel' && !d.task && run.length > 1 && !/都|全部|所有|\b(all|both|every(thing)?)\b/i.test(text)) d = { ...d, route: 'clarify', say: tr(`现在有${run.map(x => `任务${x.slot}「${String(taskText.get(x.slot) || '').slice(0, 10)}」`).join('、')}，停哪个，还是都停？`, `Running now: ${run.map(x => `Task ${x.slot} "${String(taskText.get(x.slot) || '').slice(0, 10)}"`).join(', ')}. Which one should I stop, or all of them?`) };
     if (!d.shown) emit(a, { type: 'user', text });
@@ -818,6 +822,7 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
       const x = pend.find(y => y.t.kind === 'assistant') || pend[0]; // 先点助手自己的，再点会话的
       x.p.resolve(d.route === 'approve', false);
     } else if (d.route === 'cancel') {
+      if (!d.task && /都|全部|所有|\b(all|both|every(thing)?)\b/i.test(text)) cancelResumes(r => r.t.kind === 'assistant' || r.homeTask);
       for (const t of d.task ? [slotOf(d.task)] : [...run, ...prun]) await stopTurn(t);
       island.changed();
     } else if (d.route === 'add') {
@@ -1052,5 +1057,5 @@ export function createHome({ ui, getHome, getSessions, sendMessage, stopTurn, in
     return assistant.loadMemory().map(x => ({ id: x.id, t: (x.at || 0) / 1000, text: x.text, status: x.seen ? '' : 'new' }));
   }
 
-  return { wss, handle, onEmit, onTurnEnd, pushSessions, push, toHomeEvent, utterance };
+  return { wss, handle, onEmit, onTurnEnd, pushSessions, push, toHomeEvent, utterance, noteTask: (slot, text) => { taskText.set(slot, text); island.changed(); } };
 }
