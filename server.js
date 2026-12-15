@@ -1455,7 +1455,7 @@ You're running inside a graphical app. The user can't see a terminal or the comm
 - Put temporary scripts and intermediate files in ${SCRATCH_DIR}, not in the user's folder.
 ${pythonSection(py)}
 ${binSection()}
-${engine === 'claude' ? '- When calling Bash or PowerShell, write the description parameter as a short phrase in the user\'s language (e.g. "Read the headers of the three spreadsheets") — it is shown to the user.\n' : ''}- When done, summarize in two or three sentences what you did, which file the result is in, and anything to watch out for.
+${engine === 'claude' ? '- When calling Bash or PowerShell, write the description parameter as a short phrase in the same language as the user\'s latest message (English if they wrote English, never Chinese unless they did) (e.g. "Read the headers of the three spreadsheets") — it is shown to the user.\n' : ''}- When done, summarize in two or three sentences what you did, which file the result is in, and anything to watch out for.
 `.trim();
   return `
 # 使用环境

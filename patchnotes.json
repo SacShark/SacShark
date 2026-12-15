@@ -15,6 +15,7 @@
         "任务进行中会逐步显示正在做的事；连续读取多个文件合并为一行，点按可展开。",
         "设置的「角色」一栏新增当前角色的头像。",
         "修复对助手说「早上好」「你好吗」等问候时，被当成任务去查的问题，现在会直接回应。",
+        "修复英文界面下，任务步骤偶尔显示为中文的问题。",
         "修复工作文件夹为空时，自动备份失败的问题。"
       ]
     },
@@ -31,6 +32,7 @@
         "While a task runs, each step now says what it is doing. Reading many files in a row is shown as one line; tap it to see them all.",
         "The Character row in Settings now shows your current character's picture.",
         "Fixed greetings like \"Good morning\" or \"How are you?\" being treated as a task to look into. The assistant now just answers.",
+        "Fixed task steps sometimes appearing in Chinese when you use the app in English.",
         "Fixed automatic backup failing when the working folder is empty."
       ]
     }
