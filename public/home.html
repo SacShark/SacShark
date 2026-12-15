@@ -1349,7 +1349,7 @@ async function openFeedback(){
     <input type="text" maxlength="200" autocomplete="email" aria-label="${L('联系方式','Contact')}" placeholder="${L('邮箱或其他联系方式（选填，需要回复时填写）','Email or other contact (optional, if you want a reply)')}">
     <label class="fbi" hidden><input type="checkbox" checked><span></span></label>
     <div class="fbb"><span role="status"></span><button type="button" class="small go">${L('发送','Send')}</button></div>
-    <div class="fbs"><span>${L('SacShark 对所有人免费。喜欢的话，分享给朋友；讨厌的话，分享给你讨厌的人。','SacShark is free for everyone. Love it? Share it with a friend. Hate it? Share it with someone you can\'t stand.')}</span><button type="button" class="small">${L('分享','Share')}</button></div></div>`;
+    <div class="fbs"><span>${L('SacShark 免费使用。好用的话，可以分享给朋友。','SacShark is free to use. Enjoying it? Share it with a friend.')}</span><button type="button" class="small">${L('分享','Share')}</button></div></div>`;
   document.body.appendChild(ov);
   const ta=ov.querySelector('textarea'), ct=ov.querySelector('input[type=text]'), inf=ov.querySelector('.fbi'), st=ov.querySelector('.fbb span'), go=ov.querySelector('.go');
   ta.value=fbDraft; try{ ct.value=localStorage.getItem('fbContact')||'' }catch(_){}
