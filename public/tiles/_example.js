@@ -10,7 +10,7 @@
 // css（可选）：这一格专用的样式，选择器请以 #apps a[data-key="这一项的key"] 开头，免得影响别的格子。
 
 export const css = `
-#apps a[data-key="示例"] .st b{color:#7ee2a8;font-weight:600}
+#apps a[data-key="示例"] .st b{color:var(--okt);font-weight:600}
 `;
 
 export function render(card, value, item) {
