@@ -7,6 +7,7 @@
       "items": [
         "全新浅色界面，现在是默认外观。手机顶部的按钮收进右上角菜单，任务步骤改成打勾清单，正在做的那一步会转圈，文件卡片更清楚。喜欢原来黑色的，可以在「设置 → 外观」选「深色」或「跟随系统」，每台设备分别设置。",
         "设置和占用更好退出：右上角有 ✕，手机上左右滑或用返回手势，电脑上按 Esc。「分享给朋友」在设置里单独一行。",
+        "iPhone、iPad 从主屏幕打开时，从最上面往下拉就能刷新。连点按钮不再放大页面。",
         "新增「魔搭社区」：每天送额度，按调用次数扣。需要绑定已实名的阿里云账号。",
         "新增「腾讯云 TokenHub」：每个语言模型各送 100 万 Token。没有开启「后付费」就不会扣费。",
         "免费额度可以接力：把百炼、魔搭、腾讯云的 Key 都存上，一家用完或太忙时自动换下一家，优先用同款模型，正在做的任务不会中断。全部用完会先问你，同意后才用付费平台。",
@@ -31,6 +32,7 @@
       "items": [
         "A new light look, now the default. On phones the top buttons move into a menu at the top right, task steps are now a checklist with a spinner on the current one, and file cards are easier to read. Prefer the dark look? Choose Dark or Match system in Settings → Appearance, separately on each device.",
         "Settings and Usage are easier to leave: a ✕ at the top right, a sideways swipe or the back gesture on phones, or Esc on a computer. Share with a friend now has its own row in Settings.",
+        "On iPhone and iPad, pull down from the top to refresh when you open it from the Home Screen. Tapping a button quickly no longer zooms the page.",
         "Added ModelScope: free daily credits, charged per request. Requires a linked, real-name-verified Alibaba Cloud account.",
         "Added Tencent Cloud TokenHub: each language model comes with 1 million free tokens. Nothing is charged unless you turn on pay-as-you-go.",
         "Free quota can now be combined: save keys for Model Studio, ModelScope and TokenHub, and when one runs out or is busy the next takes over, using the same model where possible, without interrupting your task. When all of it is used up, you're asked before a paid provider is used.",
