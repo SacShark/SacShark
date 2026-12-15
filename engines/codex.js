@@ -100,7 +100,7 @@ export async function startCodex(opts, hooks) {
       if (mode === 'auto' && !why && !p.reason && !p.networkApprovalContext) return reply({ decision: 'accept' });
       if (why) hooks.log?.(`[自动模式] 要先问：${why}｜${cmd.slice(0, 120)}\n`);
       const title = why ? tr(`运行一条命令（自动模式也要先问：${why}）`, `Run a command (asks even in Auto mode: ${why})`) : tr(`运行一条命令${p.reason ? `（${p.reason}）` : ''}`, `Run a command${p.reason ? ` (${p.reason})` : ''}`);
-      const r = await hooks.ask({ title, detail: cmd, canAlways: true });
+      const r = await hooks.ask({ title, detail: cmd, canAlways: true, shell: true });
       return reply({ decision: r.allow ? (r.always ? 'acceptForSession' : 'accept') : 'decline' });
     }
     if (m.method === 'item/fileChange/requestApproval' || m.method === 'applyPatchApproval') {
