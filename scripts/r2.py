@@ -6,7 +6,7 @@
   python scripts/r2.py ls [前缀]
   python scripts/r2.py put <本地文件> <R2路径>
   python scripts/r2.py app <打包后的 app 目录> <manifest.json> <win-x64|mac-arm64>   # 自动更新：传有变化的程序文件和清单
-  python scripts/r2.py prune [--yes]   # 只留最近 5 个版本（安装包、清单、清单用到的程序文件）；不带 --yes 只列出要删的
+  python scripts/r2.py prune [--yes]   # 完整安装包只留最近 5 个版本；文件清单和程序文件全部保留（很小）。不带 --yes 只列出要删的
 """
 import os, sys, mimetypes
 
@@ -40,7 +40,7 @@ def main():
         h = s3.head_object(Bucket=bucket, Key=key)
         print('已上传', key, h['ContentLength'], '字节')
     elif cmd == 'app':
-        import json, re
+        import json, re, hashlib
         from botocore.exceptions import ClientError
         app_dir, man_path, plat = sys.argv[2], sys.argv[3], sys.argv[4]
         assert re.fullmatch(r'(win|mac|linux)-(x64|arm64)', plat), plat
@@ -52,7 +52,10 @@ def main():
                 s3.head_object(Bucket=bucket, Key=key); continue   # 内容一样的文件以前传过
             except ClientError:
                 pass
-            s3.upload_file(os.path.join(app_dir, *name.split('/')), bucket, key,
+            src = os.path.join(app_dir, *name.split('/'))
+            if hashlib.sha256(open(src, 'rb').read()).hexdigest() != f['sha256']:
+                sys.exit(f'{name} 的内容和清单不一致，没有上传（清单要用同一个打包目录生成）')
+            s3.upload_file(src, bucket, key,
                            ExtraArgs={'ContentType': 'application/octet-stream', 'CacheControl': 'public, max-age=31536000, immutable'})
             new += 1
         key = f"app/manifests/{man['version']}-{plat}.json"
@@ -66,23 +69,10 @@ def main():
             objs += page.get('Contents', [])
         vkey = lambda v: [int(x) for x in re.findall(r'\d+', v.split('-')[0])]
         tags = sorted({o['Key'].split('/')[1] for o in objs if re.match(r'^releases/v[\d.]+/', o['Key'])}, key=vkey, reverse=True)
-        mver = lambda k: re.match(r'^app/manifests/([\d.]+)(-[a-z0-9-]+)?\.json$', k)
-        mans = sorted({mver(o['Key']).group(1) for o in objs if mver(o['Key'])}, key=vkey, reverse=True)
-        keep_tags, keep_mans = set(tags[:keep_n]), set(mans[:keep_n])
-        used = set()
-        for o in objs:
-            mm = mver(o['Key'])
-            if mm and mm.group(1) in keep_mans:
-                m = json.loads(s3.get_object(Bucket=bucket, Key=o['Key'])['Body'].read())
-                used |= {f['sha256'] for f in m['files'].values()}
-        drop = []
-        for o in objs:
-            k = o['Key']
-            if k.startswith('releases/') and k.split('/')[1] not in keep_tags: drop.append(o)
-            elif k.startswith('app/manifests/') and (not mver(k) or mver(k).group(1) not in keep_mans): drop.append(o)
-            elif k.startswith('app/blobs/') and k[len('app/blobs/'):] not in used: drop.append(o)
+        keep_tags = set(tags[:keep_n])
+        drop = [o for o in objs if o['Key'].startswith('releases/') and o['Key'].split('/')[1] not in keep_tags]
         total = sum(o['Size'] for o in objs)
-        print(f'共 {len(objs)} 个文件，{total/1e9:.2f} GB；保留版本 安装包{sorted(keep_tags, key=vkey)} 清单{sorted(keep_mans, key=vkey)}')
+        print(f'共 {len(objs)} 个文件，{total/1e9:.2f} GB；保留安装包的版本 {sorted(keep_tags, key=vkey)}（文件清单和程序文件全部保留）')
         print(f'要删 {len(drop)} 个，{sum(o["Size"] for o in drop)/1e9:.2f} GB')
         for o in drop[:20]: print('  ', o['Key'], o['Size'])
         if drop and '--yes' in sys.argv:
