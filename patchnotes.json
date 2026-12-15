@@ -1,9 +1,9 @@
 {
   "_说明": "每个版本一条：summary 是一句话简述（更新后直接显示），items 是详细列表（默认收起）。发版前在最上面加新版本。中英文都要写。",
   "0.2.6": {
-    "date": "",
+    "date": "2026-12-15",
     "zh": {
-      "summary": "软件里可以直接给开发者发反馈；搜索、改名、写反馈等输入框都能用语音输入；无线设备快没电时会提醒。",
+      "summary": "软件里可以直接给开发者发反馈；搜索、改名、写反馈等输入框都能用语音输入；任务完成会弹出电脑通知；无线设备快没电时会提醒。",
       "items": [
         "设置里新增「写反馈」：写完直接发给开发者，留了联系方式就能收到回复。没发出去时内容会保留，也可以改用邮件发送。",
         "反馈窗口里新增「分享」：喜欢的话，分享给朋友；讨厌的话，分享给你讨厌的人。",
@@ -19,7 +19,7 @@
       ]
     },
     "en": {
-      "summary": "Send feedback to the developer from inside the app, use voice input in search, naming and feedback boxes, and get a reminder when a wireless device is low on battery.",
+      "summary": "Send feedback to the developer from inside the app, use voice input in search, naming and feedback boxes, get desktop notifications when tasks finish, and get a reminder when a wireless device is low on battery.",
       "items": [
         "New \"Feedback\" window in Settings: what you write goes straight to the developer, and you can leave contact info to get a reply. If sending fails, your text is kept and you can email it instead.",
         "New \"Share\" button in the Feedback window: love it? Share it with a friend. Hate it? Share it with someone you can't stand.",
