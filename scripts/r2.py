@@ -5,6 +5,7 @@
 用法：
   python scripts/r2.py ls [前缀]
   python scripts/r2.py put <本地文件> <R2路径>
+  python scripts/r2.py app <打包后的 app 目录> <manifest.json>   # 自动更新：传有变化的程序文件和清单
 """
 import os, sys, mimetypes
 
@@ -37,6 +38,24 @@ def main():
         s3.upload_file(src, bucket, key, ExtraArgs={'ContentType': ctype, 'CacheControl': 'public, max-age=31536000, immutable'})
         h = s3.head_object(Bucket=bucket, Key=key)
         print('已上传', key, h['ContentLength'], '字节')
+    elif cmd == 'app':
+        import json
+        from botocore.exceptions import ClientError
+        app_dir, man_path = sys.argv[2], sys.argv[3]
+        man = json.load(open(man_path, encoding='utf-8'))
+        new = 0
+        for name, f in man['files'].items():
+            key = 'app/blobs/' + f['sha256']
+            try:
+                s3.head_object(Bucket=bucket, Key=key); continue   # 内容一样的文件以前传过
+            except ClientError:
+                pass
+            s3.upload_file(os.path.join(app_dir, *name.split('/')), bucket, key,
+                           ExtraArgs={'ContentType': 'application/octet-stream', 'CacheControl': 'public, max-age=31536000, immutable'})
+            new += 1
+        key = f"app/manifests/{man['version']}.json"
+        s3.upload_file(man_path, bucket, key, ExtraArgs={'ContentType': 'application/json', 'CacheControl': 'public, max-age=300'})
+        print(f"清单 {key}：{len(man['files'])} 个文件，新传 {new} 个；compat={man['compat']}")
     else:
         sys.exit('未知命令：' + cmd)
 

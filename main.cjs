@@ -38,6 +38,17 @@ if (!app.requestSingleInstanceLock()) {
 
   const ready = new Promise(resolve => { globalThis.__wjzsOnReady = resolve; });
 
+  // 用哪一份程序：自动更新下载的新版（数据目录 app/v<版本>/），没有就用安装版（appver.cjs 里有说明）
+  let appRoot = __dirname, appVer = '';
+  try {
+    const av = require('./appver.cjs');
+    const pick = av.pickRoot(__dirname, process.versions.electron);
+    if (pick) { appRoot = pick.dir; appVer = pick.version; }
+    globalThis.__sacApp = { bundled: __dirname, root: appRoot, version: appVer, electron: process.versions.electron };
+  } catch (e) { console.error('选版本失败，用安装版', e); }
+  // 重启整个程序（换上新版、回滚时用）
+  globalThis.__sacRelaunch = () => { quitting = true; app.relaunch(); app.exit(0); };
+
   app.on('second-instance', showWin);
   app.on('activate', showWin);   // macOS：点程序坞图标
 
@@ -91,10 +102,13 @@ if (!app.requestSingleInstanceLock()) {
     });
 
     try {
-      await import(pathToFileURL(path.join(__dirname, 'server.js')).href);
+      await import(pathToFileURL(path.join(appRoot, 'server.js')).href);
       const url = await Promise.race([ready, new Promise((_, rej) => setTimeout(() => rej(new Error(T('启动超时', 'Startup timed out'))), 20000))]);
+      if (appVer) try { require('./appver.cjs').markBooted(appVer); } catch { /* ignore */ }
       await win.loadURL(url);
     } catch (e) {
+      // 用的是自动更新下的版本：直接重启，启动次数记着，连续两次失败会自动退回安装版
+      if (appVer) { console.error('新版启动失败，重启', e); globalThis.__sacRelaunch(); return; }
       dialog.showErrorBox(T('启动失败', 'Failed to start'), String(e && e.message || e));
       app.quit();
     }

@@ -19,7 +19,7 @@ import { createRequire } from 'node:module';
 import { createAssistant } from './assistant.js';
 import { APP_NAME, APP_VERSION } from './brand.js';
 import { runMigrations } from './migrate.js';
-import { createUpdater } from './update.js';
+import { createUpdater, newer as verNewer } from './update.js';
 import { createFiles } from './files.js';
 import { createOfficeKeep } from './officekeep.js';
 import { createHome } from './home.js';
@@ -1796,7 +1796,9 @@ function send(res, code, obj) {
 // ---------------------------------------------------------------- 主界面 + 可改的界面层
 const voice = createVoice({ dataDir: DATA_DIR, loadConfig, getCharacter: () => assistant.getPack(loadConfig().character), log: s => console.log(`[语音] ${s}`) });
 const system = createSystem({ dataDir: DATA_DIR, log: s => console.log(`[本机] ${s}`) });
-const updater = createUpdater({ loadConfig, log: s => console.log(`[更新] ${s}`) });
+const updater = createUpdater({ loadConfig, log: s => console.log(`[更新] ${s}`),
+  busy: () => [...tabs.values(), ...slots].some(t => t.running),
+  idleSeconds: async () => (await system.foreground().catch(() => null))?.idle ?? null });
 const officeKeep = createOfficeKeep({ dataDir: DATA_DIR, loadConfig, log: s => console.log(`[Office 存档] ${s}`) });
 // 手机或页面传来的文件，默认存到助手的工作目录下（用户说要放别处的，助手再挪过去）
 const files = createFiles({ dataDir: DATA_DIR, isSensitive: p => SENSITIVE_RE.test(p), log: s => console.log(`[文件] ${s}`) });
@@ -1813,6 +1815,9 @@ setTimeout(() => {
   if (!a || !(M.upgraded || M.error || M.newerData)) return;
   const text = M.error ? tr(`⚠ 升级到 v${M.to} 时出了问题：${M.error}`, `⚠ Something went wrong upgrading to v${M.to}: ${M.error}`)
     : M.newerData ? tr(`⚠ 你的数据是更新版本的 ${APP_NAME} 写的，当前是 v${M.to}。为免损坏数据，部分新功能的数据这一版读不了，建议装回新版。`, `⚠ Your data was written by a newer version of ${APP_NAME}; this is v${M.to}. Some data from newer features can't be read by this version. Consider reinstalling the newer version.`)
+    : M.from && M.from !== 'unknown' && verNewer(M.from, M.to)   // 回滚到了旧版本
+    ? tr(`↩️ 已切换到 v${M.to}（之前是 v${M.from}）。设置、角色、菜单、会话、记忆和聊天记录都保留着；切换前的数据另外备份在 ${M.backup}。`,
+      `↩️ Switched to v${M.to} (from v${M.from}). Your settings, characters, menus, sessions, memory and chat history are all kept; a backup from before the switch is in ${M.backup}.`)
     : tr(`⬆️ 已升级到 v${M.to}${M.from && M.from !== 'unknown' ? `（之前是 v${M.from}）` : ''}。设置、角色、菜单、会话、记忆和聊天记录都保留着；升级前的数据另外备份在 ${M.backup}。`,
       `⬆️ Updated to v${M.to}${M.from && M.from !== 'unknown' ? ` (from v${M.from})` : ''}. Your settings, characters, menus, sessions, memory and chat history are all kept; a backup from before the update is in ${M.backup}.`);
   emit(a, { type: 'upgrade', text });
@@ -1948,6 +1953,19 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/lang') return langApi(req, res);
     if (p === '/api/update') return send(res, 200, req.method === 'POST' ? await updater.check() : updater.state());
+    // 换上已下载好的新版 / 回滚（都会重启整个程序）。有任务在跑时要带 force，界面会先问用户
+    if (p === '/api/update/apply' && req.method === 'POST') {
+      const b = await readJson(req).catch(() => ({}));
+      if ([...tabs.values(), ...slots].some(t => t.running) && !b.force) return send(res, 200, { ok: false, busy: true });
+      return send(res, 200, updater.apply());
+    }
+    if (p === '/api/update/unhold' && req.method === 'POST') return send(res, 200, updater.unhold());
+    if (p === '/api/update/rollback' && req.method === 'POST') {
+      const b = await readJson(req).catch(() => ({}));
+      if (!/^(bundled|\d+\.\d+[\w.\-+]*)$/.test(String(b.to || ''))) return send(res, 400, { ok: false, error: 'bad version' });
+      if ([...tabs.values(), ...slots].some(t => t.running) && !b.force) return send(res, 200, { ok: false, busy: true });
+      return send(res, 200, updater.rollback(String(b.to)));
+    }
     if (p === '/api/officekeep') {   // Office 自动存档：开关、占用空间、打开文件夹、清空（改动只许电脑本机或 Tailscale）
       if (req.method === 'POST') {
         if (req.viaTunnel) return send(res, 403, { ok: false });
@@ -2170,6 +2188,16 @@ if (process.env.AGENT_DESK_CORE) {
   }, 1500);
   timer.unref();
 }
+// 自动更新换了版本 / 新版起不来退回了 / 回滚了：启动后在主界面说一声
+setTimeout(() => {
+  const e = updater.takeEvent(); const a = tabs.get(ASSISTANT_ID);
+  if (!e || !a || Date.now() - e.at > 30 * 60e3) return;
+  if (e.type === 'updated') emit(a, { type: 'step', text: tr(
+    `✓ 已自动更新到 v${e.to}（原来是 v${e.from}）。旧版本完整保留${e.modified && e.modified.length ? `，你对旧版本程序做的改动（${e.modified.length} 个文件）也都还在旧版本里` : ''}；需要的话，可在「设置 → 版本」回滚。`,
+    `✓ Updated automatically to v${e.to} (was v${e.from}). The previous version is kept in full${e.modified && e.modified.length ? `, including your changes to its program files (${e.modified.length} files)` : ''}. You can roll back in Settings → Version.`) });
+  else if (e.type === 'fallback') emit(a, { type: 'error', text: tr(`v${e.from} 连续两次没能启动，已自动退回 v${e.to}。`, `v${e.from} failed to start twice, so ${APP_NAME} went back to v${e.to}.`) });
+  else if (e.type === 'rollback') emit(a, { type: 'step', text: tr(`✓ 已回滚到 v${e.to}。v${e.from} 不会再自动装回来；以后有更新的版本时仍会提醒。`, `✓ Rolled back to v${e.to}. v${e.from} won't be reinstalled automatically; you'll still be told about newer versions.`) });
+}, 4000).unref?.();
 // 启动时如果还没测过（比如第一次用内置 Key），在后台自动识别认证方式和默认模型
 
 function openBrowser(url) {
