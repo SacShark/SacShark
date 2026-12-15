@@ -1804,24 +1804,23 @@ function ThinkOrb(cv){
   const PEAK=6;                                   // HDR 下光芯最亮是普通白色的几倍（显示器不够亮会自动压到它的上限）
   const cl=x=>Math.min(1,Math.max(0,x)), ease=x=>1-Math.pow(1-cl(x),3), sm=x=>{x=cl(x);return x*x*(3-2*x)};
   const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
-  const RISE=.75, SETTLE=1.7, LOCK=.32, OUT_T=.3; // 上升、闪烁到稳定、锁定光环、退场 的秒数
-  let mode='off',raf=0,last=0,tt=0,tA=0,onOut=null,ph=0,col=BASE.slice(),gpu=null,c2=null;
-  function target(){const b=document.body;return COLS[cv.dataset.level]||b.classList.contains('working')&&COLS[b.dataset.effort]||BASE}   // canvas 上写 data-level 可固定档位（设置里的预览用）
+  const RISES={low:1.4,medium:1,high:.65}, DARK=.18, OUT_T=.3;   // 升起秒数（按档位）、停下后全灭多久、退场秒数
+  let mode='off',raf=0,last=0,tt=0,tA=0,onOut=null,ph=0,riseT=1.4,col=BASE.slice(),gpu=null,c2=null;
+  function level(){const b=document.body;return COLS[cv.dataset.level]?cv.dataset.level:b.classList.contains('working')&&COLS[b.dataset.effort]?b.dataset.effort:'low'}   // canvas 上写 data-level 可固定档位（预览用）
+  function target(){return COLS[level()]}
   // 每帧算出光点的状态：位置(0=中间，正数=往下)、亮度、透明度、锁定光环
   function state(dt){
     const e=tt-tA, T=target(); for(let i=0;i<3;i++) col[i]+=(T[i]-col[i])*Math.min(1,dt*6);
-    let y=0,a=1,inten=1,ringR=0,ringA=0;
+    let y=0,a=1,inten=1;
     if(mode==='in'||mode==='on'){
-      y=.42*(1-ease(e/RISE)); a=sm(e/.35);
-      // 锁定前频闪：整个光一亮一灭。一开始 20 次/秒、大半时间是灭的；越往后闪得越慢、亮的时间越长，最后常亮
-      const s=sm(e/SETTLE), f=20-13*s, pOn=.3+.7*Math.pow(s,.8);
-      ph+=dt*f; const n=Math.floor(ph);
-      inten=e>=SETTLE?1:(hash(n)<pOn?.75+.45*hash(n+.37):0);
-      const l=(e-SETTLE)/LOCK;                          // 锁定：光环从外往里收，同时亮一下
-      if(l>=0&&l<1){ringR=.46-.3*ease(l);ringA=Math.sin(Math.PI*l);inten*=1+.9*Math.sin(Math.PI*l)}
-      if(e>SETTLE+LOCK) mode='on';   // 锁定后大小、亮度都不再变
+      const R=riseT, r=cl(e/R);
+      y=.42*(1-ease(r)); a=sm(e/.25);
+      if(e<R){                                   // 升起：一亮一灭地频闪，一开始约 30 次/秒，越往上越慢，到顶约 3 次/秒
+        ph+=dt*2*(30-27*ease(r)); inten=Math.floor(ph)%2===0?1:0;
+      } else if(e<R+DARK){ inten=0 }             // 停下后短暂全灭
+      else { mode='on'; inten=1+.12*Math.sin((e-R-DARK)*TAU*.5-Math.PI/2)+.12 }   // 常亮，然后慢慢呼吸（从最暗开始，接得上）
     } else if(mode==='out'){const r=cl((tt-tA)/OUT_T);a=1-sm(r);y=.12*sm(r)}
-    return {y,a,inten,ringR,ringA,done:mode==='out'&&tt-tA>=OUT_T};
+    return {y,a,inten,ringR:0,ringA:0,done:mode==='out'&&tt-tA>=OUT_T};
   }
   const TAU=2*Math.PI;
   // ---- WebGPU（HDR） ----
@@ -1832,11 +1831,10 @@ function ThinkOrb(cv){
   let p=(fc.xy/u.res-vec2f(.5,.5+u.y));let d=length(p);
   let core=exp(-d*d/(2.*.02*.02));                       // 光点本身：很小
   let hot=exp(-d*d/(2.*.009*.009));                      // 正中心更亮的白点
-  let halo=exp(-d/.045)*.8+exp(-d/.16)*.28;              // 紧贴的强光晕 + 很淡的大范围泛光
+  let halo=exp(-d/.045)*.8+exp(-d/.11)*.22;              // 紧贴的强光晕 + 很淡的大范围泛光
   let flare=exp(-abs(p.y)/.006)*exp(-abs(p.x)/.3)*.95 + exp(-abs(p.x)/.006)*exp(-abs(p.y)/.1)*.4;   // 十字星芒：长横条 + 短竖条
-  let ring=exp(-pow((d-u.ringR)/.016,2.))*u.ringA*.9;
-  var c=u.col*(halo+flare+ring+core*u.peak)*u.inten + vec3f(1.)*hot*u.inten*u.peak*.45;
-  let fade=1.-smoothstep(.36,.5,max(abs(fc.x/u.res.x-.5),abs(fc.y/u.res.y-.5)));
+  var c=u.col*(halo+flare+core*u.peak)*u.inten + vec3f(1.)*hot*u.inten*u.peak*.45;
+  let q=fc.xy/u.res-vec2f(.5);let fade=(1.-smoothstep(.3,.48,length(q)))*(1.-smoothstep(.4,.5,max(abs(q.x),abs(q.y))));   // 圆形淡出，画布边缘之前就没了
   c=c*u.a*fade;let al=clamp(max(c.r,max(c.g,c.b)),0.,1.);
   return vec4f(c,al);}`;
   async function initGPU(){
@@ -1872,7 +1870,6 @@ function ThinkOrb(cv){
     ctx.fillStyle=g;ctx.fillRect(0,y-Math.max(.6,k*.008),W,Math.max(1.2,k*.016));
     g=ctx.createLinearGradient(0,y-k*.2,0,y+k*.2);g.addColorStop(0,rgb(0));g.addColorStop(.5,rgb(.5*I));g.addColorStop(1,rgb(0));     // 竖向短光条
     ctx.fillStyle=g;ctx.fillRect(x-Math.max(.5,k*.007),0,Math.max(1,k*.014),H);
-    if(s.ringA>0){ctx.strokeStyle=rgb(.8*s.ringA);ctx.lineWidth=Math.max(1,k*.03);ctx.beginPath();ctx.arc(x,y,s.ringR*k,0,TAU);ctx.stroke()}
     g=ctx.createRadialGradient(x,y,0,x,y,Math.max(1.5,k*.05));g.addColorStop(0,`rgba(255,255,255,${I})`);g.addColorStop(.5,rgb(I));g.addColorStop(1,rgb(0));   // 光点
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
@@ -1890,7 +1887,7 @@ function ThinkOrb(cv){
   let ready=(async()=>{size();if(!(await initGPU().catch(()=>false))) c2=cv.getContext('2d')})();
   return {
     start(){if(mode==='in'||mode==='on')return;
-      if(mode==='off'){tt=0;ph=0;col=target().slice();ready.then(()=>{if(!raf&&mode!=='off'){size();last=performance.now();raf=requestAnimationFrame(frame)}})}
+      if(mode==='off'){tt=0;ph=0;col=target().slice();riseT=RISES[level()];ready.then(()=>{if(!raf&&mode!=='off'){size();last=performance.now();raf=requestAnimationFrame(frame)}})}
       mode='in';tA=tt;onOut=null},
     stop(cb){if(mode==='off'){cb&&cb();return}onOut=cb||onOut;if(mode!=='out'){mode='out';tA=tt}}};
 }
