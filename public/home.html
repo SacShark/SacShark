@@ -430,7 +430,6 @@ body.working[data-flag="1"][data-effort] #thinking span{color:var(--e-flag);--gm
 #thinking span{transition:opacity .22s}#thinking.fading span{opacity:0}
 #thinking canvas,#askwait canvas{background:var(--orb);border-radius:50%}   /* 浅色下光点垫一个深色圆底，不然白底上看不见光 */
 #thinking canvas{width:36px;height:36px;margin:-8px}
-:root[data-theme=light] .steps:has(.step.now)+#thinking{display:none}   /* 浅色下正在做的那一步已经在转圈，不再重复一行 */
 /* 「思考中…」的扫光：字色冷灰，遮罩平时 60% 不透明，一道亮带从左往右扫（遮罩宽 2×字宽，1 秒一轮）；字长时 shimmerFit 把遮罩宽封顶在 12 个字 → 一行两道 */
 #thinking span,#askwait .aw{
   -webkit-mask-image:linear-gradient(90deg,#0009 0% 25%,#000 60%,#0009 75% 100%);mask-image:linear-gradient(90deg,#0009 0% 25%,#000 60%,#0009 75% 100%);
@@ -1205,9 +1204,9 @@ function showState(s){
   const RANK={low:1,medium:2,high:3}, effs=(s.devices||[]).filter(d=>d.online).flatMap(d=>(d.tasks||[]).map(t=>t.effort||'low'));
   if(s.askall) effs.push(s.askall);   // 12-11 用户：问问大家时也按档位转（Claude 那路是 medium）
   document.body.classList.toggle('working',(s.devices||[]).some(d=>d.online&&d.busy)||!!s.askall);
-  document.body.dataset.effort=effs.sort((a,b)=>RANK[b]-RANK[a])[0]||'low';
+  const eff0=document.body.dataset.effort; document.body.dataset.effort=effs.sort((a,b)=>RANK[b]-RANK[a])[0]||'low';
   { const f=(s.devices||[]).some(d=>d.online&&(d.tasks||[]).some(t=>t.flagship)), was=document.body.dataset.flag;
-    document.body.dataset.flag=f?'1':'0'; if(f&&was==='0') flagIntro(); if(f!==(was==='1')&&typeof THINK!=='undefined') thinkUpdate() }   // 刷新页面时已经在跑的不重放
+    document.body.dataset.flag=f?'1':'0'; if(f&&was==='0') flagIntro(); if((f!==(was==='1')||eff0!==document.body.dataset.effort)&&typeof THINK!=='undefined') thinkUpdate() }   // 刷新页面时已经在跑的不重放
   try{if(THINK.row.classList.contains('steady')) requestAnimationFrame(()=>shimmerRun(THINK.row.lastChild))}catch(e){}   // 换档：扫光速度跟着变（页面刚加载时 THINK 可能还没建好）
   if(typeof ThinkOrb!=='undefined') ThinkOrb.speed=document.body.classList.contains('working')?({low:.8,medium:1,high:1.2}[document.body.dataset.effort]||1):1;   // 12-11 用户：思考小球也按档位整体变速
   document.getElementById('devs').innerHTML=(s.devices||[]).map(d=>
@@ -2157,20 +2156,34 @@ const THINK={pend:0,busy:false,row:null,cube:null,hc:ThinkOrb(document.getElemen
   row.innerHTML='<canvas></canvas><span>'+L('思考中…','Thinking…')+'</span>';THINK.row=row;THINK.cube=ThinkOrb(row.firstChild);
   row.firstChild.addEventListener('orbsteady',()=>{row.classList.add('steady');shimmerRun(row.lastChild)});
 })();
+// 鲨鱼口癖：平时是「思考中」「正在执行」，高档（红光）是「正在狩猎」；偶尔换成一句俏皮话，每档各有几句，「目标已锁定」三档都有。
+// 进入思考/执行、换档时抽一次；抽中的显示 15 秒左右换回来，做得久的每分钟再抽一次
+const CUTE_ODDS={think:1/7,low:1/6,medium:1/6,high:1/3}, CUTE={
+  think:EN?['Sharking…','Sharking…','Circling the idea…','Sniffing it out…','Diving deep…']:['鲨鲨思考中…','鲨鲨思考中…','绕着圈想…','咕噜咕噜想一想…','潜下去想想…'],
+  low:EN?['Target locked…','Sharking…','Quick bite…','Tail wagging…']:['目标已锁定…','鲨鲨出动…','一小口就好…','甩着尾巴干活中…'],
+  medium:EN?['Target locked…','Sharking…','Chomping through it…','Fins at work…','Making waves…']:['目标已锁定…','鲨鲨出动…','咔嚓咔嚓干活中…','背鳍已出水…','正在奋力游过去…'],
+  high:EN?['Target locked…','Target locked…','Closing in…','On the scent…','Deep dive…']:['目标已锁定…','目标已锁定…','正在逼近目标…','闻到气味了…','深海潜行中…']};
+const CW={k:'',word:'',last:'',next:0};
+function cuteWord(k){
+  if(CW.k!==k||Date.now()>CW.next){ const keep=CW.k===k&&CW.word; CW.k=k; CW.word='';   // 刚显示完一句，先换回正常文字
+    if(k&&!keep&&Math.random()<CUTE_ODDS[k]){ const c=CUTE[k].filter(w=>w!==CW.last); CW.word=CW.last=c[Math.floor(Math.random()*c.length)] }
+    CW.next=Date.now()+(CW.word?13e3:60e3) }
+  return CW.word }
 function thinkUpdate(){
   const demo=/[?&]cube=1/.test(location.search);
   const pend=THINK.pend&&Date.now()-THINK.pend<120000;
   const on=demo||pend||THINK.busy;
   const log=document.getElementById('log');
   if(on){const stick=log.scrollHeight-log.scrollTop-log.clientHeight<120;
-    const tx=document.body.dataset.flag==='1'&&THINK.busy?L('Fable 正在执行…','Fable is working…'):pend||demo?L('思考中…','Thinking…'):L('正在执行…','Working…');
+    const eff=CUTE[document.body.dataset.effort]?document.body.dataset.effort:'low';
+    const tx=document.body.dataset.flag==='1'&&THINK.busy?L('Fable 正在执行…','Fable is working…'):eff==='high'&&(pend||THINK.busy)?cuteWord('high')||L('正在狩猎…','Hunting…'):pend||demo?cuteWord('think')||L('思考中…','Thinking…'):cuteWord(eff)||L('正在执行…','Working…');
     if(THINK.row.lastChild.textContent!==tx){THINK.row.lastChild.textContent=tx;if(THINK.row.classList.contains('steady'))shimmerRun(THINK.row.lastChild)}
     if(THINK.row.parentNode!==log||log.lastChild!==THINK.row)log.appendChild(THINK.row);
     THINK.row.classList.add('on');THINK.row.classList.remove('fading');THINK.cube.start();
     if(false&&pend){document.getElementById('hcube').classList.add('on');THINK.hc.start()}   // 12-11 用户：顶部的小魔方先不要（要恢复就去掉 false&&）
     else{THINK.hc.stop(()=>document.getElementById('hcube').classList.remove('on'))}
     if(stick) log.scrollTop=log.scrollHeight}
-  else{if(THINK.row.classList.contains('on')){THINK.row.classList.add('fading');THINK.cube.stop(()=>THINK.row.classList.remove('on','fading'))}
+  else{cuteWord('');if(THINK.row.classList.contains('on')){THINK.row.classList.add('fading');THINK.cube.stop(()=>THINK.row.classList.remove('on','fading'))}
     THINK.hc.stop(()=>document.getElementById('hcube').classList.remove('on'))}
 }
 setInterval(thinkUpdate,5000);

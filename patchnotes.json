@@ -5,6 +5,8 @@
     "zh": {
       "summary": "批准提示和任务进度改用一句话说明；新增两家有免费额度的 AI 提供商：魔搭和腾讯云。",
       "items": [
+        "会话页输入框下面新增状态行：模型和思考强度、上下文占用、5 小时和每周额度（含重置时间）、Fable 剩余额度，点一下看文字说明。额度只有用 Claude Code 或 Codex 订阅时才有。",
+        "免费平台重新排序：魔搭第 1（每天都送），腾讯云第 2（效果最好），百炼第 3（90 天有效，要自己开「用完即停」），说明也更短更清楚。魔搭的额度当天登录过网页才会发；登录后软件会自动发现并接着用。",
         "全新浅色界面，现在是默认外观。手机顶部的按钮收进右上角菜单，任务步骤改成打勾清单，正在做的那一步会转圈，文件卡片更清楚。喜欢原来黑色的，可以在「设置 → 外观」选「深色」或「跟随系统」，每台设备分别设置。",
         "设置和占用更好退出：右上角有 ✕，手机上左右滑或用返回手势，电脑上按 Esc。「分享给朋友」在设置里单独一行。",
         "定时提醒：直接说「20 分钟后提醒我关火」「每个工作日 10 点提醒我站起来走走」，到点弹通知、念出来，也推到手机。还能定时让她去办事：「每天早上 8 点帮我查天气」。错过的开机后会补上。",
@@ -28,12 +30,15 @@
         "设置的「角色」一栏新增当前角色的头像。",
         "修复对助手说「早上好」「你好吗」等问候时，被当成任务去查的问题，现在会直接回应。",
         "修复英文界面下，任务步骤偶尔显示为中文的问题。",
-        "修复工作文件夹为空时，自动备份失败的问题。"
+        "修复工作文件夹为空时，自动备份失败的问题。",
+        "「思考中」偶尔会变成「鲨鲨思考中」「目标已锁定」之类的话；高档思考（红光）时是「正在狩猎」。"
       ]
     },
     "en": {
       "summary": "Approval requests and task progress are now written in plain language. Two new AI providers with free quota: ModelScope and Tencent Cloud TokenHub.",
       "items": [
+        "A status line below the message box in Sessions: model and thinking effort, context used, 5-hour and weekly limits with reset times, and Fable left. Click it for details. Limits appear only when you use a Claude Code or Codex subscription.",
+        "ModelScope grants its daily credits only after you sign in to its site. If you sign in later in the day, SacShark now notices and starts using them.",
         "A new light look, now the default. On phones the top buttons move into a menu at the top right, task steps are now a checklist with a spinner on the current one, and file cards are easier to read. Prefer the dark look? Choose Dark or Match system in Settings → Appearance, separately on each device.",
         "Settings and Usage are easier to leave: a ✕ at the top right, a sideways swipe or the back gesture on phones, or Esc on a computer. Share with a friend now has its own row in Settings.",
         "Timed reminders: just say \"remind me in 20 minutes to turn off the stove\" or \"every weekday at 10 remind me to walk around\". You get a notification, a spoken reminder and a push to your phone. You can also schedule work: \"check the weather every day at 8\". Missed ones are announced when the computer is back on.",
@@ -57,7 +62,8 @@
         "The Character row in Settings now shows your current character's picture.",
         "Fixed greetings like \"Good morning\" or \"How are you?\" being treated as a task to look into. The assistant now just answers.",
         "Fixed task steps sometimes appearing in Chinese when you use the app in English.",
-        "Fixed automatic backup failing when the working folder is empty."
+        "Fixed automatic backup failing when the working folder is empty.",
+        "Now and then, \"Thinking\" turns into \"Sharking\" or \"Target locked\". At high effort (red light) it says \"Hunting\"."
       ]
     }
   },

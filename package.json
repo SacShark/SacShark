@@ -59,6 +59,7 @@
       "claims.js",
       "front.js",
       "flagship.js",
+      "limits.js",
       "switchboard.js",
       "explain.js",
       "watch.js",

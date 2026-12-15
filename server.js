@@ -34,7 +34,8 @@ import { regionInfo, regionWarn, netNote, directCN } from './region.js';
 import { frontPrompt } from './front.js';
 import { carePrompt } from './care.js';
 import { CHECKER, createSwitchboard, poolModels, family, joined, isPool, FREE_OUT, ALL_OUT } from './switchboard.js';
-import { isFlagship, flagshipOf, wantsFlagship, refreshFlagshipUse, flagshipUseText } from './flagship.js';
+import { isFlagship, flagshipOf, wantsFlagship, flagshipUse, flagshipUseText } from './flagship.js';
+import { limitsOf, readClaudeLimits, takeCodexLimits } from './limits.js';
 import { explainPrompt, clip, tidy, withRisk } from './explain.js';
 import {
   AUTO, PROVIDERS, PROVIDER_IDS, providerState, isReady, maskKey, apiRoot, authHeaders,
@@ -335,7 +336,7 @@ async function setupProvider(body) {
     if (body.keep && before.provider && before.provider !== id) {   // 只存 Key，不切换：留着接力用
       const cfg = { ...before, providers: { ...before.providers, [id]: saved }, pool: { ...before.pool, join: { ...before.pool?.join, [id]: true } } };
       saveConfig(cfg);
-      return { ok: true, warn: !!warn, kept: true, detail, message: warn || tr(`Key 已保存。${PROVIDERS[before.provider].label}的免费额度用完时，会自动用${p.short || p.label}接着做。`, `Key saved. When free quota on ${PROVIDERS[before.provider].label} runs out, ${p.short || p.label} takes over.`), config: publicConfig(cfg) };
+      return { ok: true, warn: !!warn, kept: true, detail, message: warn || (!isPool(before.provider) ? tr(`Key 已保存。当前用的是${PROVIDERS[before.provider].label}，切换到${p.short || p.label}后才会用上。`, `Key saved. You're using ${PROVIDERS[before.provider].label}; switch to ${p.short || p.label} to use it.`) : tr(`Key 已保存。${PROVIDERS[before.provider].label}的免费额度用完时，会自动用${p.short || p.label}接着做。`, `Key saved. When free quota on ${PROVIDERS[before.provider].label} runs out, ${p.short || p.label} takes over.`)), config: publicConfig(cfg) };
     }
     const next = { ...before, provider: id, providers: { ...before.providers, [id]: saved } };
     applyConfig(before, next);
@@ -359,6 +360,7 @@ function applyConfig(before, next) {
     if (a?.id !== b?.id) { t.onceFrom = null; t.model = b.model; pushMeta(t); }
     if (t.running) t.restartAfterTurn = true; else stopQuery(t);
   }
+  pushLimits(); limitsTried = 0; setTimeout(limitsIfStale, 500);
 }
 
 // 给界面用的后端列表（含本机 Claude Code 的检测结果）
@@ -427,8 +429,9 @@ async function providerList() {
       return o;
     }),
   };
-  // 中文界面：送免费额度的几家排在 Kimi 前面
-  if (lang() === 'zh') for (const id of ['bailian', 'modelscope', 'tokenhub']) { const k = out.list.findIndex(p => p.id === 'kimi'), b = out.list.findIndex(p => p.id === id); if (k >= 0 && b > k) out.list.splice(k, 0, out.list.splice(b, 1)[0]); }
+  // 中文界面：送免费额度的几家排在 Kimi 前面。名次（和 providers.js 的 badge 对应，2026-12-15 定）：
+  // 魔搭每天都送、能一直用；腾讯云实测效果最好，但是一次性的；百炼 90 天过期，而且用完不会自动停
+  if (lang() === 'zh') for (const id of ['modelscope', 'tokenhub', 'bailian']) { const k = out.list.findIndex(p => p.id === 'kimi'), b = out.list.findIndex(p => p.id === id); if (k >= 0 && b > k) out.list.splice(k, 0, out.list.splice(b, 1)[0]); }
   // 排序：Claude 订阅 > Codex > 各家 API。本机 Claude Code 若是 API Key / 中转站登录的，排到 Codex 后面
   if (!cc.subscription) {
     const i = out.list.findIndex(p => p.id === 'claude-code'), j = out.list.findIndex(p => p.id === 'codex');
@@ -640,7 +643,7 @@ function effortFor(cfg, e) {
 async function applyEffort(t, effort, cfg) {
   if (!effort || !effortOk(cfg)) return;
   const changed = t.effort !== effort;
-  t.effort = effort;
+  t.effort = effort; t.effortNow = effortFor(cfg, effort);
   if (changed && t.q && t.engine !== 'codex') await t.q.applyFlagSettings({ effortLevel: effortFor(cfg, effort) }).catch(e => console.error('改档位失败', e.message));
 }
 // 干活中途给这个槽补一句：并进正在做的这一轮
@@ -660,19 +663,47 @@ function tabMeta(t) {
   const ch = t.kind === 'assistant' ? assistant.getCharacter(loadConfig().character) : null;
   return {
     id: t.id, kind: t.kind || 'folder', folder: t.folder, title: ch ? ch.name : projName(t), note: t.note || '',
-    character: ch, model: t.model, flagUse: isFlagship(t.model) ? flagshipUseText() : '', via: t.via || '', mode: t.mode,
+    character: ch, model: t.model, via: t.via || '', mode: t.mode,
     busy: t.kind === 'assistant' ? slots.some(x => x.running) || t.running : t.running, contextPct: t.contextPct, undoTop: t.snapshots.at(-1)?.id || null, rounds: t.rounds || 0,
-    engine: t.engine || null,
+    engine: t.engine || null, effort: effortOk(loadConfig()) ? t.effortNow || t.effort || '' : '',
+    modelNow: t.modelNow?.as === t.model ? t.modelNow.id : '',   // 选的是 opus 这种简称时，实际用的型号
     unread: !!t.unread, readAt: t.readAt || 0, waiting: t.pending.size > 0,
     queue: t.queue.map(q => ({ id: q.id, text: q.text })), lastSummary: t.lastSummary || '',
   };
 }
 function saveTabs() {
-  const list = [...tabs.values()].map(t => ({ id: t.id, kind: t.kind || 'folder', folder: t.folder, name: t.name || undefined, note: t.note || undefined, unread: !!t.unread, readAt: t.readAt || 0, lastSummary: t.lastSummary || '', model: t.onceFrom || t.model, mode: t.mode, engine: t.engine || null, sessionId: t.sessionId, contextPct: t.contextPct, costBase: t.costBase || 0, contextTokens: t.contextTokens || 0, lastActiveAt: t.lastActiveAt || 0, rounds: t.rounds || 0, turnsSinceCompact: t.turnsSinceCompact ?? 99 }));
+  const list = [...tabs.values()].map(t => ({ id: t.id, kind: t.kind || 'folder', folder: t.folder, name: t.name || undefined, note: t.note || undefined, unread: !!t.unread, readAt: t.readAt || 0, lastSummary: t.lastSummary || '', model: t.onceFrom || t.model, mode: t.mode, engine: t.engine || null, sessionId: t.sessionId, contextPct: t.contextPct, effortNow: t.effortNow || undefined, modelNow: t.modelNow || undefined, costBase: t.costBase || 0, contextTokens: t.contextTokens || 0, lastActiveAt: t.lastActiveAt || 0, rounds: t.rounds || 0, turnsSinceCompact: t.turnsSinceCompact ?? 99 }));
   fs.writeFileSync(TABS_FILE, JSON.stringify(list, null, 2));
   if (slots.length) saveSlots();
 }
 let sessPushT = null;
+// 订阅额度（会话页底部那行）。做完一轮查一次；有人看着会话页时，数据过了 5 分钟也查一次
+const limitsKind = () => ({ 'claude-code': 'claude', codex: 'codex' })[current()?.id] || null;
+const limitsNow = () => { const k = limitsKind(); return k ? limitsOf(k) : null; };
+const pushLimits = () => broadcast({ type: 'limits', limits: limitsNow() });
+let limitsBusy = null, limitsTried = 0;
+function refreshLimits(q = null) {
+  if (limitsKind() !== 'claude') return Promise.resolve();   // Codex 的由它自己推过来
+  return limitsBusy ||= (async () => {
+    limitsTried = Date.now();
+    const live = q || [...tabs.values(), ...slots].find(x => x.q && x.engine !== 'codex')?.q;
+    if (live) await readClaudeLimits(live);
+    else {   // 没有开着的会话：开一个不说话的，只问用量，问完就关
+      const cc = await detectClaudeCode();
+      if (!cc.subscription) return;
+      let done; const quiet = (async function* () { await new Promise(r => { done = r; }); })();
+      const p = query({ prompt: quiet, options: { pathToClaudeCodeExecutable: cc.path, env: cleanEnv(), cwd: SCRATCH_DIR, settingSources: [] } });
+      (async () => { try { for await (const _ of p); } catch { /* 关掉时会报中断 */ } })();
+      try { await readClaudeLimits(p); } finally { done?.(); p.close?.(); }
+    }
+    pushLimits();
+  })().catch(e => console.error('[额度]', e.message)).finally(() => { limitsBusy = null; });
+}
+function limitsIfStale() {
+  if (Date.now() - Math.max(limitsTried, limitsNow()?.at || 0) < 5 * 60e3) return;
+  if ([...clients].some(ws => ws.readyState === 1 && ws.view?.tab && ws.view.visible)) refreshLimits();
+}
+setInterval(limitsIfStale, 60e3).unref();
 function pushMeta(t) {
   if (t.parent) return pushMeta(t.parent); // 并行槽：刷新助手标签
   broadcast({ type: 'tab', tab: tabMeta(t) }); saveTabs();
@@ -709,7 +740,7 @@ const switchboard = createSwitchboard({
     pushMeta(t);
     if (!from) { if (why === 'paid') emit(t, { type: 'notice', text: tr(`免费额度都用完了，现在用 ${pn(to)} 继续（按量收费）。`, `Free quota is used up. Continuing with ${pn(to)} (paid).`) }); return; }
     const fm = from.model.split('/').pop(), tm = to.model.split('/').pop(), same = from.id !== to.id && family(from.model) === family(to.model);
-    const reason = why === 'out' ? (PROVIDERS[from.id].dailyCredit ? tr(`${pn(from)}今天的免费额度用完了`, `Today's free credits on ${pn(from)} are used up`) : tr(`${fm} 在${pn(from)}的免费额度用完了`, `${fm} is out of free quota on ${pn(from)}`))
+    const reason = why === 'out' ? (PROVIDERS[from.id].dailyCredit ? tr(`${pn(from)}今天没有免费额度了（${PROVIDERS[from.id].dailyHint}）`, `No free credits left on ${pn(from)} today (${PROVIDERS[from.id].dailyHint})`) : tr(`${fm} 在${pn(from)}的免费额度用完了`, `${fm} is out of free quota on ${pn(from)}`))
       : why === 'key' ? tr(`${pn(from)}的 Key 不能用了，请到设置里检查`, `The ${pn(from)} key no longer works; check it in Settings`)
       : why === 'missing' ? tr(`${pn(from)}现在没有 ${fm}`, `${pn(from)} doesn't offer ${fm} right now`)
       : tr(`${pn(from)}的 ${fm} 现在太忙`, `${fm} on ${pn(from)} is busy right now`);
@@ -825,7 +856,7 @@ function newTabObject(saved) {
     mode: MODES.includes(saved.mode) ? saved.mode : 'auto',
     engine: saved.engine || null,   // 'claude' | 'codex'：这个窗口的对话是哪个引擎的（两边的会话不通用）
     sessionId: saved.sessionId || null,
-    contextPct: saved.contextPct ?? null,
+    contextPct: saved.contextPct ?? null, effortNow: saved.effortNow || '', modelNow: saved.modelNow || null,
     costBase: saved.costBase || 0,
     contextTokens: saved.contextTokens || 0,
     lastActiveAt: saved.lastActiveAt || 0,
@@ -1729,6 +1760,7 @@ async function startCodexQuery(t, cfg) {
     emit: ev => emit(t, ev),
     ask: req => askUser(t, req),
     onThreadId: id => { t.sessionId = id; saveTabs(); },
+    onLimits: rl => { if (takeCodexLimits(rl)) pushLimits(); },
     onTurnEnd: () => finishTurn(t, h).catch(e => console.error(e)),
     onCommand: (id, cmd) => (cmd == null ? claims.cmdEnd(t, id) : claims.cmdStart(t, id, cmd)),
     onExit: () => { if (t.q === h) { t.q = null; t.input = null; t.abort = null; } },
@@ -1806,6 +1838,7 @@ async function updateContext(t, q) {
     if (Number.isFinite(u?.percentage)) t.contextPct = Math.round(u.percentage);
     if (Number.isFinite(u?.totalTokens)) t.contextTokens = u.totalTokens;
   } catch { /* 拿不到就算了 */ }
+  if (t.engine !== 'codex') try { const a = (await q.getSettings())?.applied; t.effortNow = a?.effort || ''; t.modelNow = a?.model ? { as: t.model, id: a.model } : null; } catch { /* 旧版没有：显示我们自己设的那个 */ }
 }
 
 // 文件夹里的改动，去掉同时在做的别的任务改的；分不清的另外列出来（见 claims.js whose）
@@ -1848,9 +1881,9 @@ async function finishTurn(t, q) {
   for (const c of changed) for (const r of resumes) if (r.t !== t && r.files.some(f => f.key === c.key)) r.notes.push(c);
   setTimeout(checkResumes, 500);   // 正在等着的任务先拿
   if (q) await updateContext(t, q);
-  if (isFlagship(t.model) && t.q && current()?.id === 'claude-code') {
-    const once = !!t.onceFrom;   // 会话里选了一直用的，用量显示在模型菜单旁边，不每轮都说。不等它：查用量要几秒
-    refreshFlagshipUse(t.q).then(u => { if (!u) return; if (once) emit(t, { type: 'notice', text: flagshipUseText(u) }); else if (tabs.has(t.id)) pushMeta(t); });
+  if (t.q && limitsKind() === 'claude') {
+    const fab = isFlagship(t.model), once = fab && !!t.onceFrom;   // 会话里选了一直用的，用量显示在模型菜单旁边，不每轮都说。不等它：查用量要几秒
+    refreshLimits(t.q).then(() => { const u = fab && flagshipUse(); if (!u) return; if (once) emit(t, { type: 'notice', text: flagshipUseText(u) }); else if (tabs.has(t.id)) pushMeta(t); });
   }
   if (t.onceFrom) { const back = t.onceFrom; t.onceFrom = null; await useModel(t, back); }
   switchboard.endTurn(t.id);
@@ -2527,6 +2560,7 @@ wss.on('connection', ws => {
     type: 'hello',
     tabs: [...tabs.values()].map(tabMeta),
     logs: Object.fromEntries([...tabs.values()].map(t => [t.id, t.log])),
+    limits: limitsNow(),
   }));
   ws.on('close', () => clients.delete(ws));
   ws.on('message', async raw => {
@@ -2537,6 +2571,7 @@ wss.on('connection', ws => {
       ws.view = { tab: String(m.tab || ''), visible: m.visible !== false };
       const v = tabs.get(ws.view.tab);
       if (v && ws.view.visible) markRead(v);
+      limitsIfStale();
       return;
     }
     const t = tabs.get(m.tab);
