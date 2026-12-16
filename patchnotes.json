@@ -8,7 +8,10 @@
         "助手修改软件的代码后，软件会自动重启并启用改动，不用手动重开。改动后的程序如果无法启动，会自动换回上一份能用的版本，并在主界面说明原因。",
         "软件更新时，你对程序的改动会自动加到新版。如果新版修改了同样的位置、无法自动合并，会先使用官方原版并完整保存你的改动，可以一键让助手按记录重做。",
         "自定义过的主界面、菜单和记忆页，更新时也会自动合并新版的改动，不再只能在新版和自己的版本之间二选一。",
-        "「设置 → 版本」会显示你改动过的文件数量，可随时切换到官方原版或重新启用改动。界面无法打开时，也可以从托盘图标的右键菜单切换。"
+        "「设置 → 版本」会显示你改动过的文件数量，可随时切换到官方原版或重新启用改动。界面无法打开时，也可以从托盘图标的右键菜单切换。",
+        "新增阿里云百炼的开通引导，其中单独一步带你一键打开「免费额度用完即停」，确认后才会连接，避免额度用完后扣费。DeepSeek、Kimi 和智谱也有了获取 Key 的引导，并注明需要充值。",
+        "百炼的用量由软件自行统计，某个模型快用到 100 万 Token 时会提前更换。以后新增的模型，需要你确认开关已打开才会启用。额度用完后仍想继续使用的，可在设置里选择按量付费。",
+        "同时保存了魔搭和其他平台的 Key 时，简单任务会优先使用魔搭当天赠送的额度，把一次性的额度留给较难的任务。"
       ]
     },
     "en": {
@@ -17,7 +20,9 @@
         "After your assistant changes the app's code, the app restarts by itself and turns the changes on. If the changed program can't start, it goes back to the last working copy and explains why on the home screen.",
         "Updates now carry your changes to the program over to the new version. If the new version changed the same places and they can't be merged automatically, you get the official version, your changes are saved in full, and one click asks your assistant to redo them.",
         "Customized home screen, menu and Memory page files also merge the new version's changes automatically, so you no longer have to choose between the new version and yours.",
-        "Settings → Version shows how many files you've changed and lets you switch to the official version or turn your changes back on. If the interface won't open, you can switch from the tray icon's right-click menu."
+        "Settings → Version shows how many files you've changed and lets you switch to the official version or turn your changes back on. If the interface won't open, you can switch from the tray icon's right-click menu.",
+        "Alibaba Cloud Model Studio is safer to use on its free quota: usage is tracked per model and a model is swapped out before it reaches 1M tokens. Models added later stay off until you confirm the stop switch is on, or you can choose to keep going and pay.",
+        "If you've saved keys for ModelScope and another provider, simple tasks use ModelScope's daily credits first."
       ]
     }
   },

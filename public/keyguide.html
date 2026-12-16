@@ -50,30 +50,31 @@ const PIC={
   wxauth:()=>R(0,0,360,170,'var(--card)',0)+R(24,16,312,138,'var(--pa)',8)+T(44,42,'个人认证',{c:'var(--text)',w:600,s:14})+R(44,56,120,7)+R(44,72,96,7)+R(44,88,108,7)+T(44,128,'微信扫码认证',{c:'var(--pb)',w:600})+qr(232,44)+ring(225,37,88,88),
   create:()=>page(T(70,42,'API Key 管理',{c:'var(--text)',w:600,s:14})+R(70,58,104,28,'var(--pb)',4)+T(122,77,'创建 API Key',{a:'middle',c:'#fff'})+ring(64,52,116,40)+R(70,104,270,8)+R(70,124,270,8)+R(70,144,200,8)),
   form:()=>page(R(120,20,240,150,'var(--pa)',0)+R(120,20,1.5,150)+T(134,42,'创建 API Key',{c:'var(--text)',w:600,s:14})+T(134,68,'Key 名称')+R(200,55,140,20,'var(--card)',4)+T(208,70,'iris',{c:'var(--text)'})+ring(194,50,152,30)+T(134,96,'可访问范围')+`<circle cx="212" cy="92" r="6" fill="var(--pb)"/><circle cx="212" cy="92" r="2.4" fill="#fff"/>`+T(223,96,'全选')+R(236,132,54,24,'var(--pb)',4)+T(263,149,'确定',{a:'middle',c:'#fff'})+ring(230,126,66,36)+R(302,132,46,24,'var(--card)',4)+T(325,149,'取消',{a:'middle'})),
+  stopall:()=>page(T(70,42,'免费额度',{c:'var(--text)',w:600,s:14})+R(244,28,100,24,'var(--pb)',4)+T(294,45,'批量设置',{a:'middle',c:'#fff'})+ring(238,22,112,36)+R(70,66,274,96,'var(--pa)',6)+T(84,88,'一键开启所有模型',{c:'var(--text)',w:600})+R(84,100,180,7)+R(176,126,156,26,'var(--pb)',4)+T(254,143,'开启免费额度用完即停',{a:'middle',c:'#fff',s:12})+ring(170,120,168,38)),
   copy:()=>page(T(70,44,'名称')+T(170,44,'Key')+R(66,54,284,1.5)+T(70,82,'iris',{c:'var(--text)'})+T(170,82,'sk-ab***Xy9z',{c:'var(--text)'})+T(262,82,'复制',{c:'var(--pb)',w:600,s:14})+ring(254,64,44,28)+R(66,104,284,1.5)+R(70,120,200,8)+R(70,140,160,8)),
 };
 const svg=k=>PIC[k]?`<div class="pic"><svg viewBox="0 0 360 170" role="img" aria-label="示意图：橙色圈出要点的位置">${PIC[k]()}</svg></div>`:'';
 function say(t){ if($('say').textContent!==t) $('say').textContent=t }
 function paint(force){
-  const key=JSON.stringify([S.phase,S.error,S.guide&&S.guide.id,S.auto,i,opened]); if(!force&&key===last) return; last=key;
+  const key=JSON.stringify([S.phase,S.error,S.guide&&S.guide.id,S.auto,S.held,i,opened]); if(!force&&key===last) return; last=key;
   const g=S.guide, m=$('main'), b=$('bottom');
   if(!g||S.phase==='idle'){ $('dots').innerHTML=''; say('引导已关闭，可重新开始。'); m.innerHTML=''; b.innerHTML='<button class="main">重新开始</button>'; b.querySelector('button').onclick=async()=>{ S=await post('start'); i=0; opened=-1; paint(1) }; return }
   if(S.phase==='done'){ $('dots').innerHTML=g.steps.map(()=>'<i class="on"></i>').join(''); say('连接成功，可以开始使用了。'); m.innerHTML='<h1>设置完成</h1><p>'+(S.warn?esc(S.warn):'请返回 SacShark 开始使用。')+'</p>'; b.innerHTML=S.float?'':'<button class="main">回到主界面</button>'; const x=b.querySelector('button'); if(x) x.onclick=()=>{ if(window.opener) window.close(); else location.href='/' }; return }
   if(S.phase==='checking'){ say('已收到 Key，正在验证。'); m.innerHTML='<h1>正在测试…</h1><p class="dim">通常需要几秒，最长 45 秒。</p>'; b.innerHTML=''; return }
   const s=g.steps[i], bad=S.phase==='error', n=g.steps.length;
   $('dots').innerHTML=g.steps.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
-  say(bad?'未能连接，请查看下方说明。':i===0&&opened<0?`接下来将连接${g.name}的 AI 服务。${g.why}`:s.copy?(S.auto?'最后一步。点「复制」后会自动识别并填入。':'最后一步。复制后请回到这里，点下方按钮。'):'完成后，请点「下一步」。');
+  say(bad?'未能连接，请查看下方说明。':s.confirm&&S.held?'已收到 Key。请先完成这一步，确认后会自动连接。':i===0&&opened<0?`接下来将连接${g.name}的 AI 服务。${g.why}`:s.copy?(S.auto?'最后一步。点「复制」后会自动识别并填入。':'最后一步。复制后请回到这里，点下方按钮。'):'完成后，请点「下一步」。');
   const err=bad?`<div class="st bad" role="alert">${esc(S.error)}</div>${S.detail?`<details><summary>技术细节</summary>${esc(S.detail)}</details>`:''}`:'';
-  m.innerHTML=err+`<h1><small>第 ${i+1} 步，共 ${n} 步</small>${esc(s.title)}</h1>${svg(s.pic)}<p>${esc(s.text)}</p>${s.note?`<p class="note">${esc(s.note)}</p>`:''}${i===0?`<p class="dim">需要准备：${esc(g.need)}。登录和实名认证均在${esc(g.name)}官方网页上进行，SacShark 不会获取你的个人资料。</p>`:''}`;
+  m.innerHTML=err+`<h1><small>第 ${i+1} 步，共 ${n} 步</small>${esc(s.title)}</h1>${svg(s.pic)}<p>${esc(s.text)}</p>${s.note?`<p class="note">${esc(s.note)}</p>`:''}${i===0?`<p class="dim">需要准备：${esc(g.need)}。登录和实名认证均在${esc(g.name)}官方网页上进行，SacShark 不会获取你的个人资料。</p>`:''}${s.more?`<details><summary>${esc(s.more.title)}</summary>${esc(s.more.text)}</details>`:''}`;
   const acts=[], did=opened===i;   // 打开过网页了：「下一步」变成主按钮
   if(s.link) acts.push(`<a class="go ${did?'b2':''}" id="go" href="${esc(s.link)}" target="_blank" rel="noopener">${did?'重新打开':esc(s.go)}</a>`);
   if(s.copy) acts.push(S.auto?'<div class="st wait">正在等你复制 Key…</div>':`<button class="${s.link?'':'main'}" id="pas" ${s.link?'style="width:100%"':''}>已复制</button>`);
   if(bad&&S.kind==='network') acts.push('<button class="main" id="rt">重试</button>');
-  b.innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">${acts.join('')}<div class="nav">${i?'<button id="pv">上一步</button>':''}${i<n-1?`<button id="nx" ${s.link&&!did?'':'class="main"'}>${s.link?'已完成，下一步':'下一步'}</button>`:''}</div>
+  b.innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">${acts.join('')}<div class="nav">${i?'<button id="pv">上一步</button>':''}${i<n-1?`<button id="nx" ${s.link&&!did?'':'class="main"'}>${s.confirm?esc(s.confirm):s.link?'已完成，下一步':'下一步'}</button>`:''}</div>
     <div class="foot">${S.others.length?`<button class="lk" id="ot">换成${esc(S.others[0].name)}</button>`:'<span></span>'}${S.auto?'<span class="dim" style="font-size:12px">仅识别该平台的 Key，不读取其他内容</span>':''}</div></div>`;
   const on=(id,f)=>{ const e=$(id); if(e) e.onclick=f };
   on('go',()=>{ opened=i; setTimeout(()=>paint(1),50) });
-  on('nx',()=>step(1)); on('pv',()=>step(-1));
+  on('nx',async()=>{ if(s.confirm){ if(S.held){ S.phase='checking'; paint(1) } S=await post('confirm'); if(S.phase!=='open') return paint(1) } step(1) }); on('pv',()=>step(-1));
   on('rt',async()=>{ S.phase='checking'; paint(1); S=await post('retry'); paint(1) });
   on('ot',async()=>{ S=await post('start',{id:S.others[0].id}); i=0; opened=-1; paint(1) });
   on('pas',async()=>{ let t=''; try{ t=(await navigator.clipboard.readText()).trim() }catch(_){ } if(!t){ ask(); return } send(t) });
@@ -82,11 +83,11 @@ function step(d){ i=Math.max(0,Math.min(S.guide.steps.length-1,i+d)); if(S.phase
 async function send(t){ S.phase='checking'; paint(1); S=await post('key',{key:t}); paint(1) }
 // 浏览器不让读剪贴板：给个框自己粘贴
 function ask(){ if($('kin')) return; const d=document.createElement('div'); d.innerHTML='<label class="dim" for="kin">浏览器不允许自动读取剪贴板，请在下方粘贴（Ctrl+V，手机上长按）：</label><input id="kin" type="password" autocomplete="off" style="width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)">'; $('main').appendChild(d); $('kin').focus(); $('kin').oninput=e=>{ const v=e.target.value.trim(); if(v.length>20) send(v) }; d.scrollIntoView({block:'nearest'}) }
-async function poll(){ const r=await fetch('/api/keyguide').then(x=>x.json()).catch(()=>null); if(r&&S){ const local=S.phase==='open'&&r.phase==='error'&&r.error===seenErr; if(!local){ if(r.phase==='error'&&r.error!==seenErr){ seenErr=r.error; if(r.kind==='auth'||r.kind==='format') i=r.guide.steps.findIndex(x=>x.copy) } S=r; } paint() } setTimeout(poll,800) }
+async function poll(){ const r=await fetch('/api/keyguide').then(x=>x.json()).catch(()=>null); if(r&&S){ const local=S.phase==='open'&&r.phase==='error'&&r.error===seenErr; if(!local){ if(r.phase==='error'&&r.error!==seenErr){ seenErr=r.error; if(r.kind==='auth'||r.kind==='format') i=r.guide.steps.findIndex(x=>x.copy) } if(r.held&&!S.held) i=r.guide.steps.findIndex(x=>x.confirm); S=r; } paint() } setTimeout(poll,800) }
 let seenErr='';
 (async()=>{
   fetch('/api/characters').then(r=>r.json()).then(r=>{ const c=(r.list||[]).find(x=>x.id===r.active)||{}; if(c.avatar) $('av').src=c.avatar; $('av').alt=c.name||'' }).catch(()=>{});
-  S=await fetch('/api/keyguide').then(r=>r.json()); if(!S.guide||S.phase==='idle') S=await post('start'); paint(1); poll();
+  S=await fetch('/api/keyguide').then(r=>r.json()); if(!S.guide||S.phase==='idle') S=await post('start'); if(S.held) i=S.guide.steps.findIndex(x=>x.confirm); paint(1); poll();
 })();
 </script>
 </body>

@@ -5,10 +5,12 @@
 import { createRequire } from 'node:module';
 
 const DAY = 864e5;
-// 排在前面的先推荐；until = 官网写的活动截止日，过了就不再推荐它，换下一家
+// 排在前面的先推荐；until = 官网写的活动截止日，过了就不再推荐它，换下一家。
+// first = 第一次用时推荐、可以互相换的（只放真免费、用完不扣费的）；其余的在设置里点到那一家才出现。
+// 步骤里的 confirm = 要用户明确点一下「已开启」才往下走；没点之前就算收到了 Key 也不接上
 const GUIDES = [
   {
-    id: 'tokenhub', name: '腾讯云', until: '2026-12-31', key: /^sk-[A-Za-z0-9]{40,64}$/,
+    id: 'tokenhub', first: true, name: '腾讯云', until: '2026-12-31', key: /^sk-[A-Za-z0-9]{40,64}$/,
     why: '支持微信扫码登录和实名认证，国内可直接访问。十余个模型各赠送 100 万 Token。',
     need: '已登录微信的手机；实名认证须年满 18 岁',
     steps: [
@@ -20,7 +22,7 @@ const GUIDES = [
     ],
   },
   {
-    id: 'modelscope', name: '魔搭社区', key: /^ms-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i,
+    id: 'modelscope', first: true, name: '魔搭社区', key: /^ms-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i,
     why: '每天赠送免费额度，可长期使用。需绑定已实名的阿里云账号，当天登录过魔搭网页后发放。',
     need: '手机号和阿里云账号（可在过程中注册）',
     steps: [
@@ -30,9 +32,53 @@ const GUIDES = [
       { pic: 'copy', title: '复制「访问令牌」', text: '回到「访问令牌」页面，新建令牌并复制，其余步骤自动完成。', link: 'https://modelscope.cn/my/myaccesstoken', go: '打开访问令牌页面', copy: true },
     ],
   },
+  {
+    id: 'bailian', name: '阿里云百炼', key: /^sk-[A-Za-z0-9_-]{20,180}$/,
+    why: '千问、GLM、DeepSeek 等模型各赠送约 100 万 Token，90 天内有效。额度用完后默认会扣费，引导中会带你设为自动停止。',
+    need: '手机号；阿里云账号需实名认证',
+    steps: [
+      { title: '登录阿里云百炼', text: '打开百炼控制台并登录，没有账号的请先注册。首次进入需阅读并同意开通条款。', link: 'https://bailian.console.aliyun.com/', go: '打开百炼' },
+      { title: '完成实名认证', text: '选择「个人认证」，按页面提示操作，通常几分钟内完成。已认证过的账号可直接进入下一步。', link: 'https://account.console.aliyun.com/v2/#/authc/home', go: '打开认证页面' },
+      { pic: 'stopall', title: '打开「用完即停」，避免扣费', text: '在免费额度页依次点「批量设置」→「一键开启所有模型」，再在弹窗里点「开启免费额度用完即停」。', link: 'https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota', go: '打开免费额度页', confirm: '已开启，下一步',
+        note: '此开关默认关闭。不打开的话，额度用完后会自动按量扣费。', more: { title: '列表是空的，或同一账号还有其他付费项目？', text: '刚开通时，额度通常在两小时内到账，请稍后再来完成这一步。同一账号还有其他付费项目在用百炼的，请改点「批量开启」，只勾选这些模型，以免其他项目被停用：', models: true } },
+      { pic: 'copy', title: '创建并复制 API Key', text: '在百炼控制台左上角选「模型」，点右上角的齿轮，选「API Key」，创建后点「复制」，其余步骤自动完成。', link: 'https://bailian.console.aliyun.com/', go: '打开百炼', copy: true },
+    ],
+  },
+  // 下面几家没有能干活的免费额度，只带着拿 Key，说清楚要充值
+  {
+    id: 'deepseek', name: 'DeepSeek', key: /^sk-[A-Za-z0-9]{20,80}$/,
+    why: '按用量计费，价格较低，需先充值。',
+    need: '手机号；用于充值的微信或支付宝',
+    steps: [
+      { title: '登录 DeepSeek 开放平台', text: '打开开放平台，用手机号登录。', link: 'https://platform.deepseek.com/api_keys', go: '打开 DeepSeek' },
+      { title: '充值', text: '在「充值」页选择金额并付款，用多少扣多少。如提示实名认证，请按页面完成。已有余额的可直接进入下一步。', link: 'https://platform.deepseek.com/top_up', go: '打开充值页面' },
+      { pic: 'copy', title: '创建并复制 API Key', text: '在「API keys」页点「创建 API key」，名称自行填写，创建后点「复制」。Key 只显示这一次。', link: 'https://platform.deepseek.com/api_keys', go: '打开 Key 页面', copy: true },
+    ],
+  },
+  {
+    id: 'kimi', name: 'Kimi', key: /^sk-[A-Za-z0-9_-]{20,120}$/,
+    why: '按用量计费，需先充值。新用户充值 1 元可获 15 元代金券，有效期 3 个月。',
+    need: '中国大陆手机号；用于充值的微信或支付宝',
+    steps: [
+      { title: '登录 Kimi 开放平台', text: '打开开放平台，用手机号登录。', link: 'https://platform.kimi.com/console/api-keys', go: '打开 Kimi' },
+      { title: '充值', text: '在左侧打开「充值」页。充值 1 元即可领取 15 元代金券，活动以官网为准。未充值的账号调用次数限制很严，任务容易中断。', link: 'https://platform.kimi.com/console/fee-detail', go: '打开费用页面' },
+      { pic: 'copy', title: '创建并复制 API Key', text: '在「API Key 管理」页点「新建」，名称自行填写，创建后点「复制」。', link: 'https://platform.kimi.com/console/api-keys', go: '打开 Key 页面', copy: true },
+    ],
+  },
+  {
+    id: 'zhipu', name: '智谱', key: /^[A-Za-z0-9]{20,64}\.[A-Za-z0-9]{8,64}$/,
+    why: '按用量计费。仅部分小模型免费，执行任务用的主力模型需充值。',
+    need: '手机号；用于充值的微信或支付宝',
+    steps: [
+      { title: '登录智谱开放平台', text: '打开开放平台，登录或注册账号。', link: 'https://bigmodel.cn/usercenter/proj-mgmt/apikeys', go: '打开智谱' },
+      { title: '充值', text: '在右上角「费用中心」充值，用多少扣多少。如提示实名认证，请按页面完成。已有余额的可直接进入下一步。', link: 'https://bigmodel.cn/finance/overview', go: '打开费用中心' },
+      { pic: 'copy', title: '创建并复制 API Key', text: '在「API Keys」页点「添加新的 API Key」，名称自行填写，创建后点「复制」。', link: 'https://bigmodel.cn/usercenter/proj-mgmt/apikeys', go: '打开 Key 页面', copy: true },
+    ],
+  },
 ];
 // 按日期排：过了截止日的不再推荐
 export function guides(now = Date.now()) { return GUIDES.filter(g => !g.until || now < Date.parse(g.until + 'T00:00:00+08:00') + DAY); }
+const firsts = () => guides().filter(g => g.first);
 export const hasGuide = id => guides().some(g => g.id === id);
 // 剪贴板里的字是不是这家的 Key：前后空白去掉后，整段都要对得上
 export function pickKey(g, text) { const t = String(text || '').trim(); return t.length < 200 && g.key.test(t) ? t : ''; }
@@ -40,11 +86,11 @@ export function pickKey(g, text) { const t = String(text || '').trim(); return t
 const electron = () => { try { return process.versions.electron ? createRequire(import.meta.url)('electron') : null; } catch { return null; } };
 
 // ready(id, key) → setupProvider 的结果；done() 接好以后叫一声
-export function createKeyGuide({ ready, done = () => {}, baseUrl, log = () => {}, el = electron(), maxMs = 30 * 60e3 }) {
-  let st = { phase: 'idle' }, g = null, timer = null, win = null, seen = '', tried = '', run = 0;
+export function createKeyGuide({ models = () => [], ready, done = () => {}, baseUrl, log = () => {}, el = electron(), maxMs = 30 * 60e3 }) {
+  let st = { phase: 'idle' }, held = '', confirmed = false, g = null, timer = null, win = null, seen = '', tried = '', run = 0;
   const clipOn = () => !!timer;
-  const view = x => ({ id: x.id, name: x.name, why: x.why, need: x.need, steps: x.steps });
-  function state() { return { ...st, guide: g && view(g), others: guides().filter(x => x !== g).map(x => ({ id: x.id, name: x.name })), auto: clipOn(), float: !!win }; }
+  const view = x => ({ id: x.id, name: x.name, why: x.why, need: x.need, steps: x.steps.map(s => (s.more?.models ? { ...s, more: { ...s.more, text: s.more.text + models(x.id).join('、') } } : s)) });
+  function state() { return { ...st, guide: g && view(g), confirmed, held: !!held, others: firsts().filter(x => x !== g).map(x => ({ id: x.id, name: x.name })), auto: clipOn(), float: !!win }; }
   function unwatch() { clearInterval(timer); timer = null; seen = ''; }
   function watch() {
     unwatch(); if (!el?.clipboard) return;
@@ -70,9 +116,9 @@ export function createKeyGuide({ ready, done = () => {}, baseUrl, log = () => {}
     return true;
   }
   function start(id, { local = true } = {}) {
-    const list = guides(), next = list.find(x => x.id === id) || list[0];
+    const next = guides().find(x => x.id === id) || firsts()[0];
     if (!next) return { phase: 'idle', error: '当前没有可引导开通的平台' };
-    if (next !== g || !['open', 'checking', 'error'].includes(st.phase)) { run++; g = next; st = { phase: 'open' }; tried = ''; if (local) watch(); }
+    if (next !== g || !['open', 'checking', 'error'].includes(st.phase)) { run++; g = next; st = { phase: 'open' }; tried = ''; held = ''; confirmed = false; if (local) watch(); }
     const f = local && float();
     return { ...state(), float: !!f };
   }
@@ -80,21 +126,24 @@ export function createKeyGuide({ ready, done = () => {}, baseUrl, log = () => {}
     const k = g && pickKey(g, key);
     if (!k) { if (g) st = { phase: 'error', kind: 'format', error: `格式与${g.name}的 Key 不符。请回到列表，点 Key 旁边的「复制」。` }; return state(); }
     if (st.phase === 'checking' && k === tried) return state();
+    if (!confirmed && g.steps.some(s => s.confirm)) { held = k; st = { phase: 'open' }; win?.show?.(); return state(); }   // 先确认「用完即停」，Key 留着，点了再接上
     const me = ++run; tried = k; st = { phase: 'checking' };
-    let r; try { r = await ready(g.id, k); } catch (e) { r = { ok: false, message: e.message }; }
+    let r; try { r = await ready(g.id, k, confirmed ? { stop: true } : {}); } catch (e) { r = { ok: false, message: e.message }; }
     if (me !== run) return state();
     if (!r?.ok) {
       log(`${g.id} 的 Key 没通过：${r?.kind || ''}`);
       st = { phase: 'error', kind: r?.kind || 'other', error: r?.kind === 'auth' ? `${g.name}未接受此 Key，可能是复制不完整，请重新点「复制」。如仍未通过，请点「上一步」，确认实名认证是否已完成。` : r?.kind === 'network' ? `无法连接${g.name}，请检查网络后重试。` : String(r?.message || '验证未通过'), detail: String(r?.detail || '').replaceAll(k, '***').slice(0, 600) };
       win?.show?.(); return state();
     }
-    log(`${g.id} 接好了`); unwatch(); tried = ''; st = { phase: 'done', warn: r.warn ? String(r.message || '') : '' };
+    log(`${g.id} 接好了`); unwatch(); tried = held = ''; st = { phase: 'done', warn: r.warn ? String(r.message || '') : '' };
     try { done(); } catch (e) { log(e.message); }
     const w = win;
     if (w) setTimeout(() => { if (w.isDestroyed()) return; w.close(); const m = el.BrowserWindow.getAllWindows().find(x => x !== w); m?.show(); m?.focus(); }, r.warn ? 9000 : 3500);
     return state();
   }
   const retry = () => (tried ? tryKey(tried) : Promise.resolve(state()));
-  function stop() { run++; unwatch(); tried = ''; if (st.phase !== 'done') st = { phase: 'idle' }; const w = win; win = null; if (w && !w.isDestroyed()) w.close(); return state(); }
-  return { start, stop, tryKey, retry, state };
+  // 用户点了「已开启」：之前已经收到 Key 的，现在接上
+  const confirm = () => { confirmed = true; const k = held; held = ''; return k ? tryKey(k) : Promise.resolve(state()); };
+  function stop() { run++; unwatch(); tried = held = ''; if (st.phase !== 'done') st = { phase: 'idle' }; const w = win; win = null; if (w && !w.isDestroyed()) w.close(); return state(); }
+  return { start, stop, confirm, tryKey, retry, state };
 }
