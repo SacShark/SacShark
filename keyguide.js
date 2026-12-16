@@ -5,12 +5,14 @@
 import { createRequire } from 'node:module';
 
 const DAY = 864e5;
-// 排在前面的先推荐；until = 官网写的活动截止日，过了就不再推荐它，换下一家。
+// 腾讯云和魔搭并列推荐（用户 2026-12-16 定）：一个一次性量大、一个每天都送，两家都开通时合起来用；pick = 首页选择卡片上的两行字。
+// until = 官网写的活动截止日，过了就不再推荐它，换下一家。
 // first = 第一次用时推荐、可以互相换的（只放真免费、用完不扣费的）；其余的在设置里点到那一家才出现。
 // 步骤里的 confirm = 要用户明确点一下「已开启」才往下走；没点之前就算收到了 Key 也不接上
 const GUIDES = [
   {
     id: 'tokenhub', first: true, name: '腾讯云', until: '2026-12-31', key: /^sk-[A-Za-z0-9]{40,64}$/,
+    pick: ['一次性大额度，效果最好', '十余个模型各送 100 万 Token。用微信扫码登录并实名认证'],
     why: '支持微信扫码登录和实名认证，国内可直接访问。十余个模型各赠送 100 万 Token。',
     need: '已登录微信的手机；实名认证须年满 18 岁',
     steps: [
@@ -23,7 +25,8 @@ const GUIDES = [
   },
   {
     id: 'modelscope', first: true, name: '魔搭社区', key: /^ms-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i,
-    why: '每天赠送免费额度，可长期使用。需绑定已实名的阿里云账号，当天登录过魔搭网页后发放。',
+    pick: ['每天赠送，长期可用', '每天 250 魔粒，约可完成十几件小任务。需绑定已实名的阿里云账号'],
+    why: '每天赠送 250 魔粒，可长期使用。当天登录过魔搭网页后发放，当天有效。需绑定已实名的阿里云账号。',
     need: '手机号和阿里云账号（可在过程中注册）',
     steps: [
       { title: '登录魔搭', text: '打开魔搭社区，登录或注册账号。', link: 'https://modelscope.cn/my/myaccesstoken', go: '打开魔搭' },
@@ -86,11 +89,13 @@ export function pickKey(g, text) { const t = String(text || '').trim(); return t
 const electron = () => { try { return process.versions.electron ? createRequire(import.meta.url)('electron') : null; } catch { return null; } };
 
 // ready(id, key) → setupProvider 的结果；done() 接好以后叫一声
-export function createKeyGuide({ models = () => [], ready, done = () => {}, baseUrl, log = () => {}, el = electron(), maxMs = 30 * 60e3 }) {
+export function createKeyGuide({ models = () => [], hasKey = () => false, ready, done = () => {}, baseUrl, log = () => {}, el = electron(), maxMs = 30 * 60e3 }) {
   let st = { phase: 'idle' }, held = '', confirmed = false, g = null, timer = null, win = null, seen = '', tried = '', run = 0;
   const clipOn = () => !!timer;
   const view = x => ({ id: x.id, name: x.name, why: x.why, need: x.need, steps: x.steps.map(s => (s.more?.models ? { ...s, more: { ...s.more, text: s.more.text + models(x.id).join('、') } } : s)) });
-  function state() { return { ...st, guide: g && view(g), confirmed, held: !!held, others: firsts().filter(x => x !== g).map(x => ({ id: x.id, name: x.name })), auto: clipOn(), float: !!win }; }
+  function state() { return { ...st, guide: g && view(g), confirmed, held: !!held, next: nextUp(), others: firsts().filter(x => x !== g).map(x => ({ id: x.id, name: x.name })), auto: clipOn(), float: !!win }; }
+  // 首次推荐的两家，接好一家后问要不要把另一家也开通
+  function nextUp() { const n = st.phase === 'done' && g?.first && firsts().find(x => x !== g && !hasKey(x.id)); return n ? { id: n.id, name: n.name, tip: n.pick[0] } : null; }
   function unwatch() { clearInterval(timer); timer = null; seen = ''; }
   function watch() {
     unwatch(); if (!el?.clipboard) return;
@@ -138,7 +143,7 @@ export function createKeyGuide({ models = () => [], ready, done = () => {}, base
     log(`${g.id} 接好了`); unwatch(); tried = held = ''; st = { phase: 'done', warn: r.warn ? String(r.message || '') : '' };
     try { done(); } catch (e) { log(e.message); }
     const w = win;
-    if (w) setTimeout(() => { if (w.isDestroyed()) return; w.close(); const m = el.BrowserWindow.getAllWindows().find(x => x !== w); m?.show(); m?.focus(); }, r.warn ? 9000 : 3500);
+    if (w && !nextUp()) setTimeout(() => { if (w.isDestroyed()) return; w.close(); const m = el.BrowserWindow.getAllWindows().find(x => x !== w); m?.show(); m?.focus(); }, r.warn ? 9000 : 3500);
     return state();
   }
   const retry = () => (tried ? tryKey(tried) : Promise.resolve(state()));

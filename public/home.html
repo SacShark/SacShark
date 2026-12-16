@@ -241,6 +241,7 @@ body.split #spanel{top:0;right:0;bottom:0;width:var(--spw)}
 .heard{align-self:flex-end;background:var(--me);color:var(--mefg);border-bottom-right-radius:6px}
 /* 点一下消息看发送时间：助手的显示在右边，自己的（靠右）显示在左边 */
 .ev{position:relative}
+.kgpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.kgpick button{font:inherit;color:inherit;text-align:left;cursor:pointer;background:none;border:1px solid var(--acc);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}.kgpick button:hover{background:rgba(127,127,127,.12)}.kgpick span{font-weight:600;font-size:14px;color:var(--acc)}.kgpick small{font-size:12.5px;opacity:.75;line-height:1.5}
 .gptgo{display:flex;flex-direction:column;gap:10px;white-space:normal}.gptbtn{align-self:flex-start;border:0;border-radius:22px;padding:11px 22px;font-size:16px;font-weight:600;background:var(--acc);color:var(--bg);cursor:pointer}.gptgo .dim{font-size:13.5px}.gptbtn.alt{background:none;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
 .ev > .evt{position:absolute;bottom:4px;left:calc(100% + 8px);color:var(--dim);font-size:11.5px;white-space:nowrap;font-style:normal;font-variant-numeric:tabular-nums;pointer-events:none;animation:evtIn .15s ease-out}
 .ev.heard > .evt{left:auto;right:calc(100% + 8px)}
@@ -2909,12 +2910,13 @@ fetch('/api/config').then(r=>r.json()).then(c=>{ if(c.ready) return;
     d.className='ev noprov gptgo';
     d.innerHTML='<div>'+(gpt?L('登录 ChatGPT 账号即可开始使用，免费账号同样适用。','Sign in with your ChatGPT account to get started. Free accounts work too.'):'开始使用前，需要连接一个 AI 服务。可按引导免费开通，约需几分钟。')+'</div>'
       +(gpt?'<button class="gptbtn" data-a="gpt">'+L('用 ChatGPT 登录','Sign in with ChatGPT')+'</button><div class="dim">'+(g.installed?'':L(`首次登录会从 OpenAI 官方下载 Codex，下载约 ${g.mb} MB，安装后占用约 ${g.disk} MB。`,`Codex will be downloaded from OpenAI first: about ${g.mb} MB, ${g.disk} MB once installed. `))+'</div>':'')
-      +(kgo?'<button class="gptbtn'+(gpt?' alt':'')+'" data-a="kg">'+(gpt?'没有 ChatGPT 账号？使用国内免费服务':'按引导免费开通')+'</button>'+(gpt?'':'<div class="dim">使用'+esc(kg.list[0].name)+'提供的免费额度，需用手机微信扫码登录并完成实名认证。</div>'):'')
+      +(!kgo?'':gpt?'<button class="gptbtn alt" data-a="kg">没有 ChatGPT 账号？使用国内免费服务</button>'
+        :'<div class="kgpick">'+kg.list.map(x=>`<button data-kg="${esc(x.id)}"><b>${esc(x.name)}</b>${x.pick?`<span>${esc(x.pick[0])}</span><small>${esc(x.pick[1])}</small>`:''}</button>`).join('')+'</div>'+(kg.list.length>1?'<div class="dim">可任选一家，也可以两家都开通，额度会自动配合使用。</div>':''))
       +'<div class="dim"><a href="/session#setup" style="color:var(--acc)">'+(gpt||!kgo?L('用其他 AI 提供商 ›','Use another AI provider ›'):'已有 Key，或选择其他服务 ›')+'</a></div>';
     d.querySelector('a').onclick=e=>{ e.preventDefault(); openPicker() };
     const a=d.querySelector('[data-a=gpt]'), b=d.querySelector('[data-a=kg]');
     if(a) a.onclick=async()=>{ await openPicker(); const w=pickFr&&pickFr.contentWindow; if(w&&typeof w.gptStart==='function') w.gptStart() };
-    if(b) b.onclick=()=>keyGuide();
+    if(b) b.onclick=()=>keyGuide(); d.querySelectorAll('[data-kg]').forEach(x=>x.onclick=()=>keyGuide(x.dataset.kg));
     show(); setTimeout(show,900) };
   const J=u=>fetch(u).then(r=>r.json()).catch(()=>null), kgp=J('/api/keyguide'), cxp=J('/api/codex');
   // 查 ChatGPT 能不能用要联网，国内可能等很久：最多等 3 秒，先把「跟着点」摆出来，查到了再补上

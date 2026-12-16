@@ -62,7 +62,9 @@ function paint(force){
   const key=JSON.stringify([S.phase,S.error,S.guide&&S.guide.id,S.auto,S.held,i,opened]); if(!force&&key===last) return; last=key;
   const g=S.guide, m=$('main'), b=$('bottom');
   if(!g||S.phase==='idle'){ $('dots').innerHTML=''; say('引导已关闭，可重新开始。'); m.innerHTML=''; b.innerHTML='<button class="main">重新开始</button>'; b.querySelector('button').onclick=async()=>{ S=await post('start'); i=0; opened=-1; paint(1) }; return }
-  if(S.phase==='done'){ $('dots').innerHTML=g.steps.map(()=>'<i class="on"></i>').join(''); say('连接成功，可以开始使用了。'); m.innerHTML='<h1>设置完成</h1><p>'+(S.warn?esc(S.warn):'请返回 SacShark 开始使用。')+'</p>'; b.innerHTML=S.float?'':'<button class="main">回到主界面</button>'; const x=b.querySelector('button'); if(x) x.onclick=()=>{ if(window.opener) window.close(); else location.href='/' }; return }
+  if(S.phase==='done'){ $('dots').innerHTML=g.steps.map(()=>'<i class="on"></i>').join(''); say('连接成功，可以开始使用了。'); m.innerHTML='<h1>设置完成</h1><p>'+(S.warn?esc(S.warn):'请返回 SacShark 开始使用。')+'</p>'; const nx=S.next; if(nx) m.innerHTML+=`<p>建议再开通${esc(nx.name)}：${esc(nx.tip)}。两家的额度会自动配合使用。</p>`;
+    b.innerHTML=(nx?`<button class="main" id="more">继续开通${esc(nx.name)}</button><div style="height:10px"></div>`:'')+(S.float&&!nx?'':`<button class="${nx?'':'main'}" id="home" style="width:100%">${nx?'以后再说':'回到主界面'}</button>`);
+    const x=$('home'), y=$('more'); if(x) x.onclick=()=>{ if(S.float) post('stop'); else if(window.opener) window.close(); else location.href='/' }; if(y) y.onclick=async()=>{ S=await post('start',{id:nx.id}); i=0; opened=-1; paint(1) }; return }
   if(S.phase==='checking'){ say('已收到 Key，正在验证。'); m.innerHTML='<h1>正在测试…</h1><p class="dim">通常需要几秒，最长 45 秒。</p>'; b.innerHTML=''; return }
   const s=g.steps[i], bad=S.phase==='error', n=g.steps.length;
   $('dots').innerHTML=g.steps.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');

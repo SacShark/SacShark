@@ -138,7 +138,7 @@ export const PROVIDERS = {
     smallModel: 'qwen3.8-flash',
     frontModel: 'qwen3.8-flash',
     testModel: 'qwen3.8-flash',
-    get badge() { return tr('免费第 3 · 注意扣费', 'Free quota'); },   // 用完不会自动停，要用户自己在控制台开
+    get badge() { return tr('免费备选 · 注意扣费', 'Free quota'); },   // 用完不会自动停，要用户自己在控制台开
     frontSec: '1~2',
   },
   // 魔搭社区 API-Inference（阿里）：每天发 250 魔粒，按「次」扣（轻量 0.5 / 主流 1 / 旗舰 2），不按 token。
@@ -171,7 +171,7 @@ export const PROVIDERS = {
     frontModel: 'Qwen/Qwen4-35B-A3B',
     testModel: 'Qwen/Qwen4-35B-A3B',
     frontSec: '1~2',
-    get badge() { return tr('免费第 1 · 每日赠送', 'Daily free credits'); },
+    get badge() { return tr('免费首选 · 每日赠送', 'Daily free credits'); },
   },
   // 腾讯云 TokenHub：每个语言模型送 100 万 token、领取起 1 年；没开后付费时用完就停（cloud.tencent.com/document/product/1823/130053，2026-12-07 版）
   tokenhub: {
@@ -203,7 +203,7 @@ export const PROVIDERS = {
     frontModel: 'step-5',
     testModel: 'step-5',
     frontSec: '1~2',
-    get badge() { return tr('免费第 2 · 效果最好', 'Free quota'); },
+    get badge() { return tr('免费首选 · 效果最好', 'Free quota'); },
   },
   // 智谱官方给 Claude Code 的接法（Anthropic 兼容接口，docs.bigmodel.cn，2026-12 核对）。
   // 2026-12-15 用新注册（没充值）的 Key 实测：glm-4-flash 免费可用，前台判断 1.4~3.7 秒、全对；
