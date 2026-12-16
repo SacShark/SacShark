@@ -26,10 +26,20 @@ async function feedback(req, env) {
   try { await env.EMAIL.send(mail); return json({ ok: true }); } catch (e) { console.error('send failed', e.code || '', e.message); return json({ ok: false, error: 'send' }, 502); }
 }
 
+// 临时页面：文件放在 R2 的 pages/<名字>.html，删掉文件这个网址就自动变回 404，不用再部署官网。
+async function page(req, env, name) {
+  if (req.method === 'GET' || req.method === 'HEAD') try {
+    const r = await fetch(`https://dl.sacshark.com/pages/${name}.html`);
+    if (r.ok) return new Response(req.method === 'HEAD' ? null : r.body, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60', 'x-robots-tag': 'noindex' } });
+  } catch (e) { console.error('page failed', name, e.message); }
+  return env.ASSETS.fetch(req);
+}
+
 export default {
   async fetch(req, env) {
     const p = new URL(req.url).pathname;
     if (p === '/api/feedback') return feedback(req, env);
+    if (p === '/voices' || p === '/voices/') return page(req, env, 'voices');
     return env.ASSETS.fetch(req);
   },
 };
