@@ -1,122 +1,82 @@
 {
-  "version": "0.2.7",
+  "version": "0.2.8",
   "date": "2026-12-15",
   "page": "https://sacshark.com/",
-  "notes_url": "https://github.com/SacShark/SacShark/releases/tag/v0.2.7",
+  "notes_url": "https://github.com/SacShark/SacShark/releases/tag/v0.2.8",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.2.7/SacShark-Setup-0.2.7.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.2.7/SacShark-0.2.7-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.2.8/SacShark-Setup-0.2.8.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.2.8/SacShark-0.2.8-arm64.dmg"
   },
   "notes": {
-    "zh": "她会提醒你了：到点叫你、快下雨、坐太久、太晚没睡。第一次用也更简单：用 ChatGPT 登录，或按引导开通国内免费额度。",
-    "en": "She looks out for you now: timed reminders, rain alerts, and a nudge when you've sat too long or stayed up too late. Getting started is easier too: just sign in with ChatGPT."
+    "zh": "让助手修改软件本身更放心了：改完自动重启，出错自动恢复；软件更新时，你的改动会自动保留。",
+    "en": "Customizing the app itself is now safer: it restarts on its own, recovers if something breaks, and keeps your changes through updates."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.2.7-win-x64.json",
-      "compat": "07dd421ab38ba369",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.2.8-win-x64.json",
+      "manifestSha": "d8951c5d18bcea69e48e0da9a60affb9971e1942795fe6e0761c90d7560fcfaf",
+      "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.2.7/SacShark-Setup-0.2.7.exe",
-        "sha256": "9873177bde7fc90b0afecc966d4d8a904059d050aad959c4ac08b97bc6f5c264",
-        "size": 243056239
+        "url": "https://dl.sacshark.com/releases/v0.2.8/SacShark-Setup-0.2.8.exe",
+        "sha256": "7a84319a40853daf8e0e0f01c9357c21e1912d9faced8a6c00b7006f2c630577",
+        "size": 242660465
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.2.7-mac-arm64.json",
-      "compat": "07dd421ab38ba369",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.2.8-mac-arm64.json",
+      "manifestSha": "2ad157fb62a8864f755c4c92db8bd9ccc43d4d9ceca18249f50844ee774a77e5",
+      "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.2.7/SacShark-0.2.7-arm64.dmg",
-        "sha256": "33ef65a199f5f886e9ab3a59fb8f8549fa34b1df0ead34c7261e1bb2091e71e1",
-        "size": 311242753
+        "url": "https://dl.sacshark.com/releases/v0.2.8/SacShark-0.2.8-arm64.dmg",
+        "sha256": "2022b817a0b20f372c99970d30eff1452827cb19a911d2940cc1db238958b1a9",
+        "size": 310954031
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "她会提醒你了：到点叫你、快下雨、坐太久、太晚没睡。第一次用也更简单：用 ChatGPT 登录，或按引导开通国内免费额度。",
+      "summary": "让助手修改软件本身更放心了：改完自动重启，出错自动恢复；软件更新时，你的改动会自动保留。",
       "groups": [
         {
-          "v": "0.2.7",
+          "v": "0.2.8",
           "items": [
-            "用 Kimi、百炼、魔搭、腾讯云时，现在能上网搜索和读网页了，不用注册也不用填 Key。搜索由 Exa 和 Parallel 提供，搜索词会发给它们；不想用可以在设置里关掉。",
-            "会话页输入框下面新增状态行：模型和思考强度、上下文占用、5 小时和每周额度（含重置时间）、Fable 剩余额度，点一下看文字说明。额度只有用 Claude Code 或 Codex 订阅时才有。",
-            "免费平台重新排序：魔搭第 1（每天都送），腾讯云第 2（效果最好），百炼第 3（90 天有效，要自己开「用完即停」），说明也更短更清楚。魔搭的额度当天登录过网页才会发；登录后软件会自动发现并接着用。",
-            "新增浅色界面：在「设置 → 外观」选「浅色」或「跟随系统」，每台设备分别设置。默认还是深色。手机顶部的按钮收进右上角菜单，音量条留在外面，随手就能调；任务步骤改成打勾清单，正在做的那一步会转圈，文件卡片更清楚。",
-            "程序图标换成白底，和官网一致。自动更新不会换图标，想看到新图标要重新下载安装包安装一次。",
-            "设置和占用更好退出：右上角有 ✕，手机上左右滑或用返回手势，电脑上按 Esc。「分享给朋友」在设置里单独一行。",
-            "在 ChatGPT 支持的地区，第一次打开不用配置：点「用 ChatGPT 登录」就行，免费账号也能用。电脑上没有 Codex 的会自动从 OpenAI 官方下载并核对签名。",
-            "首次使用新增开通引导：点「按引导免费开通」，旁边的小窗会逐步说明如何在腾讯云或魔搭获取免费额度，复制 Key 后自动填入并验证。",
-            "跟她打招呼、说说心情，她会好好接话，不再回一句「收到，我去查」。",
-            "定时提醒：直接说「20 分钟后提醒我关火」「每个工作日 10 点提醒我站起来走走」，到点弹通知、念出来，也推到手机。还能定时让她去办事：「每天早上 8 点帮我查天气」。错过的开机后会补上。",
-            "陪伴提醒（默认关，会先问你）：坐太久、比你平时晚很多还没睡、程序闪退时说一声，一天最多几次。她会慢慢了解你平时几点开始用电脑；只看程序名，不看窗口标题和内容，记录存在你自己的电脑上，随时能看、能清空。",
-            "快下雨、下雪时提前几小时告诉你（用天气格子里设的位置，只在你醒着的时段说）；系统盘快满时也会提醒。都可以在「设置 → 陪伴提醒」里单独关。",
-            "单机游戏太难？跟她说「帮我调简单点」，她会先备份存档再改，一句话就能换回去。带反作弊、在线对战或要联网验证的游戏一律不碰。",
-            "iPhone、iPad 从主屏幕打开时，从最上面往下拉就能刷新。连点按钮不再放大页面。",
-            "新增「魔搭社区」：每天送额度，按调用次数扣。需要绑定已实名的阿里云账号。",
-            "新增「腾讯云 TokenHub」：每个语言模型各送 100 万 Token。没有开启「后付费」就不会扣费。",
-            "免费额度可以接力：把百炼、魔搭、腾讯云的 Key 都存上，一家用完或太忙时自动换下一家，优先用同款模型，正在做的任务不会中断。全部用完会先问你，同意后才用付费平台。",
-            "使用这三家时，可以选「自动选模型」：按任务难度挑合适的模型。会话里会显示实际在用的平台和模型。",
-            "使用这三家时，可以说「让另一个模型检查一遍」：会换一个模型独立核对结果，再告诉你哪里对、哪里错。",
-            "可以用旗舰模型 Fable 了：对助手说「用 Fable 做……」，只管那一件事，做完自动换回；也可以在会话的模型菜单里选。运行时界面会变成金色。它更耗额度，所以助手不会自己用。",
-            "多件事同时做时，不会再改到同一个文件：一件正在改，另一件会等它改完，或先做别的部分。",
-            "一件事改完后，会自动给等着改同一个文件的那件事留便条，说明改了什么；两件事的要求互相矛盾时，会停下来问你要哪个。",
-            "等太久、没轮到改的部分，会在文件空出来后自动接着做，不用再说一遍；也可以随时取消。",
-            "撤销只退回这一步自己改过的文件，不再影响同时进行的其他任务；如果文件后来又被改过，会先询问。",
-            "需要你批准时，改用一句话说清要做什么、影响哪些文件，例如「新建收据汇总表，并把 3 个重复文件移到回收站」。原始命令仍可在「详情」中查看。",
-            "助手删除文件时默认移到回收站（Mac 为废纸篓），可以找回；只有你明确要求时才会永久删除。",
-            "任务进行中会逐步显示正在做的事；连续读取多个文件合并为一行，点按可展开。",
-            "设置的「角色」一栏新增当前角色的头像。",
-            "修复对助手说「早上好」「你好吗」等问候时，被当成任务去查的问题，现在会直接回应。",
-            "修复英文界面下，任务步骤偶尔显示为中文的问题。",
-            "修复工作文件夹为空时，自动备份失败的问题。",
-            "「思考中」偶尔会变成「鲨鲨思考中」「目标已锁定」之类的话；高档思考（红光）时是「正在狩猎」。不喜欢可以在设置里关掉「趣味状态文字」。"
+            "助手修改软件的代码后，软件会自动重启并启用改动，不用手动重开。改动后的程序如果无法启动，会自动换回上一份能用的版本，并在主界面说明原因。",
+            "软件更新时，你对程序的改动会自动加到新版。如果新版修改了同样的位置、无法自动合并，会先使用官方原版并完整保存你的改动，可以一键让助手按记录重做。",
+            "自定义过的主界面、菜单和记忆页，更新时也会自动合并新版的改动，不再只能在新版和自己的版本之间二选一。",
+            "「设置 → 版本」会显示你改动过的文件数量，可随时切换到官方原版或重新启用改动。界面无法打开时，也可以从托盘图标的右键菜单切换。",
+            "首次使用时，腾讯云（一次性大额度）和魔搭（每天赠送）并列推荐，可任选一家或都开通，额度会自动配合使用。",
+            "新增阿里云百炼的开通引导，其中单独一步带你一键打开「免费额度用完即停」，确认后才会连接，避免额度用完后扣费。DeepSeek、Kimi 和智谱也有了获取 Key 的引导，并注明需要充值。",
+            "百炼的用量由软件自行统计，某个模型快用到 100 万 Token 时会提前更换。以后新增的模型，需要你确认开关已打开才会启用。额度用完后仍想继续使用的，可在设置里选择按量付费。",
+            "同时保存了魔搭和其他平台的 Key 时，简单任务会优先使用魔搭当天赠送的额度，把一次性的额度留给较难的任务。",
+            "更新更安全：新版本要核对作者的数字签名，签名不对就不会安装，正在用的版本不受影响。",
+            "保存的 API Key 改为加密存放，由 Windows 或 macOS 系统保管钥匙，升级备份里的也一样。数据文件夹被拷走也读不出 Key；换到新电脑后需要重新填一次。",
+            "自动模式下，碰到更多存放密码和登录信息的文件会先问你，包括本软件自己存 Key 的文件。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "She looks out for you now: timed reminders, rain alerts, and a nudge when you've sat too long or stayed up too late. Getting started is easier too: just sign in with ChatGPT.",
+      "summary": "Customizing the app itself is now safer: it restarts on its own, recovers if something breaks, and keeps your changes through updates.",
       "groups": [
         {
-          "v": "0.2.7",
+          "v": "0.2.8",
           "items": [
-            "Web search now works with Kimi, Model Studio, ModelScope and TokenHub, with no sign-up or key. Searches go through Exa and Parallel, which receive your search terms. You can turn it off in Settings.",
-            "Chinese interface: a step-by-step guide that helps first-time users in mainland China get a free key and fills it in automatically.",
-            "Say hi or tell her about your day and she actually talks back, instead of \"Got it, I'll look into it.\"",
-            "Sign in with ChatGPT: where ChatGPT is available, just click the button the first time you open SacShark. Free accounts work. If Codex isn't on your computer, it's downloaded from OpenAI and its signature is checked.",
-            "A status line below the message box in Sessions: model and thinking effort, context used, 5-hour and weekly limits with reset times, and Fable left. Click it for details. Limits appear only when you use a Claude Code or Codex subscription.",
-            "ModelScope grants its daily credits only after you sign in to its site. If you sign in later in the day, SacShark now notices and starts using them.",
-            "New light look: choose Light or Match system in Settings → Appearance, separately on each device. Dark is still the default. On phones the top buttons move into a menu at the top right, with the volume slider kept outside, task steps are now a checklist with a spinner on the current one, and file cards are easier to read.",
-            "New app icon on a white background, matching the website. Automatic updates don't change the icon; to see it, download and run the installer once.",
-            "Settings and Usage are easier to leave: a ✕ at the top right, a sideways swipe or the back gesture on phones, or Esc on a computer. Share with a friend now has its own row in Settings.",
-            "Timed reminders: just say \"remind me in 20 minutes to turn off the stove\" or \"every weekday at 10 remind me to walk around\". You get a notification, a spoken reminder and a push to your phone. You can also schedule work: \"check the weather every day at 8\". Missed ones are announced when the computer is back on.",
-            "Companion (off by default; it asks first): a word when you've been sitting too long, are up much later than usual, or a program crashes, a few times a day at most. It gradually learns when you usually start using the computer. It only sees program names, never window titles or content, and the records stay on your own computer, where you can view or clear them.",
-            "A heads-up a few hours before rain or snow (using the location on the weather tile, only while you're usually awake), and when the system disk is almost full. Each can be turned off in Settings → Companion.",
-            "Single-player game too hard? Say \"make it easier\": your save is backed up before anything changes, and one sentence switches it back. Games with anti-cheat, online competitive play or online verification are never touched.",
-            "On iPhone and iPad, pull down from the top to refresh when you open it from the Home Screen. Tapping a button quickly no longer zooms the page.",
-            "Added ModelScope: free daily credits, charged per request. Requires a linked, real-name-verified Alibaba Cloud account.",
-            "Added Tencent Cloud TokenHub: each language model comes with 1 million free tokens. Nothing is charged unless you turn on pay-as-you-go.",
-            "Free quota can now be combined: save keys for Model Studio, ModelScope and TokenHub, and when one runs out or is busy the next takes over, using the same model where possible, without interrupting your task. When all of it is used up, you're asked before a paid provider is used.",
-            "With these three providers you can choose \"Automatic\", which picks a model by task difficulty. Sessions show the provider and model actually in use.",
-            "With these three providers, say \"have another model check it\" and a different model verifies the result independently, then tells you what's right and what's wrong.",
-            "You can now use the flagship model Fable: tell the assistant \"use Fable to…\" and it's used for that one task only, or pick it in a session's model menu. The interface turns gold while it runs. It uses your limits faster, so the assistant never uses it on its own.",
-            "Tasks running at the same time no longer edit the same file at once: one waits for the other to finish, or works on something else first.",
-            "When a task finishes, it leaves an automatic note about its changes for any task waiting to edit the same file. If the two requests contradict each other, you're asked which one you want.",
-            "If a task waited too long and couldn't make its change, it continues automatically once the file is free, so you don't have to ask again. You can cancel this at any time.",
-            "Undo now restores only the files that step changed, leaving other running tasks alone. If a file was changed again later, you're asked first.",
-            "Approval requests now say in one sentence what will happen and which files are affected, such as \"Create a receipts summary and move 3 duplicate files to the Recycle Bin\". The original command is still under Details.",
-            "The assistant now moves deleted files to the Recycle Bin (Trash on Mac) so you can restore them, and deletes permanently only when you ask for it.",
-            "While a task runs, each step now says what it is doing. Reading many files in a row is shown as one line; tap it to see them all.",
-            "The Character row in Settings now shows your current character's picture.",
-            "Fixed greetings like \"Good morning\" or \"How are you?\" being treated as a task to look into. The assistant now just answers.",
-            "Fixed task steps sometimes appearing in Chinese when you use the app in English.",
-            "Fixed automatic backup failing when the working folder is empty.",
-            "Now and then, \"Thinking\" turns into \"Sharking\" or \"Target locked\". At high effort (red light) it says \"Hunting\". You can turn this off with Playful status text in Settings."
+            "After your assistant changes the app's code, the app restarts by itself and turns the changes on. If the changed program can't start, it goes back to the last working copy and explains why on the home screen.",
+            "Updates now carry your changes to the program over to the new version. If the new version changed the same places and they can't be merged automatically, you get the official version, your changes are saved in full, and one click asks your assistant to redo them.",
+            "Customized home screen, menu and Memory page files also merge the new version's changes automatically, so you no longer have to choose between the new version and yours.",
+            "Settings → Version shows how many files you've changed and lets you switch to the official version or turn your changes back on. If the interface won't open, you can switch from the tray icon's right-click menu.",
+            "The AI provider list now groups services meant for users in China separately and explains why, so it's clear which ones you can sign up for.",
+            "Alibaba Cloud Model Studio is safer to use on its free quota: usage is tracked per model and a model is swapped out before it reaches 1M tokens. Models added later stay off until you confirm the stop switch is on, or you can choose to keep going and pay.",
+            "If you've saved keys for ModelScope and another provider, simple tasks use ModelScope's daily credits first.",
+            "Safer updates: new versions must carry the author's digital signature. If it doesn't match, nothing is installed and your current version isn't affected.",
+            "Saved API keys are now encrypted, with the encryption key held by Windows or macOS, including in upgrade backups. Copying the data folder no longer exposes them. On a new computer you'll need to enter them again.",
+            "In auto mode, the app now asks before touching more files that hold passwords or sign-ins, including the ones where it stores your keys."
           ]
         }
       ]
     }
-  }
+  },
+  "sig": "KguIWYw5voubelrHsHkf7pmwkL5PiB4mEZVTLParyNgsOLR6qLWXW64YpnQLWlZppQ1zU/hltodQw9JIciHlCQ=="
 }
