@@ -56,7 +56,7 @@ function unlock(k, pass) {
 const cmd = process.argv[2];
 if (cmd === 'new') {
   if (fs.existsSync(KEY)) die(`已经有钥匙了：${KEY}。要换钥匙先看本文件开头的说明`);
-  const pass = ask('SacShark 更新签名', '给更新签名的钥匙设一个密码，以后每次发新版要输入。\n请存进密码管理器：忘了密码，这把钥匙就作废了。', true);
+  const pass = ask('SacShark 更新签名', '给更新签名的钥匙设一个密码，以后每次发新版要输入。\n至少 12 个字符，下面两格填同一个。请存进密码管理器：忘了密码，这把钥匙就作废了。', true);
   if (pass.length < 12) die('密码至少 12 个字符');
   const { privateKey } = crypto.generateKeyPairSync('ed25519'), k = lock(privateKey, pass);
   if (publicOf(unlock(k, pass)) !== k.pub) die('自检没通过，没有保存');
