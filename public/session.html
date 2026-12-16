@@ -233,6 +233,7 @@ if(EN) document.title='{{APP}} · Session';</script>
   #tips .tip { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--warn-bg); border-bottom: 1px solid var(--warn-line); padding: 7px 16px; font-size: 13px; }
   #tips a { color: inherit; font-weight: 600; }
   #tips .close { margin-left: auto; border: 0; background: none; color: var(--text-2); }
+  .pcn { margin: 12px 2px 2px; font-size: 13px; line-height: 1.5; color: var(--text-2); } .pcn b { color: var(--text); font-size: 14px; }
   .plist { display: grid; gap: 8px; margin-top: 14px; }
   .popt { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
   .popt:hover { background: var(--bg-soft); }
@@ -386,7 +387,7 @@ if(EN) document.title='{{APP}} · Session';</script>
   <form class="dlg" method="dialog" id="setupForm">
     <button type="button" class="dlgx" id="setX" title="关闭" data-en-title="Close" aria-label="关闭">×</button>
     <h2 data-en="Choose AI provider">选择 AI 服务提供商</h2>
-    <div class="muted pnote" data-en="Have a subscription? Use Claude Code or Codex on this computer. No subscription? Use an API key from any provider below: free to sign up, billed by usage, and new users often get free credit. You can change this anytime from the top right.">有订阅就用本机的 Claude Code 或 Codex。没有订阅，推荐免费的魔搭和腾讯云，两家的 Key 都存上最好：一家用完，自动换另一家接着做。可随时在右上角更改。</div>
+    <div class="muted pnote" data-en="Have a subscription? Use Claude Code or Codex on this computer. No subscription? Sign in with a free ChatGPT account through Codex, or use an API key, billed by usage. You can change this anytime from the top right.">有订阅就用本机的 Claude Code 或 Codex。没有订阅，推荐免费的魔搭和腾讯云，两家的 Key 都存上最好：一家用完，自动换另一家接着做。可随时在右上角更改。</div>
     <div class="plist" id="plist"></div>
     <div id="pHome"></div>
     <div id="pInline">
@@ -1092,7 +1093,9 @@ function renderProviders() {
   // 填 Key 的区域挂在选中的卡片下面：重画列表前先挪回原位，免得跟着列表一起被清掉
   $('pHome').after($('pInline')); $('pInline').classList.remove('pinline');
   const box = $('plist'); box.innerHTML = '';
+  let cnHead = false;
   for (const p of plist.list) {
+    if (p.cnOnly && !cnHead) { cnHead = true; box.append(el('<div class="pcn"><b>For users in China</b><br>These connect to each provider\'s China site, and some require a Chinese ID. Outside China, use one of the options above.</div>')); }
     const [st, cls] = providerStatus(p);
     const o = el(`<label class="popt ${p.id === psel ? 'sel' : ''} ${p.comingSoon ? 'off' : ''}">
       <input type="radio" name="prov" value="${esc(p.id)}" ${p.id === psel ? 'checked' : ''} ${p.comingSoon ? 'disabled' : ''}>

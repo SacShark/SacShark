@@ -22,6 +22,7 @@
         "Updates now carry your changes to the program over to the new version. If the new version changed the same places and they can't be merged automatically, you get the official version, your changes are saved in full, and one click asks your assistant to redo them.",
         "Customized home screen, menu and Memory page files also merge the new version's changes automatically, so you no longer have to choose between the new version and yours.",
         "Settings → Version shows how many files you've changed and lets you switch to the official version or turn your changes back on. If the interface won't open, you can switch from the tray icon's right-click menu.",
+        "The AI provider list now groups services meant for users in China separately and explains why, so it's clear which ones you can sign up for.",
         "Alibaba Cloud Model Studio is safer to use on its free quota: usage is tracked per model and a model is swapped out before it reaches 1M tokens. Models added later stay off until you confirm the stop switch is on, or you can choose to keep going and pay.",
         "If you've saved keys for ModelScope and another provider, simple tasks use ModelScope's daily credits first."
       ]
