@@ -64,14 +64,14 @@
 <script>
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
     document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
-    if (l === 'zh') document.title = '更新记录与历史版本 · SacShark';
+    if (l === 'zh') document.title = '更新记录与历史版本 · SacShark 口袋鲨鱼';
     var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
 </script>
 </head>
 <body>
 <div class="langsw"><button class="theme" id="themeBtn"></button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
 <main>
-  <a class="home" href="/"><img src="logo.png" alt="">SacShark</a>
+  <a class="home" href="/"><img src="logo.png" alt="">SacShark<span class="zh">口袋鲨鱼</span></a>
   <h1 class="en">Release notes and downloads</h1>
   <h1 class="zh">更新记录与历史版本</h1>
   <p class="lead en">Installers are kept for recent versions. From 0.2.3 on, an older version updates itself to the latest after you install it. <b>To go back to the version you had before, use Settings → Version in the app instead.</b></p>

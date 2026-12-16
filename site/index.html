@@ -78,7 +78,7 @@
   // 语言：先看上次手动选的，再看浏览器语言
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
     document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
-    if (l === 'zh') document.title = 'SacShark · 说一句，事情就办好';
+    if (l === 'zh') document.title = 'SacShark 口袋鲨鱼 · 说一句，事情就办好';
     var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
 </script>
 </head>
@@ -87,7 +87,7 @@
 <main>
   <header>
     <img src="logo.png" alt="SacShark">
-    <p class="name">SacShark</p>
+    <p class="name">SacShark<span class="zh"> 口袋鲨鱼</span></p>
     <h1 class="en">Ask once. It gets done.</h1>
     <h1 class="zh">说一句，事情就办好。</h1>
     <p class="sub en">A voice-first AI assistant for your desktop. It replies in a second or two, then puts Claude Code or Codex to work in the background — and tells you when it's finished.</p>
@@ -204,7 +204,7 @@
     <p class="en">Source-available under the PolyForm Perimeter License.</p>
     <p class="zh">源代码公开，采用 PolyForm Perimeter 许可。</p>
     <p class="en" style="font-size:12px">SacShark is an independent project and is not affiliated with Anthropic or OpenAI. Claude and Claude Code are trademarks of Anthropic; ChatGPT and Codex are trademarks of OpenAI.</p>
-    <p class="zh" style="font-size:12px">SacShark 为独立项目，与 Anthropic、OpenAI 无任何关联。Claude、Claude Code 为 Anthropic 的商标；ChatGPT、Codex 为 OpenAI 的商标。</p>
+    <p class="zh" style="font-size:12px">SacShark 口袋鲨鱼为独立项目，与 Anthropic、OpenAI 无任何关联。Claude、Claude Code 为 Anthropic 的商标；ChatGPT、Codex 为 OpenAI 的商标。</p>
     <p style="font-size:12px">© 2026 SacShark</p>
   </footer>
 </main>
@@ -225,10 +225,10 @@
   // 分享：手机上弹系统的分享菜单，电脑上复制一句介绍加网址
   (function(){
     var b = document.getElementById('share'), old = b.innerHTML, zh = document.documentElement.className === 'zh', t = 0, url = 'https://sacshark.com';
-    var text = zh ? 'SacShark：免费的桌面 AI 助手，说一句话，事情就在后台办好。' : 'SacShark: a free desktop AI assistant. Ask once, and it gets done in the background.';
+    var text = zh ? 'SacShark 口袋鲨鱼：免费的桌面 AI 助手，说一句话，事情就在后台办好。' : 'SacShark: a free desktop AI assistant. Ask once, and it gets done in the background.';
     function say(s){ b.textContent = s; clearTimeout(t); t = setTimeout(function(){ b.innerHTML = old; }, 2500); }
     b.onclick = function(){
-      if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: 'SacShark', text: text, url: url }).catch(function(){}); return; }
+      if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: zh ? 'SacShark 口袋鲨鱼' : 'SacShark', text: text, url: url }).catch(function(){}); return; }
       (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.reject()).then(function(){ say(zh ? '✓ 已复制' : '✓ Copied'); }, function(){ say('sacshark.com'); });
     };
   })();
