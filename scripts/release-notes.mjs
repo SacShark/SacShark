@@ -42,6 +42,7 @@ ${list(e.en.items)}
   if (v.version !== ver) { console.error(`site/version.json 是 ${v.version}，不是 ${ver}`); process.exit(1); }
   v.notes = { zh: e.zh.summary, en: e.en.summary };
   v.patch = { zh: { summary: e.zh.summary, groups: [{ v: ver, items: e.zh.items }] }, en: { summary: e.en.summary, groups: [{ v: ver, items: e.en.items }] } };
+  delete v.sig;
   fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
-  console.log(`已写入 site/version.json：${ver}`);
+  console.log(`已写入 site/version.json：${ver}。别忘了签名：node scripts/sign.mjs sign`);
 } else { console.error('用法：node scripts/release-notes.mjs <版本> --md | --site'); process.exit(1); }

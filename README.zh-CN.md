@@ -78,7 +78,7 @@ SacShark 是运行在本机的客户端，本身不提供、不转售任何 AI �
 
 **使用 Codex（本机）**：同样仅启动由你本人登录的官方 Codex。登录在 OpenAI 官方网页完成，登录信息由 Codex 自行保存，SacShark 不读取。适用 OpenAI 的[使用条款](https://openai.com/policies/terms-of-use)。
 
-**使用 API Key**：Key 仅保存在你的电脑上，请求直接发送至你选择的服务商，适用其条款与计费规则。
+**使用 API Key**：Key 仅保存在你的电脑上，并通过系统加密存放（Windows 数据保护或 macOS 钥匙串），请求直接发送至你选择的服务商，适用其条款与计费规则。
 
 SacShark 为独立项目，与 Anthropic、OpenAI 及其他服务商无任何关联，亦未获得其认可或背书。
 
@@ -125,6 +125,8 @@ SacShark 为独立项目，与 Anthropic、OpenAI 及其他服务商无任何关
 
 本许可不属于 OSI 定义的开源许可证，而是源代码公开（source-available）许可。
 
+许可证只涉及代码，不包括 SacShark 的名称、图标、吉祥物与 Iris 角色形象，详见[名称与品牌](TRADEMARKS.md)。
+
 安装包中的第三方组件分别适用各自的许可，其中 Claude Code 归 Anthropic 所有，按 Anthropic 条款使用。
 
 ---
@@ -156,5 +158,7 @@ npm run dist:mac   # 构建 macOS dmg（需在 Mac 上运行）
 | `tunnel.js` / `files.js` / `webpush.js` | 手机访问、文件传输、推送通知 |
 | `officekeep.js` | Office 自动存档 |
 | `migrate.js` | 升级时的数据备份与格式迁移 |
+| `update.js` / `updatesig.js` | 自动更新与签名核对 |
+| `vault.js` | 加密保存的 Key |
 | `main.cjs` | Electron 桌面外壳 |
 | `public/` | 前端页面 |

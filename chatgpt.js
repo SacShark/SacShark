@@ -45,12 +45,13 @@ export async function verifyIdToken(jwt, { clientId, nonce }, now = Date.now()) 
   return c;
 }
 
-export function createChatGPT({ dataDir, openUrl, onChange = () => {}, log = () => {} }) {
+export function createChatGPT({ dataDir, openUrl, vault = null, onChange = () => {}, log = () => {} }) {
   const FILE = path.join(dataDir, 'chatgpt.json');
-  let d = {}; try { d = JSON.parse(fs.readFileSync(FILE, 'utf8')) || {}; } catch { /* 没登录过 */ }
+  const SECRET = ['access_token', 'refresh_token', 'id_token'];   // 文件里加密存（见 vault.js）；解不开就当没登录
+  let d = {}; try { d = JSON.parse(fs.readFileSync(FILE, 'utf8')) || {}; if (vault) for (const k of SECRET) if (d[k] && !(d[k] = vault.open(d[k]))) delete d[k]; } catch { /* 没登录过 */ }
   function save() {
     fs.mkdirSync(dataDir, { recursive: true });
-    fs.writeFileSync(FILE + '.tmp', JSON.stringify(d, null, 1), { mode: 0o600 }); fs.renameSync(FILE + '.tmp', FILE);
+    fs.writeFileSync(FILE + '.tmp', JSON.stringify(vault ? { ...d, ...Object.fromEntries(SECRET.filter(k => d[k]).map(k => [k, vault.seal(d[k])])) } : d, null, 1), { mode: 0o600 }); fs.renameSync(FILE + '.tmp', FILE);
     onChange();
   }
   const host = () => { if (!d.host) { d.host = `urn:uuid:${crypto.randomUUID()}`; save(); } return d.host; };   // 这台电脑的编号：随机的，和用户、硬件无关
