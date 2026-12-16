@@ -3,16 +3,16 @@
   "version": "0.2.7",
   "updateRepo": "SacShark/SacShark",
   "updateFeed": "https://sacshark.com/version.json",
-  "description": "装在口袋里的 AI 助手：一两秒先回话，再接管 Claude Code / Codex 去干活",
+  "description": "桌面 AI 助手：一两秒内回应，由 Claude Code 或 Codex 在后台完成任务",
   "main": "main.cjs",
   "scripts": {
     "start": "node core.js",
     "server": "node server.js",
     "app": "electron .",
     "check:public": "node scripts/check-public.mjs",
-    "predist:win": "node scripts/check-public.mjs",
+    "predist:win": "node scripts/check-public.mjs && node scripts/check-deps.mjs",
     "dist:win": "electron-builder --win --x64",
-    "predist:mac": "node scripts/check-public.mjs",
+    "predist:mac": "node scripts/check-public.mjs && node scripts/check-deps.mjs",
     "dist:mac": "electron-builder --mac"
   },
   "author": "Miles Liu <hi@sacshark.com>",
@@ -29,7 +29,8 @@
     "msedge-tts": "^2.1.1",
     "qrcode-generator": "^1.5.2",
     "sherpa-onnx-node": "^2.0.4",
-    "ws": "^8.22.1"
+    "ws": "^8.22.1",
+    "zod": "^4.6.7"
   },
   "type": "module",
   "devDependencies": {

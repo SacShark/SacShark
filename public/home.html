@@ -1581,7 +1581,7 @@ fetch('/api/lang').then(r=>r.json()).then(async st=>{
   c.innerHTML=`<h2>选择语言 · Choose your language</h2><div class="sub">之后可在右上角 ⚙ 中更改 · You can change this later with ⚙ at the top right</div>`
     +langForm({...st,lang:nv.ui,asrLang:nv.asr},true)
     +(askDl?`<label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;line-height:1.5;cursor:pointer"><input type="checkbox" id="asrdl" checked style="margin-top:3px">
-      <span>现在下载语音识别模型（约 240 MB，后台下载，用于按住说话；识别在本机完成，录音不会上传）<br><span style="color:var(--dim)">Download the speech recognition model now (about 240 MB, in the background, for Hold to talk; recognition runs on this computer)</span></span></label>`:'')
+      <span>下载语音识别模型（约 240 MB，在后台下载，用于「按住说话」）。识别在本机完成，录音不会上传。<br><span style="color:var(--dim)">Download the speech recognition model now (about 240 MB, in the background, for Hold to talk; recognition runs on this computer)</span></span></label>`:'')
     +`<button class="go2">下一步 · Next</button>`;
   c.querySelector('.go2').onclick=async e=>{ e.target.disabled=true;
     const dl=c.querySelector('#asrdl'); if(dl&&dl.checked) fetch('/api/voice/model',{method:'POST'}).catch(()=>{});   // 进度显示在对话里
@@ -1597,15 +1597,15 @@ async function charStep(){
   list=list.filter(x=>x.builtin);   // 第一次只列自带的
   let sel=list.some(x=>x.id===active)?active:(list[0]||{}).id, upData='';
   const arc=i=>`<svg class="rg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path id="rdarc${i}" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" fill="none"/><text><textPath href="#rdarc${i}" textLength="248" lengthAdjust="spacing">AUTO · AUTO · AUTO · </textPath></text></svg>`;
-  const DEMO=[{k:'off',t:L('自动模式关','Auto off'),s:L('每步先问你','Asks every step')},
-    {k:'low',c:'#4da3ff',sp:'4s',t:L('低档','Low'),s:L('简单的事','Simple tasks')},
-    {k:'medium',c:'#81d8d0',sp:'3s',t:L('中档','Medium'),s:L('几个步骤','A few steps')},
-    {k:'high',c:'#dc0012',sp:'2.4s',t:L('高档','High'),s:L('复杂的事','Complex work')}];
-  c.innerHTML=`<h2>${L('选择你的助手','Choose your assistant')}</h2><div class="sub">${L('选一个现成的，或者自己上传头像、起个名字。','Pick one, or upload your own picture and give it a name.')}</div>
+  const DEMO=[{k:'off',t:L('自动模式关','Auto off'),s:L('每步需确认','Asks every step')},
+    {k:'low',c:'#4da3ff',sp:'4s',t:L('低档','Low'),s:L('简单任务','Simple tasks')},
+    {k:'medium',c:'#81d8d0',sp:'3s',t:L('中档','Medium'),s:L('多步骤任务','Multi-step tasks')},
+    {k:'high',c:'#dc0012',sp:'2.4s',t:L('高档','High'),s:L('复杂任务','Complex work')}];
+  c.innerHTML=`<h2>${L('选择你的助手','Choose your assistant')}</h2><div class="sub">${L('选择预设角色，或上传头像创建自己的助手。','Choose a preset, or create your own with a picture and a name.')}</div>
     <div class="chgrid">${list.map(x=>`<button type="button" class="chopt" data-id="${esc(x.id)}">${x.avatar?`<img src="${esc(x.avatar)}" alt="">`:'<span class="ph">?</span>'}<span class="nm">${esc(x.name)}</span><span class="gr">${esc(x.greeting||'')}</span></button>`).join('')}
-      <button type="button" class="chopt" data-id="__new"><span class="ph">＋</span><span class="nm">${L('自己创建','Create your own')}</span><span class="gr">${L('上传头像，起个名字','Upload a picture, pick a name')}</span></button></div>
-    <div class="chcustom" hidden><button type="button" class="up">${L('上传头像','Picture')}</button><input type="file" accept="image/png,image/jpeg,image/webp" hidden><input type="text" maxlength="30" placeholder="${L('给它起个名字','Give it a name')}"></div>
-    <div class="rdnote">${L('双击头像开关自动模式。开启后，需要确认的步骤会自动执行（删除、涉及密码的操作仍会先问你），AI 会根据任务的难易程度决定思考档位，可以在下面预览不同档位的动画效果。想换光环颜色，以后跟助手说一声就行。','Double-click the avatar to turn Auto mode on or off. With it on, steps that need your OK run automatically (deleting things and anything involving passwords still ask first), and the AI picks a thinking level based on how hard the task is; preview each level\'s animation below. To change the ring colors later, just tell your assistant.')}</div>
+      <button type="button" class="chopt" data-id="__new"><span class="ph">＋</span><span class="nm">${L('自己创建','Create your own')}</span><span class="gr">${L('自定义头像和名字','Your own picture and name')}</span></button></div>
+    <div class="chcustom" hidden><button type="button" class="up">${L('上传头像','Picture')}</button><input type="file" accept="image/png,image/jpeg,image/webp" hidden><input type="text" maxlength="30" placeholder="${L('助手名字','Assistant name')}"></div>
+    <div class="rdnote">${L('双击头像可开启或关闭自动模式。开启后，需要确认的步骤会自动执行，删除文件和涉及密码的操作仍需你确认；思考档位根据任务难度自动选择，各档位效果如下。光环颜色可随时让助手更改。','Double-click the avatar to turn Auto mode on or off. When on, steps that need approval run automatically; deleting files and anything involving passwords still require your approval. The thinking level is chosen by task difficulty, as previewed below. You can ask your assistant to change the ring colors at any time.')}</div>
     <div class="ringdemo">${DEMO.map((x,i)=>`<div class="rd ${x.k}"><div class="av" style="${x.c?`--rc:${x.c};--sp:${x.sp}`:''}"><img alt="">${x.c?arc(i):''}</div><b>${x.t}</b><small>${x.s}</small></div>`).join('')}</div>
     <div class="sub" id="chmsg" style="color:var(--bad);min-height:18px;margin:6px 0 0"></div>
     <button class="go2">${L('确认','Confirm')}</button>`;
@@ -1626,13 +1626,13 @@ async function charStep(){
   paint();
   c.querySelector('.go2').onclick=async e=>{ const msg=c.querySelector('#chmsg'); msg.textContent='';
     const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
-    if(sel==='__new'&&!nin.value.trim()){ msg.textContent=L('请给它起个名字','Please give it a name'); nin.focus(); return }
+    if(sel==='__new'&&!nin.value.trim()){ msg.textContent=L('请输入助手名字','Please enter a name'); nin.focus(); return }
     e.target.disabled=true;
     try{ const r=sel==='__new'?await post('/api/character/create',{name:nin.value.trim(),avatar:upData}):await post('/api/character',{id:sel});
       if(r.error) throw new Error(r.error);
       await post('/api/lang',{charAsked:true});
     }catch(err){ msg.textContent=err.message||L('没有保存成功，请再试一次','Couldn\'t save. Please try again.'); e.target.disabled=false; return }
-    c.innerHTML=`<h2>✓ ${L('设置完成','All set')}</h2><div class="sub" style="font-size:14px;line-height:1.7;margin:8px 0 4px">${L('以后要换助手、改名字或头像，点右上角 ⚙ 设置 →「角色」。语言和 AI 服务也在那里改。','To switch assistants or change the name or picture later, click ⚙ Settings at the top right → "Characters". Language and AI service are there too.')}</div><button class="go2">${L('好','OK')}</button>`;
+    c.innerHTML=`<h2>✓ ${L('设置完成','All set')}</h2><div class="sub" style="font-size:14px;line-height:1.7;margin:8px 0 4px">${L('助手、名字和头像可在右上角 ⚙ 设置 →「角色」中更改，语言和 AI 服务也在设置中调整。','To switch assistants or change the name or picture later, click ⚙ Settings at the top right → "Characters". Language and AI service are there too.')}</div><button class="go2">${L('好','OK')}</button>`;
     c.querySelector('.go2').onclick=()=>location.reload() };
   d.hidden=false;
 }
@@ -2898,10 +2898,10 @@ fetch('/api/config').then(r=>r.json()).then(c=>{ if(c.ready) return;
   const draw=(g,kg)=>{ if(!d.isConnected) return;
     const gpt=g&&g.offer&&g.offer.ok&&!g.loggedIn, kgo=kg&&kg.list&&kg.list.length; if(!gpt&&!kgo) return;
     d.className='ev noprov gptgo';
-    d.innerHTML='<div>'+(gpt?L('再登录一下就能开始，免费的 ChatGPT 账号也能用。','One step left: sign in. A free ChatGPT account works too.'):'先给我接上大脑，跟着我点几下就行，免费的。')+'</div>'
-      +(gpt?'<button class="gptbtn" data-a="gpt">'+L('用 ChatGPT 登录','Sign in with ChatGPT')+'</button><div class="dim">'+(g.installed?'':L(`会先从 OpenAI 官方下载 Codex：下载约 ${g.mb} MB，装好占约 ${g.disk} MB。`,`Gets OpenAI's Codex first: about ${g.mb} MB to download, ${g.disk} MB on disk. `))+'</div>':'')
-      +(kgo?'<button class="gptbtn'+(gpt?' alt':'')+'" data-a="kg">'+(gpt?'没有 ChatGPT？跟着点，用国内免费的':'跟着点，免费接上')+'</button>'+(gpt?'':'<div class="dim">用'+esc(kg.list[0].name)+'送的免费额度。要用手机微信扫码登录和实名。</div>'):'')
-      +'<div class="dim"><a href="/session#setup" style="color:var(--acc)">'+(gpt||!kgo?L('用其他 AI 提供商 ›','Use another AI provider ›'):'我已经有 Key，或想用别的 ›')+'</a></div>';
+    d.innerHTML='<div>'+(gpt?L('登录 ChatGPT 账号即可开始使用，免费账号同样适用。','Sign in with your ChatGPT account to get started. Free accounts work too.'):'开始使用前，需要连接一个 AI 服务。可按引导免费开通，约需几分钟。')+'</div>'
+      +(gpt?'<button class="gptbtn" data-a="gpt">'+L('用 ChatGPT 登录','Sign in with ChatGPT')+'</button><div class="dim">'+(g.installed?'':L(`首次登录会从 OpenAI 官方下载 Codex，下载约 ${g.mb} MB，安装后占用约 ${g.disk} MB。`,`Codex will be downloaded from OpenAI first: about ${g.mb} MB, ${g.disk} MB once installed. `))+'</div>':'')
+      +(kgo?'<button class="gptbtn'+(gpt?' alt':'')+'" data-a="kg">'+(gpt?'没有 ChatGPT 账号？使用国内免费服务':'按引导免费开通')+'</button>'+(gpt?'':'<div class="dim">使用'+esc(kg.list[0].name)+'提供的免费额度，需用手机微信扫码登录并完成实名认证。</div>'):'')
+      +'<div class="dim"><a href="/session#setup" style="color:var(--acc)">'+(gpt||!kgo?L('用其他 AI 提供商 ›','Use another AI provider ›'):'已有 Key，或选择其他服务 ›')+'</a></div>';
     d.querySelector('a').onclick=e=>{ e.preventDefault(); openPicker() };
     const a=d.querySelector('[data-a=gpt]'), b=d.querySelector('[data-a=kg]');
     if(a) a.onclick=async()=>{ await openPicker(); const w=pickFr&&pickFr.contentWindow; if(w&&typeof w.gptStart==='function') w.gptStart() };

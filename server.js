@@ -379,25 +379,25 @@ function modelBrief(cfg) {
   const small = sub ? 'haiku' : cx ? '' : nm(s.smallModel || s.model);
   const sec = s.frontSec;
   const lv = s.effortLevels, full = ['claude-code', 'anthropic', 'codex'].includes(s.id) || !!lv?.includes('medium');
-  const zh = [`🧠 已选用 ${s.label}。分工如下：`,
-    `• 前台（先回你一句）：${front}${cx ? '，用最低思考强度' : ''}${sec ? `，预计约 ${sec} 秒` : ''}。`,
-    `• 后台（真正干活）：${back}${small && small !== back ? `；零碎小步骤用 ${small}` : ''}。`,
+  const zh = [`已启用 ${s.label}。工作方式如下：`,
+    `• 即时回应：${front}${cx ? '，使用最低思考强度' : ''}${sec ? `，约 ${sec} 秒` : ''}。`,
+    `• 任务执行：${back}${small && small !== back ? `；简单步骤使用 ${small}` : ''}。在后台进行，完成后通知你。`,
     sub ? `• 网络：${netNote()}` : '',
-    full ? '• 思考档位：后台按任务难易自动选三档——简单的事用低档（最快、最省），几个步骤的事用中档，复杂的事用高档（慢一些，但更稳）。说「仔细点」「快点」可以直接指定。'
-      : lv ? `• 思考档位：后台按任务难易自动选——简单的事用低档（快、省），中等和复杂的事用高档（更稳）。这家只支持 ${lv.join(' / ')}${lv.includes('max') ? '（max 太慢太贵，不用）' : ''}，所以中档按高档发。说「仔细点」「快点」可以直接指定。`
-      : s.id === 'relay' ? '• 思考档位：默认不设。中转站接的模型不确定，乱发档位参数可能直接报错，所以后台按模型自己的默认方式思考。想打开的话直接跟我说「中转站支持思考档位」，我先测一下，测通了再打开。'
-      : '• 思考档位：这家不支持调整，后台按它自己的默认方式思考。',
-    (full || lv) ? '• 档位只影响后台干活；前台先回一句始终用最快的方式，不受影响。' : '',
-    flagshipOf(s) ? '• 旗舰模型 Fable：更强，也更耗额度，平时不用。说「用 Fable 做……」时才用，只管那一件事，做完自动换回。' : '',
-    isPool(s.id) ? `• 免费额度接力：参加的平台有${PROVIDER_IDS.filter(id => joined(cfg, id)).map(id => PROVIDERS[id].short).join('、')}。一个用完自动换下一个，任务不断；全部用完会${cfg.pool?.paid === 'auto' ? '直接用付费平台继续' : '停下来问你'}。` : ''].filter(Boolean).join('\n');
-  const en = [`🧠 Now using ${s.label}. Here's how the work is split:`,
-    `• Front (the quick first reply): ${front}${cx ? ' at the lowest reasoning effort' : ''}${sec ? `, about ${sec} s` : ''}.`,
-    `• Background (does the actual work): ${back}${small && small !== back ? `; small steps use ${small}` : ''}.`,
+    full ? '• 思考档位：根据任务难度自动选择。简单任务用低档，速度最快、用量最少；多步骤任务用中档；复杂任务用高档，耗时较长，结果更可靠。也可以说「仔细点」或「快点」直接指定。'
+      : lv ? `• 思考档位：根据任务难度自动选择。简单任务用低档，中等和复杂任务用高档。该平台仅支持 ${lv.join(' / ')}${lv.includes('max') ? '（max 耗时和费用过高，不使用）' : ''}，因此中档按高档处理。也可以说「仔细点」或「快点」直接指定。`
+      : s.id === 'relay' ? '• 思考档位：默认不设置。中转站的模型不一定支持该参数，设置后可能报错。如需启用，请说「中转站支持思考档位」，测试通过后会自动开启。'
+      : '• 思考档位：该平台不支持调整，使用其默认设置。',
+    (full || lv) ? '• 思考档位只影响任务执行，即时回应始终使用最快的设置。' : '',
+    flagshipOf(s) ? '• 旗舰模型 Fable：能力更强，额度消耗也更高，默认不使用。说「用 Fable 做……」即可用于单个任务，完成后自动切回。' : '',
+    isPool(s.id) ? `• 免费额度接力：已加入 ${PROVIDER_IDS.filter(id => joined(cfg, id)).map(id => PROVIDERS[id].short).join('、')}。一个平台用完后自动切换到下一个，任务不中断；全部用完后${cfg.pool?.paid === 'auto' ? '使用付费平台继续' : '会先征求你的同意'}。` : ''].filter(Boolean).join('\n');
+  const en = [`${s.label} is now active. How it works:`,
+    `• Instant response: ${front}${cx ? ' at the lowest reasoning effort' : ''}${sec ? `, about ${sec} s` : ''}.`,
+    `• Task execution: ${back}${small && small !== back ? `; simple steps use ${small}` : ''}. Runs in the background and notifies you when done.`,
     sub ? `• Network: ${netNote()}` : '',
     full ? '• Thinking effort: chosen per task from three levels — low for simple things (fastest, cheapest), medium for multi-step jobs, high for complex work (slower but more reliable). Say "be thorough" or "be quick" to choose yourself.'
       : lv ? `• Thinking effort: chosen per task — low for simple things, high for medium and complex work. This provider only supports ${lv.join(' / ')}${lv.includes('max') ? ' (max is too slow and costly, so it isn\'t used)' : ''}, so medium is sent as high. Say "be thorough" or "be quick" to choose yourself.`
       : "• Thinking effort: this provider doesn't support it, so the background uses its own default.",
-    (full || lv) ? '• Effort only affects background work; the quick first reply always uses the fastest setting.' : '',
+    (full || lv) ? '• Thinking effort only affects task execution. Instant responses always use the fastest setting.' : '',
     flagshipOf(s) ? '• Flagship model Fable: stronger, and uses your limits faster, so it stays off. Say "use Fable to…" to use it for that one task; it switches back afterwards.' : '',
     isPool(s.id) ? `• Free-quota relay: ${PROVIDER_IDS.filter(id => joined(cfg, id)).map(id => PROVIDERS[id].short).join(', ')}. When one runs out, the next takes over without interrupting the task. When all run out, ${cfg.pool?.paid === 'auto' ? 'a paid provider continues' : 'you are asked first'}.` : ''].filter(Boolean).join('\n');
   return tr(zh, en);
@@ -436,8 +436,8 @@ let firstTime = false;
 async function firstReady(fn) {
   const was = isReady(loadConfig()); firstTime = !was;
   let r; try { r = await fn(); } finally { firstTime = false; }
-  if (r?.ok && !was && lang() === 'zh') home.hello('好了，接上了。以后有事直接跟我说就行。要不先试一句：「20 分钟后提醒我喝水」？');
-  else if (r?.ok && !was) home.hello("All set, I'm connected. Just tell me what you need. Want to try one? \"Remind me to drink water in 20 minutes.\"");
+  if (r?.ok && !was && lang() === 'zh') home.hello('已连接，可以开始使用了。有需要随时告诉我，例如：「20 分钟后提醒我喝水」。');
+  else if (r?.ok && !was) home.hello("Connected and ready. Tell me what you need at any time, for example: \"Remind me to drink water in 20 minutes.\"");
   return r;
 }
 // ---- 「跟着点」拿国内平台的 Key（见 keyguide.js）

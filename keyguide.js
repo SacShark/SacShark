@@ -9,25 +9,25 @@ const DAY = 864e5;
 const GUIDES = [
   {
     id: 'tokenhub', name: '腾讯云', until: '2026-12-31', key: /^sk-[A-Za-z0-9]{40,64}$/,
-    why: '微信扫码就能登录和实名，国内直连。十来个模型各送 100 万 Token，够先用一阵。',
-    need: '一部登录了微信的手机；实名要满 18 岁',
+    why: '支持微信扫码登录和实名认证，国内可直接访问。十余个模型各赠送 100 万 Token。',
+    need: '已登录微信的手机；实名认证须年满 18 岁',
     steps: [
-      { pic: 'wxlogin', title: '微信扫码登录', text: '打开腾讯云，用微信扫页面上的二维码。没用过腾讯云的，按手机上的提示注册。', link: 'https://console.cloud.tencent.com/tokenhub/apikey', go: '打开腾讯云' },
-      { pic: 'wxauth', title: '微信扫码实名', text: '国内的云平台都要求实名，一般当场就能过。选「个人认证」，再用微信扫一次。以前认证过的，直接点下一步。', link: 'https://console.cloud.tencent.com/developer/auth', go: '打开实名页面' },
-      { pic: 'create', title: '点「创建 API Key」', text: '第一次进来会请你开通 TokenHub，看过条款同意就行。然后点左上角的蓝色按钮。', link: 'https://console.cloud.tencent.com/tokenhub/apikey', go: '打开 Key 页面', note: '看到「后付费」不要开，这样免费的用完就停，不会扣钱。' },
-      { pic: 'form', title: '起个名字，点「确定」', text: '名字随便写，比如 iris。其他的都不用动。' },
-      { pic: 'copy', title: '点「复制」', text: '列表里刚建好的那一行，Key 旁边有「复制」。点一下就行，剩下的交给我。', copy: true },
+      { pic: 'wxlogin', title: '微信扫码登录', text: '打开腾讯云，用微信扫描页面上的二维码。首次使用请按手机提示完成注册。', link: 'https://console.cloud.tencent.com/tokenhub/apikey', go: '打开腾讯云' },
+      { pic: 'wxauth', title: '微信扫码实名认证', text: '国内云平台均要求实名认证，通常即时通过。选择「个人认证」，再用微信扫码。已认证过的账号可直接进入下一步。', link: 'https://console.cloud.tencent.com/developer/auth', go: '打开认证页面' },
+      { pic: 'create', title: '点「创建 API Key」', text: '首次进入需开通 TokenHub，请阅读并同意条款，然后点左上角的蓝色按钮。', link: 'https://console.cloud.tencent.com/tokenhub/apikey', go: '打开 Key 页面', note: '请勿开启「后付费」。这样免费额度用完后会自动停止，不会产生费用。' },
+      { pic: 'form', title: '填写名称，点「确定」', text: '名称可自行填写，例如 iris。其他选项保持默认。' },
+      { pic: 'copy', title: '点「复制」', text: '在列表中找到刚创建的 Key，点旁边的「复制」，其余步骤自动完成。', copy: true },
     ],
   },
   {
     id: 'modelscope', name: '魔搭社区', key: /^ms-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i,
-    why: '每天送一些额度，可以长期用，但要绑定实名的阿里云账号，当天登录过魔搭网页才会发。',
-    need: '手机号、一个阿里云账号（没有可以现场注册）',
+    why: '每天赠送免费额度，可长期使用。需绑定已实名的阿里云账号，当天登录过魔搭网页后发放。',
+    need: '手机号和阿里云账号（可在过程中注册）',
     steps: [
-      { title: '登录魔搭', text: '打开魔搭社区，登录或注册。', link: 'https://modelscope.cn/my/myaccesstoken', go: '打开魔搭' },
-      { title: '绑定阿里云', text: '在「账号设置」里绑定阿里云账号，授权时全部勾选。阿里云还没实名的，按提示先实名。', link: 'https://modelscope.cn/my/myaccesstoken', go: '打开魔搭' },
-      { title: '验证邮箱', text: '还是在「账号设置」里，填上邮箱并验证，不然免费额度用不了。' },
-      { pic: 'copy', title: '复制「访问令牌」', text: '回到「访问令牌」页面，新建一个，然后点复制。剩下的交给我。', link: 'https://modelscope.cn/my/myaccesstoken', go: '打开访问令牌页面', copy: true },
+      { title: '登录魔搭', text: '打开魔搭社区，登录或注册账号。', link: 'https://modelscope.cn/my/myaccesstoken', go: '打开魔搭' },
+      { title: '绑定阿里云', text: '在「账号设置」中绑定阿里云账号，授权时请全部勾选。阿里云账号未实名的，请按提示先完成认证。', link: 'https://modelscope.cn/my/myaccesstoken', go: '打开魔搭' },
+      { title: '验证邮箱', text: '在「账号设置」中填写并验证邮箱，验证后才能使用免费额度。' },
+      { pic: 'copy', title: '复制「访问令牌」', text: '回到「访问令牌」页面，新建令牌并复制，其余步骤自动完成。', link: 'https://modelscope.cn/my/myaccesstoken', go: '打开访问令牌页面', copy: true },
     ],
   },
 ];
@@ -71,21 +71,21 @@ export function createKeyGuide({ ready, done = () => {}, baseUrl, log = () => {}
   }
   function start(id, { local = true } = {}) {
     const list = guides(), next = list.find(x => x.id === id) || list[0];
-    if (!next) return { phase: 'idle', error: '现在没有能引导的平台' };
+    if (!next) return { phase: 'idle', error: '当前没有可引导开通的平台' };
     if (next !== g || !['open', 'checking', 'error'].includes(st.phase)) { run++; g = next; st = { phase: 'open' }; tried = ''; if (local) watch(); }
     const f = local && float();
     return { ...state(), float: !!f };
   }
   async function tryKey(key) {
     const k = g && pickKey(g, key);
-    if (!k) { if (g) st = { phase: 'error', kind: 'format', error: `这不像${g.name}的 Key。请回到列表，点 Key 旁边的「复制」。` }; return state(); }
+    if (!k) { if (g) st = { phase: 'error', kind: 'format', error: `格式与${g.name}的 Key 不符。请回到列表，点 Key 旁边的「复制」。` }; return state(); }
     if (st.phase === 'checking' && k === tried) return state();
     const me = ++run; tried = k; st = { phase: 'checking' };
     let r; try { r = await ready(g.id, k); } catch (e) { r = { ok: false, message: e.message }; }
     if (me !== run) return state();
     if (!r?.ok) {
       log(`${g.id} 的 Key 没通过：${r?.kind || ''}`);
-      st = { phase: 'error', kind: r?.kind || 'other', error: r?.kind === 'auth' ? `${g.name}不认这个 Key。多半是没复制全，再点一次「复制」试试；还不行，就点「上一步」回去看看实名有没有通过。` : r?.kind === 'network' ? `连不上${g.name}，看看网络是不是断了，再试一次。` : String(r?.message || '测试没有通过'), detail: String(r?.detail || '').replaceAll(k, '***').slice(0, 600) };
+      st = { phase: 'error', kind: r?.kind || 'other', error: r?.kind === 'auth' ? `${g.name}未接受此 Key，可能是复制不完整，请重新点「复制」。如仍未通过，请点「上一步」，确认实名认证是否已完成。` : r?.kind === 'network' ? `无法连接${g.name}，请检查网络后重试。` : String(r?.message || '验证未通过'), detail: String(r?.detail || '').replaceAll(k, '***').slice(0, 600) };
       win?.show?.(); return state();
     }
     log(`${g.id} 接好了`); unwatch(); tried = ''; st = { phase: 'done', warn: r.warn ? String(r.message || '') : '' };
