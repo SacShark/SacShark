@@ -80,6 +80,7 @@ Open **📱 Phone access** from the **Tasks** menu in the top-right corner and s
 - Everything stays on your computer. Settings, keys, chat history, memory and characters live in `~/.agent-desk/`. SacShark runs no account or sync servers and **collects no usage data**.
 - Network requests are made only for:
   - **AI conversations** — sent to the provider you choose (Anthropic, OpenAI, DeepSeek, etc.).
+  - **Web search** (on by default; only with providers that can't search on their own: Kimi, Alibaba Cloud Model Studio, ModelScope and Tencent Cloud TokenHub) — search terms and the addresses of pages to read go straight from your computer to Exa (falling back to Parallel), two US companies that may use them to improve their products and train models. Turn it off in Settings.
   - **Read-aloud** (when enabled) — the text is sent to Microsoft's online speech service, falling back to your system's built-in voice offline.
   - **Weather and radar** — requested from Open-Meteo, RainViewer, NASA GIBS and Windy, using only a city or approximate location.
   - **Phone access** — through Cloudflare or Tailscale, depending on which you use.

@@ -80,6 +80,7 @@ SacShark 为独立项目，与 Anthropic、OpenAI 及其他服务商无任何关
 - 所有数据都保存在你的电脑上：设置、Key、聊天记录、记忆与角色均位于 `用户目录/.agent-desk/`。SacShark 没有账号或同步服务器，**不收集任何使用数据**。
 - 只有以下情况会产生网络请求：
   - **AI 对话**：发送至你选择的 AI 服务商（Anthropic、OpenAI、DeepSeek 等）。
+  - **联网搜索**（默认开启；仅在使用 Kimi、百炼、魔搭、腾讯云这几家自己不能搜索的服务时）：搜索词和要读的网址从你的电脑直接发送至 Exa（不可用时改用 Parallel），这两家美国公司可能用来改进产品和训练模型。可在设置中关闭。
   - **朗读回复**（开启时）：待朗读的文字发送至微软在线语音服务；无法连接时改用系统自带语音，在本机完成。
   - **天气与云图**：向 Open-Meteo、RainViewer、NASA GIBS、Windy 请求天气数据，仅包含城市或大致位置。
   - **手机访问**：使用 Cloudflare 通道时经由 Cloudflare，使用 Tailscale 时经由 Tailscale。

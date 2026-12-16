@@ -5,6 +5,7 @@
     "zh": {
       "summary": "她会提醒你了：到点叫你、快下雨、坐太久、太晚没睡。第一次用也更简单：用 ChatGPT 登录，或跟着小窗点几下接上国内免费额度。",
       "items": [
+        "用 Kimi、百炼、魔搭、腾讯云时，现在能上网搜索和读网页了，不用注册也不用填 Key。搜索由 Exa 和 Parallel 提供，搜索词会发给它们；不想用可以在设置里关掉。",
         "会话页输入框下面新增状态行：模型和思考强度、上下文占用、5 小时和每周额度（含重置时间）、Fable 剩余额度，点一下看文字说明。额度只有用 Claude Code 或 Codex 订阅时才有。",
         "免费平台重新排序：魔搭第 1（每天都送），腾讯云第 2（效果最好），百炼第 3（90 天有效，要自己开「用完即停」），说明也更短更清楚。魔搭的额度当天登录过网页才会发；登录后软件会自动发现并接着用。",
         "全新浅色界面，现在是默认外观。手机顶部的按钮收进右上角菜单，任务步骤改成打勾清单，正在做的那一步会转圈，文件卡片更清楚。喜欢原来黑色的，可以在「设置 → 外观」选「深色」或「跟随系统」，每台设备分别设置。",
@@ -41,6 +42,7 @@
     "en": {
       "summary": "She looks out for you now: timed reminders, rain alerts, and a nudge when you've sat too long or stayed up too late. Getting started is easier too: just sign in with ChatGPT.",
       "items": [
+        "Web search now works with Kimi, Model Studio, ModelScope and TokenHub, with no sign-up or key. Searches go through Exa and Parallel, which receive your search terms. You can turn it off in Settings.",
         "Chinese interface: a step-by-step guide that helps first-time users in mainland China get a free key and fills it in automatically.",
         "Say hi or tell her about your day and she actually talks back, instead of \"Got it, I'll look into it.\"",
         "Sign in with ChatGPT: where ChatGPT is available, just click the button the first time you open SacShark. Free accounts work. If Codex isn't on your computer, it's downloaded from OpenAI and its signature is checked.",

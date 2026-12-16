@@ -44,7 +44,7 @@ export function fromPC(req) {
   return !req.viaTunnel && /^(::1|127\.|::ffff:127\.)/.test(req.socket?.remoteAddress || '') && /^(127\.0\.0\.1|localhost)(:\d+)?$/i.test(String(req.headers?.host || ''));
 }
 
-export function createHome({ carer, careReady = () => false, ui, getHome, getSessions, sendMessage, stopTurn, injectMessage, getSlots, freshSlot, getResumes, cancelResumes, front, emit, loadConfig, saveConfig, getProvider, setMode, assistant, readJson, send, voice, system, skills, files, appDir, dataDir }) {
+export function createHome({ webSearch, webSearchChanged, carer, careReady = () => false, ui, getHome, getSessions, sendMessage, stopTurn, injectMessage, getSlots, freshSlot, getResumes, cancelResumes, front, emit, loadConfig, saveConfig, getProvider, setMode, assistant, readJson, send, voice, system, skills, files, appDir, dataDir }) {
   const clients = new Set();
   const wss = new WebSocketServer({ noServer: true });
 
@@ -247,6 +247,18 @@ export function createHome({ carer, careReady = () => false, ui, getHome, getSes
     if (p === '/api/voice' && m === 'POST') return send(res, 200, await voiceIn(req, url)), true;
     if (p === '/api/voice/partial' && m === 'POST') return send(res, 200, await voicePartial(req, url)), true;
     if (p === '/api/cutetext' && m === 'POST') { const b = await readJson(req); saveConfig({ ...loadConfig(), cuteText: !!b.on }); pushSessions(); return send(res, 200, { on: !!b.on }), true; }   // 推一下，别的设备马上重取状态
+    // 联网搜索：开关，和可选的用户自己的 Exa Key（只回显后四位）
+    if (p === '/api/websearch' && m === 'GET') return send(res, 200, { ...webSearch.state(), used: !!getProvider()?.noWebSearch }), true;
+    if (p === '/api/websearch' && m === 'POST') {
+      const b = await readJson(req);
+      if (typeof b.key === 'string') {
+        const k = b.key.trim(), why = k && (/^[\w-]{16,100}$/.test(k) ? await webSearch.testKey(k) : 'bad');
+        if (why) return send(res, 400, { error: why === 'bad' ? tr('这个 Key 用不了，请检查是否复制完整', "This key doesn't work. Check that you copied all of it") : tr('连不上 Exa，请稍后再试', "Couldn't reach Exa. Try again later") }), true;
+        saveConfig({ ...loadConfig(), webSearch: { ...(loadConfig().webSearch || {}), exaKey: k || undefined } });
+      }
+      if (typeof b.on === 'boolean' && b.on !== webSearch.on()) { saveConfig({ ...loadConfig(), webSearch: { ...(loadConfig().webSearch || {}), on: b.on } }); webSearchChanged(); }
+      return send(res, 200, webSearch.state()), true;
+    }
     if (p === '/api/voicefix' && m === 'GET') return send(res, 200, { on: loadConfig().voiceFix !== false }), true;
     if (p === '/api/voicefix' && m === 'POST') { const b = await readJson(req); saveConfig({ ...loadConfig(), voiceFix: !!b.on }); return send(res, 200, { on: !!b.on }), true; }
     if (p === '/api/voice' && m === 'GET') return send(res, 200, { voice: voiceOn(), asr: voice.modelReady(), downloading: voice.isDownloading() }), true;

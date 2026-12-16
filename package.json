@@ -63,6 +63,7 @@
       "flagship.js",
       "limits.js",
       "switchboard.js",
+      "websearch.js",
       "explain.js",
       "watch.js",
       "battery.js",
