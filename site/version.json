@@ -1,82 +1,82 @@
 {
-  "version": "0.2.8",
-  "date": "2026-12-15",
+  "version": "0.2.9",
+  "date": "2026-12-16",
   "page": "https://sacshark.com/",
-  "notes_url": "https://github.com/SacShark/SacShark/releases/tag/v0.2.8",
+  "notes_url": "https://sacshark.com/changelog#v0.2.9",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.2.8/SacShark-Setup-0.2.8.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.2.8/SacShark-0.2.8-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.2.9/SacShark-Setup-0.2.9.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.2.9/SacShark-0.2.9-arm64.dmg"
   },
   "notes": {
-    "zh": "让助手修改软件本身更放心了：改完自动重启，出错自动恢复；软件更新时，你的改动会自动保留。",
-    "en": "Customizing the app itself is now safer: it restarts on its own, recovers if something breaks, and keeps your changes through updates."
+    "zh": "新增会议和课堂记录：边听边转成文字，结束后整理出纪要和待办。手机访问全程加密，打不开时可以换一个网址。",
+    "en": "New: meeting and class notes, with a live transcript and a write-up with to-dos at the end. Phone access is now end-to-end encrypted, and you can switch to another address if it won't open."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.2.8-win-x64.json",
-      "manifestSha": "d8951c5d18bcea69e48e0da9a60affb9971e1942795fe6e0761c90d7560fcfaf",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.2.9-win-x64.json",
+      "manifestSha": "56bf1f02fccd8c72c2fcfce1bc10040857385fbf0484182431629adbd9faa77f",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.2.8/SacShark-Setup-0.2.8.exe",
-        "sha256": "7a84319a40853daf8e0e0f01c9357c21e1912d9faced8a6c00b7006f2c630577",
-        "size": 242660465
+        "url": "https://dl.sacshark.com/releases/v0.2.9/SacShark-Setup-0.2.9.exe",
+        "sha256": "ea544e6cbaa91a26840671ec646afa912f18c1d46a665ffb565f7c1d924fc207",
+        "size": 242728749
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.2.8-mac-arm64.json",
-      "manifestSha": "2ad157fb62a8864f755c4c92db8bd9ccc43d4d9ceca18249f50844ee774a77e5",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.2.9-mac-arm64.json",
+      "manifestSha": "95ee3eabcdd8b0e17c286f24ebb840d1cb7ec78b3a4d383a7e3b3be75a5e6c14",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.2.8/SacShark-0.2.8-arm64.dmg",
-        "sha256": "2022b817a0b20f372c99970d30eff1452827cb19a911d2940cc1db238958b1a9",
-        "size": 310954031
+        "url": "https://dl.sacshark.com/releases/v0.2.9/SacShark-0.2.9-arm64.dmg",
+        "sha256": "6272833b2ab7d222a4a768ec4cd3b54fc629edb2dff409fde6eedeb20e5869d0",
+        "size": 311036242
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "让助手修改软件本身更放心了：改完自动重启，出错自动恢复；软件更新时，你的改动会自动保留。",
+      "summary": "新增会议和课堂记录：边听边转成文字，结束后整理出纪要和待办。手机访问全程加密，打不开时可以换一个网址。",
       "groups": [
         {
-          "v": "0.2.8",
+          "v": "0.2.9",
           "items": [
-            "助手修改软件的代码后，软件会自动重启并启用改动，不用手动重开。改动后的程序如果无法启动，会自动换回上一份能用的版本，并在主界面说明原因。",
-            "软件更新时，你对程序的改动会自动加到新版。如果新版修改了同样的位置、无法自动合并，会先使用官方原版并完整保存你的改动，可以一键让助手按记录重做。",
-            "自定义过的主界面、菜单和记忆页，更新时也会自动合并新版的改动，不再只能在新版和自己的版本之间二选一。",
-            "「设置 → 版本」会显示你改动过的文件数量，可随时切换到官方原版或重新启用改动。界面无法打开时，也可以从托盘图标的右键菜单切换。",
-            "首次使用时，腾讯云（一次性大额度）和魔搭（每天赠送）并列推荐，可任选一家或都开通，额度会自动配合使用。",
-            "新增阿里云百炼的开通引导，其中单独一步带你一键打开「免费额度用完即停」，确认后才会连接，避免额度用完后扣费。DeepSeek、Kimi 和智谱也有了获取 Key 的引导，并注明需要充值。",
-            "百炼的用量由软件自行统计，某个模型快用到 100 万 Token 时会提前更换。以后新增的模型，需要你确认开关已打开才会启用。额度用完后仍想继续使用的，可在设置里选择按量付费。",
-            "同时保存了魔搭和其他平台的 Key 时，简单任务会优先使用魔搭当天赠送的额度，把一次性的额度留给较难的任务。",
-            "更新更安全：新版本要核对作者的数字签名，签名不对就不会安装，正在用的版本不受影响。",
-            "保存的 API Key 改为加密存放，由 Windows 或 macOS 系统保管钥匙，升级备份里的也一样。数据文件夹被拷走也读不出 Key；换到新电脑后需要重新填一次。",
-            "自动模式下，碰到更多存放密码和登录信息的文件会先问你，包括本软件自己存 Key 的文件。"
+            "新增会议和课堂记录（Windows）：在「任务 → 记会议 / 听课」里点开始，或者说「开始记会议」「帮我听课」，就会把说的话实时转成文字，并随时整理要点。结束后自动写好纪要和待办。",
+            "线上会议会同时记录电脑里的声音和你的麦克风，分成「对方」和「我」；线下会议和上课只记录麦克风听到的内容。是哪一种会自动判断，分不清时会问你。",
+            "可以设置提醒词，比如你的名字或「考试」。有人提到时会弹通知、推送到手机，并告诉你刚才在讲什么。记录中或结束后，都可以直接问助手会上说了什么。",
+            "会议记录只保存文字，不保存录音；整理要点时，文字会发给你选择的 AI 服务。语音识别会有错字，名字和数字请核对。开始前请先告诉在场的人。",
+            "手机访问全程加密：通过公共通道连接时，手机和电脑之间的聊天、语音、图片和文件都是端到端加密的，负责转发的服务看不到内容。升级后，用 Cloudflare 网址连接的手机需要重新扫一次码。",
+            "手机打不开网址时，可以点「手机打不开？换一个网址」改用备用通道 srv.us。备用网址固定不变，电脑重启后也不用重新扫码。",
+            "二维码会等网址确认能打开后再显示，不会再扫到一个还没生效的网址。",
+            "Mac 可以显示附近 AirPods 的电量。充电盒剩余电量不够把耳机充满时会提醒你。",
+            "网络较慢时，从手机传大文件不会再因为超过 5 分钟而中断；从手机播放电脑上的视频时可以拖动进度。",
+            "中文版名称更新为「SacShark 口袋鲨鱼」，窗口标题、托盘图标和 Windows 系统通知都会这样显示。",
+            "修复开启手机访问时，异常的网络请求可能让软件意外退出的问题；解除所有已配对设备后，正在连接的手机现在会立即断开。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Customizing the app itself is now safer: it restarts on its own, recovers if something breaks, and keeps your changes through updates.",
+      "summary": "New: meeting and class notes, with a live transcript and a write-up with to-dos at the end. Phone access is now end-to-end encrypted, and you can switch to another address if it won't open.",
       "groups": [
         {
-          "v": "0.2.8",
+          "v": "0.2.9",
           "items": [
-            "After your assistant changes the app's code, the app restarts by itself and turns the changes on. If the changed program can't start, it goes back to the last working copy and explains why on the home screen.",
-            "Updates now carry your changes to the program over to the new version. If the new version changed the same places and they can't be merged automatically, you get the official version, your changes are saved in full, and one click asks your assistant to redo them.",
-            "Customized home screen, menu and Memory page files also merge the new version's changes automatically, so you no longer have to choose between the new version and yours.",
-            "Settings → Version shows how many files you've changed and lets you switch to the official version or turn your changes back on. If the interface won't open, you can switch from the tray icon's right-click menu.",
-            "The AI provider list now groups services meant for users in China separately and explains why, so it's clear which ones you can sign up for.",
-            "Alibaba Cloud Model Studio is safer to use on its free quota: usage is tracked per model and a model is swapped out before it reaches 1M tokens. Models added later stay off until you confirm the stop switch is on, or you can choose to keep going and pay.",
-            "If you've saved keys for ModelScope and another provider, simple tasks use ModelScope's daily credits first.",
-            "Safer updates: new versions must carry the author's digital signature. If it doesn't match, nothing is installed and your current version isn't affected.",
-            "Saved API keys are now encrypted, with the encryption key held by Windows or macOS, including in upgrade backups. Copying the data folder no longer exposes them. On a new computer you'll need to enter them again.",
-            "In auto mode, the app now asks before touching more files that hold passwords or sign-ins, including the ones where it stores your keys."
+            "Meeting and class notes (Windows): start from Tasks → Meeting notes, or say \"start meeting notes\" or \"record this class\". Speech is transcribed live with key points along the way, and you get a summary and to-dos when it ends.",
+            "For online meetings it records both your computer's sound and your microphone, labeled \"Them\" and \"Me\". For in-person meetings and classes, only what the microphone hears is recorded. It works out which one it is, and asks if it can't tell.",
+            "Set alert words such as your name or \"exam\". When someone says one, you get a notification on your computer and phone with what was just being discussed. You can ask your assistant what was said at any time, during or after.",
+            "Only text is saved, never audio. To pull out key points, the text is sent to the AI service you've chosen. Speech recognition makes mistakes, so check names and numbers. Let everyone present know before you start.",
+            "Phone access is end-to-end encrypted: over the public relay, chats, voice, images and files between your phone and computer can't be read by the service that relays them. After updating, phones that connect through Cloudflare need to scan the QR code once more.",
+            "If the address won't open on your phone, use \"Won't open on your phone? Try another address\" to switch to a backup relay, srv.us. Its address never changes, so there's no rescanning after a restart.",
+            "The QR code now appears only once the address is confirmed to open, so you won't scan one that isn't live yet.",
+            "On Mac, nearby AirPods battery levels are shown, with a reminder when the case doesn't have enough charge left to fill the earbuds.",
+            "Large uploads from your phone no longer stop after 5 minutes on slow networks, and you can skip around in videos played from your computer.",
+            "Fixed an issue where malformed network requests could make the app quit while phone access was on. Unpairing all devices now also disconnects phones that are currently connected."
           ]
         }
       ]
     }
   },
-  "sig": "KguIWYw5voubelrHsHkf7pmwkL5PiB4mEZVTLParyNgsOLR6qLWXW64YpnQLWlZppQ1zU/hltodQw9JIciHlCQ=="
+  "sig": "yXbedjRUoc3KTgKCbz8GCTVBDmhdzv7Cf0yX8uJUntx3hDxYTDZ2JHB0IJLKjf0S0RvlQYtJG0ePOY3Ugw2UDQ=="
 }

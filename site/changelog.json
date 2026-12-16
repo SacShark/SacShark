@@ -1,6 +1,45 @@
 {
  "versions": [
   {
+   "v": "0.2.9",
+   "date": "2026-12-16",
+   "zh": {
+    "summary": "新增会议和课堂记录：边听边转成文字，结束后整理出纪要和待办。手机访问全程加密，打不开时可以换一个网址。",
+    "items": [
+     "新增会议和课堂记录（Windows）：在「任务 → 记会议 / 听课」里点开始，或者说「开始记会议」「帮我听课」，就会把说的话实时转成文字，并随时整理要点。结束后自动写好纪要和待办。",
+     "线上会议会同时记录电脑里的声音和你的麦克风，分成「对方」和「我」；线下会议和上课只记录麦克风听到的内容。是哪一种会自动判断，分不清时会问你。",
+     "可以设置提醒词，比如你的名字或「考试」。有人提到时会弹通知、推送到手机，并告诉你刚才在讲什么。记录中或结束后，都可以直接问助手会上说了什么。",
+     "会议记录只保存文字，不保存录音；整理要点时，文字会发给你选择的 AI 服务。语音识别会有错字，名字和数字请核对。开始前请先告诉在场的人。",
+     "手机访问全程加密：通过公共通道连接时，手机和电脑之间的聊天、语音、图片和文件都是端到端加密的，负责转发的服务看不到内容。升级后，用 Cloudflare 网址连接的手机需要重新扫一次码。",
+     "手机打不开网址时，可以点「手机打不开？换一个网址」改用备用通道 srv.us。备用网址固定不变，电脑重启后也不用重新扫码。",
+     "二维码会等网址确认能打开后再显示，不会再扫到一个还没生效的网址。",
+     "Mac 可以显示附近 AirPods 的电量。充电盒剩余电量不够把耳机充满时会提醒你。",
+     "网络较慢时，从手机传大文件不会再因为超过 5 分钟而中断；从手机播放电脑上的视频时可以拖动进度。",
+     "中文版名称更新为「SacShark 口袋鲨鱼」，窗口标题、托盘图标和 Windows 系统通知都会这样显示。",
+     "修复开启手机访问时，异常的网络请求可能让软件意外退出的问题；解除所有已配对设备后，正在连接的手机现在会立即断开。"
+    ]
+   },
+   "en": {
+    "summary": "New: meeting and class notes, with a live transcript and a write-up with to-dos at the end. Phone access is now end-to-end encrypted, and you can switch to another address if it won't open.",
+    "items": [
+     "Meeting and class notes (Windows): start from Tasks → Meeting notes, or say \"start meeting notes\" or \"record this class\". Speech is transcribed live with key points along the way, and you get a summary and to-dos when it ends.",
+     "For online meetings it records both your computer's sound and your microphone, labeled \"Them\" and \"Me\". For in-person meetings and classes, only what the microphone hears is recorded. It works out which one it is, and asks if it can't tell.",
+     "Set alert words such as your name or \"exam\". When someone says one, you get a notification on your computer and phone with what was just being discussed. You can ask your assistant what was said at any time, during or after.",
+     "Only text is saved, never audio. To pull out key points, the text is sent to the AI service you've chosen. Speech recognition makes mistakes, so check names and numbers. Let everyone present know before you start.",
+     "Phone access is end-to-end encrypted: over the public relay, chats, voice, images and files between your phone and computer can't be read by the service that relays them. After updating, phones that connect through Cloudflare need to scan the QR code once more.",
+     "If the address won't open on your phone, use \"Won't open on your phone? Try another address\" to switch to a backup relay, srv.us. Its address never changes, so there's no rescanning after a restart.",
+     "The QR code now appears only once the address is confirmed to open, so you won't scan one that isn't live yet.",
+     "On Mac, nearby AirPods battery levels are shown, with a reminder when the case doesn't have enough charge left to fill the earbuds.",
+     "Large uploads from your phone no longer stop after 5 minutes on slow networks, and you can skip around in videos played from your computer.",
+     "Fixed an issue where malformed network requests could make the app quit while phone access was on. Unpairing all devices now also disconnects phones that are currently connected."
+    ]
+   },
+   "size": {
+    "win": 242728749,
+    "mac": 311036242
+   }
+  },
+  {
    "v": "0.2.8",
    "date": "2026-12-15",
    "zh": {
