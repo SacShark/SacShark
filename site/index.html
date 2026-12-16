@@ -238,7 +238,7 @@
     if (ver) document.querySelectorAll('.ver').forEach(function(e){ e.textContent = ' · v' + String(ver).replace(/^v/, ''); });
   }
   fetch('version.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
-    var d = j.downloads || {}; setDl(d['win-x64'], d['mac-arm64'], j.version);
+    j = j.next || j; var d = j.downloads || {}; setDl(d['win-x64'], d['mac-arm64'], j.version);
   }).catch(function(){
     fetch('https://api.github.com/repos/SacShark/SacShark/releases/latest').then(function(r){ return r.json(); }).then(function(j){
       var w, m; (j.assets || []).forEach(function(a){ if (/\.exe$/i.test(a.name)) w = a.browser_download_url; if (/arm64\.dmg$/i.test(a.name)) m = a.browser_download_url; });

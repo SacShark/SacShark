@@ -51,8 +51,9 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
     return r.json();
   }
   async function fromFeed() {
-    const j = await getJson(UPDATE_FEED + (UPDATE_FEED.includes('?') ? '&' : '?') + 't=' + Date.now());
+    let j = await getJson(UPDATE_FEED + (UPDATE_FEED.includes('?') ? '&' : '?') + 't=' + Date.now());
     if (UPDATE_KEY && !verifyFeed(j, UPDATE_KEY)) throw Object.assign(new Error(tr('更新信息的数字签名不对，已停止更新，正在用的版本不受影响', 'The update\'s digital signature is invalid, so updating was stopped. Your current version is not affected')), { badSig: true });
+    if (j.next && typeof j.next === 'object') j = j.next;   // 外层是给旧版过渡用的版本，next 才是最新版（scripts/site-feed.mjs 有说明）。签名管着整个文件
     const latest = String(j.version || '').replace(/^v/i, '');
     if (!/^\d+\.\d+/.test(latest)) throw new Error('版本信息文件格式不对');
     const dl = (j.downloads || {})[platKey];

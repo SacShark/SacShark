@@ -10,7 +10,7 @@
 import crypto from 'node:crypto';
 import net from 'node:net';
 import { createSdkMcpServer, tool } from '@anthropic-ai/claude-agent-sdk';
-import { z } from 'zod';
+import { z } from './vendor/zod/v4/classic/index.js';   // 不用 npm 的 zod：多一个第三方组件，0.2.3、0.2.4 就没法自动更新到新版（见 scripts/site-feed.mjs 的 OLD）
 
 const EXA = process.env.AGENT_DESK_EXA_URL || 'https://mcp.exa.ai/mcp';
 const PARALLEL = process.env.AGENT_DESK_PARALLEL_URL || 'https://search.parallel.ai/mcp';
