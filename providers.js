@@ -77,6 +77,7 @@ export const PROVIDERS = {
   },
   // 以下两家都是官方文档给 Claude Code 的接法（Anthropic 兼容接口），2026-12 核对过
   kimi: {
+    cnOnly: ['China site', "Connects to Kimi's China site (platform.kimi.com). Accounts and keys from the international site (platform.kimi.ai) are separate and don't work here."],   // 只限中国大陆账号：英文界面排到最后、标明原因（2026-12-16 看过各家注册页和实名文档）
     noWebSearch: true,   // 2026-12 实测：接口会忽略网页搜索工具，模型凭记忆作答（DeepSeek 支持）
     get keyHow() { return tr('获取 Key：\n① 点上面的「获取 Key」，打开 Kimi 开放平台，用手机号登录\n② 在「API Key 管理」页点「新建」，复制后粘贴到下面\n③ 在「充值」页充值 1 元，可领 15 元代金券', 'Get a key:\n1. Click "Get a key" above to open the Kimi platform and sign in\n2. On the "API Keys" page click "Create", then copy and paste it below\n3. Top up under "Recharge" if needed'); },
     usageLink: 'https://platform.kimi.com/console/fee-detail',   // 「管理」按钮：用量 / 余额页
@@ -105,6 +106,7 @@ export const PROVIDERS = {
     subagentSmall: true,
   },
   bailian: {
+    cnOnly: ['Chinese ID required', "Connects to Alibaba Cloud's China site, which verifies individuals with a Chinese ID card or a verified Alipay account. Keys from the international site (alibabacloud.com) don't work here."],
     // pool：参加免费额度接力（switchboard.js）；short：提示里的短名；joinOff：默认不参加，要用户确认开了「用完即停」
     // quota：每个模型赠送多少 token，switchboard.js 自己记账，快到了就换下一个，不等平台扣费
     pool: true, joinOff: true, quota: 1e6, get short() { return tr('百炼', 'Model Studio'); },
@@ -138,12 +140,13 @@ export const PROVIDERS = {
     smallModel: 'qwen3.8-flash',
     frontModel: 'qwen3.8-flash',
     testModel: 'qwen3.8-flash',
-    get badge() { return tr('免费第 3 · 注意扣费', 'Free quota'); },   // 用完不会自动停，要用户自己在控制台开
+    get badge() { return tr('免费备选 · 注意扣费', 'Free quota'); },   // 用完不会自动停，要用户自己在控制台开
     frontSec: '1~2',
   },
   // 魔搭社区 API-Inference（阿里）：每天发 250 魔粒，按「次」扣（轻量 0.5 / 主流 1 / 旗舰 2），不按 token。
   // Anthropic 兼容接口，官方标注 beta（modelscope.cn/docs/model-service/API-Inference/intro，2026-12-15 核对）
   modelscope: {
+    cnOnly: ['Chinese ID required', 'Free credits require linking an Alibaba Cloud account verified with a Chinese ID card or a verified Alipay account.'],
     pool: true, dailyCredit: true, get dailyHint() { return tr('当天登录过魔搭网页才会发', 'granted only after you sign in to its site that day'); }, oneAtATime: true, creditUrl: 'https://modelscope.cn/openapi/v1/magicubes/balance', get short() { return tr('魔搭', 'ModelScope'); },
     noWebSearch: true,
     usageLink: 'https://modelscope.cn/magicube/usage',   // 「管理」按钮：魔粒余额
@@ -171,10 +174,11 @@ export const PROVIDERS = {
     frontModel: 'Qwen/Qwen4-35B-A3B',
     testModel: 'Qwen/Qwen4-35B-A3B',
     frontSec: '1~2',
-    get badge() { return tr('免费第 1 · 每日赠送', 'Daily free credits'); },
+    get badge() { return tr('免费首选 · 每日赠送', 'Daily free credits'); },
   },
   // 腾讯云 TokenHub：每个语言模型送 100 万 token、领取起 1 年；没开后付费时用完就停（cloud.tencent.com/document/product/1823/130053，2026-12-07 版）
   tokenhub: {
+    cnOnly: ['Chinese ID required', "Connects to Tencent Cloud's China site, which verifies mainland China ID cards and Hong Kong, Macau and Taiwan travel permits. Foreign passports aren't accepted."],
     pool: true, get short() { return tr('腾讯云', 'TokenHub'); },
     noWebSearch: true,
     usageLink: 'https://console.cloud.tencent.com/tokenhub/models',
@@ -203,13 +207,14 @@ export const PROVIDERS = {
     frontModel: 'step-5',
     testModel: 'step-5',
     frontSec: '1~2',
-    get badge() { return tr('免费第 2 · 效果最好', 'Free quota'); },
+    get badge() { return tr('免费首选 · 效果最好', 'Free quota'); },
   },
   // 智谱官方给 Claude Code 的接法（Anthropic 兼容接口，docs.bigmodel.cn，2026-12 核对）。
   // 2026-12-15 用新注册（没充值）的 Key 实测：glm-4-flash 免费可用，前台判断 1.4~3.7 秒、全对；
   // glm-4.7-flash 也免费，但一直报 529「访问量过大」；glm-5.x / 4.7 等没充值报 1113「余额不足」，且 5.x 思考关不掉。
   // 两个 flash 都不在模型列表接口里，但能直接调用。
   zhipu: {
+    cnOnly: ['China site', "Connects to Zhipu's China site (bigmodel.cn). Accounts and keys from the international site (z.ai) are separate and don't work here."],
     get keyHow() { return tr('获取 Key：\n① 点上面的「获取 Key」，打开智谱开放平台并登录\n② 在「API Keys」页点「添加新的 API Key」，复制后粘贴到下面\n③ 免费模型不用充值；要用 GLM-5 系列再到右上角「费用中心」充值', 'Get a key:\n1. Click "Get a key" above to open the Zhipu platform and sign in\n2. On the "API Keys" page click "Add API Key", then copy and paste it below\n3. The free models need no top-up; add credit under "Billing" to use GLM-5'); },
     usageLink: 'https://bigmodel.cn/finance/overview',   // 「管理」按钮：用量 / 余额页
     engine: 'claude',

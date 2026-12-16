@@ -464,7 +464,9 @@ async function firstReady(fn) {
   return r;
 }
 // ---- 「跟着点」拿国内平台的 Key（见 keyguide.js）
-const keyGuide = createKeyGuide({ models: stopModels, ready: (id, key, o) => firstReady(() => setupProvider({ provider: id, apiKey: key, ...o })), baseUrl: () => `http://127.0.0.1:${PORT}`, log: m => console.log('[引导]', m) });
+// 已经在用另一家免费平台的：只存 Key、加入接力，两家合起来用，不把原来的换掉
+const keepFor = id => { const c = current(); return !!c && c.id !== id && isPool(id) && isPool(c.id) && isReady(loadConfig()); };
+const keyGuide = createKeyGuide({ models: stopModels, hasKey: id => !!loadConfig().providers?.[id]?.apiKey, ready: (id, key, o) => firstReady(() => setupProvider({ provider: id, apiKey: key, keep: keepFor(id), ...o })), baseUrl: () => `http://127.0.0.1:${PORT}`, log: m => console.log('[引导]', m) });
 const codexSetup = createCodexSetup({ dataDir: DATA_DIR, detect: detectCodex, env: cleanEnv, openUrl: openWeb, ready: () => firstReady(() => setupProvider({ provider: 'codex' })), log: m => console.log('[codex]', m) });
 async function codexStatus(req) {
   const [of, cx] = await Promise.all([chatgptOffer(), detectCodex()]), { url, ...st } = codexSetup.state();
@@ -485,14 +487,16 @@ async function providerList() {
         hasKey: !!s.apiKey, keyMasked: maskKey(s.apiKey), baseUrl: s.needsBaseUrl ? s.baseUrl : '',
         // 后台思考档位：3 = 低 / 中 / 高三档；2 = 只有低 / 高（中档的任务按高档发）；0 = 不能调，用模型自己的默认
         effort: ['claude-code', 'anthropic', 'codex'].includes(id) || s.effortLevels?.includes('medium') ? 3 : s.effortLevels ? 2 : 0 };
+      if (s.cnOnly && lang() !== 'zh' && !o.hasKey) { o.cnOnly = true; [o.badge, o.warn] = s.cnOnly; }   // 已经存过 Key 的说明能注册，照常显示
       if (id === 'claude-code') o.detect = { name: 'Claude Code', installed: cc.installed, loggedIn: cc.loggedIn, plan: cc.plan, subscription: !!cc.subscription };
       if (id === 'codex') o.detect = { name: 'Codex', installed: cx.installed, loggedIn: cx.loggedIn, plan: cx.plan, subscription: !!cx.subscription };
       return o;
     }),
   };
-  // 中文界面：送免费额度的几家排在 Kimi 前面。名次（和 providers.js 的 badge 对应，2026-12-15 定）：
-  // 魔搭每天都送、能一直用；腾讯云实测效果最好，但是一次性的；百炼 90 天过期，而且用完不会自动停
-  if (lang() === 'zh') for (const id of ['modelscope', 'tokenhub', 'bailian']) { const k = out.list.findIndex(p => p.id === 'kimi'), b = out.list.findIndex(p => p.id === id); if (k >= 0 && b > k) out.list.splice(k, 0, out.list.splice(b, 1)[0]); }
+  // 中文界面：送免费额度的几家排在 Kimi 前面（和 providers.js 的 badge 对应，2026-12-16 定）：
+  // 腾讯云（效果最好，一次性）和魔搭（每天都送）并列，先后跟引导一致；百炼 90 天过期，而且用完不会自动停，排后面
+  if (lang() === 'zh') for (const id of [...new Set([...guides().filter(g => g.first).map(g => g.id), 'modelscope', 'tokenhub', 'bailian'])]) { const k = out.list.findIndex(p => p.id === 'kimi'), b = out.list.findIndex(p => p.id === id); if (k >= 0 && b > k) out.list.splice(k, 0, out.list.splice(b, 1)[0]); }
+  out.list = [...out.list.filter(p => !p.cnOnly), ...out.list.filter(p => p.cnOnly)];
   // 排序：Claude 订阅 > Codex > 各家 API。本机 Claude Code 若是 API Key / 中转站登录的，排到 Codex 后面
   if (!cc.subscription) {
     const i = out.list.findIndex(p => p.id === 'claude-code'), j = out.list.findIndex(p => p.id === 'codex');
@@ -2603,7 +2607,7 @@ const server = http.createServer(async (req, res) => {
       if (!of.ok) return send(res, 400, { error: of.why === 'region' ? tr('ChatGPT 不支持你所在的地区', "ChatGPT isn't available in your region") : tr('连不上 ChatGPT，请检查网络后再试', "Couldn't reach ChatGPT. Check your network and try again") });
       codexSetup.start(); return send(res, 200, await codexStatus(req));
     }
-    if (p === '/api/keyguide' && req.method === 'GET') return send(res, 200, { ...keyGuide.state(), list: lang() === 'zh' ? guides().filter(g => g.first).map(g => ({ id: g.id, name: g.name })) : [] });
+    if (p === '/api/keyguide' && req.method === 'GET') return send(res, 200, { ...keyGuide.state(), list: lang() === 'zh' ? guides().filter(g => g.first).map(g => ({ id: g.id, name: g.name, pick: g.pick })) : [] });
     if (p.startsWith('/api/keyguide/') && req.method === 'POST') {
       const b = await readJson(req).catch(() => ({})), what = p.slice(14);
       if (what === 'start') return send(res, 200, keyGuide.start(String(b.id || ''), { local: isLocal(req) }));
