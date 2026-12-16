@@ -35,6 +35,7 @@ import { createCodexSetup, DOWNLOAD_MB, DISK_MB } from './codexlogin.js';
 import { createKeyGuide, guides, hasGuide } from './keyguide.js';
 import { frontPrompt } from './front.js';
 import { carePrompt } from './care.js';
+import { createWebSearch, isWebTool, SEARCH_TOOL, PAGE_TOOL } from './websearch.js';
 import { CHECKER, createSwitchboard, poolModels, family, joined, isPool, FREE_OUT, ALL_OUT } from './switchboard.js';
 import { isFlagship, flagshipOf, wantsFlagship, flagshipUse, flagshipUseText } from './flagship.js';
 import { limitsOf, readClaudeLimits, takeCodexLimits } from './limits.js';
@@ -766,6 +767,8 @@ function appendHistory(ev) {
 }
 // 免费额度接力：换了平台 / 模型时说一声，全用完时问要不要用按量付费的（见 switchboard.js）
 const tabById = id => tabs.get(id) || slots.find(x => x.id === id);
+// 自己不带网页搜索的 AI 服务，由我们给它搜索和读网页两个工具（见 websearch.js）
+const webSearch = createWebSearch({ loadConfig, log: m => console.log(m) });
 const switchboard = createSwitchboard({
   loadConfig, saveConfig,
   fastFor: (id, m) => { const t = tabById(id), s = current(); return !!t && m === s?.smallModel && m !== t.model; },
@@ -1083,6 +1086,8 @@ function describePerm(name, input = {}) {
     case 'Edit': case 'MultiEdit': return [tr(`修改文件「${base(input.file_path)}」`, `Edit file "${base(input.file_path)}"`), String(input.file_path || '')];
     case 'Read': return [tr(`读取「${base(input.file_path)}」`, `Read "${base(input.file_path)}"`), String(input.file_path || '')];
     case 'Glob': case 'Grep': return [tr('在文件夹外查找文件', 'Search for files outside the folder'), JSON.stringify(input, null, 2)];
+    case SEARCH_TOOL: return [tr(`上网搜索「${input.query || ''}」`, `Search the web for "${input.query || ''}"`), ''];
+    case PAGE_TOOL: return [tr(`读取网页 ${input.url || ''}`, `Read web page ${input.url || ''}`), ''];
     case 'WebFetch': return [tr(`打开网页 ${input.url || ''}`, `Open web page ${input.url || ''}`), String(input.prompt || '')];
     default: return [tr(`使用「${toolName(name)}」`, `Use "${toolName(name)}"`), JSON.stringify(input, null, 2).slice(0, 2000)];
   }
@@ -1092,7 +1097,7 @@ function toolName(name) { const m = /^mcp__(.+?)__(.+)$/.exec(name); return m ? 
 
 // 批准卡片上的那句话：命令行和外接工具让快模型看完原始内容后用人话说明；读写文件本来就说得清，不用问。
 // 等不到（6 秒）就用助手自己写的说明。规则认出来的删除 / 密码类，说明里没提就补上。
-const PLAIN_TOOLS = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'Read', 'Glob', 'Grep', 'WebFetch', 'WebSearch']);
+const PLAIN_TOOLS = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'Read', 'Glob', 'Grep', 'WebFetch', 'WebSearch', SEARCH_TOOL, PAGE_TOOL]);
 async function explainStep(name, body, fallback, signal) {
   if (PLAIN_TOOLS.has(name)) return fallback;
   const text = String(body || '');
@@ -1131,6 +1136,7 @@ export const AUTO_ASK_RE = new RegExp([
 ].join('|'), 'i');
 // 这一步在自动模式下也要问吗？返回原因（要问）或空字符串
 export function autoGuard(name, input = {}) {
+  if (isWebTool(name)) return '';   // 只查不改；带密码密钥的、内网的网址在 websearch.js 里就拦下了
   const str = v => (typeof v === 'string' ? v : JSON.stringify(v ?? ''));
   if (['Bash', 'PowerShell'].includes(name)) {
     const c = str(input.command);
@@ -1458,9 +1464,9 @@ function describeTool(name, input = {}) {
     case 'Bash': case 'PowerShell': return input.description ? String(input.description) : tr('运行命令', 'Running a command');
     case 'Task': case 'Agent': if (input.subagent_type === 'checker') return tr('请另一个模型核对结果', 'Asking another model to check the result');
       return input.description ? tr(`并行处理：${input.description}`, `Working in parallel: ${input.description}`) : tr('并行处理', 'Working in parallel');
-    case 'WebFetch': return tr('查看网页', 'Reading a web page');
-    case 'WebSearch': return tr('搜索：', 'Searching: ') + (input.query || '');
-    case 'TodoWrite': return null;
+    case 'WebFetch': case PAGE_TOOL: return tr('查看网页', 'Reading a web page');
+    case 'WebSearch': case SEARCH_TOOL: return tr('搜索：', 'Searching: ') + (input.query || '');
+    case 'TodoWrite': case 'ToolSearch': return null;
     default: return tr(`使用 ${toolName(name)}`, `Using ${toolName(name)}`);
   }
 }
@@ -1469,8 +1475,8 @@ function stepArg(name, input = {}) {
   if (['Read', 'Write', 'Edit', 'MultiEdit', 'NotebookEdit'].includes(name)) return path.basename(String(input.file_path || input.notebook_path || ''));
   if (['Bash', 'PowerShell', 'Task', 'Agent'].includes(name)) return String(input.description || '');
   if (['Glob', 'Grep'].includes(name)) return /[^*\/\\.?{}|^$#+\s-]/.test(input.pattern || '') ? String(input.pattern) : '';   // 只有通配符的（**/*）不显示，用户看不懂
-  if (name === 'WebSearch') return String(input.query || '');
-  if (name === 'WebFetch') { try { return new URL(input.url).hostname; } catch { return ''; } }
+  if (name === 'WebSearch' || name === SEARCH_TOOL) return String(input.query || '');
+  if (name === 'WebFetch' || name === PAGE_TOOL) { try { return new URL(input.url).hostname; } catch { return ''; } }
   return '';
 }
 
@@ -1757,7 +1763,8 @@ async function startQuery(t, cfg) {
         PostToolUseFailure: [{ matcher: SHELL_TOOLS.join('|'), hooks: [cmdDoneHook(t)] }],
       },
       // 助手不用 Claude Code 自己的技能（曾把"给主界面加个格子"做成了 Claude Code 的插件）
-      disallowedTools: [...(t.kind === 'assistant' ? ['AskUserQuestion', 'Skill', ...(t.checker ? [] : ['Agent'])] : ['AskUserQuestion']), ...UNUSED_TOOLS, ...(current(cfg)?.noWebSearch ? ['WebSearch'] : [])],   // 不支持网页搜索的服务商：这个工具只会让模型凭记忆编结果
+      disallowedTools: [...(t.kind === 'assistant' ? ['AskUserQuestion', 'Skill', ...(t.checker ? [] : ['Agent'])] : ['AskUserQuestion']), ...UNUSED_TOOLS, ...(current(cfg)?.noWebSearch ? ['WebSearch', ...(webSearch.on() ? ['WebFetch'] : [])] : [])],   // 不支持网页搜索的服务商：这个工具只会让模型凭记忆编结果
+      ...(current(cfg)?.noWebSearch && webSearch.on() ? { mcpServers: { web: webSearch.server() } } : {}),   // 换成我们自己的搜索和读网页
       additionalDirectories: [SCRATCH_DIR],
       systemPrompt: { type: 'preset', preset: 'claude_code', append: instructionsFor(t, py, 'claude') + (t.checker ? checkerSection() : '') },
       ...(t.checker ? { agents: checkerAgent() } : {}),
@@ -1824,7 +1831,7 @@ async function consume(t, q) {
             if (/[\\/]_guide\.md$/.test(block.input?.file_path || block.input?.path || '')) continue;   // 助手翻自己的说明书，不用告诉用户
             const s = describeTool(block.name, block.input);
             const arg = stepArg(block.name, block.input);
-            if (s) emit(t, { type: 'step', text: s, ...(arg ? { tool: block.name, arg } : {}), cmd: briefTool(block.name, block.input) });
+            if (s) emit(t, { type: 'step', text: s, ...(arg ? { tool: { [SEARCH_TOOL]: 'WebSearch', [PAGE_TOOL]: 'WebFetch' }[block.name] || block.name, arg } : {}), cmd: briefTool(block.name, block.input) });
           }
         }
       } else if (m.type === 'system' && m.subtype === 'api_retry') {
@@ -2270,7 +2277,12 @@ const front = createFastModel(() => { const c = assistant.persona(loadConfig().c
 const explainer = createFastModel(explainPrompt, { idle: 5 * 60e3, turnsMax: 12 });   // 批准卡片的说明（见 explain.js）
 const carer = createFastModel(() => carePrompt(assistant.persona(loadConfig().character), memoryLines()), { idle: 30e3, turnsMax: 1 });   // 陪伴提醒那句话的口吻（见 care.js）；很少用，说完就关
 function memoryLines() { return assistant.loadMemory().filter(m => m.status !== 'replaced').slice(-25).map(m => `- ${m.text}`).join('\n').slice(0, 2500); }
-const home = createHome({
+// 搜索开关变了：工具是开进程时给的，已经开着的要重开（下次发消息自动接上对话）
+function webSearchChanged() {
+  if (!current()?.noWebSearch) return;
+  for (const t of tabs.values()) { if (t.running) t.restartAfterTurn = true; else if (t.q) stopQuery(t); }
+}
+const home = createHome({ webSearch, webSearchChanged,
   carer, careReady: () => isReady(loadConfig()),
   ui: () => ui, getHome: () => tabs.get(ASSISTANT_ID), getSessions: () => [...tabs.values()].filter(t => t.kind !== 'assistant'),
   sendMessage, stopTurn, injectMessage, getSlots: () => slots, freshSlot, getResumes: () => resumes, cancelResumes, emit, loadConfig, saveConfig, getProvider: () => current(), setMode: setTabMode, assistant, readJson, send, voice, system, skills, front, files, appDir: __dirname, dataDir: DATA_DIR,

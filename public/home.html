@@ -157,6 +157,7 @@ button.small{padding:6px 13px;font-size:13.5px;background:var(--btn);border:1px 
 .srow select{background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;max-width:240px}
 .srow .sl select{margin-top:6px;align-self:flex-start;max-width:100%}
 .setp .lm:empty{display:none}
+.wsf{display:flex;gap:8px;margin:8px 0 4px}.wsf input{flex:1;min-width:0;background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit;font-size:16px}
 .srow>button,.srow>select,.srow>.sc{flex:none}
 .srow>.chav{flex:none;width:38px;height:38px;border-radius:50%;object-fit:cover;margin:-4px 0;border:1px solid var(--line)}.srow>.chav[hidden]{display:none}
 #officebox,#carebox{color:var(--dim);font-size:12px;line-height:1.55}#officebox:empty,#carebox:empty{display:none}#caresub .srow:first-child{border-top:1px solid var(--line)}
@@ -1424,6 +1425,7 @@ document.getElementById('setbtn').onclick=async()=>{
   box.innerHTML=`<div class="sh">${L('AI 与助手','AI and assistant')}</div><div class="sgrp">`
     +row(L('AI 服务提供商','AI provider'),'<span id="aiCur">…</span>',`<button class="small" id="aiPick">${L('更改','Change')}</button>`)
     +row(L('角色','Character'),'<span id="chCur">…</span>',`<img class="chav" id="chAv" alt="" hidden><button class="small" onclick="location.href='/session#chars'">${L('更换 / 新建','Change / create')}</button>`)
+    +row(L('联网搜索','Web search'),'<span id="wsSub">…</span>',`<button class="sw" id="t_ws" role="switch" aria-label="${L('联网搜索','Web search')}" disabled></button>`,'r_ws')
     +`</div><div class="sh">${L('界面与语言','Display and language')}</div><div class="sgrp">`
     +row(L('界面语言','Interface language'),L('更改后页面会刷新','The page reloads after a change'),`<select class="sl_ui"><option value="zh"${st.lang==='zh'?' selected':''}>中文</option><option value="en"${st.lang==='en'?' selected':''}>English</option></select>`)
     +row(L('外观','Appearance'),L('只影响这台设备','Applies to this device only'),`<select id="sl_theme">${[['light',L('浅色','Light')],['dark',L('深色','Dark')],['auto',L('跟随系统','Match system')]].map(([v,n])=>`<option value="${v}"${Theme.get()===v?' selected':''}>${n}</option>`).join('')}</select>`)
@@ -1431,6 +1433,7 @@ document.getElementById('setbtn').onclick=async()=>{
     +row(L('语音识别语言','Speech recognition'),L('从下一句起生效。「自动」支持多语言混合，指定单一语言识别更准确','Applies from your next sentence. "Auto" handles mixed languages; a single language is more accurate'),`<select class="sl_asr">${(st.asrLangs||Object.keys(ASR_NAMES)).map(k=>`<option value="${k}"${st.asrLang===k?' selected':''}>${L(...ASR_NAMES[k])}</option>`).join('')}</select>`)
     +`</div><div class="lm dim" style="font-size:12px;margin:4px 6px 0;min-height:1em"></div>`;
   document.getElementById('aiPick').onclick=()=>openPicker();
+  wsRow();
   pickerPreload();   // 先在后台加载好服务商列表，点「更改」马上弹出
   fetch('/api/characters').then(r=>r.json()).then(r=>{ const c=(r.list||[]).find(x=>x.id===r.active)||{}, e=document.getElementById('chCur'); if(e) e.textContent=c.name||'';
     const a=document.getElementById('chAv'); if(a&&c.avatar){ a.onload=()=>{ a.hidden=false }; a.src=c.avatar } }).catch(()=>{});
@@ -1481,6 +1484,26 @@ document.getElementById('setbtn').onclick=async()=>{
   box.querySelectorAll('.sl_ui,.sl_asr').forEach(sel=>sel.onchange=async()=>{ const m=box.querySelector('.lm'); m.textContent=L('保存中…','Saving…');
     try{ const r=await langSave(box); if(r) m.textContent=L('✓ 已保存','✓ Saved') }catch(_){ m.textContent=L('保存失败','Couldn\'t save') } });
 };
+// 联网搜索：自己不带搜索的 AI 服务，由 Exa / Parallel 代搜。Key 选填，只为多一些次数
+async function wsRow(){
+  const sub=document.getElementById('wsSub'), sw=document.getElementById('t_ws'); if(!sub) return;
+  const post=async b=>{ const r=await fetch('/api/websearch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}), j=await r.json(); if(!r.ok) throw new Error(j.error||''); return j };
+  const paint=s=>{ sw.disabled=false; sw.dataset.on=s.on?'1':''; sw.setAttribute('aria-checked',String(!!s.on));
+    sub.innerHTML=(s.used?L('现在用的 AI 服务自己不能上网搜，由 Exa 和 Parallel 免费代搜。','Your current AI provider can\'t search the web, so Exa and Parallel do it for free.')
+        :L('现在用的 AI 服务不需要这个。换成 Kimi、百炼、魔搭或腾讯云时，由 Exa 和 Parallel 免费代搜。','Your current AI provider doesn\'t need this. It is used with Kimi, Model Studio, ModelScope and TokenHub.'))
+      +L('搜索词和要读的网址会发给这两家美国公司，它们可能用来改进产品和训练模型。',' Search terms and page addresses are sent to these two US companies, which may use them to improve their products and train models.')
+      +(s.on?`<br><span id="wsKey">${s.key?L('Exa Key：','Exa key: ')+esc(s.key)+` <a href="#" data-a="del">${L('移除','Remove')}</a>`:`<a href="#" data-a="add" style="margin-left:0">${L('搜得多？填自己的免费 Exa Key','Search a lot? Add your own free Exa key')}</a>`}</span>`:'');
+    const k=document.getElementById('wsKey'); if(!k) return;
+    k.querySelector('a').onclick=async e=>{ e.preventDefault();
+      if(e.currentTarget.dataset.a==='del'){ try{ paint({...await post({key:''}),used:s.used}) }catch(_){} return }
+      k.innerHTML=`${L('在 Exa 网站免费注册后新建 Key，不用绑卡。','Sign up free at Exa and create a key. No card needed.')}<a href="https://dashboard.exa.ai/api-keys" target="_blank" rel="noopener">${L('去获取','Get a key')}</a><span class="wsf"><input type="password" autocomplete="off" spellcheck="false" aria-label="Exa Key" placeholder="${L('粘贴 Key','Paste the key')}"><button class="small">${L('保存','Save')}</button></span><span class="wsm" role="status"></span>`;
+      const i=k.querySelector('input'), b=k.querySelector('button'), m=k.querySelector('.wsm'); i.focus();
+      const go=async()=>{ if(!i.value.trim()) return; b.disabled=true; m.textContent=L('正在试一下…','Checking…'); try{ paint({...await post({key:i.value}),used:s.used}) }catch(err){ b.disabled=false; m.textContent=err.message||L('保存失败','Couldn\'t save') } };
+      b.onclick=go; i.onkeydown=ev=>{ if(ev.key==='Enter'&&!ev.isComposing) go() } } };
+  try{ let s=await (await fetch('/api/websearch')).json(); paint(s);
+    sw.onclick=async()=>{ const on=sw.dataset.on!=='1'; sw.disabled=true; try{ paint({...await post({on}),used:s.used}) }catch(_){ sw.disabled=false } };
+  }catch(_){ sub.textContent=L('未连接','Not connected') }
+}
 // 分享：手机上弹系统的分享菜单，电脑上复制一句介绍加网址
 let sht=0;
 async function shareApp(e){
