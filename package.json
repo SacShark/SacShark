@@ -99,7 +99,9 @@
       "package.json",
       "node_modules/**",
       "!node_modules/electron{,-builder}/**",
-      "!node_modules/app-builder-*/**"
+      "!node_modules/app-builder-*/**",
+      "!node_modules/zod/src/**",
+      "!node_modules/zod/**/*.d.cts"
     ],
     "win": {
       "target": [
