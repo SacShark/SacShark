@@ -106,7 +106,8 @@ export const PROVIDERS = {
   },
   bailian: {
     // pool：参加免费额度接力（switchboard.js）；short：提示里的短名；joinOff：默认不参加，要用户确认开了「用完即停」
-    pool: true, joinOff: true, get short() { return tr('百炼', 'Model Studio'); },
+    // quota：每个模型赠送多少 token，switchboard.js 自己记账，快到了就换下一个，不等平台扣费
+    pool: true, joinOff: true, quota: 1e6, get short() { return tr('百炼', 'Model Studio'); },
     noWebSearch: true,   // 2026-12 实测：接口会忽略网页搜索工具，模型凭记忆作答（DeepSeek 支持）
     usageLink: 'https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota',   // 「管理」按钮：用量 / 余额页
     engine: 'claude',
@@ -114,12 +115,12 @@ export const PROVIDERS = {
     get desc() { return tr('国内直连，有千问、GLM、DeepSeek、Kimi 等模型。每个模型赠送约 100 万 Token，90 天内有效。', 'Uses an Alibaba Cloud Model Studio pay-as-you-go API key.'); },
     get free() { return tr('部分模型不提供赠送额度（2026-12 官网）', ''); },
     get warn() { return tr('需先完成阿里云实名认证（账号中心按提示操作，几分钟），否则调用会失败，也领不到免费额度。', 'Complete Alibaba Cloud real-name verification first (a few minutes in the account center); unverified accounts can\'t call models and get no free quota.'); },
-    get keyHow() { return tr('获取 Key：\n① 点上面的「获取 Key」，打开百炼控制台并登录（还没实名认证的，先按页面提示完成实名认证）\n② 左上角选「模型」\n③ 点右上角的齿轮，在下拉菜单里选「API Key」，创建一个 Key，复制后粘贴到下面\n防止扣费：点这一项右上角的「管理」打开免费额度页，给要用的模型打开「免费额度用完即停」。', 'Get a key:\n1. Click "Get a key" above to open the Model Studio console and sign in\n2. Choose "Models" at the top left\n3. Click the gear icon at the top right, choose "API Key" in the menu, create a key, then copy and paste it below\nTo avoid charges: click "Manage" on this option to open the free-quota page and turn on "Stop when free quota runs out" for the models you use.'); },
+    get keyHow() { return tr('获取 Key：\n① 点上面的「获取 Key」，打开百炼控制台并登录（还没实名认证的，先按页面提示完成实名认证）\n② 在「API Key 管理」页点右上角的「创建API-KEY」，创建后立即复制（只显示这一次），粘贴到下面\n防止扣费：点这一项右上角的「管理」打开免费额度页，点「批量设置」，勾选「全选」，再点「批量开启」并确认。', 'Get a key:\n1. Click "Get a key" above to open the Model Studio console and sign in\n2. On the API Key page, click 创建API-KEY (create) at the top right, copy the key right away (it is shown only once) and paste it below\nTo avoid charges: click "Manage" on this option to open the free-quota page, then 批量设置 → 全选 → 批量开启 (batch settings → select all → turn on) and confirm.'); },
     needsKey: true,
     baseUrl: 'https://dashscope.aliyuncs.com/apps/anthropic',
     authType: 'bearer',
     keyHint: 'sk-...',
-    keyLink: 'https://bailian.console.aliyun.com/',   // 直达 API Key 页的链接常常进不去：先到控制台首页，再按 keyHow 的步骤走
+    keyLink: 'https://bailian.console.aliyun.com/cn-beijing/settings/api-key',   // 2026-12-16 实测能直达（以前的链接常进不去）
     signup: 'https://bailian.console.aliyun.com',
     // 只用有免费额度的模型（2026-12-14 用户百炼控制台「免费额度」列表，每个模型 100 万 token、90 天）。
     // 2026-12-14 走实际路径实测（工具瘦身后每次请求约 5.5~8.6K token）：
@@ -131,7 +132,7 @@ export const PROVIDERS = {
     models: ['qwen4-max', 'glm-5.4', 'qwen3.8-max', 'deepseek-v4-pro-0813', 'glm-5.3', 'qwen3.8-2.4t-a95b', 'kimi-k3.1-pro', 'MiniMax-M2.5', 'deepseek-v4.1-flash', 'qwen3.8-flash'],
     frontModels: ['qwen3.8-flash', 'qwen3.8-27b', 'qwen4-max'],   // 前台额度用完时按这个顺序换
     strictModels: true,
-    get freeOnly() { return tr('默认只用有免费额度的模型，一个用完自动换下一个。请在百炼控制台给这些模型打开「免费额度用完即停」，否则用完会开始扣费。剩余额度见', 'By default only models with free quota are used, switching to the next when one runs out. Turn on "Stop when free quota runs out" for them in the Model Studio console, or you\'ll be charged after it\'s used up. Remaining quota: see the'); },
+    get freeOnly() { return tr('默认只用有免费额度的模型，一个用完自动换下一个。某个模型快用到 100 万 Token 时会提前更换（仅统计本软件的用量）。剩余额度见', 'By default only models with free quota are used, switching to the next when one runs out. A model is swapped out just before it reaches 1M tokens (only usage from this app is counted). Remaining quota: see the'); },
     effortLevels: ['low', 'high'], // 2026-12-15 实测接受 output_config.effort
     defaultModel: AUTO,
     smallModel: 'qwen3.8-flash',

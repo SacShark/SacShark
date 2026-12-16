@@ -1,6 +1,6 @@
 {
   "name": "sacshark",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "updateRepo": "SacShark/SacShark",
   "updateFeed": "https://sacshark.com/version.json",
   "description": "桌面 AI 助手：一两秒内回应，由 Claude Code 或 Codex 在后台完成任务",
@@ -47,6 +47,9 @@
       "README.md",
       "README.zh-CN.md",
       "server.js",
+      "service.js",
+      "mine.js",
+      "merge3.js",
       "providers.js",
       "region.js",
       "codexlogin.js",

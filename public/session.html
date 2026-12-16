@@ -1107,9 +1107,21 @@ function renderProviders() {
     }
     // 免费额度接力：别家存了 Key 的，勾上就参加；正在用的这家，选全部用完以后怎么办
     if (p.pool && plist.poolOn && p.hasKey && p.id !== plist.active) {
-      const c = el(`<label class="pool"><input type="checkbox" ${p.joined ? 'checked' : ''}><span>${L('当前平台的免费额度用完时，自动用它接着做（对话内容会发给它）', "When the current provider's free quota runs out, continue with this one automatically (your conversation is sent to it)")}${p.joinOff ? L('。请先在它的控制台打开「免费额度用完即停」，否则会扣费', '. First turn on "Stop when free quota runs out" in its console, or you may be charged') : ''}</span></label>`);
+      const c = el(`<label class="pool"><input type="checkbox" ${p.joined ? 'checked' : ''}><span>${p.daily ? L('简单任务优先用它每天赠送的额度；当前平台用完时，也自动用它接着做（对话内容会发给它）', 'Use its daily credits first for simple tasks, and continue with it when the current provider runs out (your conversation is sent to it)') : L('当前平台的免费额度用完时，自动用它接着做（对话内容会发给它）', "When the current provider's free quota runs out, continue with this one automatically (your conversation is sent to it)")}${p.joinOff && !p.stop?.ok ? L('。请先在它的控制台打开「免费额度用完即停」，否则会扣费', '. First turn on "Stop when free quota runs out" in its console, or you may be charged') : ''}</span></label>`);
       c.onclick = e => e.stopPropagation();
       c.querySelector('input').onchange = async e => { await api('/api/pool', { join: { [p.id]: e.target.checked } }).catch(x => toast(x.message)); p.joined = e.target.checked; loadModels(); };
+      o.children[1].append(c);
+    }
+    // 百炼：额度用完默认会扣费。确认打开了「用完即停」才放心用；以后新加的模型要再确认一次
+    if (p.stop) {
+      const s = p.stop, need = !s.payg && (!s.ok || s.fresh.length), a = p.usageLink;
+      const c = el(`<div class="pool" style="display:block">${s.payg ? L('免费额度用完后会按量扣费。', 'You will be charged once the free quota is used up.') : !s.ok ? L('尚未确认已打开「免费额度用完即停」。请在免费额度页点「批量设置」，勾选「全选」，再点「批量开启」并确认。', 'Not confirmed yet: "stop when free quota runs out". On the free-quota page, click 批量设置 → 全选 → 批量开启 and confirm.') : s.fresh.length ? L(`新增了 ${esc(s.fresh.join('、'))}。请在免费额度页再做一次「批量设置」→「全选」→「批量开启」，然后在这里确认，即可启用。`, `New: ${esc(s.fresh.join(', '))}. On the free-quota page, repeat 批量设置 → 全选 → 批量开启, then confirm here to enable.`) : L('✓ 已确认打开「免费额度用完即停」。', '✓ "Stop when free quota runs out" is confirmed.')}
+        ${need ? `<div style="display:flex;gap:8px;margin-top:8px"><a class="btn" href="${esc(a)}" target="_blank" rel="noopener">${L('打开免费额度页', 'Open free-quota page')}</a><button type="button" class="btn primary">${L('已全部开启', 'All turned on')}</button></div>` : ''}
+        <label style="display:flex;gap:8px;margin-top:8px"><input type="checkbox" ${s.payg ? 'checked' : ''}><span>${L('免费额度用完后继续使用百炼，按量付费', 'Keep using it after the free quota runs out (you will be charged)')}</span></label></div>`);
+      c.onclick = e => e.stopPropagation();
+      const put = async b => { await api('/api/pool', b).catch(x => toast(x.message)); plist = await api('/api/providers').catch(() => plist); renderProviders(); loadModels(); };
+      c.querySelector('button')?.addEventListener('click', e => { e.preventDefault(); put({ stop: p.id }); });
+      c.querySelector('input').onchange = e => put({ payg: { [p.id]: e.target.checked } });
       o.children[1].append(c);
     }
     if (p.pool && p.id === plist.active) {

@@ -45,9 +45,23 @@ export function joined(cfg, id) {
   return cfg.pool?.join?.[id] ?? !PROVIDERS[id].joinOff;
 }
 const members = cfg => [cfg.provider, ...PROVIDER_IDS.filter(id => id !== cfg.provider)].filter(id => joined(cfg, id));
+// 百炼（joinOff）：免费额度用完默认会接着扣费，所以多管几样，都记在 cfg.providers.bailian 里：
+//   stopFor = 用户确认过已打开「免费额度用完即停」时的模型名单。以后新加的模型不在里面，要他再去点一次才启用；
+//   used    = 每个模型从本机用掉多少 token（别处用的看不到）。快到赠送数量就当作用完，不等平台停；
+//   payg    = 用户选了「用完继续按量付费」：上面两样都不拦。
+export const stopModels = id => [...new Set([...PROVIDERS[id].models, ...(PROVIDERS[id].frontModels || []), PROVIDERS[id].smallModel].filter(m => m && m !== AUTO))];
+export function stopInfo(cfg, id) {
+  const p = cfg.providers?.[id]; if (!PROVIDERS[id]?.joinOff || !p?.apiKey) return null;
+  return { ok: !!p.stopFor, fresh: p.stopFor ? stopModels(id).filter(m => !p.stopFor.includes(m)) : [], payg: !!p.payg };
+}
+const guarded = (cfg, id) => !!PROVIDERS[id]?.quota && !cfg.providers?.[id]?.payg;
 const nextBeijingMidnight = () => { const t = Date.now() + 8 * 3600e3; return t - t % DAY + DAY - 8 * 3600e3; };
 export function isOut(cfg, id, model) {
   const p = cfg.providers?.[id] || {};
+  if (PROVIDERS[id].joinOff && !p.payg) {
+    if (p.stopFor && !p.stopFor.includes(model)) return true;
+    if (p.exhausted?.[model] && !p.stopFor) return true;   // 没确认过「用完即停」：用完的不再试，试了就扣费
+  }
   return (p.outUntil || 0) > Date.now() || Date.now() - (p.exhausted?.[model] || 0) < 30 * DAY;
 }
 // 一个请求可以依次试的 { id, model }。fast = 前台和零碎小步骤用的快模型
@@ -55,6 +69,8 @@ export function candidates(cfg, model, fast = false, tier = 'medium') {
   const ids = members(cfg), out = [], seen = new Set(), fam = family(model);
   const add = (id, m) => { const k = id + '|' + m; if (m && !seen.has(k)) { seen.add(k); out.push({ id, model: m, same: family(m) === fam }); } };
   const fronts = id => { const s = providerState(cfg, id); return [s.frontModel, s.smallModel, ...(s.frontModels || [])]; };
+  // 简单的事先用每天送的额度（魔搭）：当天不用就作废，一次性的留给难的
+  if (model === AUTO && tier === 'low') for (const f of TIERS.low) for (const id of ids) if (PROVIDERS[id].dailyCredit) for (const m of PROVIDERS[id].models) if (family(m) === f) add(id, m);
   if (model === AUTO) for (const tr of BORROW[tier] || BORROW.medium) for (const f of TIERS[tr]) for (const id of ids) for (const m of PROVIDERS[id].models) if (family(m) === f) add(id, m);
   for (const id of ids) for (const m of [...PROVIDERS[id].models, ...(PROVIDERS[id].frontModels || [])]) if (bare(m) === bare(model)) add(id, m);
   for (const id of ids) for (const m of PROVIDERS[id].models) if (family(m) === fam) add(id, m);
@@ -110,6 +126,24 @@ export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, o
     if (PROVIDERS[c.id].dailyCredit) p.outUntil = nextBeijingMidnight();
     else p.exhausted = { ...(p.exhausted || {}), [c.model]: Date.now() };
     saveConfig(cfg); log(`[接力] ${c.id} ${PROVIDERS[c.id].dailyCredit ? '今天的额度' : c.model} 用完了`);
+  }
+  // 用量记账（只有写了 quota 的平台，即百炼）：估算这次请求要多少，加上已用的快到赠送数量了就不发
+  const usedOf = c => loadConfig().providers?.[c.id]?.used?.[c.model] || 0;
+  const tooClose = (c, est) => guarded(loadConfig(), c.id) && usedOf(c) + est > PROVIDERS[c.id].quota * 0.97;
+  function addUse(c, n) {
+    const cfg = loadConfig(), p = cfg.providers?.[c.id]; if (!p || !(n > 0)) return;
+    p.used = { ...(p.used || {}), [c.model]: (p.used?.[c.model] || 0) + Math.round(n) }; saveConfig(cfg);
+  }
+  async function* meter(src, c, est) {
+    const dec = new TextDecoder(), u = {}; let buf = '';
+    const take = line => {
+      if (!line.includes('"usage"')) return;
+      try { const j = JSON.parse(line.replace(/^data:\s*/, '')), x = j.usage || j.message?.usage || {}; for (const k of ['input_tokens', 'cache_read_input_tokens', 'cache_creation_input_tokens', 'output_tokens']) u[k] = Math.max(u[k] || 0, Number(x[k]) || 0); } catch { /* 不完整的行 */ }
+    };
+    try {
+      for await (const x of src) { buf += dec.decode(x, { stream: true }); const ls = buf.split('\n'); buf = ls.pop(); ls.forEach(take); yield x; }
+      take(buf);
+    } finally { const n = Object.values(u).reduce((a, b) => a + b, 0); addUse(c, n > (u.output_tokens || 0) ? n : est); }   // 中途停了、没收到用量：按估算记
   }
   // 魔搭太快和额度用完都报 429：查一下余额才知道是哪种。查不到就当太快
   async function balance(id) {
@@ -180,8 +214,11 @@ export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, o
     const slot = kind ? `${tab}#${crypto.createHash('sha1').update(JSON.stringify(body.messages?.[0]?.content ?? '')).digest('hex').slice(0, 12)}` : tab;
     const tier = body.model === AUTO ? tierOf?.(tab) || 'medium' : '', want = body.model + (tier && '/' + tier), fast = tab === 'front' || !!fastFor?.(tab, body.model);
     let why = '', from = null, fail = null;
+    const est = Math.ceil(Buffer.byteLength(JSON.stringify(body)) / 3) + 4000;
     const serve = async (c, r) => {
       const p = last.get(slot);
+      // 简单任务顺手先试魔搭，它今天没额度：任务还没开始，用户也没选它，不用提
+      if (from && !p && why === 'out' && PROVIDERS[from.id].dailyCredit && from.id !== cfg.provider) { log(`[接力] ${from.id} 今天没有额度，直接用 ${c.id}`); from = null; }
       if (kind) {
         last.set(slot, { want, id: c.id, model: c.model, at: Date.now(), tab });
         if (!p || from) onHelper?.(tab, { to: c, from });
@@ -191,7 +228,7 @@ export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, o
       } else if (from) log(`[接力] ${tab} 快模型换成 ${c.id} ${c.model}（${why}）`);
       const h = {}; for (const [k, v] of r.headers) if (!/^(content-encoding|content-length|transfer-encoding|connection|set-cookie)$/i.test(k)) h[k] = v;
       res.writeHead(r.status, h);
-      const st = Readable.from(r.body); st.on('error', () => res.destroy()); st.pipe(res);
+      const st = Readable.from(PROVIDERS[c.id].quota ? meter(r.body, c, est) : r.body); st.on('error', () => res.destroy()); st.pipe(res);
       await new Promise(x => res.on('close', x));   // 传完才算空出来
     };
     const attempt = async c => {   // true = 已经回给 Claude Code 了
@@ -231,7 +268,7 @@ export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, o
       ready.sort((a, b) => full(a) - full(b));
     }
     ready.forEach((c, k) => { c.alone = !ready.slice(k + 1).some(x => family(x.model) === family(c.model)); });
-    for (const c of ready) { if (isOut(loadConfig(), c.id, c.model) || cooling(c)) continue; if (await attempt(c)) return; }
+    for (const c of ready) { if (isOut(loadConfig(), c.id, c.model) || cooling(c)) continue; if (tooClose(c, est)) { markOut(c); why ||= 'out'; from ||= c; continue; } if (await attempt(c)) return; }
     // 还有额度、只是暂时忙（或 Key 有问题）：把原来的报错交回去，Claude Code 自己会隔一会儿重试
     if (list.some(c => !isOut(loadConfig(), c.id, c.model))) return fail ? pass() : json(529, 'overloaded_error', 'Overloaded');
 

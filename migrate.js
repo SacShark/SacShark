@@ -18,7 +18,7 @@ const MIGRATIONS = [
 
 // 不进备份的：大的、能重新生成的、别的程序自己管的（claude/ 里是自带 Claude Code 的登录和缓存，不去拷）
 // app/ 是自动更新下载的程序文件（自带依赖的版本有几百 MB），拷进来会占满 TOTAL_CAP，把真正的数据挤掉
-const SKIP = new Set(['app', 'upgrade-backups', 'backups', 'core', 'maptiles', 'tunnel', 'ui_history', 'voice_cache', 'shots', 'scratch',
+const SKIP = new Set(['app', 'mine', 'upgrade-backups', 'backups', 'core', 'maptiles', 'tunnel', 'ui_history', 'voice_cache', 'shots', 'scratch',
   'office-history', 'models', 'claude', 'electron', 'node_modules']);
 const FILE_CAP = 20 * 1024 ** 2, TOTAL_CAP = 300 * 1024 ** 2, KEEP = 5;
 

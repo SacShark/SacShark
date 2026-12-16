@@ -5,6 +5,7 @@
 // 会话（文件夹窗口）的进度也从这里给主界面：顶部只显示一个会话，完整的会话页在 /session。
 
 import fs from 'node:fs';
+import { APP_VERSION } from './brand.js';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { WebSocketServer } from 'ws';
@@ -184,7 +185,7 @@ export function createHome({ webSearch, webSearchChanged, carer, careReady = () 
       auto: a ? a.mode !== 'default' : true,
       cuteText: loadConfig().cuteText !== false,   // 趣味状态文字：所有设备共用一个开关
       pending: a ? [...a.pending.keys()].map(id => ({ id })) : [],
-      events: [...welcome(a), ...(a ? a.log.map(toHomeEvent).filter(Boolean).slice(-400) : []), ...upgradeNotice()],   // 欢迎说明放最前（只在还没说过话时出现）
+      events: [...welcome(a), ...(a ? a.log.map(toHomeEvent).filter(Boolean).slice(-400) : []), ...upgradeNotice(), ...mineNotice()],   // 欢迎说明放最前（只在还没说过话时出现）
       island: island.list(),
       sessions: ss,
     };
@@ -218,6 +219,11 @@ export function createHome({ webSearch, webSearchChanged, carer, careReady = () 
       return send(res, 200, { on: a ? a.mode !== 'default' : true }), true;
     }
     if (p === '/api/ui' && m === 'GET') return send(res, 200, ui().snapshot()), true;
+    if (p === '/api/ui/merge' && m === 'POST') {   // 让助手把新版界面的改动合到用户改过的这份
+      const u = ui(), fs_ = u.upgrades(); if (!fs_.length) return send(res, 200, { ok: true }), true;
+      utterance(tr(`请把新版内置界面的改动合并到我自定义的界面：${fs_.join('、')}（见说明文件「改你自己」一节）。`, `Please merge the changes in the new built-in interface into my customized one: ${fs_.join(', ')}. See "Changing yourself" in the guide file.`));
+      return send(res, 200, { ok: true }), true;
+    }
     if (p === '/api/ui/upgrade' && m === 'POST') { for (const f of ui().upgrades()) ui().upgrade(f); return send(res, 200, { ok: true }), true; }
     if (p.startsWith('/tiles/') && p.endsWith('.js') && m === 'GET') {
       const f = ui().tile(decodeURIComponent(p.slice(7, -3)));
@@ -766,6 +772,7 @@ export function createHome({ webSearch, webSearchChanged, carer, careReady = () 
   const canPush = () => pusher.configured() || wpush.count() > 0;
   const AWAY_SECS = 300;
   let idleCache = { at: 0, v: null };
+  const cnameZh = () => { const n = cname(); return /^[\x20-\x7e]+$/.test(n) ? ` ${n} ` : n; };   // 英文名夹在中文里前后留个空格
   const cname = () => { try { return assistant.getPack(loadConfig().character).name || tr('助手', 'Assistant'); } catch { return tr('助手', 'Assistant'); } };
   async function away() {
     if ([...clients].some(ws => ws.readyState === 1 && !ws.local && ws.visible !== false)) return false; // 别的设备上正开着页面
@@ -1214,8 +1221,17 @@ export function createHome({ webSearch, webSearchChanged, carer, careReady = () 
   function upgradeNotice() {
     const ups = ui().upgrades();
     if (!ups.length) return [];
-    return [{ id: 'uiupgrade', t: Date.now() / 1000, kind: 'notice', text: tr(`内置界面（${ups.join('、')}）有新版本。由于你的版本已自定义，未自动替换。可切换到新版（当前版本将备份到 ui_history），也可以让${cname()}将新版改动合并到你的版本。`, `A new version of the built-in interface (${ups.join(', ')}) is available. Yours has been customized, so it wasn't replaced automatically. Switch to the new version (yours will be backed up to ui_history), or ask ${cname()} to merge the changes into your version.`),
-      button: { label: tr('切换到新版', 'Use new version'), post: '/api/ui/upgrade' } }];
+    return [{ id: `uiupgrade${APP_VERSION}`, t: Date.now() / 1000, kind: 'notice', text: tr(`内置界面（${ups.join('、')}）有新版本。由于你的版本已自定义，未自动替换。可切换到新版（当前版本将备份到 ui_history），也可以让${cnameZh()}将新版改动合并到你的版本。`, `A new version of the built-in interface (${ups.join(', ')}) is available. Yours has been customized, so it wasn't replaced automatically. Switch to the new version (yours will be backed up to ui_history), or ask ${cname()} to merge the changes into your version.`),
+      buttons: [{ label: tr(`让${cnameZh()}合并`, `Let ${cname()} merge`), post: '/api/ui/merge' }, { label: tr('切换到新版', 'Use new version'), post: '/api/ui/upgrade' }] }];
+  }
+
+  // 用户改过程序，更新时没能自动加到新版：让他选（见 mine.js）
+  function mineNotice() {
+    const m = globalThis.__sacMine, k = m && !m.dev && m.state().parked; if (!k) return [];
+    const what = k.conflicts?.length ? tr('新版修改了同样的位置', 'the new version changed the same places') : tr('合并后的代码无法启动', "the merged code couldn't start");
+    return [{ id: `mine${k.at}`, t: k.at / 1000, kind: 'notice', text: tr(`你之前对程序的改动（${k.files.length} 个文件）没能自动加到 v${k.to}：${what}。目前使用官方原版，改动已完整保存。可以让${cnameZh()}按照记录在新版上重做。`,
+      `Your earlier changes to the program (${k.files.length} file${k.files.length > 1 ? 's' : ''}) couldn't be carried over to v${k.to}: ${what}. You're on the official version for now and your changes are saved in full. ${cname()} can redo them on the new version.`),
+      buttons: [{ label: tr(`让${cnameZh()}重做`, `Let ${cname()} redo them`), post: '/api/mine?do=redo' }, { label: tr('不需要了', 'Not needed'), post: '/api/mine?do=drop' }] }];
   }
 
   function memItems() {
