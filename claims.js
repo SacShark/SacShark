@@ -47,7 +47,7 @@ function lineDiff(a, b) {
 const WRITE_RE = new RegExp([
   '(^|[^0-9&=-])[12]?>{1,2}(?!\\s*(&|/dev/null|\\$null|nul\\b))', '\\bsed\\b[^|;&\\n]*\\s-[a-z]*i', '\\bperl\\b[^|;&\\n]*\\s-[a-z]*i', '\\btee\\b',
   '\\b(set|add|clear)-content\\b', '\\bout-file\\b', '\\b(copy|move|rename|remove|new)-item\\b', '\\b(cp|mv|rm|del|copy|move|ren|patch|truncate)\\s',
-  '\\b(delete|move|rename|copy)(file|directory)\\b', '\\bosascript\\b[\\s\\S]*\\b(delete|move)\\b', '(^|[;&|(]\\s*)(/usr/bin/)?trash\\s',   // 移到回收站 / 废纸篓（见 server.js binSection）
+  '\\b(delete|move|rename|copy)(file|directory)\\b', '\\bosascript\\b[\\s\\S]*\\b(delete|move)\\b', '(^|[;&|(]\\s*)(/usr/bin/)?trash\\s',   // 移到回收站 / 废纸篓（见 service.js binSection）
   'write_?(all)?_?(text|lines|bytes|file)', '\\bopen\\([^)]*[\'"][rwax]?b?[wax+]', '\\bgit\\s+(checkout|restore|apply)\\b', '\\.save\\(', '\\.to_(csv|excel|json)\\(',
 ].join('|'), 'i');
 

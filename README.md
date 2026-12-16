@@ -27,6 +27,7 @@ She answers in a second or two and gets the work done through Claude Code or Cod
 - **Remote control from your phone.** Scan a QR code to use the same interface on your phone. Get push notifications when a task finishes or needs your approval, and send files between your phone and computer.
 - **Auto mode.** Routine steps run automatically. Deleting or moving files and anything involving passwords or keys still asks you first. Double-click the avatar to toggle.
 - **Undoable changes.** Files are backed up before they're modified. While an Office document is open, every save also keeps a version history.
+- **An app you can change.** Want it to work differently? Ask the assistant to change the app itself. Your changes are stored separately, the app restarts on its own, recovers if something breaks, and keeps them through updates.
 - **Customizable status bar.** Show anything under the avatar — weather, hardware stats, live scores. Just ask the assistant to add it.
 - **Dark and light.** Dark by default, with a light look or your system setting as options.
 
@@ -144,7 +145,7 @@ npm run dist:mac   # build the macOS dmg (run on a Mac)
 
 | File | Purpose |
 |---|---|
-| `server.js` | Local server (127.0.0.1 only): drives Claude Code / Codex, permissions, backup and undo |
+| `service.js` | Local server (127.0.0.1 only): drives Claude Code / Codex, permissions, backup and undo |
 | `claims.js` | Parallel tasks: which task is editing which file, waiting, and telling their changes apart for undo |
 | `home.js` / `front.js` / `assistant.js` | Main assistant: fast front-line replies, background task dispatch, prompts |
 | `providers.js` / `switchboard.js` | AI provider integrations: sign-in detection, keys, launch options; free-quota relay and automatic model choice |

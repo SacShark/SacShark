@@ -1466,6 +1466,15 @@ document.getElementById('setbtn').onclick=async()=>{
       b.textContent=u.big.status==='ready'?L('安装并重启','Install and restart'):u.big.status==='error'?L('重试','Try again'):L('下载更新','Download update');
       const m=document.createElement('span'); b.onclick=async()=>{ b.disabled=true; await updAct(m,a,b); if(a.upd==='big-download') setTimeout(vpoll,800) };
       ba.append(b,m); if(u.big.status==='error'||u.big.error) ba.insertAdjacentHTML('beforeend',` <a href="${esc(u.url)}" target="_blank" rel="noopener">${L('手动下载安装包','Download the installer')}</a>`) }
+    // 用户让助手改过程序：看得到改了几个文件，可以随时切回官方原版（改动保留）
+    // 程序重启回来后刷新页面（桌面窗口自己会重新打开，浏览器和手机上要靠这个）
+    const reborn=()=>setTimeout(async function f(){ try{ if((await fetch('/api/update',{signal:AbortSignal.timeout(3000)})).ok) return location.reload() }catch(_){} setTimeout(f,1000) },4000);
+    const mn=u.mine; if(mn&&mn.files.length){ const d=document.createElement('div'); d.style.marginTop='6px';
+      d.innerHTML=`<span title="${esc(mn.files.join('\n'))}">${mn.on?L(`包含你自己的改动（${mn.files.length} 个文件），更新时自动保留`,`Includes your own changes (${mn.files.length} file${mn.files.length>1?'s':''}), kept when updating`):L(`当前使用官方原版；你的改动（${mn.files.length} 个文件）已停用`,`Using the official version; your changes (${mn.files.length} file${mn.files.length>1?'s':''}) are off`)}</span> <button class="small">${mn.on?L('切换到官方原版','Use official version'):L('重新启用我的改动','Turn my changes back on')}</button> <span class="dim"></span>`;
+      vr.appendChild(d); const b=d.querySelector('button'), m=d.lastElementChild; let force='';
+      b.onclick=async()=>{ b.disabled=true; try{ const r=await (await fetch(`/api/mine?do=${mn.on?'off':'on'}${force}`,{method:'POST'})).json();
+        if(r.busy){ force='&force'; b.disabled=false; b.textContent=L('仍要切换（会中断正在进行的任务）','Switch anyway (stops running tasks)'); return }
+        m.textContent=r.ok?L('正在重启…','Restarting…'):L('切换失败','Couldn\'t switch'); if(r.ok) reborn() }catch(_){ m.textContent=L('正在重启…','Restarting…'); reborn() } } }
     const old=(u.versions||[]).filter(x=>!x.active&&!x.ready);
     let rbx=document.getElementById('verRb'); if(rbx) rbx.remove();
     if(u.desktop&&old.length){ rbx=document.createElement('div'); rbx.id='verRb'; rbx.style.marginTop='6px';
@@ -1475,7 +1484,7 @@ document.getElementById('setbtn').onclick=async()=>{
       btn.onclick=async()=>{ btn.disabled=true;
         try{ const r=await (await fetch('/api/update/rollback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({to:sel.value,force})})).json();
           if(r.busy){ force=true; btn.disabled=false; btn.textContent=L('仍要回滚（会中断正在进行的任务）','Roll back anyway (stops running tasks)'); return }
-          msg.textContent=r.ok?L('正在重启…','Restarting…'):(r.error||L('回滚失败','Rollback failed')) }catch(_){ msg.textContent=L('正在重启…','Restarting…') } } }
+          msg.textContent=r.ok?L('正在重启…','Restarting…'):(r.error||L('回滚失败','Rollback failed')); if(r.ok) reborn() }catch(_){ msg.textContent=L('正在重启…','Restarting…'); reborn() } } }
   };
   let u0=null; try{ u0=await (await fetch('/api/update')).json() }catch(_){} vpaint(u0);
   const vpoll=async()=>{ if(!document.body.contains(vr)) return; try{ const u=await (await fetch('/api/update')).json(); UPD=u; vpaint(u); drawIsl(); if(updBusy(u)) setTimeout(vpoll,2000) }catch(_){} };

@@ -23,7 +23,7 @@ const T = (zh, en) => (uiLang() === 'en' ? en : zh);
 if (!app.requestSingleInstanceLock()) {
   app.quit(); // 已经开着一个了，交给那个窗口
 } else {
-  let win = null, tray = null, quitting = false, hideTold = false;
+  let win = null, tray = null, trayMenu = null, quitting = false, hideTold = false;
   process.env.NO_BROWSER = '1';
   const showWin = () => { if (!win) return; if (win.isMinimized()) win.restore(); win.show(); win.focus(); };
 
@@ -76,11 +76,13 @@ if (!app.requestSingleInstanceLock()) {
       img = img.resize(process.platform === 'darwin' ? { width: 18, height: 18 } : { width: 16, height: 16 });
       tray = new Tray(img);
       tray.setToolTip(T('SacShark（在后台运行）', 'SacShark (running)'));
-      tray.setContextMenu(Menu.buildFromTemplate([
+      trayMenu = mine => tray.setContextMenu(Menu.buildFromTemplate([
         { label: T('打开 SacShark', 'Open SacShark'), click: showWin },
+        ...(mine ? [{ label: T('用官方原版重启（停用我的改动）', 'Restart with the official version (turn off my changes)'), click: () => { mine.setOn(false); globalThis.__sacRelaunch(); } }] : []),
         { type: 'separator' },
         { label: T('退出（手机连接会断开）', 'Quit (phone access stops)'), click: () => { quitting = true; app.quit(); } },
       ]));
+      trayMenu(null);
       if (process.platform !== 'darwin') tray.on('click', showWin);   // Windows 左键单击打开，右键出菜单
     } catch (e) { console.error('托盘图标失败', e); }
     // 页面里的外部链接（下载 Python 之类）用系统浏览器打开
@@ -106,6 +108,8 @@ if (!app.requestSingleInstanceLock()) {
       const url = await Promise.race([ready, new Promise((_, rej) => setTimeout(() => rej(new Error(T('启动超时', 'Startup timed out'))), 20000))]);
       try { const av = require('./appver.cjs'); if (appVer) av.markBooted(appVer); av.markShell(av.verOf(__dirname)); } catch { /* ignore */ }
       await win.loadURL(url);
+      // 正在跑用户改过的程序：托盘菜单里留一个不依赖页面的退路，页面被改坏了也能切回官方原版
+      try { const m = globalThis.__sacMine, s = m && m.state(); if (s && s.on && s.files.length) trayMenu(m); } catch { /* ignore */ }
     } catch (e) {
       // 用的是自动更新下的版本：直接重启，启动次数记着，连续两次失败会自动退回安装版
       if (appVer) { console.error('新版启动失败，重启', e); globalThis.__sacRelaunch(); return; }

@@ -14,6 +14,7 @@ import { rmx } from './fsx.js';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { tr } from './i18n.js';
+import { merge3, insane } from './merge3.js';
 
 const SEEDS = ['home.html', 'memory.html', 'apps.json', 'tiles/_example.js'];
 const KEEP = 30;
@@ -26,9 +27,11 @@ export function createUi({ appDir, dataDir, push, log = console }) {
   fs.mkdirSync(histDir, { recursive: true });
   // 程序自带的版本更新了怎么办：.base/ 里记着可改层是从哪一版拷来的。
   //   可改层没被改过（= base）→ 跟着换成新版（旧的照样备份到 ui_history）
-  //   改过了 → 不覆盖，记进 upgrades，主界面提示用户「换成新版」（或者让助手把新版的改动合进去）
+  //   改过了 → 三方合并：用户改的和新版改的不在同一处，两边都留下（旧的照样备份）；
+  //            合不上就不动，记进 upgrades，主界面让用户选：让助手合并，还是换成新版
   const baseDir = path.join(uiDir, '.base');
-  const upgrades = [];
+  const upgrades = [], merged = [];
+  const text = f => fs.readFileSync(f, 'utf8');
   const same = (a, b) => { try { return fs.readFileSync(a).equals(fs.readFileSync(b)); } catch { return false; } };
   const stampName = f => `${f.replace(/[\\/]/g, '__')}.${new Date().toISOString().replace(/[-:]/g, '').replace('T', '_').slice(0, 15)}`;
   for (const f of SEEDS) {
@@ -43,8 +46,17 @@ export function createUi({ appDir, dataDir, push, log = console }) {
       fs.copyFileSync(dst, path.join(histDir, stampName(f)));
       fs.copyFileSync(src, dst); fs.copyFileSync(src, base);
       log.log?.(`界面 ${f} 跟着程序更新了`);
-    } else upgrades.push(f);
+    } else {
+      let r = { ok: false };
+      try { r = merge3(text(base), text(dst), text(src)); if (r.ok && insane(f, r.text)) r.ok = false; if (r.ok && f === 'apps.json') validate(JSON.parse(r.text)); } catch { r.ok = false; }
+      if (!r.ok) { upgrades.push(f); continue; }
+      fs.copyFileSync(dst, path.join(histDir, stampName(f)));
+      fs.writeFileSync(dst, r.text); fs.copyFileSync(src, base); merged.push(f);
+      log.log?.(`界面 ${f}：新版的改动已合进用户改过的这份`);
+    }
   }
+  // 助手手工合好后会把新版拷到 .base/，这时就不用再提示了
+  const left = () => upgrades.filter(f => !same(path.join(baseDir, f), path.join(appDir, 'public', f)));
   // 用户点了「换成新版」：旧的备份，换成程序自带的
   function upgrade(f) {
     if (!upgrades.includes(f)) return false;
@@ -193,7 +205,7 @@ export function createUi({ appDir, dataDir, push, log = console }) {
   }, 1000).unref();
 
   return {
-    upgrades: () => [...upgrades], upgrade, uiDir, histDir,
+    upgrades: left, upgrade, uiDir, histDir, baseDir, merged: () => merged.splice(0),
     // 主界面文件：可改层里有就用它，?safe 或改坏删掉了就用程序自带的
     file(name, safe = false) {
       const mine = path.join(uiDir, name);
