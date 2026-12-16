@@ -1,77 +1,119 @@
 {
-  "version": "0.2.6",
+  "version": "0.2.7",
   "date": "2026-12-15",
   "page": "https://sacshark.com/",
-  "notes_url": "https://github.com/SacShark/SacShark/releases/tag/v0.2.6",
+  "notes_url": "https://github.com/SacShark/SacShark/releases/tag/v0.2.7",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.2.6/SacShark-Setup-0.2.6.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.2.6/SacShark-0.2.6-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.2.7/SacShark-Setup-0.2.7.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.2.7/SacShark-0.2.7-arm64.dmg"
   },
   "notes": {
-    "zh": "软件里可以直接给开发者发反馈；搜索、改名、写反馈等输入框都能用语音输入；任务完成会弹出电脑通知；无线设备快没电时会提醒。",
-    "en": "Send feedback to the developer from inside the app, use voice input in search, naming and feedback boxes, get desktop notifications when tasks finish, and get a reminder when a wireless device is low on battery."
+    "zh": "她会提醒你了：到点叫你、快下雨、坐太久、太晚没睡。第一次用也更简单：用 ChatGPT 登录，或按引导开通国内免费额度。",
+    "en": "She looks out for you now: timed reminders, rain alerts, and a nudge when you've sat too long or stayed up too late. Getting started is easier too: just sign in with ChatGPT."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.2.6-win-x64.json",
-      "compat": "7a70179dbcc3cf95",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.2.7-win-x64.json",
+      "compat": "07dd421ab38ba369",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.2.6/SacShark-Setup-0.2.6.exe",
-        "sha256": "5a557f8af9afe9b961a87d969a330ea7745ba861b23418ae25830a77a3b37fae",
-        "size": 242631270
+        "url": "https://dl.sacshark.com/releases/v0.2.7/SacShark-Setup-0.2.7.exe",
+        "sha256": "9873177bde7fc90b0afecc966d4d8a904059d050aad959c4ac08b97bc6f5c264",
+        "size": 243056239
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.2.6-mac-arm64.json",
-      "compat": "7a70179dbcc3cf95",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.2.7-mac-arm64.json",
+      "compat": "07dd421ab38ba369",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.2.6/SacShark-0.2.6-arm64.dmg",
-        "sha256": "8cc21229ac6b2e26ac81533ac9dd119294aafb07e16a3bf9e0e4209673430332",
-        "size": 312073638
+        "url": "https://dl.sacshark.com/releases/v0.2.7/SacShark-0.2.7-arm64.dmg",
+        "sha256": "33ef65a199f5f886e9ab3a59fb8f8549fa34b1df0ead34c7261e1bb2091e71e1",
+        "size": 311242753
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "软件里可以直接给开发者发反馈；搜索、改名、写反馈等输入框都能用语音输入；任务完成会弹出电脑通知；无线设备快没电时会提醒。",
+      "summary": "她会提醒你了：到点叫你、快下雨、坐太久、太晚没睡。第一次用也更简单：用 ChatGPT 登录，或按引导开通国内免费额度。",
       "groups": [
         {
-          "v": "0.2.6",
+          "v": "0.2.7",
           "items": [
-            "设置里新增「写反馈」：写完直接发给开发者，留了联系方式就能收到回复。没发出去时内容会保留，也可以改用邮件发送。",
-            "反馈窗口里新增「分享」：喜欢的话，分享给朋友；讨厌的话，分享给你讨厌的人。",
-            "搜索、起名字、改记忆、新建项目、写反馈等输入框旁边新增麦克风按钮：按住说话，或点一下开始、再点一下结束。",
-            "光标在这些输入框里时，电脑上按住说话键（默认 End）或主界面的「按住说话」，会把内容填进当前输入框，不再发给助手。",
-            "Windows：正在使用的蓝牙设备和罗技无线设备（需运行 G HUB）电量降到 10% 时提醒一次，充到 20% 以上后重新计算。玩游戏或全屏时不打扰，也可以对某台设备选择「不再提醒」。",
-            "新增「电脑通知」：窗口不在前台时，任务完成、待确认和出错会弹出系统通知，点按可打开窗口。不需要连接外网，可在「设置 → 语音与通知」中关闭。",
-            "手机访问：二维码生成后直接显示在主界面，不用守着卡片等；手机连上后自动收起。",
-            "手机访问、天气和云图：没连上时自动重试，不再第一次就报错；检测到国内网络时，会提示多等一会儿。首次下载隧道程序会显示进度，断开后接着下载。",
-            "修复自己创建角色时，光环预览里的头像显示为裂图的问题。",
-            "修复自动更新后，主界面连续显示两张相同的更新说明的问题。",
-            "升级前的自动备份不再包含程序文件，只备份你的数据，更快也更省空间。"
+            "用 Kimi、百炼、魔搭、腾讯云时，现在能上网搜索和读网页了，不用注册也不用填 Key。搜索由 Exa 和 Parallel 提供，搜索词会发给它们；不想用可以在设置里关掉。",
+            "会话页输入框下面新增状态行：模型和思考强度、上下文占用、5 小时和每周额度（含重置时间）、Fable 剩余额度，点一下看文字说明。额度只有用 Claude Code 或 Codex 订阅时才有。",
+            "免费平台重新排序：魔搭第 1（每天都送），腾讯云第 2（效果最好），百炼第 3（90 天有效，要自己开「用完即停」），说明也更短更清楚。魔搭的额度当天登录过网页才会发；登录后软件会自动发现并接着用。",
+            "新增浅色界面：在「设置 → 外观」选「浅色」或「跟随系统」，每台设备分别设置。默认还是深色。手机顶部的按钮收进右上角菜单，音量条留在外面，随手就能调；任务步骤改成打勾清单，正在做的那一步会转圈，文件卡片更清楚。",
+            "程序图标换成白底，和官网一致。自动更新不会换图标，想看到新图标要重新下载安装包安装一次。",
+            "设置和占用更好退出：右上角有 ✕，手机上左右滑或用返回手势，电脑上按 Esc。「分享给朋友」在设置里单独一行。",
+            "在 ChatGPT 支持的地区，第一次打开不用配置：点「用 ChatGPT 登录」就行，免费账号也能用。电脑上没有 Codex 的会自动从 OpenAI 官方下载并核对签名。",
+            "首次使用新增开通引导：点「按引导免费开通」，旁边的小窗会逐步说明如何在腾讯云或魔搭获取免费额度，复制 Key 后自动填入并验证。",
+            "跟她打招呼、说说心情，她会好好接话，不再回一句「收到，我去查」。",
+            "定时提醒：直接说「20 分钟后提醒我关火」「每个工作日 10 点提醒我站起来走走」，到点弹通知、念出来，也推到手机。还能定时让她去办事：「每天早上 8 点帮我查天气」。错过的开机后会补上。",
+            "陪伴提醒（默认关，会先问你）：坐太久、比你平时晚很多还没睡、程序闪退时说一声，一天最多几次。她会慢慢了解你平时几点开始用电脑；只看程序名，不看窗口标题和内容，记录存在你自己的电脑上，随时能看、能清空。",
+            "快下雨、下雪时提前几小时告诉你（用天气格子里设的位置，只在你醒着的时段说）；系统盘快满时也会提醒。都可以在「设置 → 陪伴提醒」里单独关。",
+            "单机游戏太难？跟她说「帮我调简单点」，她会先备份存档再改，一句话就能换回去。带反作弊、在线对战或要联网验证的游戏一律不碰。",
+            "iPhone、iPad 从主屏幕打开时，从最上面往下拉就能刷新。连点按钮不再放大页面。",
+            "新增「魔搭社区」：每天送额度，按调用次数扣。需要绑定已实名的阿里云账号。",
+            "新增「腾讯云 TokenHub」：每个语言模型各送 100 万 Token。没有开启「后付费」就不会扣费。",
+            "免费额度可以接力：把百炼、魔搭、腾讯云的 Key 都存上，一家用完或太忙时自动换下一家，优先用同款模型，正在做的任务不会中断。全部用完会先问你，同意后才用付费平台。",
+            "使用这三家时，可以选「自动选模型」：按任务难度挑合适的模型。会话里会显示实际在用的平台和模型。",
+            "使用这三家时，可以说「让另一个模型检查一遍」：会换一个模型独立核对结果，再告诉你哪里对、哪里错。",
+            "可以用旗舰模型 Fable 了：对助手说「用 Fable 做……」，只管那一件事，做完自动换回；也可以在会话的模型菜单里选。运行时界面会变成金色。它更耗额度，所以助手不会自己用。",
+            "多件事同时做时，不会再改到同一个文件：一件正在改，另一件会等它改完，或先做别的部分。",
+            "一件事改完后，会自动给等着改同一个文件的那件事留便条，说明改了什么；两件事的要求互相矛盾时，会停下来问你要哪个。",
+            "等太久、没轮到改的部分，会在文件空出来后自动接着做，不用再说一遍；也可以随时取消。",
+            "撤销只退回这一步自己改过的文件，不再影响同时进行的其他任务；如果文件后来又被改过，会先询问。",
+            "需要你批准时，改用一句话说清要做什么、影响哪些文件，例如「新建收据汇总表，并把 3 个重复文件移到回收站」。原始命令仍可在「详情」中查看。",
+            "助手删除文件时默认移到回收站（Mac 为废纸篓），可以找回；只有你明确要求时才会永久删除。",
+            "任务进行中会逐步显示正在做的事；连续读取多个文件合并为一行，点按可展开。",
+            "设置的「角色」一栏新增当前角色的头像。",
+            "修复对助手说「早上好」「你好吗」等问候时，被当成任务去查的问题，现在会直接回应。",
+            "修复英文界面下，任务步骤偶尔显示为中文的问题。",
+            "修复工作文件夹为空时，自动备份失败的问题。",
+            "「思考中」偶尔会变成「鲨鲨思考中」「目标已锁定」之类的话；高档思考（红光）时是「正在狩猎」。不喜欢可以在设置里关掉「趣味状态文字」。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Send feedback to the developer from inside the app, use voice input in search, naming and feedback boxes, get desktop notifications when tasks finish, and get a reminder when a wireless device is low on battery.",
+      "summary": "She looks out for you now: timed reminders, rain alerts, and a nudge when you've sat too long or stayed up too late. Getting started is easier too: just sign in with ChatGPT.",
       "groups": [
         {
-          "v": "0.2.6",
+          "v": "0.2.7",
           "items": [
-            "New \"Feedback\" window in Settings: what you write goes straight to the developer, and you can leave contact info to get a reply. If sending fails, your text is kept and you can email it instead.",
-            "New \"Share\" button in the Feedback window: love it? Share it with a friend. Hate it? Share it with someone you can't stand.",
-            "A mic button next to search, naming, memory, new project and feedback boxes: hold to talk, or click to start and click again to stop.",
-            "When the cursor is in one of these boxes, the push-to-talk key on the PC (End by default) and the \"Hold to talk\" button fill that box instead of talking to the assistant.",
-            "Windows: a one-time reminder when a connected Bluetooth device or Logitech wireless device (needs G HUB running) drops to 10% battery. It resets once charged above 20%, stays quiet during games and full-screen apps, and can be turned off per device.",
-            "New desktop notifications. When the window isn't in front, you get a system notification for finished tasks, approval requests and errors; click it to open the window. Works without internet access. Turn it off in Settings → Voice and notifications.",
-            "Phone access: the QR code now appears on the home screen as soon as it's ready, so you don't have to keep the card open. It goes away once your phone connects.",
-            "Phone access, weather and the cloud map now retry automatically instead of showing an error on the first try, and tell you to wait a little longer on mainland China networks. The first-time tunnel download shows progress and resumes if interrupted.",
-            "Fixed the broken avatar image in the ring preview when creating your own character.",
-            "Fixed the home screen showing the same update notes twice after an automatic update.",
-            "The automatic backup before each upgrade no longer includes program files, only your data, so it's faster and smaller."
+            "Web search now works with Kimi, Model Studio, ModelScope and TokenHub, with no sign-up or key. Searches go through Exa and Parallel, which receive your search terms. You can turn it off in Settings.",
+            "Chinese interface: a step-by-step guide that helps first-time users in mainland China get a free key and fills it in automatically.",
+            "Say hi or tell her about your day and she actually talks back, instead of \"Got it, I'll look into it.\"",
+            "Sign in with ChatGPT: where ChatGPT is available, just click the button the first time you open SacShark. Free accounts work. If Codex isn't on your computer, it's downloaded from OpenAI and its signature is checked.",
+            "A status line below the message box in Sessions: model and thinking effort, context used, 5-hour and weekly limits with reset times, and Fable left. Click it for details. Limits appear only when you use a Claude Code or Codex subscription.",
+            "ModelScope grants its daily credits only after you sign in to its site. If you sign in later in the day, SacShark now notices and starts using them.",
+            "New light look: choose Light or Match system in Settings → Appearance, separately on each device. Dark is still the default. On phones the top buttons move into a menu at the top right, with the volume slider kept outside, task steps are now a checklist with a spinner on the current one, and file cards are easier to read.",
+            "New app icon on a white background, matching the website. Automatic updates don't change the icon; to see it, download and run the installer once.",
+            "Settings and Usage are easier to leave: a ✕ at the top right, a sideways swipe or the back gesture on phones, or Esc on a computer. Share with a friend now has its own row in Settings.",
+            "Timed reminders: just say \"remind me in 20 minutes to turn off the stove\" or \"every weekday at 10 remind me to walk around\". You get a notification, a spoken reminder and a push to your phone. You can also schedule work: \"check the weather every day at 8\". Missed ones are announced when the computer is back on.",
+            "Companion (off by default; it asks first): a word when you've been sitting too long, are up much later than usual, or a program crashes, a few times a day at most. It gradually learns when you usually start using the computer. It only sees program names, never window titles or content, and the records stay on your own computer, where you can view or clear them.",
+            "A heads-up a few hours before rain or snow (using the location on the weather tile, only while you're usually awake), and when the system disk is almost full. Each can be turned off in Settings → Companion.",
+            "Single-player game too hard? Say \"make it easier\": your save is backed up before anything changes, and one sentence switches it back. Games with anti-cheat, online competitive play or online verification are never touched.",
+            "On iPhone and iPad, pull down from the top to refresh when you open it from the Home Screen. Tapping a button quickly no longer zooms the page.",
+            "Added ModelScope: free daily credits, charged per request. Requires a linked, real-name-verified Alibaba Cloud account.",
+            "Added Tencent Cloud TokenHub: each language model comes with 1 million free tokens. Nothing is charged unless you turn on pay-as-you-go.",
+            "Free quota can now be combined: save keys for Model Studio, ModelScope and TokenHub, and when one runs out or is busy the next takes over, using the same model where possible, without interrupting your task. When all of it is used up, you're asked before a paid provider is used.",
+            "With these three providers you can choose \"Automatic\", which picks a model by task difficulty. Sessions show the provider and model actually in use.",
+            "With these three providers, say \"have another model check it\" and a different model verifies the result independently, then tells you what's right and what's wrong.",
+            "You can now use the flagship model Fable: tell the assistant \"use Fable to…\" and it's used for that one task only, or pick it in a session's model menu. The interface turns gold while it runs. It uses your limits faster, so the assistant never uses it on its own.",
+            "Tasks running at the same time no longer edit the same file at once: one waits for the other to finish, or works on something else first.",
+            "When a task finishes, it leaves an automatic note about its changes for any task waiting to edit the same file. If the two requests contradict each other, you're asked which one you want.",
+            "If a task waited too long and couldn't make its change, it continues automatically once the file is free, so you don't have to ask again. You can cancel this at any time.",
+            "Undo now restores only the files that step changed, leaving other running tasks alone. If a file was changed again later, you're asked first.",
+            "Approval requests now say in one sentence what will happen and which files are affected, such as \"Create a receipts summary and move 3 duplicate files to the Recycle Bin\". The original command is still under Details.",
+            "The assistant now moves deleted files to the Recycle Bin (Trash on Mac) so you can restore them, and deletes permanently only when you ask for it.",
+            "While a task runs, each step now says what it is doing. Reading many files in a row is shown as one line; tap it to see them all.",
+            "The Character row in Settings now shows your current character's picture.",
+            "Fixed greetings like \"Good morning\" or \"How are you?\" being treated as a task to look into. The assistant now just answers.",
+            "Fixed task steps sometimes appearing in Chinese when you use the app in English.",
+            "Fixed automatic backup failing when the working folder is empty.",
+            "Now and then, \"Thinking\" turns into \"Sharking\" or \"Target locked\". At high effort (red light) it says \"Hunting\". You can turn this off with Playful status text in Settings."
           ]
         }
       ]
