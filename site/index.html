@@ -68,6 +68,14 @@
   .iris { display:flex; gap:24px; align-items:center; background:var(--card); border-radius:18px; padding:24px; border:1px solid var(--line); }
   .iris img { width:132px; height:132px; border-radius:50%; flex:none; object-fit:cover; border:3px solid var(--acc); }
   .iris p { margin:6px 0 0; color:var(--dim); }
+  .hear { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; font-size:14px; color:var(--dim); }
+  .hear button { position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:8px; padding:7px 16px 7px 13px; border-radius:999px; border:1px solid var(--pill); background:transparent; color:var(--fg); font:inherit; cursor:pointer; }
+  .hear button:hover, .hear button.on { border-color:var(--acc); }
+  .hear button::before { content:""; position:absolute; inset:0; background:var(--acc-soft); transform:scaleX(var(--p,0)); transform-origin:left; }
+  .hear button > * { position:relative; }
+  .hear i { width:0; height:0; border-left:9px solid var(--acc-text); border-top:6px solid transparent; border-bottom:6px solid transparent; }
+  .hear .on i { width:10px; height:10px; border:0; border-radius:2px; background:var(--acc-text); }
+  html.en .hear [data-v=zh] { order:1; }   /* 当前语言的排前面 */
   .cta { text-align:center; background:var(--cta); border:1px solid var(--cta-line); border-radius:20px; padding:36px 22px; }
   .cta h2 { margin-top:0; }
   footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); text-align:center; color:var(--dim); font-size:14px; }
@@ -76,7 +84,7 @@
   .fbbtn { border:1px solid var(--acc); border-radius:999px; padding:7px 20px; color:var(--fg); font-weight:600; text-decoration:none; }
   .fbbtn:hover { background:var(--acc-soft); }
   @media (max-width:560px) { footer .links > span { flex-basis:100%; } }
-  @media (max-width:760px) { h1 { font-size:36px; } h2 { font-size:25px; } .steps, .grid, .privacy { grid-template-columns:1fr; } .iris { flex-direction:column; text-align:center; } .langsw { top:12px; right:12px; } }
+  @media (max-width:760px) { h1 { font-size:36px; } h2 { font-size:25px; } .steps, .grid, .privacy { grid-template-columns:1fr; } .iris { flex-direction:column; text-align:center; } .hear { justify-content:center; } .langsw { top:12px; right:12px; } }
 </style>
 <script>
   // 语言：先看上次手动选的，再看浏览器语言
@@ -188,6 +196,9 @@
         <h3 class="en">Meet Iris</h3><h3 class="zh">认识一下 Iris</h3>
         <p class="en">Your default assistant: dependable and direct, with a touch of wit. Keep her as she is, or reshape her into an assistant that's entirely your own.</p>
         <p class="zh">你的默认助手：可靠、直接，偶尔带点幽默。你可以保持原样，也可以把她塑造成完全属于你的助手。</p>
+        <div class="hear"><span class="en">Hear her voice</span><span class="zh">听听她的声音</span>
+          <button type="button" data-v="zh" aria-pressed="false"><i></i><span class="en">Chinese</span><span class="zh">中文</span></button>
+          <button type="button" data-v="en" aria-pressed="false"><i></i><span class="en">English</span><span class="zh">英文</span></button></div>
       </div>
     </div>
   </section>
@@ -216,6 +227,21 @@
   </footer>
 </main>
 <script src="feedback.js" defer></script>
+<script>
+// 听听她的声音：点一下播放，再点一下停；同时只放一段，点了才下载
+(() => {
+  let now = null;
+  const stop = () => { if (!now) return; const { a, b } = now; now = null; a.pause(); b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); b.style.removeProperty('--p'); };
+  document.querySelectorAll('.hear button').forEach(b => b.onclick = () => {
+    const same = now && now.b === b; stop(); if (same) return;
+    const a = new Audio(`iris-${b.dataset.v}.mp3`), me = now = { a, b };
+    b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    a.onended = a.onerror = () => { if (now === me) stop(); };
+    a.play().catch(() => { if (now === me) stop(); });
+    (function tick() { if (now !== me) return; if (a.duration) b.style.setProperty('--p', Math.min(1, a.currentTime / a.duration)); requestAnimationFrame(tick); })();
+  });
+})();
+</script>
 <script>
   document.querySelectorAll('.langsw button').forEach(function(b){
     if (document.documentElement.className === b.dataset.l) b.classList.add('on');
