@@ -31,10 +31,12 @@ $l=New-Object Windows.Forms.Label -Property @{Text=$env:SS_NOTE;Location='20,16'
 $a=New-Object Windows.Forms.TextBox -Property @{Location='20,86';Width=400;UseSystemPasswordChar=$true}
 $b=New-Object Windows.Forms.TextBox -Property @{Location='20,122';Width=400;UseSystemPasswordChar=$true;Visible=$two}
 $e=New-Object Windows.Forms.Label -Property @{Location='20,156';Size='400,24';ForeColor='Firebrick'}
+$c=New-Object Windows.Forms.CheckBox -Property @{Text='显示密码';Location='20,192';Size='140,26'}
+$c.Add_CheckedChanged({$a.UseSystemPasswordChar=-not $c.Checked;$b.UseSystemPasswordChar=-not $c.Checked})
 $ok=New-Object Windows.Forms.Button -Property @{Text='确定';Location='228,188';Size='92,32'}
 $no=New-Object Windows.Forms.Button -Property @{Text='取消';Location='328,188';Size='92,32';DialogResult='Cancel'}
 $ok.Add_Click({ if($two -and $a.Text.Length -lt 12){$e.Text='至少 12 个字符'}elseif($two -and $a.Text -cne $b.Text){$e.Text='两次输入的不一样'}elseif(!$a.Text){$e.Text='请输入密码'}else{$f.DialogResult='OK'} })
-$f.AcceptButton=$ok;$f.CancelButton=$no;$f.Controls.AddRange(@($l,$a,$b,$e,$ok,$no));$f.Add_Shown({$f.Activate();$a.Focus()})
+$f.AcceptButton=$ok;$f.CancelButton=$no;$f.Controls.AddRange(@($l,$a,$b,$e,$c,$ok,$no));$f.Add_Shown({$f.Activate();$a.Focus()})
 if($f.ShowDialog() -eq 'OK'){[Console]::Write([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($a.Text)))}else{exit 3}`;
   const r = spawnSync('powershell.exe', ['-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', Buffer.from(ps, 'utf16le').toString('base64')],
     { encoding: 'utf8', env: { ...process.env, SS_TITLE: title, SS_NOTE: note, SS_TWICE: twice ? '1' : '' }, timeout: 30 * 60e3 });
