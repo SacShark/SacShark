@@ -9,6 +9,7 @@
 // 什么时候开始加密：新版稳定运行一分钟以后（arm）。万一新版起不来退回旧版，旧版看到的还是能用的明文。
 // 回滚到不认识加密的旧版：先换回明文（disarm）。
 // 解不开（比如数据文件夹搬到了新电脑）：当作没填 Key，请用户重新填；解不开的原文留着不丢。
+// 确定是换了电脑（不是一时出错）：留着旧的 vault.json，另外生成一把新的主钥匙，重新填的 Key 照样加密。
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -21,14 +22,16 @@ export const isSealed = s => typeof s === 'string' && s.startsWith(PRE);
 const PS = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
 function dpapi(verb, b64) {   // 内容从标准输入给，不进命令行
   const r = spawnSync(PS, ['-NoProfile', '-NonInteractive', '-Command',
-    `Add-Type -AssemblyName System.Security;$b=[Convert]::FromBase64String([Console]::In.ReadLine());[Convert]::ToBase64String([Security.Cryptography.ProtectedData]::${verb}($b,[Text.Encoding]::UTF8.GetBytes('${SERVICE}'),'CurrentUser'))`],
-  { input: b64 + '\n', encoding: 'utf8', windowsHide: true, timeout: 20000 });
+    `Add-Type -AssemblyName System.Security;$b=[Convert]::FromBase64String([Console]::In.ReadLine());try{[Convert]::ToBase64String([Security.Cryptography.ProtectedData]::${verb}($b,[Text.Encoding]::UTF8.GetBytes('${SERVICE}'),'CurrentUser'))}catch{$h=$_.Exception.GetBaseException().HResult;if($h -eq 0x8009000B -or $h -eq 0x8007000D){exit 44};[Console]::Error.Write($_.Exception.GetBaseException().Message);exit 1}`],
+  { input: b64 + '\n', encoding: 'utf8', windowsHide: true, timeout: 10000 });
+  if (r.status === 44) throw Object.assign(new Error('不是这台电脑、这个用户加密的'), { gone: verb === 'Unprotect' });   // gone：确定解不开，重试也没用
   const out = String(r.stdout || '').trim();
   if (r.status !== 0 || !/^[A-Za-z0-9+/=]+$/.test(out)) throw new Error(String(r.error?.message || r.stderr || 'DPAPI').trim().slice(0, 200));
   return out;
 }
 function keychain(args, input) {
-  const r = spawnSync('/usr/bin/security', args, { input, encoding: 'utf8', timeout: 20000 });
+  const r = spawnSync('/usr/bin/security', args, { input, encoding: 'utf8', timeout: 10000 });
+  if (r.status === 44) throw Object.assign(new Error('钥匙串里没有这一条'), { gone: true });   // 44 = errSecItemNotFound；钥匙串锁着是别的代码
   if (r.status !== 0) throw new Error(String(r.error?.message || r.stderr || 'Keychain').trim().slice(0, 200));
   return String(r.stdout || '').trim();
 }
@@ -40,16 +43,24 @@ const SYSTEM = {
   },
 }[process.platform];
 
+// 把 config.json 里的 Key 换回明文（退回旧版前用）；解不开的保持原样
+export function unsealFile(dataDir, system) {
+  const f = path.join(dataDir, 'config.json'), raw = JSON.parse(fs.readFileSync(f, 'utf8')), v = createVault({ dataDir, ...(system ? { system } : {}) });
+  const next = JSON.stringify(v.unseal(raw), null, 2);
+  if (next !== JSON.stringify(raw, null, 2)) { fs.writeFileSync(f + '.tmp', next, { mode: 0o600 }); fs.renameSync(f + '.tmp', f); }
+}
+
 export function createVault({ dataDir, log = () => {}, system = SYSTEM }) {
   const FILE = path.join(dataDir, 'vault.json');
-  let master = null, failedAt = 0, armed = false;
+  let master = null, failedAt = 0, fails = 0, gone = false, armed = false;
   const opened = new Map();   // 密文 → 明文：配置经常读，不用每次都解
 
   function unlock(create) {
     if (master) return master;
-    if (!system || process.env.AGENT_DESK_NO_VAULT === '1' || Date.now() - failedAt < 60e3) return null;
+    if (!system || process.env.AGENT_DESK_NO_VAULT === '1' || (Date.now() - failedAt < Math.min(60e3 * 2 ** (fails - 1), 600e3) && !(create && gone))) return null;
     try {
       let meta = null; try { meta = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+      if (meta && create && gone) { fs.renameSync(FILE, path.join(dataDir, `vault.old-${Date.now()}.json`)); meta = null; log('原来的主钥匙在这台电脑上解不开，换一把新的'); }
       if (!meta) {
         if (!create) return null;
         const k = crypto.randomBytes(32).toString('base64');
@@ -58,8 +69,12 @@ export function createVault({ dataDir, log = () => {}, system = SYSTEM }) {
         fs.writeFileSync(FILE + '.tmp', JSON.stringify(meta, null, 1), { mode: 0o600 }); fs.renameSync(FILE + '.tmp', FILE);
       }
       const k = Buffer.from(system.unwrap(meta), 'base64'); if (k.length !== 32) throw new Error('主钥匙长度不对');
+      fails = 0; gone = false;
       return (master = k);
-    } catch (e) { failedAt = Date.now(); log(`系统加密用不了：${e.message}`); return null; }
+    } catch (e) {
+      const was = gone; failedAt = Date.now(); fails++; gone = !!e.gone; log(`系统加密用不了：${e.message}`);
+      return create && gone && !was ? unlock(true) : null;
+    }
   }
   function seal(s) {
     if (typeof s !== 'string' || !s || isSealed(s)) return s;
@@ -95,8 +110,8 @@ export function createVault({ dataDir, log = () => {}, system = SYSTEM }) {
   }
   // 读进来：密文换成明文；解不开的当作没填
   const openConfig = raw => { let any = false; const c = mapKeys(raw, v => { if (!isSealed(v)) return v; any = true; return open(v) ?? ''; }); if (any) armed = true; return c; };
-  // 写出去：已经开始加密的才加密；解不开、又没填新的，保留原来的密文
-  const sealConfig = (cfg, rawOld) => mapKeys(cfg, (v, was) => (!v && isSealed(was) && open(was) === null ? was : armed ? seal(v) : v), rawOld);
+  // 写出去：已经开始加密的才加密。空字符串 = 读的时候没解开，保留原来的密文（真要清掉 Key 的地方写 undefined 或整项删掉）
+  const sealConfig = (cfg, rawOld) => mapKeys(cfg, (v, was) => (v === '' && isSealed(was) ? was : armed ? seal(v) : v), rawOld);
 
   // 升级前的自动备份里也有一份配置：一样加密（只动 Key 这几个字段）
   function sealBackups() {
@@ -112,6 +127,6 @@ export function createVault({ dataDir, log = () => {}, system = SYSTEM }) {
     }
     return n;
   }
-  return { seal, open, openConfig, sealConfig, sealBackups, armed: () => armed,
+  return { seal, open, unseal: raw => mapKeys(raw, v => open(v) ?? v), openConfig, sealConfig, sealBackups, armed: () => armed,
     arm() { armed = !!unlock(true); return armed; }, disarm() { armed = false; } };
 }

@@ -21,6 +21,7 @@ import { APP_NAME, APP_VERSION } from './brand.js';
 import { runMigrations } from './migrate.js';
 import { createUpdater, newer as verNewer } from './update.js';
 import { createVault } from './vault.js';
+import appver from './appver.cjs';
 import { between as patchBetween } from './patchnotes.js';
 import { createFiles } from './files.js';
 import { createOfficeKeep } from './officekeep.js';
@@ -122,8 +123,9 @@ setTimeout(() => {
 }, Number(process.env.AGENT_DESK_VAULT_MS) || 60e3).unref?.();
 // 要换回的旧版不认识加密：先把 Key 换回明文，不然旧版用不了
 function keysForOldVersion(dir) {
+  const c = loadConfig();   // 先读：读到密文才知道已经加密了
   if (!vault.armed() || fs.existsSync(path.join(dir, 'vault.js'))) return;
-  const c = loadConfig(); vault.disarm(); saveConfig(c);
+  vault.disarm(); saveConfig(c);
 }
 function current(cfg = loadConfig()) { return providerState(cfg); }
 function publicConfig(cfg) {
@@ -1141,9 +1143,9 @@ export const SENSITIVE_RE = new RegExp([
   'AppData[\\\\/]+(Local|Roaming)[\\\\/]+(Google|Microsoft[\\\\/]+Edge|Mozilla|BraveSoftware)',
   'Library[\\\\/]+(Keychains|Cookies|Messages|Mail)', 'Application Support[\\\\/]+(Google|com\\.apple\\.TCC)',
   'Weixin[\\\\/]', 'xwechat', 'WeChat Files', '\\.pfx', '\\.p12\\b', '\\.ppk\\b', '\\.pem\\b', '_token\\b', '\\btoken\\b',
-  '\\.npmrc', '\\.netrc', '\\.pypirc', '\\.kube[\\\\/]+config', '\\.docker[\\\\/]+config\\.json', '\\bgh[\\\\/]+hosts\\.yml', 'GitHub CLI', '\\.codex[\\\\/]+auth\\.json',
+  '\\.npmrc', '\\.netrc', '\\.pypirc', '\\.kube[\\\\/]+config', '\\.docker[\\\\/]+config\\.json', '\\bgh[\\\\/]+hosts\\.yml', '(Roaming|APPDATA[%})"\']*)[\\\\/]+GitHub CLI', '\\.codex[\\\\/]+auth\\.json',
   // 本软件自己的：存 Key、登录、手机配对的文件，升级备份里也有一份配置；还有给更新签名的钥匙
-  '\\.agent-desk[\\\\/"\'\\s]*((;|&&)[\\s\\S]*)?\\b(config|chatgpt|vault|webpush)\\.json', '\\.agent-desk[\\\\/]+(upgrade-backups|tunnel)\\b', '(\\.\\.[\\\\/]+){2}(config|chatgpt|vault|webpush)\\.json',
+  '\\.agent-desk[\\\\/"\'\\s,]*([;&|\\r\\n][\\s\\S]*)?\\b(config|chatgpt|vault|webpush)\\.json', '\\.agent-desk[\\\\/]+[\\w.-]*[*?]', '\\.agent-desk[\\\\/]+(upgrade-backups|tunnel)\\b', '(\\.\\.[\\\\/]+){2}(config|chatgpt|vault|webpush)\\.json',
   '\\b(vault|chatgpt)\\.json', '\\.sacshark-(sign|r2)',
 ].join('|'), 'i');
 export const AUTO_ASK_RE = new RegExp([
@@ -2807,8 +2809,14 @@ function openBrowser(url) {
 }
 
 const URL_ = `http://127.0.0.1:${PORT}`;
-server.on('error', e => {
-  if (e.code === 'EADDRINUSE' && process.env.AGENT_DESK_CORE) {
+server.on('error', async e => {
+  // 端口的问题和版本无关：别算成"这一版起不来"
+  if (globalThis.__sacApp) try { const s = appver.loadState(); if (s.boot) { s.boot = null; appver.saveState(s); } } catch { /* ignore */ }
+  if (globalThis.__sacApp && e.code !== 'EADDRINUSE') {   // 比如端口被 Windows 划走了（EACCES）：说清楚再退出，不然会一直重启
+    const { app, dialog } = await import('electron');
+    dialog.showErrorBox(tr(`${APP_NAME} 启动失败`, `${APP_NAME} couldn't start`), tr(`用不了本机端口 ${PORT}（${e.code || e.message}）。重启电脑后通常就好；还不行的话，请写信到 feedback@sacshark.com。`, `Can't use local port ${PORT} (${e.code || e.message}). Restarting your computer usually fixes this. If it doesn't, write to feedback@sacshark.com.`));
+    app.exit(0);
+  } else if (e.code === 'EADDRINUSE' && process.env.AGENT_DESK_CORE) {
     console.error(`端口 ${PORT} 被占用了（可能是上次没关干净的 ${APP_NAME}），起不来。`);
     process.exit(3);
   } else if (e.code === 'EADDRINUSE') {

@@ -65,7 +65,10 @@ export function createMine({ official, dataDir = process.env.AGENT_DESK_DATA_DIR
     try { if (fs.realpathSync(l) === want) return; } catch { /* 没有，或者指向的已经不在了 */ }
     rmx(l); fs.symlinkSync(want, l, process.platform === 'win32' ? 'junction' : 'dir');
   }
-  function seed() { copy(official, BASE); copy(official, CODE); rmx(RUN, { recursive: true }); rmx(GOOD, { recursive: true }); }
+  // 整个挪开再删：有文件被占用时，要么还在、要么没了，不会剩半份
+  function drop(d) { if (!fs.existsSync(d)) return; const old = d + '.old'; rmx(old, { recursive: true }); move(d, old); try { rmx(old, { recursive: true }); } catch { /* 下次再清 */ } }
+  // BASE 一定最后换：它和官方一样就表示"这一版处理完了"。前面哪一步没成（比如文件夹正被别的窗口开着），下次启动会重来
+  function seed() { copy(official, CODE); drop(RUN); drop(GOOD); copy(official, BASE); }
 
   // 改过的文件有没有明显的错：js 用 node --check，json / html 在 insane 里查
   function errors(dir, ch) {
@@ -113,11 +116,13 @@ export function createMine({ official, dataDir = process.env.AGENT_DESK_DATA_DIR
     const files = ch.map(x => x.p);
     if (bad.length || errs.length) {
       log(`v${from} → v${to}：改动没能自动加上（${bad.join('、') || errs.join('；')}），先用官方原版，改动在 ${dir}`);
-      rmx(next, { recursive: true }); seed();
-      return { on: true, parked: { from, to, dir, files, conflicts: bad, errors: errs, at: Date.now() } };
+      rmx(next, { recursive: true });
+      const s = { on: true, parked: { from, to, dir, files, conflicts: bad, errors: errs, at: Date.now() } };
+      save(s); seed(); return s;
     }
-    copy(official, BASE); swap(next, RUN); copy(RUN, CODE); rmx(GOOD, { recursive: true });
-    if (!now.length) { rmx(RUN, { recursive: true }); return { on: st.on }; }   // 新版已经包含了所有改动
+    copy(next, CODE); if (now.length) swap(next, RUN); else { drop(RUN); rmx(next, { recursive: true }); }
+    drop(GOOD); copy(official, BASE);   // 顺序同 seed：最可能被占用的 code 先动，BASE 最后
+    if (!now.length) return { on: st.on };   // 新版已经包含了所有改动
     log(`v${from} → v${to}：${files.length} 个文件的改动已加到新版`);
     return { on: st.on, trying: { carried: true, from, to, files, dir } };
   }
@@ -126,6 +131,12 @@ export function createMine({ official, dataDir = process.env.AGENT_DESK_DATA_DIR
   function fail(why) {
     leaving = true;
     const st = load(), t = st.trying || {}, dir = path.join(at('broken'), stamp());
+    const clear = () => { try { const a = av.loadState(); if (a.boot) { a.boot = null; av.saveState(a); } } catch { /* 不是官方版本的问题，别算到它头上 */ } };
+    if (!st.trying) {   // 一直好好的那份突然起不来，多半不是代码的问题：再试一次，还不行就先用官方的。不能拿它自己换它自己，那样会一直重启
+      const n = (st.fails || 0) + 1, off = n >= 2;
+      save({ ...st, tries: 0, fails: off ? 0 : n, ...(off ? { on: false, result: { ok: false, off: true, why: String(why).slice(0, 300), at: Date.now() } } : {}) });
+      log(`改过的程序没能启动（${why}），${off ? '连续两次了，先用官方原版' : '再试一次'}`); clear(); return;
+    }
     if (has(RUN)) { archive('broken', diff(BASE, RUN), BASE, RUN); copy(RUN, dir); }
     const back = has(GOOD);
     if (back) copy(GOOD, RUN); else rmx(RUN, { recursive: true });
@@ -133,7 +144,8 @@ export function createMine({ official, dataDir = process.env.AGENT_DESK_DATA_DIR
     s.lastFail = s.result;   // 提示说过一次就清掉，这份留给助手查
     if (t.carried) { s.parked = { from: t.from, to: t.to, dir: t.dir, files: t.files, conflicts: [], errors: [s.result.why], at: Date.now() }; s.result = null; copy(official, CODE); }
     save(s); log(`改过的程序没能启动（${why}），${back ? '已换回上一份能用的' : '已换回官方原版'}`);
-    try { const a = av.loadState(); if (a.boot) { a.boot = null; av.saveState(a); } } catch { /* 不是官方版本的问题，别算到它头上 */ }
+    clear();
+    try { const b = at('broken'); for (const n of fs.readdirSync(b).sort().slice(0, -3)) rmx(path.join(b, n), { recursive: true }); } catch { /* 还没有 */ }   // 只留最近 3 份
   }
 
   // 启动时：返回要跑的文件夹，null = 跑官方的
@@ -155,7 +167,7 @@ export function createMine({ official, dataDir = process.env.AGENT_DESK_DATA_DIR
     save({ ...st, tries: t ? st.tries : 0, ...(t ? { result: { ok: true, carried: !!t.carried, to: t.to, n: (t.files || []).length, reason: t.reason || '', at: Date.now() } } : {}) });
   }
   // 又稳定跑了一会儿：记成能用的
-  function stable() { const st = load(); if (st.trying) copy(RUN, GOOD); save({ ...st, trying: undefined, tries: 0 }); }
+  function stable() { const st = load(); if (st.trying) copy(RUN, GOOD); save({ ...st, trying: undefined, tries: 0, fails: 0 }); }
   // 没等到稳定就正常退出了：不算失败
   function quit() { const st = load(); if (st.tries) save({ ...st, tries: st.tries - 1 }); }
 

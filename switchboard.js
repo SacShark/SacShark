@@ -109,6 +109,13 @@ function dropThinking(b) {
   return { ...b, messages: b.messages.map(m => Array.isArray(m.content) ? { ...m, content: m.content.filter(c => !/^(redacted_)?thinking$/.test(c.type)) } : m).filter(m => !Array.isArray(m.content) || m.content.length) };
 }
 
+// 估算一个请求要多少 token。图片和附件是按内容算的，和文件大小无关：不能拿那一大串编码去除（以前这样算，发两张大图就会把所有模型都误标成用完）
+export function estTokens(body) {
+  let extra = 0;
+  const text = JSON.stringify(body, (k, v) => { if (v && typeof v === 'object' && v.type === 'base64' && typeof v.data === 'string') { extra += v.media_type === 'application/pdf' ? Math.min(100e3, v.data.length / 40) : 2000; return undefined; } return v; });
+  return Math.ceil(Buffer.byteLength(text) / 3 + extra) + 4000;
+}
+
 // onSwitch(tab, { from, to, why, want })：真的换了平台或模型；askPaid(tab, entry) → 用户同意用付费的吗；fastFor(tab, model)：这是不是零碎小步骤
 export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, onHelper, fastFor, tierOf, log = console.log }) {
   const secret = crypto.randomBytes(18).toString('hex');
@@ -129,7 +136,7 @@ export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, o
   }
   // 用量记账（只有写了 quota 的平台，即百炼）：估算这次请求要多少，加上已用的快到赠送数量了就不发
   const usedOf = c => loadConfig().providers?.[c.id]?.used?.[c.model] || 0;
-  const tooClose = (c, est) => guarded(loadConfig(), c.id) && usedOf(c) + est > PROVIDERS[c.id].quota * 0.97;
+  const room = c => (guarded(loadConfig(), c.id) ? PROVIDERS[c.id].quota * 0.97 - usedOf(c) : Infinity);   // 还能用多少
   function addUse(c, n) {
     const cfg = loadConfig(), p = cfg.providers?.[c.id]; if (!p || !(n > 0)) return;
     p.used = { ...(p.used || {}), [c.model]: (p.used?.[c.model] || 0) + Math.round(n) }; saveConfig(cfg);
@@ -214,7 +221,7 @@ export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, o
     const slot = kind ? `${tab}#${crypto.createHash('sha1').update(JSON.stringify(body.messages?.[0]?.content ?? '')).digest('hex').slice(0, 12)}` : tab;
     const tier = body.model === AUTO ? tierOf?.(tab) || 'medium' : '', want = body.model + (tier && '/' + tier), fast = tab === 'front' || !!fastFor?.(tab, body.model);
     let why = '', from = null, fail = null;
-    const est = Math.ceil(Buffer.byteLength(JSON.stringify(body)) / 3) + 4000;
+    const est = estTokens(body), tight = new Set();   // tight：还没用完、但放不下这一次的。只跳过这一次，不标成用完
     const serve = async (c, r) => {
       const p = last.get(slot);
       // 简单任务顺手先试魔搭，它今天没额度：任务还没开始，用户也没选它，不用提
@@ -268,9 +275,9 @@ export function createSwitchboard({ loadConfig, saveConfig, onSwitch, askPaid, o
       ready.sort((a, b) => full(a) - full(b));
     }
     ready.forEach((c, k) => { c.alone = !ready.slice(k + 1).some(x => family(x.model) === family(c.model)); });
-    for (const c of ready) { if (isOut(loadConfig(), c.id, c.model) || cooling(c)) continue; if (tooClose(c, est)) { markOut(c); why ||= 'out'; from ||= c; continue; } if (await attempt(c)) return; }
+    for (const c of ready) { if (isOut(loadConfig(), c.id, c.model) || cooling(c)) continue; if (est > room(c)) { if (room(c) <= 0) markOut(c); else tight.add(c); why ||= 'out'; from ||= c; continue; } if (await attempt(c)) return; }
     // 还有额度、只是暂时忙（或 Key 有问题）：把原来的报错交回去，Claude Code 自己会隔一会儿重试
-    if (list.some(c => !isOut(loadConfig(), c.id, c.model))) return fail ? pass() : json(529, 'overloaded_error', 'Overloaded');
+    if (list.some(c => !tight.has(c) && !isOut(loadConfig(), c.id, c.model))) return fail ? pass() : json(529, 'overloaded_error', 'Overloaded');
 
     if (!fast) {
       const paid = paidFallback(loadConfig());

@@ -1,10 +1,19 @@
 // 程序的入口：决定跑哪一份，再把服务（service.js）拉起来。
 // 平时就是旁边的 service.js。桌面版里，用户让助手改过程序的话，跑他自己那份（<数据目录>/mine/run，见 mine.js）；
 // 他那份起不来就换回能用的，再重启。这个文件总是用官方的，用户那份里的同名文件不会被用到。
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+// 自动更新的版本上次没起来、这是第二次：再不行外壳就会退回旧版（appver.cjs 的 pickRoot）。旧版不认识加密的 Key，先换回明文；
+// 这次起来了的话，一分钟后会重新加密。放在最前面：service.js 一加载就出错时也来得及
+if (globalThis.__sacApp?.version) {
+  try {
+    const sh = globalThis.__sacApp, av = (await import('./appver.cjs')).default, s = av.loadState();
+    if (s.boot?.v === sh.version && s.boot.tries >= 2 && [s.prev && av.dirOf(s.prev), sh.bundled].some(d => d && fs.existsSync(d) && !fs.existsSync(path.join(d, 'vault.js')))) (await import('./vault.js')).unsealFile(av.DATA);
+  } catch (e) { console.error('[Key 加密]', e.message); }
+}
 const STABLE = Number(process.env.AGENT_DESK_MINE_STABLE) || 20e3;   // 页面能打开以后，再稳定跑这么久才算能用（测试时可以调短）
 let dir = null, mine = null;
 // globalThis.__sacApp 只有桌面版才有；浏览器版由 core.js 管重启和退回
