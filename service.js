@@ -20,6 +20,7 @@ import { createAssistant } from './assistant.js';
 import { APP_NAME, APP_VERSION } from './brand.js';
 import { runMigrations } from './migrate.js';
 import { createUpdater, newer as verNewer } from './update.js';
+import { createVault } from './vault.js';
 import { between as patchBetween } from './patchnotes.js';
 import { createFiles } from './files.js';
 import { createOfficeKeep } from './officekeep.js';
@@ -70,11 +71,12 @@ const ASSISTANT_ID = 'assistant';
 
 // { provider: 当前后端 id, providers: { [id]: { apiKey, baseUrl, authType, model } } }
 const DEFAULT_CONFIG = { provider: '', providers: {} };
+const vault = createVault({ dataDir: DATA_DIR, log: s => console.log(`[Key 加密] ${s}`) });   // Key 在文件里是加密的，读进内存后是明文
 const SYS_LANG = systemLang();
 
 function loadConfig() {
   let c;
-  try { c = { ...DEFAULT_CONFIG, ...JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8')) }; }
+  try { c = vault.openConfig({ ...DEFAULT_CONFIG, ...JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8')) }); }
   catch { c = { ...DEFAULT_CONFIG, providers: {} }; }
   setLang(c.lang || SYS_LANG);
   return c;
@@ -107,7 +109,21 @@ async function langApi(req, res) {
   return send(res, 200, langState());
 }
 function saveConfig(cfg) {
-  fs.writeFileSync(CONFIG_FILE, JSON.stringify(cfg, null, 2), { mode: 0o600 });
+  let old = null; try { old = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8')); } catch { /* 还没有 */ }
+  fs.writeFileSync(CONFIG_FILE, JSON.stringify(vault.sealConfig(cfg, old), null, 2), { mode: 0o600 });
+}
+// 稳定跑了一分钟才开始加密（原因见 vault.js 开头）；升级备份里的旧配置也一起
+setTimeout(() => {
+  try {
+    if (!vault.armed() && !vault.arm()) return;
+    if (fs.existsSync(CONFIG_FILE)) saveConfig(loadConfig());
+    const n = vault.sealBackups(); if (n) console.log(`[Key 加密] ${n} 份升级备份里的 Key 也已加密`);
+  } catch (e) { console.error('[Key 加密]', e.message); }
+}, Number(process.env.AGENT_DESK_VAULT_MS) || 60e3).unref?.();
+// 要换回的旧版不认识加密：先把 Key 换回明文，不然旧版用不了
+function keysForOldVersion(dir) {
+  if (!vault.armed() || fs.existsSync(path.join(dir, 'vault.js'))) return;
+  const c = loadConfig(); vault.disarm(); saveConfig(c);
 }
 function current(cfg = loadConfig()) { return providerState(cfg); }
 function publicConfig(cfg) {
@@ -1124,7 +1140,11 @@ export const SENSITIVE_RE = new RegExp([
   'Login Data', 'Cookies', 'Web Data', 'Local State', 'key4\\.db', 'logins\\.json', '\\.kdbx', 'wallet', 'tdata[\\\\/]',
   'AppData[\\\\/]+(Local|Roaming)[\\\\/]+(Google|Microsoft[\\\\/]+Edge|Mozilla|BraveSoftware)',
   'Library[\\\\/]+(Keychains|Cookies|Messages|Mail)', 'Application Support[\\\\/]+(Google|com\\.apple\\.TCC)',
-  'Weixin[\\\\/]', 'xwechat', 'WeChat Files', '\\.pfx', '\\.pem\\b', '_token\\b', '\\btoken\\b',
+  'Weixin[\\\\/]', 'xwechat', 'WeChat Files', '\\.pfx', '\\.p12\\b', '\\.ppk\\b', '\\.pem\\b', '_token\\b', '\\btoken\\b',
+  '\\.npmrc', '\\.netrc', '\\.pypirc', '\\.kube[\\\\/]+config', '\\.docker[\\\\/]+config\\.json', '\\bgh[\\\\/]+hosts\\.yml', 'GitHub CLI', '\\.codex[\\\\/]+auth\\.json',
+  // 本软件自己的：存 Key、登录、手机配对的文件，升级备份里也有一份配置；还有给更新签名的钥匙
+  '\\.agent-desk[\\\\/"\'\\s]*((;|&&)[\\s\\S]*)?\\b(config|chatgpt|vault|webpush)\\.json', '\\.agent-desk[\\\\/]+(upgrade-backups|tunnel)\\b', '(\\.\\.[\\\\/]+){2}(config|chatgpt|vault|webpush)\\.json',
+  '\\b(vault|chatgpt)\\.json', '\\.sacshark-(sign|r2)',
 ].join('|'), 'i');
 export const AUTO_ASK_RE = new RegExp([
   '\\brm\\b', '\\brmdir\\b', '\\brd\\s', '\\bdel\\b', '\\berase\\b', 'remove-item', '\\bri\\s', 'rmtree', '\\.unlink', 'os\\.remove', 'os\\.rmdir',
@@ -1149,6 +1169,8 @@ export function autoGuard(name, input = {}) {
     if (SENSITIVE_RE.test(c)) return tr('碰到密码密钥类文件', 'touches password/key files');
     return '';
   }
+  if (name === 'Grep' && input.path && path.relative(DATA_DIR, path.resolve(String(input.path))) === '') return tr('在存放 Key 的文件夹里搜索内容', 'searches the folder that holds your keys');
+  if (input.file_path && /^(config|chatgpt|vault|webpush)\.json$/i.test(path.relative(DATA_DIR, path.resolve(String(input.file_path))))) return tr('碰到密码密钥类文件', 'touches password/key files');   // 数据文件夹换了位置也认
   if (['Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'Read', 'Glob', 'Grep'].includes(name)) // 只看路径，不看写进去的内容
     return SENSITIVE_RE.test(str(input.file_path || input.notebook_path || '') + ' ' + str(input.path || '') + ' ' + str(input.pattern || '')) ? tr('碰到密码密钥类文件', 'touches password/key files') : '';
   return SENSITIVE_RE.test(str(input)) ? tr('碰到密码密钥类文件', 'touches password/key files') : '';
@@ -2273,7 +2295,7 @@ const voice = createVoice({ dataDir: DATA_DIR, loadConfig, getCharacter: () => a
 const system = createSystem({ dataDir: DATA_DIR, log: s => console.log(`[本机] ${s}`) });
 const updater = createUpdater({ loadConfig, log: s => console.log(`[更新] ${s}`),
   busy: () => [...tabs.values(), ...slots].some(t => t.running),
-  tr, idleSeconds: async () => (await system.foreground().catch(() => null))?.idle ?? null });
+  tr, beforeRollback: keysForOldVersion, idleSeconds: async () => (await system.foreground().catch(() => null))?.idle ?? null });
 const officeKeep = createOfficeKeep({ dataDir: DATA_DIR, loadConfig, log: s => console.log(`[Office 存档] ${s}`) });
 // 手机或页面传来的文件，默认存到助手的工作目录下（用户说要放别处的，助手再挪过去）
 const files = createFiles({ dataDir: DATA_DIR, isSensitive: p => SENSITIVE_RE.test(p), log: s => console.log(`[文件] ${s}`) });

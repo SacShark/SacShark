@@ -60,6 +60,9 @@ for (const f of files) {
   });
 }
 
+// 没有公钥的安装包发出去，用户以后就收不到自动更新（见 updatesig.js、scripts/sign.mjs）
+if (pkg.updateFeed && !/^[A-Za-z0-9+/]{43}=$/.test(pkg.updateKey || '')) { console.error('\n✗ package.json 里没有更新签名的公钥（updateKey）。先运行 node scripts/sign.mjs new\n'); process.exit(1); }
+
 if (bad.length) {
   console.error(`\n✗ 打包前检查没过：程序里有 ${bad.length} 处个人的东西，先挪到数据文件夹（${DATA}）再打包。\n`);
   for (const b of bad.slice(0, 60)) console.error('  ' + b);

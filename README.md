@@ -78,7 +78,7 @@ SacShark is a local client. It does not provide or resell any AI service. You us
 
 **Using Codex (local):** SacShark likewise only launches the official Codex, signed in by you. Sign-in happens on OpenAI's own website, and Codex keeps the credentials itself; SacShark doesn't read them. OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use) apply.
 
-**Using an API key:** Keys are stored only on your computer, and requests go directly to the provider you choose, under that provider's terms and pricing.
+**Using an API key:** Keys are stored only on your computer, encrypted through the system (Windows data protection or the macOS Keychain), and requests go directly to the provider you choose, under that provider's terms and pricing.
 
 SacShark is an independent project. It is not affiliated with, endorsed by, or sponsored by Anthropic, OpenAI or any other provider.
 
@@ -125,6 +125,8 @@ Source-available under the [PolyForm Perimeter License 1.0.0](LICENSE):
 
 This is a source-available license, not an OSI-approved open-source license.
 
+The license covers the code, not the SacShark name, icon, mascot or the Iris character. See [Name and brand](TRADEMARKS.md).
+
 Third-party components included in the installer are subject to their own licenses. Claude Code is owned by Anthropic and used under Anthropic's terms.
 
 ---
@@ -156,5 +158,7 @@ npm run dist:mac   # build the macOS dmg (run on a Mac)
 | `tunnel.js` / `files.js` / `webpush.js` | Phone access, file transfer, push notifications |
 | `officekeep.js` | Office auto-archive |
 | `migrate.js` | Data backup and migration on upgrade |
+| `update.js` / `updatesig.js` | Automatic updates and the signature check |
+| `vault.js` | Encrypts saved keys |
 | `main.cjs` | Electron desktop shell |
 | `public/` | Front-end pages |

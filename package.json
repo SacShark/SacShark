@@ -3,6 +3,7 @@
   "version": "0.2.8",
   "updateRepo": "SacShark/SacShark",
   "updateFeed": "https://sacshark.com/version.json",
+  "updateKey": "",
   "description": "桌面 AI 助手：一两秒内回应，由 Claude Code 或 Codex 在后台完成任务",
   "main": "main.cjs",
   "scripts": {
@@ -44,6 +45,7 @@
     "files": [
       "main.cjs",
       "LICENSE",
+      "TRADEMARKS.md",
       "README.md",
       "README.zh-CN.md",
       "server.js",
@@ -83,6 +85,8 @@
       "brand.js",
       "update.js",
       "big.js",
+      "updatesig.js",
+      "vault.js",
       "patchnotes.json",
       "patchnotes.js",
       "appver.cjs",

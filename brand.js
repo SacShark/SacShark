@@ -15,3 +15,5 @@ export const UPDATE_REPO = /^[\w.-]+\/[\w.-]+$/.test(repo) ? repo : '';
 // 版本信息文件（官网上的 version.json）：检查更新先看它，国内也能访问；看不到再去 GitHub。环境变量 AGENT_DESK_UPDATE_FEED 可临时替换（测试用）
 const feed = process.env.AGENT_DESK_UPDATE_FEED || pkg.updateFeed || '';
 export const UPDATE_FEED = /^https:\/\/[^\s"'<>]+$/.test(feed) || (process.env.AGENT_DESK_UPDATE_TEST === '1' && /^http:\/\/127\.0\.0\.1:\d+\//.test(feed)) ? feed : '';
+// 核对更新签名用的公钥（见 updatesig.js）。没有公钥就不自动更新，只提示有新版。测试时（更新来源是本机）可以用环境变量换一把
+export const UPDATE_KEY = (process.env.AGENT_DESK_UPDATE_TEST === '1' && UPDATE_FEED.startsWith('http://127.0.0.1:') && process.env.AGENT_DESK_UPDATE_KEY) || String(pkg.updateKey || '');

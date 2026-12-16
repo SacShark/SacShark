@@ -1456,7 +1456,7 @@ document.getElementById('setbtn').onclick=async()=>{
     vr.innerHTML=`v${esc(u.current)}`+(!u.enabled?'':!u.desktop?` · ${L('开发版，不自动更新','Development build, no automatic updates')}`:u.ready?` · <b>${L(`v${esc(u.ready)} 已下载好，空闲时自动换上`,`v${esc(u.ready)} is ready and will be installed when idle`)}</b>`
       :u.staging?` · ${L(`正在下载 v${esc(u.latest)}…`,`Downloading v${esc(u.latest)}…`)}${u.progress?` ${mb(u.progress.done)} / ${mb(u.progress.total)} MB`:''}`
       :u.big?` · <b>${bigText(u)}</b> <span id="bigAct"></span>`
-      :u.error?` · ${L('检查更新失败','Update check failed')}`
+      :u.error?` · ${u.badSig?`<b>${esc(u.error)}</b>`:L('检查更新失败','Update check failed')}`
       :u.newer&&!u.auto?` · <b>${L(`有新版本 v${esc(u.latest)}`,`v${esc(u.latest)} available`)}</b> <a href="${esc(u.url)}" target="_blank" rel="noopener">${L('下载安装包','Download installer')}</a>`
       :u.newer&&u.held?` · ${L(`有新版本 v${esc(u.latest)}（已回滚，不会自动更新）`,`v${esc(u.latest)} available (rolled back, won't auto-update)`)}`
       :u.checkedAt?` · ${L('已是最新版本','Up to date')}`:'')

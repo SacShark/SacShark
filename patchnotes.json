@@ -11,7 +11,10 @@
         "「设置 → 版本」会显示你改动过的文件数量，可随时切换到官方原版或重新启用改动。界面无法打开时，也可以从托盘图标的右键菜单切换。",
         "新增阿里云百炼的开通引导，其中单独一步带你一键打开「免费额度用完即停」，确认后才会连接，避免额度用完后扣费。DeepSeek、Kimi 和智谱也有了获取 Key 的引导，并注明需要充值。",
         "百炼的用量由软件自行统计，某个模型快用到 100 万 Token 时会提前更换。以后新增的模型，需要你确认开关已打开才会启用。额度用完后仍想继续使用的，可在设置里选择按量付费。",
-        "同时保存了魔搭和其他平台的 Key 时，简单任务会优先使用魔搭当天赠送的额度，把一次性的额度留给较难的任务。"
+        "同时保存了魔搭和其他平台的 Key 时，简单任务会优先使用魔搭当天赠送的额度，把一次性的额度留给较难的任务。",
+        "更新更安全：新版本要核对作者的数字签名，签名不对就不会安装，正在用的版本不受影响。",
+        "保存的 API Key 改为加密存放，由 Windows 或 macOS 系统保管钥匙，升级备份里的也一样。数据文件夹被拷走也读不出 Key；换到新电脑后需要重新填一次。",
+        "自动模式下，碰到更多存放密码和登录信息的文件会先问你，包括本软件自己存 Key 的文件。"
       ]
     },
     "en": {
@@ -22,7 +25,10 @@
         "Customized home screen, menu and Memory page files also merge the new version's changes automatically, so you no longer have to choose between the new version and yours.",
         "Settings → Version shows how many files you've changed and lets you switch to the official version or turn your changes back on. If the interface won't open, you can switch from the tray icon's right-click menu.",
         "Alibaba Cloud Model Studio is safer to use on its free quota: usage is tracked per model and a model is swapped out before it reaches 1M tokens. Models added later stay off until you confirm the stop switch is on, or you can choose to keep going and pay.",
-        "If you've saved keys for ModelScope and another provider, simple tasks use ModelScope's daily credits first."
+        "If you've saved keys for ModelScope and another provider, simple tasks use ModelScope's daily credits first.",
+        "Safer updates: new versions must carry the author's digital signature. If it doesn't match, nothing is installed and your current version isn't affected.",
+        "Saved API keys are now encrypted, with the encryption key held by Windows or macOS, including in upgrade backups. Copying the data folder no longer exposes them. On a new computer you'll need to enter them again.",
+        "In auto mode, the app now asks before touching more files that hold passwords or sign-ins, including the ones where it stores your keys."
       ]
     }
   },

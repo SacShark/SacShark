@@ -3,6 +3,7 @@
 // 看不到再去 GitHub（package.json 的 updateRepo）。只发不带任何个人信息的请求（User-Agent 只写产品名）。
 //
 // 自动更新（只在桌面版里，appver.cjs 有原理说明）：
+//   0. 版本信息要有作者的数字签名（updatesig.js），签名不对就当没看到，什么都不更新；清单和安装包的校验值都在签名范围里；
 //   1. 版本信息里带了程序文件清单、且 Electron 和依赖没变 → 在后台只下载有变化的文件，逐个核对 sha256，放到数据目录 app/v<版本>/；
 //   2. 下好以后：没有任务在跑、人离开电脑 5 分钟以上 → 自动重启换上；否则等下次打开程序时换上，或用户在提示里点「立即更新」；
 //      有任务在跑时点「立即更新」，界面会先提醒会中断任务，确认后才换；
@@ -18,7 +19,8 @@ import zlib from 'node:zlib';
 import { Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { createRequire } from 'node:module';
-import { APP_NAME, APP_VERSION, UPDATE_REPO, UPDATE_FEED } from './brand.js';
+import { APP_NAME, APP_VERSION, UPDATE_REPO, UPDATE_FEED, UPDATE_KEY } from './brand.js';
+import { verifyFeed } from './updatesig.js';
 import { rmx } from './fsx.js';
 import { createBig, shaOf, chunks } from './big.js';
 
@@ -32,7 +34,7 @@ const okUrl = u => typeof u === 'string' && (/^https:\/\/((dl\.)?sacshark\.com|g
 const okFeed = u => /^https:\/\/[^\s"'<>]+$/.test(u) || (TEST && /^http:\/\/127\.0\.0\.1:\d+\//.test(u));
 const KEEP = 3;   // 数据目录里最多留几份自动更新下的版本（不算安装版）
 
-export function createUpdater({ loadConfig, log = () => {}, busy = () => false, idleSeconds = async () => null, notify = () => {}, tr = zh => zh }) {
+export function createUpdater({ loadConfig, log = () => {}, busy = () => false, idleSeconds = async () => null, notify = () => {}, beforeRollback = () => {}, tr = zh => zh }) {
   let st = { current: APP_VERSION, latest: '', url: '', notes: '', newer: false, checkedAt: 0, error: '' };
   let busyCheck = null, staging = null, stageErr = '', prog = null;
   const enabled = () => !!(UPDATE_REPO || UPDATE_FEED) && loadConfig().updateCheck !== false;
@@ -50,6 +52,7 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
   }
   async function fromFeed() {
     const j = await getJson(UPDATE_FEED + (UPDATE_FEED.includes('?') ? '&' : '?') + 't=' + Date.now());
+    if (UPDATE_KEY && !verifyFeed(j, UPDATE_KEY)) throw Object.assign(new Error(tr('更新信息的数字签名不对，已停止更新，正在用的版本不受影响', 'The update\'s digital signature is invalid, so updating was stopped. Your current version is not affected')), { badSig: true });
     const latest = String(j.version || '').replace(/^v/i, '');
     if (!/^\d+\.\d+/.test(latest)) throw new Error('版本信息文件格式不对');
     const dl = (j.downloads || {})[platKey];
@@ -61,7 +64,8 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
     const a = j.app && (j.app[plat] || (j.app.manifest ? j.app : null));
     const ins = a && a.installer && okUrl(a.installer.url) && /^[0-9a-f]{64}$/.test(a.installer.sha256 || '') && a.installer.size > 1e6
       ? { url: a.installer.url, sha256: a.installer.sha256, size: Number(a.installer.size) } : null;
-    const appInfo = a && okUrl(a.manifest) ? { manifest: a.manifest, compat: String(a.compat || ''), electron: String(a.electron || ''), installer: ins } : null;
+    // 没有公钥（别人改出来的版本没填自己的）：核对不了，只提示、不自动更新
+    const appInfo = UPDATE_KEY && a && okUrl(a.manifest) && /^[0-9a-f]{64}$/.test(a.manifestSha || '') ? { manifest: a.manifest, manifestSha: a.manifestSha, compat: String(a.compat || ''), electron: String(a.electron || ''), installer: ins } : null;
     return { latest, url, notes: notes.slice(0, 1500), patch, appInfo };
   }
   // 只留下需要的字段，并限制长度（说明来自网上，按纯文本显示）
@@ -107,7 +111,11 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
   // ── 下载新版程序文件（只下有变化的）──
   async function stage(v, appInfo, mode) {
     const s0 = shell(), own = mode === 'deps';   // own：这一层自带 node_modules
-    const manifest = await getJson(appInfo.manifest);
+    const mr = await fetch(appInfo.manifest, { headers: { 'User-Agent': APP_NAME }, signal: AbortSignal.timeout(60000) });
+    if (!mr.ok) throw new Error(`HTTP ${mr.status}`);
+    const mbuf = Buffer.from(await mr.arrayBuffer());
+    if (crypto.createHash('sha256').update(mbuf).digest('hex') !== appInfo.manifestSha) throw new Error('文件清单校验不通过');
+    const manifest = JSON.parse(mbuf.toString('utf8'));
     if (String(manifest.version) !== v) throw new Error('文件清单的版本号不对');
     if (manifest.compat !== appInfo.compat) throw new Error('文件清单和版本信息对不上');
     if (own ? manifest.electron !== s0.electron || !manifest.deps : manifest.compat !== localCompat()) throw new Error('需要完整安装包');
@@ -214,12 +222,15 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
     busyCheck = (async () => {
       try {
         let got = null, err1 = '';
-        if (UPDATE_FEED && okFeed(UPDATE_FEED)) { try { got = { ...(await fromFeed()), source: 'site' }; } catch (e) { err1 = String(e.message || e); } }
+        if (UPDATE_FEED && okFeed(UPDATE_FEED)) { try { got = { ...(await fromFeed()), source: 'site' }; } catch (e) { if (e.badSig) throw e; err1 = String(e.message || e); } }   // 签名不对不能再去别处找：可能正有人动手脚
         if (!got && UPDATE_REPO) got = { ...(await fromGitHub()), source: 'github' };
         if (!got) throw new Error(err1 || '没有可用的更新来源');
-        st = { ...st, ...got, newer: !!got.latest && newer(got.latest, APP_VERSION), checkedAt: Date.now(), error: '' };
+        st = { ...st, ...got, newer: !!got.latest && newer(got.latest, APP_VERSION), checkedAt: Date.now(), error: '', badSig: false };
         if (st.newer) log(`有新版本 ${got.latest}（当前 ${APP_VERSION}，来源 ${got.source}）`);
-      } catch (e) { st = { ...st, checkedAt: Date.now(), error: String(e.message || e).slice(0, 120) }; }
+      } catch (e) {
+        st = { ...st, checkedAt: Date.now(), error: String(e.message || e).slice(0, 160) };
+        if (e.badSig) { st = { ...st, latest: '', url: '', notes: '', patch: null, appInfo: null, newer: false, badSig: true }; log(st.error); }
+      }
       // 能自动更新就在后台下载
       const s = av.loadState();
       // 回滚过的版本、启动失败过的版本：不再自动下载、换上（有更新的版本照常）
@@ -268,6 +279,7 @@ export function createUpdater({ loadConfig, log = () => {}, busy = () => false, 
       const d = av.dirOf(to);
       if (!fs.existsSync(path.join(d, '.manifest.json')) || (s.bad || []).includes(to)) return { ok: false, error: '没有这个版本' };
     }
+    beforeRollback(to === 'bundled' ? s0.bundled : av.dirOf(to));
     s.prev = s.active || null;
     s.active = to === 'bundled' ? null : to;
     s.hold = cur;   // 回滚后不再自动换上 cur 及更早的版本
