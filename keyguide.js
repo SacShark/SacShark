@@ -33,15 +33,15 @@ const GUIDES = [
     ],
   },
   {
-    id: 'bailian', name: '阿里云百炼', key: /^sk-[A-Za-z0-9_-]{20,180}$/,
+    id: 'bailian', name: '阿里云百炼', key: /^sk-[A-Za-z0-9._-]{20,190}$/,   // 2026-12 的新 Key 是 sk-ws- 开头、中间带点号，116 个字符
     why: '千问、GLM、DeepSeek 等模型各赠送约 100 万 Token，90 天内有效。额度用完后默认会扣费，引导中会带你设为自动停止。',
     need: '手机号；阿里云账号需实名认证',
     steps: [
       { title: '登录阿里云百炼', text: '打开百炼控制台并登录，没有账号的请先注册。首次进入需阅读并同意开通条款。', link: 'https://bailian.console.aliyun.com/', go: '打开百炼' },
       { title: '完成实名认证', text: '选择「个人认证」，按页面提示操作，通常几分钟内完成。已认证过的账号可直接进入下一步。', link: 'https://account.console.aliyun.com/v2/#/authc/home', go: '打开认证页面' },
-      { pic: 'stopall', title: '打开「用完即停」，避免扣费', text: '在免费额度页依次点「批量设置」→「一键开启所有模型」，再在弹窗里点「开启免费额度用完即停」。', link: 'https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota', go: '打开免费额度页', confirm: '已开启，下一步',
-        note: '此开关默认关闭。不打开的话，额度用完后会自动按量扣费。', more: { title: '列表是空的，或同一账号还有其他付费项目？', text: '刚开通时，额度通常在两小时内到账，请稍后再来完成这一步。同一账号还有其他付费项目在用百炼的，请改点「批量开启」，只勾选这些模型，以免其他项目被停用：', models: true } },
-      { pic: 'copy', title: '创建并复制 API Key', text: '在百炼控制台左上角选「模型」，点右上角的齿轮，选「API Key」，创建后点「复制」，其余步骤自动完成。', link: 'https://bailian.console.aliyun.com/', go: '打开百炼', copy: true },
+      { pic: 'stopall', title: '打开「用完即停」，避免扣费', text: '在免费额度页点表格右上方的「批量设置」，勾选「全选」，再点「批量开启」并确认。如果看到「一键开启所有模型」，直接点它即可。完成后，列表的状态应全部显示「已开启」。', link: 'https://bailian.console.aliyun.com/cn-beijing/costing-balance/free-quota', go: '打开免费额度页', confirm: '已开启，下一步',
+        note: '此开关默认关闭。不打开的话，额度用完后会自动按量扣费。', more: { title: '列表是空的，或同一账号还有其他付费项目？', text: '刚开通时，额度通常在两小时内到账，请稍后再来完成这一步。同一账号还有其他付费项目在用百炼的，请不要全选，只勾选这些模型（可在列表上方搜索），再点「批量开启」，以免其他项目被停用：', models: true } },
+      { pic: 'newkey', title: '创建并复制 API Key', text: '点右上角的「创建API-KEY」，选项保持默认并确定，再点「复制」，其余步骤自动完成。Key 只在创建后显示这一次，请直接复制。', link: 'https://bailian.console.aliyun.com/cn-beijing/settings/api-key', go: '打开 Key 页面', copy: true },
     ],
   },
   // 下面几家没有能干活的免费额度，只带着拿 Key，说清楚要充值
@@ -52,7 +52,7 @@ const GUIDES = [
     steps: [
       { title: '登录 DeepSeek 开放平台', text: '打开开放平台，用手机号登录。', link: 'https://platform.deepseek.com/api_keys', go: '打开 DeepSeek' },
       { title: '充值', text: '在「充值」页选择金额并付款，用多少扣多少。如提示实名认证，请按页面完成。已有余额的可直接进入下一步。', link: 'https://platform.deepseek.com/top_up', go: '打开充值页面' },
-      { pic: 'copy', title: '创建并复制 API Key', text: '在「API keys」页点「创建 API key」，名称自行填写，创建后点「复制」。Key 只显示这一次。', link: 'https://platform.deepseek.com/api_keys', go: '打开 Key 页面', copy: true },
+      { title: '创建并复制 API Key', text: '在「API keys」页点「创建 API key」，名称自行填写，创建后点「复制」。Key 只显示这一次。', link: 'https://platform.deepseek.com/api_keys', go: '打开 Key 页面', copy: true },
     ],
   },
   {
@@ -62,7 +62,7 @@ const GUIDES = [
     steps: [
       { title: '登录 Kimi 开放平台', text: '打开开放平台，用手机号登录。', link: 'https://platform.kimi.com/console/api-keys', go: '打开 Kimi' },
       { title: '充值', text: '在左侧打开「充值」页。充值 1 元即可领取 15 元代金券，活动以官网为准。未充值的账号调用次数限制很严，任务容易中断。', link: 'https://platform.kimi.com/console/fee-detail', go: '打开费用页面' },
-      { pic: 'copy', title: '创建并复制 API Key', text: '在「API Key 管理」页点「新建」，名称自行填写，创建后点「复制」。', link: 'https://platform.kimi.com/console/api-keys', go: '打开 Key 页面', copy: true },
+      { title: '创建并复制 API Key', text: '在「API Key 管理」页点「新建」，名称自行填写，创建后点「复制」。', link: 'https://platform.kimi.com/console/api-keys', go: '打开 Key 页面', copy: true },
     ],
   },
   {
@@ -72,7 +72,7 @@ const GUIDES = [
     steps: [
       { title: '登录智谱开放平台', text: '打开开放平台，登录或注册账号。', link: 'https://bigmodel.cn/usercenter/proj-mgmt/apikeys', go: '打开智谱' },
       { title: '充值', text: '在右上角「费用中心」充值，用多少扣多少。如提示实名认证，请按页面完成。已有余额的可直接进入下一步。', link: 'https://bigmodel.cn/finance/overview', go: '打开费用中心' },
-      { pic: 'copy', title: '创建并复制 API Key', text: '在「API Keys」页点「添加新的 API Key」，名称自行填写，创建后点「复制」。', link: 'https://bigmodel.cn/usercenter/proj-mgmt/apikeys', go: '打开 Key 页面', copy: true },
+      { title: '创建并复制 API Key', text: '在「API Keys」页点「添加新的 API Key」，名称自行填写，创建后点「复制」。', link: 'https://bigmodel.cn/usercenter/proj-mgmt/apikeys', go: '打开 Key 页面', copy: true },
     ],
   },
 ];

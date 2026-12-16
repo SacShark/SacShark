@@ -115,12 +115,12 @@ export const PROVIDERS = {
     get desc() { return tr('国内直连，有千问、GLM、DeepSeek、Kimi 等模型。每个模型赠送约 100 万 Token，90 天内有效。', 'Uses an Alibaba Cloud Model Studio pay-as-you-go API key.'); },
     get free() { return tr('部分模型不提供赠送额度（2026-12 官网）', ''); },
     get warn() { return tr('需先完成阿里云实名认证（账号中心按提示操作，几分钟），否则调用会失败，也领不到免费额度。', 'Complete Alibaba Cloud real-name verification first (a few minutes in the account center); unverified accounts can\'t call models and get no free quota.'); },
-    get keyHow() { return tr('获取 Key：\n① 点上面的「获取 Key」，打开百炼控制台并登录（还没实名认证的，先按页面提示完成实名认证）\n② 左上角选「模型」\n③ 点右上角的齿轮，在下拉菜单里选「API Key」，创建一个 Key，复制后粘贴到下面\n防止扣费：点这一项右上角的「管理」打开免费额度页，依次点「批量设置」→「一键开启所有模型」→「开启免费额度用完即停」。', 'Get a key:\n1. Click "Get a key" above to open the Model Studio console and sign in\n2. Choose "Models" at the top left\n3. Click the gear icon at the top right, choose "API Key" in the menu, create a key, then copy and paste it below\nTo avoid charges: click "Manage" on this option to open the free-quota page, then 批量设置 → 一键开启所有模型 → 开启免费额度用完即停 (batch settings → turn on for all models → confirm "stop when free quota runs out").'); },
+    get keyHow() { return tr('获取 Key：\n① 点上面的「获取 Key」，打开百炼控制台并登录（还没实名认证的，先按页面提示完成实名认证）\n② 在「API Key 管理」页点右上角的「创建API-KEY」，创建后立即复制（只显示这一次），粘贴到下面\n防止扣费：点这一项右上角的「管理」打开免费额度页，点「批量设置」，勾选「全选」，再点「批量开启」并确认。', 'Get a key:\n1. Click "Get a key" above to open the Model Studio console and sign in\n2. On the API Key page, click 创建API-KEY (create) at the top right, copy the key right away (it is shown only once) and paste it below\nTo avoid charges: click "Manage" on this option to open the free-quota page, then 批量设置 → 全选 → 批量开启 (batch settings → select all → turn on) and confirm.'); },
     needsKey: true,
     baseUrl: 'https://dashscope.aliyuncs.com/apps/anthropic',
     authType: 'bearer',
     keyHint: 'sk-...',
-    keyLink: 'https://bailian.console.aliyun.com/',   // 直达 API Key 页的链接常常进不去：先到控制台首页，再按 keyHow 的步骤走
+    keyLink: 'https://bailian.console.aliyun.com/cn-beijing/settings/api-key',   // 2026-12-16 实测能直达（以前的链接常进不去）
     signup: 'https://bailian.console.aliyun.com',
     // 只用有免费额度的模型（2026-12-14 用户百炼控制台「免费额度」列表，每个模型 100 万 token、90 天）。
     // 2026-12-14 走实际路径实测（工具瘦身后每次请求约 5.5~8.6K token）：
