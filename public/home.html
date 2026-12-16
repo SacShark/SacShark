@@ -10,7 +10,7 @@
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/fonts/sc.css">
 <style>
-/* 颜色都走变量：浅色是默认，深色在下面覆盖。改配色只改这两段 */
+/* 颜色都走变量：先写浅色，深色在下面覆盖。改配色只改这两段；默认用哪套见 theme.js */
 :root{color-scheme:light;--bg:#fff;--card:#eef4fc;--line:#dfe8f4;--fg:#0b1c3d;--fg2:#24385f;--dim:#566785;--strong:#0b1c3d;--acc:#1769e0;--onacc:#fff;--acct:#1769e0;--tint:#dceafd;
   --ok:#17824f;--okt:#17824f;--bad:#d1322a;--badt:#b3261e;--badbg:#fde9e7;--ask:#b26a00;--askt:#8a5200;--chat:#5b3fa8;
   --pan:#f6f9fe;--grp:#f6f9fe;--pop:#fffffff5;--in:#eef4fc;--btn:#e8f0fb;--btnl:#d3dfef;--hov:#0b1c3d12;--swoff:#b4c1d4;--me:#1769e0;--mefg:#fff;--orb:#0b1c3d;--sh:#0b1c3d2e;
@@ -1428,7 +1428,7 @@ document.getElementById('setbtn').onclick=async()=>{
     +row(L('联网搜索','Web search'),'<span id="wsSub">…</span>',`<button class="sw" id="t_ws" role="switch" aria-label="${L('联网搜索','Web search')}" disabled></button>`,'r_ws')
     +`</div><div class="sh">${L('界面与语言','Display and language')}</div><div class="sgrp">`
     +row(L('界面语言','Interface language'),L('更改后页面会刷新','The page reloads after a change'),`<select class="sl_ui"><option value="zh"${st.lang==='zh'?' selected':''}>中文</option><option value="en"${st.lang==='en'?' selected':''}>English</option></select>`)
-    +row(L('外观','Appearance'),L('只影响这台设备','Applies to this device only'),`<select id="sl_theme">${[['light',L('浅色','Light')],['dark',L('深色','Dark')],['auto',L('跟随系统','Match system')]].map(([v,n])=>`<option value="${v}"${Theme.get()===v?' selected':''}>${n}</option>`).join('')}</select>`)
+    +row(L('外观','Appearance'),L('只影响这台设备','Applies to this device only'),`<select id="sl_theme">${[['dark',L('深色','Dark')],['light',L('浅色','Light')],['auto',L('跟随系统','Match system')]].map(([v,n])=>`<option value="${v}"${Theme.get()===v?' selected':''}>${n}</option>`).join('')}</select>`)
     +row(L('趣味状态文字','Playful status text'),L('思考和执行时，偶尔显示「目标已锁定」这类俏皮话','Now and then shows lines like "Target locked" while thinking or working'),`<button class="sw" id="t_cute" role="switch" aria-label="${L('趣味状态文字','Playful status text')}" data-on="${cuteOn()?1:''}" aria-checked="${cuteOn()}"></button>`)
     +row(L('语音识别语言','Speech recognition'),L('从下一句起生效。「自动」支持多语言混合，指定单一语言识别更准确','Applies from your next sentence. "Auto" handles mixed languages; a single language is more accurate'),`<select class="sl_asr">${(st.asrLangs||Object.keys(ASR_NAMES)).map(k=>`<option value="${k}"${st.asrLang===k?' selected':''}>${L(...ASR_NAMES[k])}</option>`).join('')}</select>`)
     +`</div><div class="lm dim" style="font-size:12px;margin:4px 6px 0;min-height:1em"></div>`;

@@ -1,9 +1,9 @@
 // 所有页面共用的两件事：外观、手机触屏。
-// 一、外观：浅色（默认）/ 深色 / 跟随系统。每台设备各自记（localStorage theme = light / dark / auto），所有页面共用，改了马上一起变。
+// 一、外观：深色（默认，2026-12-15 用户定）/ 浅色 / 跟随系统。每台设备各自记（localStorage theme = light / dark / auto），所有页面共用，改了马上一起变。
 // 放在页面 <head> 最前面、同步执行：先定好颜色再画页面，不会闪一下。
 (() => {
   const mq = matchMedia('(prefers-color-scheme: dark)'), root = document.documentElement;
-  const get = () => { try { const t = localStorage.getItem('theme'); return t === 'dark' || t === 'auto' ? t : 'light'; } catch { return 'light'; } };
+  const get = () => { try { const t = localStorage.getItem('theme'); return t === 'light' || t === 'auto' ? t : 'dark'; } catch { return 'dark'; } };
   const apply = () => {
     const t = get(), dark = t === 'dark' || (t === 'auto' && mq.matches), next = dark ? 'dark' : 'light', was = root.dataset.theme;
     root.dataset.theme = next;

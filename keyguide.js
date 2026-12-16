@@ -62,7 +62,7 @@ export function createKeyGuide({ ready, done = () => {}, baseUrl, log = () => {}
     if (win && !win.isDestroyed()) { win.show(); win.focus(); return true; }
     const a = el.screen.getPrimaryDisplay().workArea, w = 400, h = Math.min(680, a.height - 40);
     win = new el.BrowserWindow({ width: w, height: h, x: a.x + a.width - w - 20, y: a.y + Math.round((a.height - h) / 2), minWidth: 340, minHeight: 420,
-      title: '', autoHideMenuBar: true, maximizable: false, fullscreenable: false, alwaysOnTop: true, webPreferences: { contextIsolation: true, nodeIntegration: false, spellcheck: false } });
+      title: '', backgroundColor: '#0e0f12', autoHideMenuBar: true, maximizable: false, fullscreenable: false, alwaysOnTop: true, webPreferences: { contextIsolation: true, nodeIntegration: false, spellcheck: false } });
     win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) el.shell.openExternal(url); return { action: 'deny' }; });
     win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(baseUrl())) e.preventDefault(); });
     win.on('closed', () => { win = null; if (st.phase !== 'done') stop(); });
