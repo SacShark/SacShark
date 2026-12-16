@@ -27,6 +27,7 @@ for (const p of plats) {
   const m = /^([\w-]+)=(.+),(.+)$/.exec(p); if (!m) throw new Error('参数不对：' + p);
   const [, plat, file, man] = m, M = JSON.parse(fs.readFileSync(man, 'utf8'));
   if (M.version !== ver) throw new Error(`${plat} 的清单是 ${M.version}，不是 ${ver}`);
+  if (!M.deps) { console.error(`${plat} 的清单里没有第三方组件（deps）：app-manifest.cjs 要给压缩文件目录，不然 0.2.7 的用户只能下载完整安装包`); process.exit(1); }
   if (j === feed && M.compat !== OLD) { console.error(`${plat}：第三方组件或 Electron 变了，0.2.3、0.2.4 的用户升不到这一版。能不加组件就不加，要变就加 --step（说明见文件开头）`); process.exit(1); }
   const url = `https://dl.sacshark.com/releases/v${ver}/${path.basename(file)}`;
   j.downloads[plat] = url;

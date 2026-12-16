@@ -113,7 +113,8 @@ export function createMine({ official, dataDir = process.env.AGENT_DESK_DATA_DIR
       if (r.ok) put(next, p, r.text); else bad.push(p);
     }
     const now = diff(official, next), errs = bad.length ? [] : errors(next, now);
-    const files = ch.map(x => x.p);
+    const same = p => { const m = read(RUN, p), n = read(official, p); return m && n ? m.equals(n) : !m && !n; };
+    const files = ch.map(x => x.p).filter(p => !same(p));   // 上次合并到一半重来的：官方自己改的不算用户的
     if (bad.length || errs.length) {
       log(`v${from} → v${to}：改动没能自动加上（${bad.join('、') || errs.join('；')}），先用官方原版，改动在 ${dir}`);
       rmx(next, { recursive: true });

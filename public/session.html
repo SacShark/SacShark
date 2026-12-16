@@ -1163,7 +1163,7 @@ async function openSettings() {
   $('sKey').value = ''; $('sBase').value = '';
   $('testResult').textContent = ''; $('testResult').className = 'test-result';
   [plist] = await Promise.all([api('/api/providers').catch(() => ({ active: '', list: [] })), gptLoad()]);
-  if (gpt && !gpt.offer.ok && !gpt.loggedIn) { const i = plist.list.findIndex(p => p.id === 'codex'); if (i >= 0) plist.list.push(plist.list.splice(i, 1)[0]); }   // 这里用不了 ChatGPT：排到最后
+  if (gpt && !gpt.offer.ok && !gpt.loggedIn) { const i = plist.list.findIndex(p => p.id === 'codex'); if (i >= 0) { const [c] = plist.list.splice(i, 1), k = plist.list.findIndex(p => p.cnOnly); plist.list.splice(k < 0 ? plist.list.length : k, 0, c); } }   // 这里用不了 ChatGPT：排到最后（英文界面排在「只限中国」那组前面）
   // 第一次必须选，不给关。主界面会提前在后台加载这一页，那时的 config 可能还没读到，所以按服务商列表里的「当前」判断
   $('cancelBtn').hidden = $('setX').hidden = !(config.ready || plist.active);
   psel = plist.active || (gptCan() && (gpt.busy || gpt.phase === 'error') ? 'codex' : '') || plist.list.find(p => p.detect?.subscription && !(plist.region && p.id === 'claude-code'))?.id || '';   // 只默认选中订阅登录的；API 类让用户自己挑。地区有风险时不预选 Claude Code
