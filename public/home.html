@@ -507,13 +507,16 @@ body.zen #log{overflow:visible;padding-top:env(safe-area-inset-top);padding-bott
   body.safetop header{padding-top:calc(10px + env(safe-area-inset-top))}
   header .avatar{width:36px;height:36px;margin-right:10px}
   header b{font-size:17px}
-  #sessone{max-width:34vw}#sessone .ss{display:none}
+  .who{overflow:hidden}#sessone{flex:none;height:30px}#sessone .sn,#sessone .ss{display:none}#sessone::after{content:attr(data-l);color:var(--fg)}   /* 会话按钮在手机上只写「会话」，给音量条让位 */
+  header:has(#sessone:not([hidden]))>.vol input{width:52px}
+  @media (max-width:380px){#sessone{width:30px;padding:0;justify-content:center}#sessone::after{display:none}}
   /* 手机上这些按钮收进右上角的菜单 */
   header .hbtns{display:none;position:absolute;right:10px;top:calc(100% + 6px);margin:0;width:min(250px,calc(100vw - 20px));padding:8px;flex-direction:column;align-items:stretch;gap:2px;border-radius:16px;background:var(--pop);border:1px solid var(--line);box-shadow:0 14px 40px var(--sh);backdrop-filter:blur(10px)}
   header.open .hbtns{display:flex;animation:ipop .2s ease-out}
   header .hbtns button.small,header .hbtns a.hl{justify-content:flex-start;height:44px;font-size:16px}
   header .hbtns #setbtn::after{content:attr(data-l);font-size:16px;margin-left:8px}
-  header .hbtns .vol{height:44px;padding:0 12px}.hbtns .vol input{flex:1;width:auto}
+  header>.vol{flex:none;height:44px;gap:0;padding:0 4px 0 0}header>.vol .vico{box-sizing:content-box;padding:14px 8px}header>.vol input{width:68px}   /* 音量条放在菜单外面，不用点开就能调（12-15 用户） */
+  header>.vol input::-webkit-slider-thumb{width:16px;height:16px}header>.vol input::-moz-range-thumb{width:16px;height:16px}
   #apps{padding:8px 14px 6px}
   #apps a{padding:6px 12px}
   #apps .tgl{min-width:50px;padding:0 10px}
@@ -719,6 +722,7 @@ function i18nDom(r){ if(!EN) return; r=r||document; r.querySelectorAll('[data-en
 i18nDom();
 setTimeout(()=>setTalk(TK_IDLE));   // 按钮上的图标和文字
 (()=>{ const h=document.querySelector('header'), b=document.getElementById('hmenu'), set=on=>{ h.classList.toggle('open',on); b.setAttribute('aria-expanded',on) };   // 手机右上角菜单：点开，点了里面的按钮或外面就收起
+  const vol=h.querySelector('.vol'), phone=matchMedia('(max-width:640px)'), put=()=>phone.matches?h.insertBefore(vol,b):h.querySelector('.hbtns').prepend(vol); put(); phone.addEventListener('change',put);   // 音量条：手机上挪到菜单左边，电脑上还在按钮那一排
   document.getElementById('setbtn').dataset.l=L('设置','Settings');
   b.onclick=()=>set(!h.classList.contains('open'));
   document.addEventListener('click',e=>{ if(h.classList.contains('open')&&!e.target.closest('#hmenu,.vol')) set(false) });
@@ -2232,7 +2236,7 @@ function paintSess(list){
   if(!s){ a.hidden=true; return }
   a.hidden=false; a.href='/session#tab='+encodeURIComponent(s.id);
   a.querySelector('i').className=s.waiting?'wait':s.busy?'run':s.unread?'unread':'';
-  a.querySelector('.sn').textContent=s.title; a.querySelector('.ss').textContent=s.state+(SESS.length>1?L(` · 共 ${SESS.length} 个`,` · ${SESS.length} total`):'');
+  a.querySelector('.sn').textContent=s.title; a.dataset.l=L('会话','Session'); a.setAttribute('aria-label',L('会话：','Session: ')+s.title); a.querySelector('.ss').textContent=s.state+(SESS.length>1?L(` · 共 ${SESS.length} 个`,` · ${SESS.length} total`):'');
   a.title=`${s.folder}\n`+L('打开后可直接下达指令','Open to give instructions directly');
   document.querySelectorAll('.ev.session[data-ref]').forEach(paintNote);
   floatPaint();
