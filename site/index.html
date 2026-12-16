@@ -72,6 +72,10 @@
   .cta h2 { margin-top:0; }
   footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); text-align:center; color:var(--dim); font-size:14px; }
   footer p { margin:6px 0; }
+  footer .links { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:14px 40px; margin:0 0 22px; font-size:15px; }
+  .fbbtn { border:1px solid var(--acc); border-radius:999px; padding:7px 20px; color:var(--fg); font-weight:600; text-decoration:none; }
+  .fbbtn:hover { background:var(--acc-soft); }
+  @media (max-width:560px) { footer .links > span { flex-basis:100%; } }
   @media (max-width:760px) { h1 { font-size:36px; } h2 { font-size:25px; } .steps, .grid, .privacy { grid-template-columns:1fr; } .iris { flex-direction:column; text-align:center; } .langsw { top:12px; right:12px; } }
 </style>
 <script>
@@ -200,7 +204,10 @@
   </section>
 
   <footer>
-    <p><span class="en">Feedback: </span><span class="zh">问题与建议：</span><a href="mailto:feedback@sacshark.com">feedback@sacshark.com</a> · <span class="en">General inquiries: </span><span class="zh">其他事宜：</span><a href="mailto:hi@sacshark.com">hi@sacshark.com</a> · <a href="/changelog"><span class="en">Release notes</span><span class="zh">更新记录</span></a> · <a href="https://github.com/SacShark/SacShark">GitHub</a></p>
+    <p class="links"><a class="fbbtn" href="mailto:feedback@sacshark.com" data-feedback><span class="en">Feedback</span><span class="zh">问题和建议</span></a>
+      <span><span class="en">General inquiries: </span><span class="zh">其他事宜：</span><a href="mailto:hi@sacshark.com">hi@sacshark.com</a></span>
+      <a href="/changelog"><span class="en">Release notes</span><span class="zh">更新记录</span></a>
+      <a href="https://github.com/SacShark/SacShark">GitHub</a></p>
     <p class="en">Source-available under the PolyForm Perimeter License.</p>
     <p class="zh">源代码公开，采用 PolyForm Perimeter 许可。</p>
     <p class="en" style="font-size:12px">SacShark is an independent project and is not affiliated with Anthropic or OpenAI. Claude and Claude Code are trademarks of Anthropic; ChatGPT and Codex are trademarks of OpenAI.</p>
@@ -208,6 +215,7 @@
     <p style="font-size:12px">© 2026 SacShark</p>
   </footer>
 </main>
+<script src="feedback.js" defer></script>
 <script>
   document.querySelectorAll('.langsw button').forEach(function(b){
     if (document.documentElement.className === b.dataset.l) b.classList.add('on');

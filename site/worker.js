@@ -1,4 +1,4 @@
-// 官网接口：只有 POST /api/feedback（软件里「问题和建议」窗口发来的内容），转成邮件发给开发者。其余请求都是静态文件。
+// 官网接口：只有 POST /api/feedback（软件里和官网上「问题和建议」窗口发来的内容），转成邮件发给开发者。其余请求都是静态文件。
 // 收件人是 feedback@sacshark.com（在 Cloudflare Email Service 的 Destination Addresses 里验证过），再由 Email Routing 转到开发者的邮箱。
 // 不存数据库、不写日志内容；发件人的 IP 只用来限流，不写进邮件。
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -18,9 +18,10 @@ async function feedback(req, env) {
   const text = clean(b?.text, 5000); if (!text) return json({ ok: false, error: 'empty' }, 400);
   const contact = line(b.contact, 200), info = (Array.isArray(b.info) ? b.info : []).slice(0, 8).map(x => line(x, 120)).filter(Boolean);
   const title = line(text, 60) + (text.length > 60 ? '…' : '');
+  const site = b.from === 'site';
   const mail = {
-    to: 'feedback@sacshark.com', from: { email: 'app@sacshark.com', name: 'SacShark 反馈' }, subject: `[反馈] ${title}`,
-    text: `${text}\n\n--------\n联系方式：${contact || '没留'}\n${info.length ? `版本信息：${info.join(' / ')}\n` : ''}来自软件内的「问题和建议」窗口，内容由发送者填写，未经核实。`,
+    to: 'feedback@sacshark.com', from: { email: 'app@sacshark.com', name: 'SacShark 反馈' }, subject: `[${site ? '官网反馈' : '反馈'}] ${title}`,
+    text: `${text}\n\n--------\n联系方式：${contact || '没留'}\n${info.length ? `${site ? '系统和浏览器' : '版本信息'}：${info.join(' / ')}\n` : ''}来自${site ? '官网' : '软件内'}的「问题和建议」窗口，内容由发送者填写，未经核实。`,
   };
   if (EMAIL.test(contact)) mail.replyTo = contact;   // 留了邮箱的，直接点「回复」就能回给对方
   try { await env.EMAIL.send(mail); return json({ ok: true }); } catch (e) { console.error('send failed', e.code || '', e.message); return json({ ok: false, error: 'send' }, 502); }

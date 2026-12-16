@@ -77,7 +77,9 @@
   <p class="lead en">Installers are kept for recent versions. From 0.2.3 on, an older version updates itself to the latest after you install it. <b>To go back to the version you had before, use Settings → Version in the app instead.</b></p>
   <p class="lead zh">最近几个版本提供安装包。从 0.2.3 开始，旧版本装好后会自动更新到最新版。<b>只是想退回之前用的版本，请在软件的「设置 → 版本」里回滚。</b></p>
   <div id="list" aria-live="polite"></div>
+  <p class="gone"><a href="mailto:feedback@sacshark.com" data-feedback><span class="en">Problem with a version? Tell us</span><span class="zh">某个版本有问题？告诉我们</span></a></p>
 </main>
+<script src="feedback.js" defer></script>
 <script>
   document.querySelectorAll('.langsw button').forEach(function(b){
     if (document.documentElement.className === b.dataset.l) b.classList.add('on');
