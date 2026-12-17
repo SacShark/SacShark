@@ -130,22 +130,18 @@
   #dlg h2 { font-size:24px; margin:0 34px 6px; } #dlg .lead { margin:0 auto 20px; font-size:15px; }
   #dlg .x { position:absolute; top:12px; right:14px; width:34px; height:34px; border:0; border-radius:50%; background:transparent; color:var(--dim); font-size:22px; line-height:1; cursor:pointer; } #dlg .x:hover { background:var(--acc-soft); }
   #dlg .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; } #dlg .two p { margin:0 0 8px; font-size:15px; }
-  #dlg:has([data-k=mac]:not([hidden])) { width:min(800px, calc(100vw - 28px)); } #dlg .three { grid-template-columns:repeat(3,1fr); }
-  .shot .drag { align-self:stretch; display:flex; align-items:center; justify-content:space-between; } .shot .drag > span { display:flex; flex-direction:column; align-items:center; gap:6px; } .shot .drag img { border-radius:12px; }
+  #dlg:has([data-k=mac]:not([hidden])) { width:min(800px, calc(100vw - 28px)); }
   #dlg .why { margin:18px 0 0; font-size:13px; color:var(--dim); text-align:center; } #dlg .acts { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:6px; }
   #dlg[data-sys=en] .sz, #dlg[data-sys=zh] .se { display:none; }
   #dlg .sys { display:flex; align-items:center; justify-content:center; gap:8px; margin:0 0 18px; font-size:14px; color:var(--dim); }
   #dlg .sys button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:5px 16px; font:inherit; cursor:pointer; } #dlg .sys button[aria-pressed=true] { color:var(--fg); border-color:var(--acc); background:var(--acc-soft); }
-  .shot .nc::after { display:none; } .shot em { font-style:normal; } .shot .item { align-self:stretch; display:flex; justify-content:space-between; gap:14px; align-items:center; background:#3d3d42; border-radius:6px; padding:10px 12px; } .shot .item em { padding:0 5px; }
-  .shot .menu { align-self:flex-end; display:flex; flex-direction:column; gap:10px; background:#3d3d42; border-radius:6px; padding:9px 14px; margin-bottom:14px; } .shot.m .r .del { background:#a9c7fa; color:#123; display:flex; gap:8px; } .shot .r .del .hit { margin:0; padding:0 3px; outline-offset:1px; }
   #dlg .ask { font-size:15px; } #dlg .ask a { color:var(--acc-text); font-weight:600; }
-  .shot { border-radius:8px; color:#fff; padding:16px; font:12px/1.45 "Segoe UI","Microsoft YaHei",-apple-system,"PingFang SC",sans-serif; display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-height:212px; user-select:none; }
-  .shot.w { background:#0a5fb4; } .shot.m { background:#2c2c30; border:1px solid #48484e; } .shot b { font-size:16px; font-weight:400; } .shot.m b { font-size:14px; font-weight:600; }
-  .shot i { flex:1; } .shot .r { align-self:stretch; display:flex; justify-content:flex-end; gap:12px; } .shot .r > span { border:1px solid rgba(255,255,255,.75); padding:5px 12px; } .shot.m .r > span { border:0; border-radius:6px; background:#5a5a61; }
-  .shot u { font-size:14px; } .shot .hit { position:relative; outline:3px solid #ff8a4c; outline-offset:4px; border-radius:3px; }
-  .shot .hit::after { content:""; position:absolute; left:calc(50% + 6px); top:calc(100% - 4px); width:22px; height:28px; background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 28'%3E%3Cpath d='M2 2v19l5-4 4 9 4-2-4-8h7z' fill='%23fff' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-  .shot .r .hit { margin-bottom:16px; } .shot .r { align-items:flex-start; }
-  @media (max-width:680px) { #dlg .two { grid-template-columns:1fr; } .shot { min-height:170px; } }
+  .pic { position:relative; line-height:0; } .pic img { width:100%; height:auto; border-radius:8px; }
+  .pic .hit { position:absolute; outline:3px solid #ff8a4c; outline-offset:3px; border-radius:6px; }
+  .pic .hit::after { content:""; position:absolute; left:calc(50% + 6px); top:calc(100% - 4px); width:22px; height:28px; background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 28'%3E%3Cpath d='M2 2v19l5-4 4 9 4-2-4-8h7z' fill='%23fff' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .pic .nc::after { display:none; }
+  .pic.sm { width:74%; margin:0 auto; }
+  @media (max-width:680px) { #dlg .two { grid-template-columns:1fr; } }
 </style>
 <script>
   // 语言：先看上次手动选的，再看浏览器语言
@@ -320,9 +316,9 @@
     <div class="sys"><span><span class="en">My Windows is in</span><span class="zh">我的 Windows 是</span></span><button type="button" data-sys="en">English</button><button type="button" data-sys="zh">中文</button></div>
     <div class="two">
       <div><p><b>1.</b> <span class="en">Click</span><span class="zh">点</span> <b><span class="se">More info</span><span class="sz">更多信息</span></b></p>
-        <div class="shot w" aria-hidden="true"><b><span class="se">Windows protected your PC</span><span class="sz">Windows 已保护你的电脑</span></b><u class="hit"><span class="se">More info</span><span class="sz">更多信息</span></u><i></i><div class="r"><span><span class="se">Don't run</span><span class="sz">不运行</span></span></div></div></div>
+        <div class="pic" aria-hidden="true"><img class="se" data-src="dl/win-en-1.webp" width="535" height="499" alt=""><span class="hit se" style="left:3.93%;top:24.45%;width:11.03%;height:3.21%"></span><img class="sz" data-src="dl/win-zh-1.webp" width="535" height="499" alt=""><span class="hit sz" style="left:3.93%;top:24.45%;width:11.96%;height:3.01%"></span></div></div>
       <div><p><b>2.</b> <span class="en">Then click</span><span class="zh">再点</span> <b><span class="se">Run anyway</span><span class="sz">仍要运行</span></b></p>
-        <div class="shot w" aria-hidden="true"><b><span class="se">Windows protected your PC</span><span class="sz">Windows 已保护你的电脑</span></b><span>SacShark-Setup.exe</span><i></i><div class="r"><span class="hit"><span class="se">Run anyway</span><span class="sz">仍要运行</span></span><span><span class="se">Don't run</span><span class="sz">不运行</span></span></div></div></div>
+        <div class="pic" aria-hidden="true"><img class="se" data-src="dl/win-en-2.webp" width="535" height="499" alt=""><span class="hit se" style="left:60.56%;top:87.78%;width:16.26%;height:6.81%"></span><img class="sz" data-src="dl/win-zh-2.webp" width="535" height="499" alt=""><span class="hit sz" style="left:60.56%;top:87.78%;width:16.26%;height:6.81%"></span></div></div>
     </div>
     <p class="why"><span class="en">Browser held the download? Open your downloads list and choose <b>Keep</b>.</span><span class="zh">浏览器先拦住了？打开下载列表，选<b>「保留」</b>（Keep）。</span></p>
     <p class="why"><span class="en">Why the warning? SacShark is new and its installer isn&#39;t code-signed yet, so Windows doesn&#39;t recognize it. Only do this for files you got from sacshark.com.</span><span class="zh">为什么会提示？SacShark 口袋鲨鱼刚发布，安装包还没有代码签名，Windows 不认识它。请只对从 sacshark.com 下载的文件这样做。</span></p>
@@ -334,27 +330,29 @@
     <div class="sys"><span><span class="en">My Edge is in</span><span class="zh">我的 Edge 是</span></span><button type="button" data-sys="en">English</button><button type="button" data-sys="zh">中文</button></div>
     <div class="two">
       <div><p><b>1.</b> <span class="en">Click <b>⋯</b>, then</span><span class="zh">点 <b>⋯</b>，选</span> <b><span class="se">Keep</span><span class="sz">保留</span></b></p>
-        <div class="shot m" aria-hidden="true"><b><span class="se">Downloads</span><span class="sz">下载</span></b><div class="item"><span>⚠ <span class="se">SacShark-Setup.exe isn&#39;t commonly downloaded…</span><span class="sz">很少有人下载 SacShark-Setup.exe…</span></span><em class="hit nc">⋯</em></div><div class="menu"><span><span class="se">Delete</span><span class="sz">删除</span></span><span class="hit"><span class="se">Keep</span><span class="sz">保留</span></span></div></div></div>
+        <div class="pic" aria-hidden="true"><img class="se" data-src="dl/edge-en-1.webp" width="545" height="305" alt=""><span class="hit se nc" style="left:58.35%;top:31.48%;width:4.4%;height:7.87%"></span><span class="hit se" style="left:60.55%;top:48.52%;width:38.53%;height:10.49%"></span><img class="sz" data-src="dl/edge-zh-1.webp" width="519" height="305" alt=""><span class="hit sz nc" style="left:61.27%;top:28.2%;width:4.62%;height:7.87%"></span><span class="hit sz" style="left:63.58%;top:45.25%;width:36.22%;height:10.49%"></span></div></div>
       <div><p><b>2.</b> <span class="en">Click the arrow by</span><span class="zh">点</span> <b><span class="se">Delete</span><span class="sz">删除</span></b><span class="en">, then</span><span class="zh"> 旁的小箭头，选</span> <b><span class="se">Keep anyway</span><span class="sz">仍然保留</span></b></p>
-        <div class="shot m" aria-hidden="true"><b><span class="se">Make sure you trust SacShark-Setup.exe</span><span class="sz">打开前请确保信任 SacShark-Setup.exe</span></b><i></i><div class="r"><span><span class="se">Cancel</span><span class="sz">取消</span></span><span class="del"><span class="se">Delete</span><span class="sz">删除</span> <em class="hit nc"><svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4.5 4.5L10 1"/></svg></em></span></div><div class="menu"><span class="hit"><span class="se">Keep anyway</span><span class="sz">仍然保留</span></span></div></div></div>
+        <div class="pic" aria-hidden="true"><img class="se" data-src="dl/edge-en-2.webp" width="400" height="473" alt=""><span class="hit se nc" style="left:77.25%;top:86.89%;width:5.0%;height:4.23%"></span><span class="hit se" style="left:63.5%;top:92.81%;width:26.25%;height:6.77%"></span><img class="sz" data-src="dl/edge-zh-2.webp" width="400" height="427" alt=""><span class="hit sz nc" style="left:77.25%;top:85.48%;width:5.0%;height:4.68%"></span><span class="hit sz" style="left:65.0%;top:92.04%;width:25.0%;height:7.49%"></span></div></div>
     </div>
     <p class="why"><span class="en">Then open the file. If Windows shows a blue warning, click</span><span class="zh">然后打开文件。如果 Windows 再弹蓝色提示，点</span> <b><span class="se">More info → Run anyway</span><span class="sz">更多信息 → 仍要运行</span></b><span class="en">.</span><span class="zh">。</span></p>
     <p class="why"><span class="en">Why the warning? SacShark is new and its installer isn&#39;t code-signed yet, so Microsoft doesn&#39;t recognize it. Only do this for files you got from sacshark.com.</span><span class="zh">为什么会提示？SacShark 口袋鲨鱼刚发布，安装包还没有代码签名，微软还不认识它。请只对从 sacshark.com 下载的文件这样做。</span></p>
     <p class="why ask"><span class="en">Stuck? <a href="mailto:feedback@sacshark.com" data-feedback>Tell us what you see</a></span><span class="zh">装不上？<a href="mailto:feedback@sacshark.com" data-feedback>告诉我们卡在哪</a></span></p>
   </div>
   <div data-k="mac">
-    <h2><span class="en">Downloading. Three quick steps next.</span><span class="zh">正在下载，接下来三步</span></h2>
+    <h2><span class="en">Downloading. Four quick steps next.</span><span class="zh">正在下载，接下来四步</span></h2>
     <p class="lead"><span class="en">Your Mac may block it the first time you open it. Here's what to do:</span><span class="zh">第一次打开时，Mac 可能会拦住，这样点：</span></p>
     <div class="sys"><span><span class="en">My Mac is in</span><span class="zh">我的 Mac 是</span></span><button type="button" data-sys="en">English</button><button type="button" data-sys="zh">中文</button></div>
-    <div class="two three">
-      <div><p><b>1.</b> <span class="en">Drag it into</span><span class="zh">拖进</span> <b><span class="se">Applications</span><span class="sz">应用程序</span></b></p>
-        <div class="shot m dmg" aria-hidden="true"><i></i><div class="drag"><span><img src="favicon.png" alt="" width="52" height="52" loading="lazy">SacShark</span><svg width="40" height="22" viewBox="0 0 40 22" fill="none" stroke="#ff8a4c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h32M26 3l9 8-9 8"/></svg><span><svg width="52" height="52" viewBox="0 0 52 52"><path d="M4 12q0-4 4-4h12l5 5h19q4 0 4 4v23q0 4-4 4H8q-4 0-4-4z" fill="#4fb3ee"/><path d="M4 19h44v21q0 4-4 4H8q-4 0-4-4z" fill="#7accf7"/><path d="M20 38l6-14 6 14M22 34h8" fill="none" stroke="#2a8cc9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="se">Applications</span><span class="sz">应用程序</span></span></span></div><i></i></div></div>
+    <div class="two">
+      <div><p><b>1.</b> <span class="en">Drag it into</span><span class="zh">拖进</span> <b>Applications</b><span class="zh">（应用程序）文件夹</span></p>
+        <div class="pic" aria-hidden="true"><img data-src="dl/mac-1.webp" width="600" height="421" alt=""></div></div>
       <div><p><b>2.</b> <span class="en">Open it, click</span><span class="zh">打开它，点</span> <b><span class="se">Done</span><span class="sz">完成</span></b></p>
-        <div class="shot m" aria-hidden="true"><b><span class="se">“SacShark” Not Opened</span><span class="sz">未打开“SacShark”</span></b><i></i><div class="r"><span><span class="se">Move to Trash</span><span class="sz">移到废纸篓</span></span><span class="hit"><span class="se">Done</span><span class="sz">完成</span></span></div></div></div>
+        <div class="pic sm" aria-hidden="true"><img class="se" data-src="dl/mac-en-2.webp" width="522" height="462" alt=""><span class="hit se" style="left:5.36%;top:81.82%;width:42.72%;height:11.9%"></span><img class="sz" data-src="dl/mac-zh-2.webp" width="522" height="462" alt=""><span class="hit sz" style="left:5.36%;top:81.82%;width:42.72%;height:11.9%"></span></div></div>
       <div><p><b>3.</b> <span class="en">In Settings, click</span><span class="zh">到系统设置点</span> <b><span class="se">Open Anyway</span><span class="sz">仍要打开</span></b></p>
-        <div class="shot m" aria-hidden="true"><b><span class="se">Privacy &amp; Security</span><span class="sz">隐私与安全性</span></b><span><span class="se">“SacShark” was blocked to protect your Mac.</span><span class="sz">已阻止“SacShark”以保护 Mac。</span></span><i></i><div class="r"><span class="hit"><span class="se">Open Anyway</span><span class="sz">仍要打开</span></span></div></div></div>
+        <div class="pic" aria-hidden="true"><img class="se" data-src="dl/mac-en-3.webp" width="640" height="224" alt=""><span class="hit se" style="left:75.91%;top:53.85%;width:20.97%;height:14.77%"></span><img class="sz" data-src="dl/mac-zh-3.webp" width="640" height="224" alt=""><span class="hit sz" style="left:80.65%;top:53.85%;width:16.24%;height:14.77%"></span></div></div>
+      <div><p><b>4.</b> <span class="en">Click</span><span class="zh">再点一次</span> <b><span class="se">Open Anyway</span><span class="sz">仍要打开</span></b><span class="en"> again, then enter your Mac password</span><span class="zh">，然后输入开机密码</span></p>
+        <div class="pic sm" aria-hidden="true"><img class="se" data-src="dl/mac-en-4.webp" width="522" height="640" alt=""><span class="hit se" style="left:6.51%;top:75.47%;width:86.97%;height:8.44%"></span><img class="sz" data-src="dl/mac-zh-4.webp" width="522" height="640" alt=""><span class="hit sz" style="left:6.51%;top:75.47%;width:86.97%;height:8.44%"></span></div></div>
     </div>
-    <p class="why"><span class="en">Find it under</span><span class="zh">位置：</span> <span class="se">System Settings → Privacy &amp; Security</span><span class="sz">系统设置 → 隐私与安全性</span><span class="en">, near the bottom. If it asks again, click <b>Open Anyway</b> and enter your Mac password.</span><span class="zh">，往下滑到底部附近。如果再弹一次，还是点<b>「仍要打开」</b>，再输入开机密码。</span></p>
+    <p class="why"><span class="en">Find it under</span><span class="zh">位置：</span> <span class="se">System Settings → Privacy &amp; Security</span><span class="sz">系统设置 → 隐私与安全性</span><span class="en">, near the bottom.</span><span class="zh">，往下滑到底部附近。</span></p>
     <p class="why"><span class="en">SacShark is new and its installer isn&#39;t code-signed yet. Only do this for files you got from sacshark.com. Apple silicon only.</span><span class="zh">SacShark 口袋鲨鱼刚发布，安装包还没有代码签名。请只对从 sacshark.com 下载的文件这样做。仅支持 Apple 芯片。</span></p>
     <p class="why ask"><span class="en">Stuck? <a href="mailto:feedback@sacshark.com" data-feedback>Tell us what you see</a></span><span class="zh">装不上？<a href="mailto:feedback@sacshark.com" data-feedback>告诉我们卡在哪</a></span></p>
   </div>
@@ -451,7 +449,7 @@
   (function(){
     var d = document.getElementById('dlg'), zh = document.documentElement.className === 'zh', url = 'https://sacshark.com'; if (!d || !d.showModal) return;
     var phone = /iPhone|iPod|Android/i.test(navigator.userAgent) || (matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches);
-    function open(k){ d.querySelectorAll('[data-k]').forEach(function(e){ e.hidden = e.dataset.k !== k; }); if (!d.open) d.showModal(); d.focus(); }
+    function open(k){ d.querySelectorAll('[data-k]').forEach(function(e){ e.hidden = e.dataset.k !== k; }); d.querySelectorAll('[data-k="' + k + '"] img[data-src]').forEach(function(i){ i.src = i.dataset.src; i.removeAttribute('data-src'); }); if (!d.open) d.showModal(); d.focus(); }
     [['.dlWin', 'win'], ['.dlMac', 'mac']].forEach(function(x){ document.querySelectorAll(x[0]).forEach(function(a){ a.addEventListener('click', function(e){
       if (phone) { e.preventDefault(); return open('phone'); }
       if (/\.(exe|dmg)$/i.test(a.href)) open(x[1] === 'win' && /Edg\//.test(navigator.userAgent) ? 'edge' : x[1]);   // Edge 会在下载时拦两道，点完就不再弹蓝窗；Chrome 正好相反（12-16 实测）
