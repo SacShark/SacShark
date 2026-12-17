@@ -1,5 +1,6 @@
 // 官网接口：只有 POST /api/feedback（软件里和官网上「问题和建议」窗口发来的内容），转成邮件发给开发者。其余请求都是静态文件。
 // /api/fb/open、/api/fb/type：有人打开了反馈窗口、开始写了。只回一个空的 204，什么都不存，次数看 Cloudflare 自带的请求统计。
+// /api/hear/<角色>-<语言>：有人点了试听，同样只回空的 204。
 // 收件人是 feedback@sacshark.com（在 Cloudflare Email Service 的 Destination Addresses 里验证过），再由 Email Routing 转到开发者的邮箱。
 // 不存数据库、不写日志内容；发件人的 IP 只用来限流，不写进邮件。
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -42,6 +43,7 @@ export default {
     const p = new URL(req.url).pathname;
     if (p === '/api/feedback') return feedback(req, env);
     if (p === '/api/fb/open' || p === '/api/fb/type') return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+    if (/^\/api\/hear\/(iris|sacshark)-(zh|en)$/.test(p)) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
     if (p === '/voices' || p === '/voices/') return page(req, env, 'voices');
     return env.ASSETS.fetch(req);
   },

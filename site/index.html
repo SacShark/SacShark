@@ -73,6 +73,10 @@
   .how .steps { grid-template-columns:1fr; gap:34px; margin:0; } .how .step { position:relative; background:none; border:0; border-radius:0; padding:0 0 0 48px; } .how .step::before { position:absolute; left:0; top:-2px; margin:0; }
   .how h2 { text-align:left; font-size:34px; margin:0 0 36px; } .how h3 { font-size:19px; } .how .step p { font-size:16px; }
   .how figure { margin:0; } .how figure img { display:block; width:100%; height:auto; border-radius:30px; border:1px solid var(--pill); box-shadow:0 24px 70px rgba(0,0,0,.35); }
+  /* 截图里的圈已经擦掉，换成这个会转的，位置和大小照原图 */
+  .ph { position:relative; } .ph svg { position:absolute; left:1px; top:1px; width:calc((100% - 2px) * .16364); height:auto; overflow:visible; animation:ph 24s linear infinite; }
+  .ph circle { fill:none; stroke:#4da3ff; stroke-opacity:.3; stroke-width:1; } .ph text { fill:#4da3ff; font:800 11px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  @keyframes ph { to { transform:rotate(360deg); } } @media (prefers-reduced-motion:reduce) { .ph svg { animation:none; } }
   .how figcaption { margin-top:14px; text-align:center; font-size:13.5px; color:var(--dim); }
   .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
@@ -195,8 +199,11 @@
     </div>
     </div>
       <figure>
-        <img class="en" src="demo-en.webp" width="660" height="1353" loading="lazy" alt="SacShark on a phone: asked to change the date in a PowerPoint deck, it edits the file and sends it back">
-        <img class="zh" src="demo-zh.webp" width="660" height="1353" loading="lazy" alt="手机上的 SacShark：让它把 PPT 的日期改成周五，它改好后把文件发回来">
+        <div class="ph">
+          <img class="en" src="demo-en.webp" width="660" height="1353" loading="lazy" alt="SacShark on a phone: asked to change the date in a PowerPoint deck, it edits the file and sends it back">
+          <img class="zh" src="demo-zh.webp" width="660" height="1353" loading="lazy" alt="手机上的 SacShark：让它把 PPT 的日期改成周五，它改好后把文件发回来">
+          <svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="45.2"/><path id="arc2" d="M54,54 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" fill="none"/><text><textPath href="#arc2" textLength="238.8" lengthAdjust="spacing">AUTO · AUTO · AUTO ·&#160;</textPath></text></svg>
+        </div>
         <figcaption><span class="en">A real run, done in under 20 seconds.</span><span class="zh">真实运行，不到 20 秒就改好发回。</span></figcaption>
       </figure>
     </div>
@@ -397,6 +404,7 @@
     b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
     a.onended = a.onerror = () => { if (now === me) stop(); };
     a.play().catch(() => { if (now === me) stop(); });
+    fetch('/api/hear/' + b.dataset.a.replace('.mp3', ''), { method: 'POST', keepalive: true }).catch(() => {});   // 只数每段声音被播了几次：信号是空的，不用 cookie
     (function tick() { if (now !== me) return; if (a.duration) b.style.setProperty('--p', Math.min(1, a.currentTime / a.duration)); requestAnimationFrame(tick); })();
   });
   // 左右切换角色：点箭头，或在手机上左右滑。换人时停掉正在放的声音
