@@ -87,6 +87,10 @@
   .privacy { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
   .privacy div { border-top:2px solid var(--acc); padding-top:14px; }
   .privacy p { margin:0; color:var(--dim); font-size:14.5px; }
+  .guide { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:24px 0 22px; }
+  .guide figure { margin:0; } .guide img { display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--line); }
+  .guide figcaption { margin-top:10px; font-size:15px; text-align:center; }
+  @media (max-width:760px) { .guide { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:min(72vw, 300px); max-width:100%; min-width:0; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; } .guide figure { scroll-snap-align:center; } }
   .prov { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
   .prov span { background:var(--card); border:1px solid var(--pill); border-radius:999px; padding:7px 16px; font-size:14px; }
   /* 两个角色叠在同一格里，左右切换；高度取高的那个，切换时页面不跳 */
@@ -293,9 +297,14 @@
 
   <section>
     <h2 class="en">Use the AI account you already have</h2>
-    <h2 class="zh">用你已有的 AI 账号就行</h2>
+    <h2 class="zh">手把手教你配置，2 分钟免费用上</h2>
     <p class="lead en">Sign in with ChatGPT (free accounts work too), use your Claude subscription, or add an API key. If your subscription runs out partway through, SacShark can finish the job on another provider you've set up.</p>
-    <p class="lead zh">可以用 ChatGPT 账号（免费账号也行）、Claude 订阅，或者填 API Key。都没有的话，会一步步引导你开通国内平台的免费额度。接上几家免费平台后，一家用完会自动换到下一家。</p>
+    <p class="lead zh">有 ChatGPT 账号（免费账号也行）、Claude 订阅或 API Key，登录或填进去就能用。都没有也不要紧：软件会开一个小窗，一步一步带你去腾讯云或魔搭领免费额度，复制 Key 后自动填好、测好。接上几家后，一家用完会自动换到下一家。</p>
+    <div class="guide zh">
+      <figure><img src="guide/step1.webp" width="600" height="645" loading="lazy" alt="引导小窗第 1 步：微信扫码登录腾讯云"><figcaption>微信扫码登录</figcaption></figure>
+      <figure><img src="guide/step2.webp" width="600" height="645" loading="lazy" alt="引导小窗：创建 API Key，只填名称，点确定"><figcaption>只填一个名字，点确定</figcaption></figure>
+      <figure><img src="guide/step3.webp" width="600" height="645" loading="lazy" alt="引导小窗最后一步：点复制，其余自动完成"><figcaption>点「复制」，其余自动完成</figcaption></figure>
+    </div>
     <div class="prov"><span>Claude Code</span><span>Codex</span><span>Anthropic API</span><span>DeepSeek</span><span>Kimi</span><span class="en">Qwen</span><span class="zh">通义千问</span><span class="en">Zhipu GLM</span><span class="zh">智谱 GLM</span><span class="zh">腾讯云 TokenHub</span><span class="zh">魔搭</span><span class="en">Anthropic-compatible APIs</span><span class="zh">兼容 Anthropic 接口的服务</span></div>
   </section>
 
