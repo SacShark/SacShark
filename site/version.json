@@ -1,72 +1,89 @@
 {
-  "version": "0.3.6",
+  "version": "0.3.7",
   "date": "2026-12-17",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.3.6",
+  "notes_url": "https://sacshark.com/changelog#v0.3.7",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.3.6/SacShark-Setup-0.3.6.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.6/SacShark-0.3.6-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.3.7/SacShark-Setup-0.3.7.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.7/SacShark-0.3.7-arm64.dmg"
   },
   "notes": {
-    "zh": "会议和上课的文件夹可以放课件，写纪要时对照；AI 额度用完时照常记录，恢复后再补修。",
-    "en": "Add course files to a meeting folder and the notes are checked against them. If your AI quota runs out, recording carries on and corrections are made later."
+    "zh": "新增日程，可以导入课程表、加到手机日历；上课和开会时讲到考试、成绩、分给你的活会提醒你；AI 服务出问题时可以直接换一家接着做；做好的文件能请另一个模型检查一遍。",
+    "en": "New schedule with timetable import and phone calendars, alerts in class and meetings when exams, grades or your tasks come up, switch AI service when one fails, and have another model check finished files."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.6-win-x64.json",
-      "manifestSha": "b8a0faf61efdb96a24f953704c1db7826e36a17f50cca3ebc3cf2f1ba75a3802",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.7-win-x64.json",
+      "manifestSha": "34dacd8c47b9c7970c2e6f96e26807b68ac9e92d1e5b8777b74fc5a2a1ec6ba1",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.6/SacShark-Setup-0.3.6.exe",
-        "sha256": "6a6d2cec95ae257d0565a704ab84f71fd50e43e9ac15fd5087326fe4f58d8279",
-        "size": 244004828
+        "url": "https://dl.sacshark.com/releases/v0.3.7/SacShark-Setup-0.3.7.exe",
+        "sha256": "20d3918e7ef6fc3561ab334a1412f21cd094e591e69ca08a9bb061961d879eb3",
+        "size": 244089863
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.6-mac-arm64.json",
-      "manifestSha": "8b24f4f70925dcbfec10bdc176a1fd1ae74de98af9265f82953ef2718b5b110a",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.7-mac-arm64.json",
+      "manifestSha": "131a5c6d2817022e12075343ff4ccf780af3e00bd878d513808bde7f6d2956f7",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.6/SacShark-0.3.6-arm64.dmg",
-        "sha256": "84a29e5c47fa0d90737d4b086911a3a3b7097c0a15531eaf4e62fdc34f58adde",
-        "size": 312337114
+        "url": "https://dl.sacshark.com/releases/v0.3.7/SacShark-0.3.7-arm64.dmg",
+        "sha256": "b2d9e0cb2fe342971e40e2c73d54195a1f67d5ed59bc2d5ff586256add149f25",
+        "size": 312423536
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "会议和上课的文件夹可以放课件，写纪要时对照；AI 额度用完时照常记录，恢复后再补修。",
+      "summary": "新增日程，可以导入课程表、加到手机日历；上课和开会时讲到考试、成绩、分给你的活会提醒你；AI 服务出问题时可以直接换一家接着做；做好的文件能请另一个模型检查一遍。",
       "groups": [
         {
-          "v": "0.3.6",
+          "v": "0.3.7",
           "items": [
-            "会议记录的文件夹里可以添加课件，支持 PPT（.pptx）、Word（.docx）和 PDF。写纪要时，AI 会对照课件把听错的术语写对，并标出对应的页码，点一下就能打开课件。",
-            "每条记录可以选择参考哪些课件：自动、选定几份、整个文件夹（适合复习课），或者不用。自动时只用和这次内容明显对得上的几页。",
-            "纪要只写课上讲过的内容。如果 AI 把课件里有、但老师没讲的也写了进去，那一条旁边会注明「录音里没找到这条，可能来自课件」，方便你核对。",
-            "课件保存在这台电脑上。写纪要时，相关几页的文字会发送给你选择的 AI 服务。扫描版 PDF 和需要密码才能打开的文件暂不支持。作者限制了复制的 PDF 也能读取，仅供自己学习使用，禁止转售或二次发布。",
-            "记录过程中 AI 额度用完或连不上时，文字照常记录。恢复后点「重试」，会先修正当时没修的听错的字，再重写纪要。你自己改过的字不会变。",
-            "获取 Key 的引导里，每一家都配了图，标出哪些要填、哪些不用动，按钮名称也和各家现在的页面一致。"
+            "日程：跟助手说「周四下午 3 点和导师开会」，或把课程表截图发给它，确认后就会记下来。支持单双周和临时调课，提前提醒，课前可以问你要不要开始记录，也可以加到手机日历。",
+            "AI 服务欠费、Key 失效或一直报错时，不再只显示一行报错。你可以换一家 AI，从停下的地方接着做，不用重新发送。",
+            "AI 服务暂时报错时，会告诉你正在自动重试、最多约 3 分钟。不想等，可以马上换一家继续。",
+            "做好的文件旁边多了「检查一遍」：另一个模型会对照你的要求重新核对，只查不改。你勾选要改的，再交给 AI 改好。",
+            "上课的纪要会整理老师讲的课程规则：成绩、考试、作业和联系方式。你可以直接问助手「这门课期末占多少分」。",
+            "会议记录多了「你关心的」提醒：上课时讲到成绩占比、考试时间、考试重点、作业和截止，开会时讲到分给你的活、截止时间、要你确认的事、改期，会在旁边列出来并通知你（同一类 10 分钟内只通知一次）。也可以自己加词。是上课还是开会会自动判断，认错了点一下就能改。",
+            "被叫到名字时，页面顶上会出现一张卡片，写明问了你什么，点一下能跳到原句。第一次打开会议记录就能直接填名字。",
+            "主界面的「设置」按钮写出了文字，更好找。",
+            "纪要里的要点、考点和待办会逐条对照录音核对。录音里没找到的会注明，方便你自己判断。",
+            "会议记录的列表更简洁：最近三条记录，加上每个文件夹一行。记录多时可以搜索标题和日期。",
+            "设置里新增「用量」：每天用了多少 Token、用在哪些事情上，以及剩余额度。数据只保存在这台电脑上。",
+            "会议记录和日程页多了「反馈」按钮。发送前会列出要发送的内容。",
+            "获取 Key 的引导补充了收费说明：哪些按钮不收费，哪些开关要自己打开以免扣费。",
+            "修复：更换 AI 服务后，紧接着的第一件事有时没有回答就结束了。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Add course files to a meeting folder and the notes are checked against them. If your AI quota runs out, recording carries on and corrections are made later.",
+      "summary": "New schedule with timetable import and phone calendars, alerts in class and meetings when exams, grades or your tasks come up, switch AI service when one fails, and have another model check finished files.",
       "groups": [
         {
-          "v": "0.3.6",
+          "v": "0.3.7",
           "items": [
-            "You can add course files to a folder of meeting records: PowerPoint (.pptx), Word (.docx) and PDF. When the notes are written, the AI uses them to spell misheard terms correctly and cites the page. Click a citation to open the file.",
-            "For each record you can choose which files to use: automatic, specific files, the whole folder (good for review classes) or none. Automatic uses only the pages that clearly match what was said.",
-            "The notes cover only what was said. If the AI puts in something that's in the course files but wasn't said in class, that point is marked \"Not found in the recording; may come from the course files\" so you can check it.",
-            "Course files stay on this computer. When notes are written, text from the relevant pages is sent to the AI service you chose. Scanned PDFs and files that need a password to open aren't supported yet. PDFs whose author restricted copying can be read, for your own study only; do not resell or redistribute them.",
-            "If your AI quota runs out or the AI can't be reached while recording, the transcript carries on. Once it's back, click Try again: misheard words from that stretch are corrected first, then the notes are rewritten. Words you corrected yourself are never changed."
+            "Schedule: tell the assistant \"meeting with my advisor Thursday at 3 pm\", or send it a screenshot of your timetable, and it's saved once you confirm. It handles odd and even weeks and one-off changes, reminds you ahead of time, can offer to start recording before class, and can add items to your phone's calendar.",
+            "When your AI service is out of credit, the key stops working or it keeps failing, you no longer just get an error. Choose another AI service and continue from where it stopped, without sending your request again.",
+            "When an AI service is temporarily failing, you're told it is being retried for up to about 3 minutes. If you'd rather not wait, switch to another one right away.",
+            "Finished files now have a Check it button: another model compares them with your request without changing anything. Tick what you want fixed and the AI fixes it.",
+            "Class notes now collect the course rules your teacher mentions: grading, exams, homework and contact details. You can ask the assistant, for example, \"How much is the final worth in this course?\"",
+            "Meeting notes can now alert you to things you care about: in class, grading, exam dates, what's on the exam, homework and due dates; in meetings, tasks for you, deadlines, things you need to confirm and rescheduling. They're listed beside the transcript and sent as notifications (at most one per topic every 10 minutes), and you can add your own words. Class or meeting is detected automatically; tap to change it if it's wrong.",
+            "When someone says your name, a card at the top says what you were asked, and you can jump to that line. You can enter your name the first time you open Meeting notes.",
+            "The Settings button on the home screen now shows its name, so it's easier to find.",
+            "Key points, exam points and to-dos in the notes are checked against the recording one by one. Items that can't be found are marked so you can judge for yourself.",
+            "The meeting list is simpler: the three latest records, then one row per folder. With many records, you can search titles and dates.",
+            "Settings now has a Usage page: tokens per day, what they were used for, and quota left. The data stays on this computer.",
+            "Meeting notes and Schedule have a Feedback button. What will be sent is shown before you send it.",
+            "The guides for getting a key now explain charges: which buttons are free, and which settings to turn on yourself so you aren't billed.",
+            "Fixed: after switching AI services, the next task could end without an answer."
           ]
         }
       ]
     }
   },
-  "sig": "NPpSAFwQBMMweft9anQTy5VTkAZkdwmoWWySgEpnuBqGjeWdiLMPIpFhakQIE4GmS506tvkkNjLW0GbaVsZuBQ=="
+  "sig": "fIvaGG8S1270Fl12kierNoO4eWhKenDCeyCj6r0TIyZS3AgKawDKAkYC+fOPHIEe53YAI74v9Ej9tKAmhc5oDA=="
 }

@@ -1,6 +1,53 @@
 {
  "versions": [
   {
+   "v": "0.3.7",
+   "date": "2026-12-17",
+   "zh": {
+    "summary": "新增日程，可以导入课程表、加到手机日历；上课和开会时讲到考试、成绩、分给你的活会提醒你；AI 服务出问题时可以直接换一家接着做；做好的文件能请另一个模型检查一遍。",
+    "items": [
+     "日程：跟助手说「周四下午 3 点和导师开会」，或把课程表截图发给它，确认后就会记下来。支持单双周和临时调课，提前提醒，课前可以问你要不要开始记录，也可以加到手机日历。",
+     "AI 服务欠费、Key 失效或一直报错时，不再只显示一行报错。你可以换一家 AI，从停下的地方接着做，不用重新发送。",
+     "AI 服务暂时报错时，会告诉你正在自动重试、最多约 3 分钟。不想等，可以马上换一家继续。",
+     "做好的文件旁边多了「检查一遍」：另一个模型会对照你的要求重新核对，只查不改。你勾选要改的，再交给 AI 改好。",
+     "上课的纪要会整理老师讲的课程规则：成绩、考试、作业和联系方式。你可以直接问助手「这门课期末占多少分」。",
+     "会议记录多了「你关心的」提醒：上课时讲到成绩占比、考试时间、考试重点、作业和截止，开会时讲到分给你的活、截止时间、要你确认的事、改期，会在旁边列出来并通知你（同一类 10 分钟内只通知一次）。也可以自己加词。是上课还是开会会自动判断，认错了点一下就能改。",
+     "被叫到名字时，页面顶上会出现一张卡片，写明问了你什么，点一下能跳到原句。第一次打开会议记录就能直接填名字。",
+     "主界面的「设置」按钮写出了文字，更好找。",
+     "纪要里的要点、考点和待办会逐条对照录音核对。录音里没找到的会注明，方便你自己判断。",
+     "会议记录的列表更简洁：最近三条记录，加上每个文件夹一行。记录多时可以搜索标题和日期。",
+     "设置里新增「用量」：每天用了多少 Token、用在哪些事情上，以及剩余额度。数据只保存在这台电脑上。",
+     "会议记录和日程页多了「反馈」按钮。发送前会列出要发送的内容。",
+     "获取 Key 的引导补充了收费说明：哪些按钮不收费，哪些开关要自己打开以免扣费。",
+     "修复：更换 AI 服务后，紧接着的第一件事有时没有回答就结束了。"
+    ]
+   },
+   "en": {
+    "summary": "New schedule with timetable import and phone calendars, alerts in class and meetings when exams, grades or your tasks come up, switch AI service when one fails, and have another model check finished files.",
+    "items": [
+     "Schedule: tell the assistant \"meeting with my advisor Thursday at 3 pm\", or send it a screenshot of your timetable, and it's saved once you confirm. It handles odd and even weeks and one-off changes, reminds you ahead of time, can offer to start recording before class, and can add items to your phone's calendar.",
+     "When your AI service is out of credit, the key stops working or it keeps failing, you no longer just get an error. Choose another AI service and continue from where it stopped, without sending your request again.",
+     "When an AI service is temporarily failing, you're told it is being retried for up to about 3 minutes. If you'd rather not wait, switch to another one right away.",
+     "Finished files now have a Check it button: another model compares them with your request without changing anything. Tick what you want fixed and the AI fixes it.",
+     "Class notes now collect the course rules your teacher mentions: grading, exams, homework and contact details. You can ask the assistant, for example, \"How much is the final worth in this course?\"",
+     "Meeting notes can now alert you to things you care about: in class, grading, exam dates, what's on the exam, homework and due dates; in meetings, tasks for you, deadlines, things you need to confirm and rescheduling. They're listed beside the transcript and sent as notifications (at most one per topic every 10 minutes), and you can add your own words. Class or meeting is detected automatically; tap to change it if it's wrong.",
+     "When someone says your name, a card at the top says what you were asked, and you can jump to that line. You can enter your name the first time you open Meeting notes.",
+     "The Settings button on the home screen now shows its name, so it's easier to find.",
+     "Key points, exam points and to-dos in the notes are checked against the recording one by one. Items that can't be found are marked so you can judge for yourself.",
+     "The meeting list is simpler: the three latest records, then one row per folder. With many records, you can search titles and dates.",
+     "Settings now has a Usage page: tokens per day, what they were used for, and quota left. The data stays on this computer.",
+     "Meeting notes and Schedule have a Feedback button. What will be sent is shown before you send it.",
+     "The guides for getting a key now explain charges: which buttons are free, and which settings to turn on yourself so you aren't billed.",
+     "Fixed: after switching AI services, the next task could end without an answer."
+    ]
+   },
+   "size": {
+    "win": 244089863,
+    "mac": 312423536
+   },
+   "zhDate": "2026-12-17"
+  },
+  {
    "v": "0.3.6",
    "date": "2026-12-17",
    "zh": {
