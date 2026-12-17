@@ -1,85 +1,77 @@
 {
-  "version": "0.3.1",
+  "version": "0.3.2",
   "date": "2026-12-16",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.3.1",
+  "notes_url": "https://sacshark.com/changelog#v0.3.2",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.3.1/SacShark-Setup-0.3.1.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.1/SacShark-0.3.1-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.3.2/SacShark-Setup-0.3.2.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.2/SacShark-0.3.2-arm64.dmg"
   },
   "notes": {
-    "zh": "重做了首次使用的引导：一步步选好助手、执行方式和声音，连接 AI 后还有可以直接试的例子。各页面的文字更简洁，朗读只念要点。",
-    "en": "A new first-run guide: choose your assistant, how tasks run, and a voice step by step, then try a few ready-made examples once AI is connected. Text across the app is shorter, and Read aloud now covers just the main point."
+    "zh": "ChatGPT 或 Claude 的额度用完时，可以改用免费平台接着做，恢复后自动换回。Iris 和 SacShark 现在各有各的声音。",
+    "en": "When your ChatGPT or Claude limit runs out, you can continue on a backup provider and switch back after it resets. Iris and SacShark now each have their own voice."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.1-win-x64.json",
-      "manifestSha": "bc12da0b9ad82a473555932cab55ace0788c166e55c57d379fe77706b4076d6e",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.2-win-x64.json",
+      "manifestSha": "a51ef6eab8300ba0c2e8636197409a65f342e76acc2a6000be4b62ca96ef0ce3",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.1/SacShark-Setup-0.3.1.exe",
-        "sha256": "495db350501165747f2fbf4c185bebc799f9acc5fb94cb4524bfc01ede642faa",
-        "size": 243291905
+        "url": "https://dl.sacshark.com/releases/v0.3.2/SacShark-Setup-0.3.2.exe",
+        "sha256": "0883196818859b287e50a442ce826c222419015deb1edc3ccacac6ffe2aae03b",
+        "size": 243836863
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.1-mac-arm64.json",
-      "manifestSha": "e84047657247e9aca744a188c0bc9d19101b5d5439e337333159c861b61bb2b4",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.2-mac-arm64.json",
+      "manifestSha": "4d52b4f0b2475a435c19e86cda6fba6e8e143feaf956035439a0ef263ceb4f1c",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.1/SacShark-0.3.1-arm64.dmg",
-        "sha256": "6a95d7bf1e5c030c3f63a0bbb73550fb1ecc307431cf5a7213ea75252da72cae",
-        "size": 311604777
+        "url": "https://dl.sacshark.com/releases/v0.3.2/SacShark-0.3.2-arm64.dmg",
+        "sha256": "47c1cba8aa0870a39c266396e3834cc39a7da501254f526ba637c603f2d028a7",
+        "size": 312159154
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "重做了首次使用的引导：一步步选好助手、执行方式和声音，连接 AI 后还有可以直接试的例子。各页面的文字更简洁，朗读只念要点。",
+      "summary": "ChatGPT 或 Claude 的额度用完时，可以改用免费平台接着做，恢复后自动换回。Iris 和 SacShark 现在各有各的声音。",
       "groups": [
         {
-          "v": "0.3.1",
+          "v": "0.3.2",
           "items": [
-            "首次使用时，会依次选择语言、助手、执行方式和是否开启语音，每一步都可以之后再改。",
-            "还没连接 AI 就发消息时，会带你去连接，写好的内容留在输入框里，连好后点发送即可。连接后会给出几个可以直接试的例子。",
-            "设置重新分成五类，每项只留一句说明，其余内容点「详情」查看。选择 AI 服务时，按已有账号、免费额度和按量付费分组，已保存 Key 的会标出来。",
-            "朗读只念一两句要点，不再念整段；较长的回复下方会写出要念的那句。回复旁的「听」改名为「朗读」，没开语音时也能点。开着语音时，任务做完也会说一声。",
-            "回复里的加粗、列表、表格、代码和链接会按格式显示。",
-            "下载本机语音和语音识别模型时，顶部会显示进度。本机语音可以暂停、继续，没下载完会说明原因。",
-            "手机打开时如果连不上电脑，会显示原因和处理办法，连上后自动打开，不再反复加载。",
-            "会话页、选择助手等页面和主界面统一了样式。Windows 上的英文和代码换了更清晰的字体。",
-            "记忆、资源、使用入门等处补充了说明，提示可以一条一条关闭。",
-            "卫星云图补齐了太平洋中部缺少的一块，切换也更快。",
-            "首次使用的默认音量调低到 55。以前开着语音的，音量不变。",
-            "没有上传头像的助手，会用名字的第一个字作头像。"
+            "ChatGPT 或 Claude 的额度用完、任务停在一半时，会询问是否改用已接好的免费平台（腾讯云、魔搭或百炼）接着做。同意后，之前的对话会一起交给它，额度恢复后自动换回。",
+            "不想每次都确认，可以在设置 →「AI 服务」里改为自动切换。",
+            "还没有接免费平台，或只接了一家时，主界面和设置会建议再接一家，点一下就开始引导。正在使用的 AI 服务不会改变。",
+            "所有免费额度都用完时，可以直接从提示里再开通一家，开通后接着做刚才的任务。",
+            "Iris 和 SacShark 各用各的本机语音。已经下载过本机语音的，会自动补下载约 8 MB。",
+            "本机语音念「SacShark」更连贯，不再中间停顿。",
+            "使用 Fable 时，头像外环、头像边缘和「正在执行」换成了流动的金色。",
+            "修复：窗口较窄时，头像外环略微偏离中心。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "A new first-run guide: choose your assistant, how tasks run, and a voice step by step, then try a few ready-made examples once AI is connected. Text across the app is shorter, and Read aloud now covers just the main point.",
+      "summary": "When your ChatGPT or Claude limit runs out, you can continue on a backup provider and switch back after it resets. Iris and SacShark now each have their own voice.",
       "groups": [
         {
-          "v": "0.3.1",
+          "v": "0.3.2",
           "items": [
-            "The first time you open SacShark, you choose a language, an assistant, how tasks run, and whether to turn on voice. You can change each of these later.",
-            "If you send a message before connecting an AI service, SacShark takes you to connect one and keeps your text in the message box. Once connected, you get a few examples to try.",
-            "Settings are now in five groups with one line per item; select Details for more. AI services are grouped by existing account, free quota, and pay as you go, and the ones with a saved key are marked.",
-            "Read aloud now reads a sentence or two with the main point instead of the whole reply. Longer replies show the sentence that will be read. The Listen button is now called Read aloud and works even when voice is off. With voice on, you also hear a short line when a task is done.",
-            "Bold text, lists, tables, code, and links in replies are now formatted.",
-            "Download progress for the on-device voice and the speech recognition model is shown at the top. You can pause and resume the on-device voice, and you'll see the reason if a download doesn't finish.",
-            "If your phone can't reach the computer, it now shows why and what to do, and opens by itself once connected, instead of loading over and over.",
-            "The session page and the assistant picker now match the home page. English text and code are easier to read on Windows.",
-            "Memory, Resources, and Getting started now explain what they do, and tips can be closed one at a time.",
-            "The satellite cloud map no longer has a gap over the central Pacific, and switching views is faster.",
-            "The default volume for new users is now 55. If you already had voice on, your volume stays the same.",
-            "Assistants without a picture now show the first letter of their name."
+            "If your ChatGPT or Claude limit runs out partway through a task, SacShark asks whether to continue with a free provider you have a key for (TokenHub, ModelScope, or Model Studio). The earlier conversation is passed along, and SacShark switches back after your limit resets.",
+            "To skip the question each time, turn on automatic switching in Settings → AI service.",
+            "In the Chinese interface, the home page and Settings suggest adding another free provider when you have one or none. The AI service you're using stays the same.",
+            "In the Chinese interface, when all free quota is used up, you can set up another free provider from the message and continue the task.",
+            "Iris and SacShark now use different on-device voices. If you already downloaded the on-device voice, about 8 MB more is downloaded automatically.",
+            "The on-device voice now says \"SacShark\" smoothly, without a pause in the middle.",
+            "With Fable, the ring, avatar edge, and \"working\" text now have a flowing gold finish.",
+            "Fixed: the ring around the avatar was slightly off-center in narrow windows."
           ]
         }
       ]
     }
   },
-  "sig": "+sBoSdRlyohCDVPfMc7GEy2r0h8ccF2vADcvHE1j4SVQ38g+KXyLq0gMUwg5xRfNE68APOe/48M8HL0vf4/eBg=="
+  "sig": "Cv3/XqqvTCncBMRVr9wDs3nqVp3xDWsZS6aRK89zutwl3ZJT/cvjGh3+wMr0e6yPu1xnAsL0dLPYVAHC0onsDw=="
 }

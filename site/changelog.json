@@ -1,6 +1,40 @@
 {
  "versions": [
   {
+   "v": "0.3.2",
+   "date": "2026-12-16",
+   "zh": {
+    "summary": "ChatGPT 或 Claude 的额度用完时，可以改用免费平台接着做，恢复后自动换回。Iris 和 SacShark 现在各有各的声音。",
+    "items": [
+     "ChatGPT 或 Claude 的额度用完、任务停在一半时，会询问是否改用已接好的免费平台（腾讯云、魔搭或百炼）接着做。同意后，之前的对话会一起交给它，额度恢复后自动换回。",
+     "不想每次都确认，可以在设置 →「AI 服务」里改为自动切换。",
+     "还没有接免费平台，或只接了一家时，主界面和设置会建议再接一家，点一下就开始引导。正在使用的 AI 服务不会改变。",
+     "所有免费额度都用完时，可以直接从提示里再开通一家，开通后接着做刚才的任务。",
+     "Iris 和 SacShark 各用各的本机语音。已经下载过本机语音的，会自动补下载约 8 MB。",
+     "本机语音念「SacShark」更连贯，不再中间停顿。",
+     "使用 Fable 时，头像外环、头像边缘和「正在执行」换成了流动的金色。",
+     "修复：窗口较窄时，头像外环略微偏离中心。"
+    ]
+   },
+   "en": {
+    "summary": "When your ChatGPT or Claude limit runs out, you can continue on a backup provider and switch back after it resets. Iris and SacShark now each have their own voice.",
+    "items": [
+     "If your ChatGPT or Claude limit runs out partway through a task, SacShark asks whether to continue with a free provider you have a key for (TokenHub, ModelScope, or Model Studio). The earlier conversation is passed along, and SacShark switches back after your limit resets.",
+     "To skip the question each time, turn on automatic switching in Settings → AI service.",
+     "In the Chinese interface, the home page and Settings suggest adding another free provider when you have one or none. The AI service you're using stays the same.",
+     "In the Chinese interface, when all free quota is used up, you can set up another free provider from the message and continue the task.",
+     "Iris and SacShark now use different on-device voices. If you already downloaded the on-device voice, about 8 MB more is downloaded automatically.",
+     "The on-device voice now says \"SacShark\" smoothly, without a pause in the middle.",
+     "With Fable, the ring, avatar edge, and \"working\" text now have a flowing gold finish.",
+     "Fixed: the ring around the avatar was slightly off-center in narrow windows."
+    ]
+   },
+   "size": {
+    "win": 243836863,
+    "mac": 312159154
+   }
+  },
+  {
    "v": "0.3.1",
    "date": "2026-12-16",
    "zh": {
