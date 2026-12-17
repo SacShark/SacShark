@@ -1,77 +1,75 @@
 {
-  "version": "0.3.2",
-  "date": "2026-12-16",
+  "version": "0.3.3",
+  "date": "2026-12-17",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.3.2",
+  "notes_url": "https://sacshark.com/changelog#v0.3.3",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.3.2/SacShark-Setup-0.3.2.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.2/SacShark-0.3.2-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.3.3/SacShark-Setup-0.3.3.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.3/SacShark-0.3.3-arm64.dmg"
   },
   "notes": {
-    "zh": "ChatGPT 或 Claude 的额度用完时，可以改用免费平台接着做，恢复后自动换回。Iris 和 SacShark 现在各有各的声音。",
-    "en": "When your ChatGPT or Claude limit runs out, you can continue on a backup provider and switch back after it resets. Iris and SacShark now each have their own voice."
+    "zh": "开会被叫到名字时，提醒来得更快，也更少漏掉。接好魔搭后，AI 可以直接画图。",
+    "en": "When your name comes up in a meeting, alerts now arrive faster and miss less. With a ModelScope key, the AI can also draw pictures."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.2-win-x64.json",
-      "manifestSha": "a51ef6eab8300ba0c2e8636197409a65f342e76acc2a6000be4b62ca96ef0ce3",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.3-win-x64.json",
+      "manifestSha": "b93448fd82e56452023ce22b0dcb573a0ed3a0724500a26e3debb399761b329e",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.2/SacShark-Setup-0.3.2.exe",
-        "sha256": "0883196818859b287e50a442ce826c222419015deb1edc3ccacac6ffe2aae03b",
-        "size": 243836863
+        "url": "https://dl.sacshark.com/releases/v0.3.3/SacShark-Setup-0.3.3.exe",
+        "sha256": "7adf18f5f0aea9587f5f9e329a6366692c7cad5e2f20bd406b06ea360eee2544",
+        "size": 243847805
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.2-mac-arm64.json",
-      "manifestSha": "4d52b4f0b2475a435c19e86cda6fba6e8e143feaf956035439a0ef263ceb4f1c",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.3-mac-arm64.json",
+      "manifestSha": "eaa3c94e3837394205f30454b1a4e6359f41b73f16e5b9501333606fedd34b40",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.2/SacShark-0.3.2-arm64.dmg",
-        "sha256": "47c1cba8aa0870a39c266396e3834cc39a7da501254f526ba637c603f2d028a7",
-        "size": 312159154
+        "url": "https://dl.sacshark.com/releases/v0.3.3/SacShark-0.3.3-arm64.dmg",
+        "sha256": "794c2616e92fb489aa32f36402389062a22ece5271a6f7672554a402301a4e48",
+        "size": 312166581
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "ChatGPT 或 Claude 的额度用完时，可以改用免费平台接着做，恢复后自动换回。Iris 和 SacShark 现在各有各的声音。",
+      "summary": "开会被叫到名字时，提醒来得更快，也更少漏掉。接好魔搭后，AI 可以直接画图。",
       "groups": [
         {
-          "v": "0.3.2",
+          "v": "0.3.3",
           "items": [
-            "ChatGPT 或 Claude 的额度用完、任务停在一半时，会询问是否改用已接好的免费平台（腾讯云、魔搭或百炼）接着做。同意后，之前的对话会一起交给它，额度恢复后自动换回。",
-            "不想每次都确认，可以在设置 →「AI 服务」里改为自动切换。",
-            "还没有接免费平台，或只接了一家时，主界面和设置会建议再接一家，点一下就开始引导。正在使用的 AI 服务不会改变。",
-            "所有免费额度都用完时，可以直接从提示里再开通一家，开通后接着做刚才的任务。",
-            "Iris 和 SacShark 各用各的本机语音。已经下载过本机语音的，会自动补下载约 8 MB。",
-            "本机语音念「SacShark」更连贯，不再中间停顿。",
-            "使用 Fable 时，头像外环、头像边缘和「正在执行」换成了流动的金色。",
-            "修复：窗口较窄时，头像外环略微偏离中心。"
+            "开会时有人提到你的名字，会马上弹出提醒，附上刚才在说什么，随后在同一条提醒里补上「问你什么」。（Windows）",
+            "名字后面停顿了一下，或者被听成相近的字，现在大多也能认出来。",
+            "关键词是你的名字时，总结和待办会把它当作你本人。比如会上说「小鲨，预算表你明天中午前给我」，待办会记在你名下，并写好截止时间。",
+            "刚填好关键词后，约需 1 分钟准备同音字，建议开会前先填好。",
+            "新增画图：在「AI 服务」里添加魔搭的 Key 后，可以直接让 AI 画图标、插画或网页背景，做网页和小游戏需要图片时也会自己画。每张约 10 秒，用的是魔搭每天赠送的额度。使用 Codex 时暂不支持。",
+            "助手画的图会显示在聊天里，存到「图片」文件夹；项目里画的图存到项目的 images 文件夹，不会覆盖已有文件。",
+            "画图时，画图的描述会发送给魔搭，不发送聊天记录和文件。可以在设置里关闭。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "When your ChatGPT or Claude limit runs out, you can continue on a backup provider and switch back after it resets. Iris and SacShark now each have their own voice.",
+      "summary": "When your name comes up in a meeting, alerts now arrive faster and miss less. With a ModelScope key, the AI can also draw pictures.",
       "groups": [
         {
-          "v": "0.3.2",
+          "v": "0.3.3",
           "items": [
-            "If your ChatGPT or Claude limit runs out partway through a task, SacShark asks whether to continue with a free provider you have a key for (TokenHub, ModelScope, or Model Studio). The earlier conversation is passed along, and SacShark switches back after your limit resets.",
-            "To skip the question each time, turn on automatic switching in Settings → AI service.",
-            "In the Chinese interface, the home page and Settings suggest adding another free provider when you have one or none. The AI service you're using stays the same.",
-            "In the Chinese interface, when all free quota is used up, you can set up another free provider from the message and continue the task.",
-            "Iris and SacShark now use different on-device voices. If you already downloaded the on-device voice, about 8 MB more is downloaded automatically.",
-            "The on-device voice now says \"SacShark\" smoothly, without a pause in the middle.",
-            "With Fable, the ring, avatar edge, and \"working\" text now have a flowing gold finish.",
-            "Fixed: the ring around the avatar was slightly off-center in narrow windows."
+            "When someone says your name in a meeting, an alert appears right away with what was just said, then the same alert fills in what you were asked. (Windows)",
+            "SacShark now catches your name more often when there's a pause after it. In Chinese, it also catches more names that were heard as a similar word.",
+            "If a keyword is your name, the summary and to-dos treat it as you. For example, \"Kevin, send me the budget by noon tomorrow\" becomes your to-do, with the due time filled in.",
+            "After you add a keyword, SacShark needs about a minute to prepare similar-sounding spellings, so add it before the meeting starts.",
+            "New: drawing. Add a ModelScope key in AI service, then ask the AI for an icon, illustration, or page background. It can also draw pictures it needs while building a web page or game. Each one takes about 10 seconds and uses your free daily ModelScope credits. Not available with Codex yet.",
+            "Pictures drawn by the assistant appear in the chat and are saved in your Pictures folder. Pictures drawn in a project are saved in its images folder. Existing files are never overwritten.",
+            "Only the picture description is sent to ModelScope, not your chats or files. You can turn drawing off in Settings."
           ]
         }
       ]
     }
   },
-  "sig": "Cv3/XqqvTCncBMRVr9wDs3nqVp3xDWsZS6aRK89zutwl3ZJT/cvjGh3+wMr0e6yPu1xnAsL0dLPYVAHC0onsDw=="
+  "sig": "cE/xcdeUwIfdTr687U9+NRNG6+IbSiNSCmH7GG/HJIWBqthiHNO52ozBuHOVFcmVB7FyBqINTWbUwl4tNi0aDQ=="
 }

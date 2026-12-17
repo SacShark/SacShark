@@ -1,6 +1,38 @@
 {
  "versions": [
   {
+   "v": "0.3.3",
+   "date": "2026-12-17",
+   "zh": {
+    "summary": "开会被叫到名字时，提醒来得更快，也更少漏掉。接好魔搭后，AI 可以直接画图。",
+    "items": [
+     "开会时有人提到你的名字，会马上弹出提醒，附上刚才在说什么，随后在同一条提醒里补上「问你什么」。（Windows）",
+     "名字后面停顿了一下，或者被听成相近的字，现在大多也能认出来。",
+     "关键词是你的名字时，总结和待办会把它当作你本人。比如会上说「小鲨，预算表你明天中午前给我」，待办会记在你名下，并写好截止时间。",
+     "刚填好关键词后，约需 1 分钟准备同音字，建议开会前先填好。",
+     "新增画图：在「AI 服务」里添加魔搭的 Key 后，可以直接让 AI 画图标、插画或网页背景，做网页和小游戏需要图片时也会自己画。每张约 10 秒，用的是魔搭每天赠送的额度。使用 Codex 时暂不支持。",
+     "助手画的图会显示在聊天里，存到「图片」文件夹；项目里画的图存到项目的 images 文件夹，不会覆盖已有文件。",
+     "画图时，画图的描述会发送给魔搭，不发送聊天记录和文件。可以在设置里关闭。"
+    ]
+   },
+   "en": {
+    "summary": "When your name comes up in a meeting, alerts now arrive faster and miss less. With a ModelScope key, the AI can also draw pictures.",
+    "items": [
+     "When someone says your name in a meeting, an alert appears right away with what was just said, then the same alert fills in what you were asked. (Windows)",
+     "SacShark now catches your name more often when there's a pause after it. In Chinese, it also catches more names that were heard as a similar word.",
+     "If a keyword is your name, the summary and to-dos treat it as you. For example, \"Kevin, send me the budget by noon tomorrow\" becomes your to-do, with the due time filled in.",
+     "After you add a keyword, SacShark needs about a minute to prepare similar-sounding spellings, so add it before the meeting starts.",
+     "New: drawing. Add a ModelScope key in AI service, then ask the AI for an icon, illustration, or page background. It can also draw pictures it needs while building a web page or game. Each one takes about 10 seconds and uses your free daily ModelScope credits. Not available with Codex yet.",
+     "Pictures drawn by the assistant appear in the chat and are saved in your Pictures folder. Pictures drawn in a project are saved in its images folder. Existing files are never overwritten.",
+     "Only the picture description is sent to ModelScope, not your chats or files. You can turn drawing off in Settings."
+    ]
+   },
+   "size": {
+    "win": 243847805,
+    "mac": 312166581
+   }
+  },
+  {
    "v": "0.3.2",
    "date": "2026-12-16",
    "zh": {
