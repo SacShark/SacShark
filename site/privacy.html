@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · SacShark</title>
+<link rel="canonical" href="https://sacshark.com/privacy">
+<script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
+<meta name="description" content="What SacShark keeps on your computer, what it sends, and to whom.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  /* 深色、浅色两套，跟随系统主题；颜色取自 logo：鲨鱼蓝 + 感叹号橙 */
+  :root { color-scheme:dark; --bg:#07111f; --glow:#0f2a4d; --card:#0e1b2e; --line:rgba(255,255,255,.08); --pill:rgba(255,255,255,.10);
+    --fg:#eaf1fb; --dim:#97a9c2; --acc:#2b74d6; --acc-fg:#ffffff; --acc-soft:rgba(64,150,240,.18); --acc-text:#6aaef5; --eye:#ff8a4c;
+    --shadow:0 10px 40px rgba(43,116,214,.35); --cta:linear-gradient(135deg, rgba(43,116,214,.24), rgba(43,116,214,.06)); --cta-line:rgba(64,150,240,.35); }
+  /* 手动选过主题就用手动的；没选过就跟随系统 */
+  :root[data-theme=light] { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme=dark]) { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 640px at 50% -10%, var(--glow) 0%, var(--bg) 60%); color:var(--fg);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; min-height:100vh; }
+  html.en .zh, html.zh .en { display:none !important; }
+  a { color:inherit; }
+  .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
+  .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
+  .langsw button.on { color:var(--fg); border-color:var(--acc); }
+  .langsw .theme { padding:3px 9px; margin-right:6px; }
+  main { max-width:760px; margin:0 auto; padding:28px 22px 60px; }
+  .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
+  .home img { width:34px; height:34px; }
+  h1 { font-size:34px; line-height:1.25; margin:36px 0 8px; }
+  .lead { color:var(--dim); margin:0; }
+  .lead b { color:var(--fg); font-weight:600; }
+  article { padding:28px 0; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
+  .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+  h2 { font-size:22px; line-height:1.3; margin:0; }
+  .top time { color:var(--dim); font-size:14px; }
+  .new { color:var(--acc-text); font-size:14px; font-weight:600; }
+  .label { margin:8px 0 0; width:fit-content; background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
+  .sum { margin:8px 0 0; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; color:var(--acc-text); width:fit-content; padding:4px 0; }
+  ul { margin:8px 0 0; padding-left:20px; }
+  li { margin:7px 0; color:var(--dim); font-size:15px; }
+  .get { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .get a { text-decoration:none; border:1px solid var(--pill); border-radius:10px; padding:8px 16px; font-size:15px; font-weight:600; }
+  .get a:hover { border-color:var(--acc); }
+  .get small { color:var(--dim); font-weight:400; margin-left:6px; }
+  .latest .get a { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); }
+  .latest .get small { color:inherit; }
+  .gone { color:var(--dim); font-size:14px; margin:12px 0 0; }
+  h2 { margin-top:34px; } .body p { margin:8px 0 0; } .body a { color:var(--acc-text); } .body li { font-size:16px; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
+</style>
+<script>
+  (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+    document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+    if (l === 'zh') document.title = '隐私政策 · SacShark 口袋鲨鱼';
+    var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
+</script>
+</head>
+<body>
+<div class="langsw"><button class="theme" id="themeBtn"></button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
+<main>
+  <a class="home" href="/"><img src="logo.png" alt="">SacShark<span class="zh">口袋鲨鱼</span></a>
+  <div class="body">
+  <h1 class="en">Privacy policy</h1>
+  <h1 class="zh">隐私政策</h1>
+  <p class="en lead">Effective December 16, 2026. Applies to the SacShark desktop app and sacshark.com.</p>
+  <p class="zh lead">2026 年 12 月 16 日起生效，适用于 SacShark 口袋鲨鱼桌面版和 sacshark.com。</p>
+  <h2 class="en">In short</h2>
+  <h2 class="zh">简单说</h2>
+  <p class="en">The app doesn't collect who you are, what you say, or what you do. We run no server that stores your chats, files, settings or keys; they stay on your computer. What you ask goes to the AI provider you choose, not to us. There is no account to sign up for, no ads, and no data for sale.</p>
+  <p class="zh">软件不会收集你是谁、聊了什么、做了什么。我们没有存放聊天、文件、设置或 Key 的服务器，它们都留在你的电脑上。你的提问发给你自己选的 AI 服务商，不经过我们。不用注册账号，没有广告，也不出售数据。</p>
+  <h2 class="en">What stays on your computer</h2>
+  <h2 class="zh">留在你电脑上的</h2>
+  <p class="en">Chat history, memory, settings, API keys, voice recordings and meeting transcripts are stored in the .agent-desk folder in your user folder. Speech recognition runs on your computer. Delete that folder to erase all of it.</p>
+  <p class="zh">聊天记录、记忆、设置、API Key、录音和会议转录，都存在用户文件夹下的 .agent-desk 里。语音识别在本机完成。删掉这个文件夹，就全部清除了。</p>
+  <h2 class="en">What is sent, and to whom</h2>
+  <h2 class="zh">会发出去的，以及发给谁</h2>
+  <ul class="en">
+    <li><b>Your AI provider.</b> Your messages, and any files or screen content needed for a task, go to the provider you pick (for example Anthropic, OpenAI, or another service you connect). Its own privacy policy applies.</li>
+    <li><b>Web search.</b> With some providers, search terms and page addresses go to Exa or Parallel. You can turn this off in Settings.</li>
+    <li><b>Online voice.</b> If you choose it, the text read aloud goes to Microsoft. On-device voices send nothing.</li>
+    <li><b>Weather and maps.</b> The chosen city's location goes to Open-Meteo. Maps load from RainViewer, NASA and Windy.</li>
+    <li><b>Region check.</b> The app looks up the country of your internet connection through Cloudflare or ipip.net, to warn you about AI services that don't support your region.</li>
+    <li><b>Phone access.</b> Off until you turn it on. The connection goes through Cloudflare, srv.us or your own Tailscale network. Phone notifications go through the push service you use (Google, Apple, Mozilla, Microsoft or Bark).</li>
+    <li><b>Downloads.</b> Optional parts, such as voice models, are downloaded from their publishers when you ask for them.</li>
+  </ul>
+  <ul class="zh">
+    <li><b>你选的 AI 服务商。</b>你的消息，以及完成任务需要的文件或屏幕内容，会发给你选的服务商（如 Anthropic、OpenAI 或你接入的其他服务），适用对方的隐私政策。</li>
+    <li><b>联网搜索。</b>使用部分服务商时，搜索词和网页地址会发给 Exa 或 Parallel，可在设置里关闭。</li>
+    <li><b>在线语音。</b>选用时，要朗读的文字会发给微软。本机语音不发送任何内容。</li>
+    <li><b>天气和地图。</b>所选城市的位置会发给 Open-Meteo；地图来自 RainViewer、NASA 和 Windy。</li>
+    <li><b>地区检查。</b>软件通过 Cloudflare 或 ipip.net 查询网络所在的国家或地区，用来提醒哪些 AI 服务不支持你所在的地区。</li>
+    <li><b>手机访问。</b>默认关闭。开启后，连接经由 Cloudflare、srv.us 或你自己的 Tailscale 网络；手机通知经由你使用的推送服务（谷歌、苹果、Mozilla、微软或 Bark）。</li>
+    <li><b>下载。</b>语音模型等可选组件，在你需要时从发布方下载。</li>
+  </ul>
+  <h2 class="en">The little we do receive</h2>
+  <h2 class="zh">我们只会收到这些</h2>
+  <ul class="en">
+    <li><b>Feedback and reports.</b> Only what you write and choose to send: the text, contact details if you add them, and app version info if you leave that box ticked. It arrives by email and is used to fix problems and reply to you.</li>
+    <li><b>Update checks.</b> Versions installed from our website ask sacshark.com for the latest version about twice a day. The Microsoft Store version does not; the Store handles its updates.</li>
+    <li><b>Website statistics.</b> Our host, Cloudflare, processes your IP address to deliver the site and shows us visits, countries, referring sites, and downloads. To count people and active installs, we turn the IP address into a scrambled code and keep that. We don't link it to a name, or to what you do in the app.</li>
+  </ul>
+  <ul class="zh">
+    <li><b>反馈和举报。</b>只有你写好并点了发送的内容：文字、你填的联系方式，以及你勾选附上的版本信息。通过邮件送达，用来解决问题和回复你。</li>
+    <li><b>检查更新。</b>从官网安装的版本，每天大约两次向 sacshark.com 询问最新版本号。微软商店版不会，由商店负责更新。</li>
+    <li><b>官网统计。</b>网站由 Cloudflare 托管，它会处理你的 IP 地址，并向我们显示访问量、国家或地区、来源网站和下载情况。为了统计人数和在用的安装数，我们把 IP 地址转成一串打乱的代码保存，不会把它和姓名、或你在软件里做的事联系起来。</li>
+  </ul>
+  <h2 class="en">Your choices</h2>
+  <h2 class="zh">你可以做的</h2>
+  <p class="en">To see or delete feedback you sent, or to ask anything about privacy, email <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>. If something in an AI reply is harmful or inappropriate, use Report under the reply or Settings → General → Feedback.</p>
+  <p class="zh">想查看或删除你发过的反馈，或有任何隐私问题，请发邮件到 <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>。如果 AI 的回复有害或不当，可点回复下方的「举报」，或在「设置 → 通用 → 意见反馈」里告诉我们。</p>
+  <h2 class="en">Children and changes</h2>
+  <h2 class="zh">儿童与政策变更</h2>
+  <p class="en">SacShark is not aimed at children under 13. If this policy changes, the new version and its date will appear on this page.</p>
+  <p class="zh">SacShark 不面向 13 岁以下儿童。政策有变动时，新内容和日期会更新在本页。</p>
+  </div>
+</main>
+<script>
+  document.querySelectorAll('.langsw button').forEach(function(b){
+    if (document.documentElement.className === b.dataset.l) b.classList.add('on');
+    b.onclick = function(){ localStorage.setItem('lang', b.dataset.l); location.reload(); };
+  });
+  // 深色/浅色切换：按钮显示要切到的那个；选过就记住
+  (function(){
+    var b = document.getElementById('themeBtn'), zh = document.documentElement.className === 'zh';
+    function cur(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+    function paint(){ var d = cur() === 'dark'; b.textContent = d ? '☀' : '☾';
+      b.title = d ? (zh ? '切换到浅色' : 'Switch to light') : (zh ? '切换到深色' : 'Switch to dark'); b.setAttribute('aria-label', b.title); }
+    b.onclick = function(){ var n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); paint(); };
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', paint); paint();
+  })();
+  // 内容来自 changelog.json（发版时由 scripts/release-notes.mjs 生成）
+  (function(){
+    var zh = document.documentElement.className === 'zh', box = document.getElementById('list');
+    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  })();
+</script>
+</body>
+</html>
