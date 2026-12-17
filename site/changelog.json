@@ -1,6 +1,51 @@
 {
  "versions": [
   {
+   "v": "0.3.5",
+   "date": "2026-12-17",
+   "zh": {
+    "summary": "Mac 版可以记录线上会议；上课和线下会议听得更全，中途停过也能接着记；听错的字可以自己改。",
+    "items": [
+     "Mac 版支持线上会议：除了麦克风，现在还能听到电脑里播放的声音，对方和你说的话分开记录。点「开始记录」后会自动识别线上或线下。",
+     "首次使用时，Mac 会询问是否允许录制系统音频，请点「允许」。只用来转成文字，不保存录音，也不会录制屏幕。",
+     "记录线上会议需要 macOS 14.4 或更高版本。更早的系统仍可记录上课和线下会议。",
+     "修复：离说话人较远、麦克风收音很轻时，会漏掉大部分内容。现在会先放大再识别。噪音大的地方仍然可能听错。",
+     "说话时会先显示灰色草稿，一句说完后换成正式文字，不用再等十几秒。草稿里听到你的名字，也会更早提醒。",
+     "听错的字可以点「改」自己改。AI 会接着检查这份记录里同一个词的其他错法，以后的记录也会参考。",
+     "在会议页提问时，记录里没有的也能回答：不懂的词和概念直接解释，需要查的会联网搜索并附上来源。提问和回答会带着时间保存在记录里。联网时只发送搜索关键词，不发送会议内容。",
+     "会议记录中途停了，3 小时内可以点「接着记」，续在同一条里，中断处会标出来。中断那段可以写下记得的内容，让 AI 补充，补的内容会注明。忘了接着记，也可以事后合并两条记录。",
+     "会议记录可以放进文件夹。写纪要时会参考同一文件夹里上一次的内容；自动选的文件夹不合适时，AI 会移到合适的文件夹并告诉你，你自己选的不会动。",
+     "记录过程中，实时文字和要点各自滚动，提问框始终可见。",
+     "切换到其他 AI 服务后，会附上此窗口最近的对话，不再从头开始。",
+     "设置里可以随时「重启并更新」。有任务或会议时，可以选择等它们结束后自动更新。从下一次更新起，重启后窗口位置和没发出去的字都会保留。",
+     "修复：Windows 用户名是中文时，会议记录删不掉。",
+     "获取 Key 的引导里，扫码步骤的图容易被当成真的二维码，现在改为提示扫描网页里的二维码；腾讯云创建 Key 时怎么填名称，也一并写在同一步里。"
+    ]
+   },
+   "en": {
+    "summary": "Online meeting notes on the Mac. Classes and in-person meetings are heard more completely, a record can be continued after a break, and you can correct misheard words.",
+    "items": [
+     "Online meetings on the Mac: besides the microphone, SacShark now hears the sound playing on your computer, and keeps what others say apart from what you say. Click Start recording and it works out whether you're online or in person.",
+     "The first time, your Mac asks to allow system audio recording. Click Allow. The sound is only turned into text: no audio is saved, and your screen is never recorded.",
+     "Online meetings need macOS 14.4 or later. On earlier versions, classes and in-person meetings still work.",
+     "Fixed: when the speaker was far away and the microphone picked up very little, most of what was said was missed. Quiet speech is now boosted before it's recognized. Noisy rooms can still cause mistakes.",
+     "While someone is talking, a gray draft appears first and is replaced once the sentence ends, so you no longer wait ten seconds or more. If your name is heard in the draft, you're alerted sooner.",
+     "Click Edit to correct a misheard word. AI then checks the rest of the record for the same word heard differently, and later recordings use your correction too.",
+     "Questions on the meeting page now go beyond the record: terms and concepts are explained, and anything that needs looking up is searched on the web with sources. Questions and answers are kept with the record, with the time. Only the search keywords are sent, never the meeting itself.",
+     "Stopped partway? Within 3 hours you can continue the last record. It stays one record, with the break marked. Write down what you remember of the missing part and AI fills it in, labeled as such. You can also merge two records later.",
+     "Meeting records can go in folders. Notes take the previous record in the same folder into account. If the folder picked for you doesn't fit, AI moves the record and tells you; a folder you chose yourself is never changed.",
+     "While recording, the transcript and the key points now scroll separately, and the question box stays in view.",
+     "After switching to another AI service, the recent conversation in the window is passed on instead of starting over.",
+     "Restart to update at any time from Settings. If a task or meeting is running, you can have the update wait until it ends. Starting with the next update, your window position and any unsent text are kept after the restart.",
+     "Fixed: meeting records couldn't be deleted when the Windows user name contained Chinese characters."
+    ]
+   },
+   "size": {
+    "win": 243982913,
+    "mac": 312303804
+   }
+  },
+  {
    "v": "0.3.4",
    "date": "2026-12-17",
    "zh": {
