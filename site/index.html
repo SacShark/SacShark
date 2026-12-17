@@ -124,6 +124,39 @@
   .fbbtn:hover { background:var(--acc-soft); }
   @media (max-width:560px) { footer .links > span { flex-basis:100%; } }
   @media (max-width:760px) { h1 { font-size:36px; } html.zh h1 { font-size:min(36px, 8.6vw); } h2 { font-size:25px; } .steps, .grid, .privacy, .how { grid-template-columns:1fr; } .how { gap:36px; } .how h2 { text-align:center; font-size:25px; margin-bottom:28px; } .how figure { width:min(290px,100%); margin:0 auto; } .iris { flex-direction:column; text-align:center; } .cast > .iris { padding:24px 20px; } .cast .nav { top:90px; } .hear { justify-content:center; } .hear > span { flex-basis:100%; } .hear button { padding:12px 22px 12px 19px; } .langsw { top:12px; right:12px; } }
+  /* 一天：中间一条线，小鲨鱼跟着滚动往下游；小圈的颜色和软件里一样，按事情难不难变 */
+  :root { --t1:#4da3ff; --t2:#81d8d0; --t3:#ff3b4e; } :root[data-theme=light] { --t1:#1769e0; --t2:#0c857b; --t3:#cf0011; } @media (prefers-color-scheme: light) { :root:not([data-theme=dark]) { --t1:#1769e0; --t2:#0c857b; --t3:#cf0011; } }
+  @property --sky { syntax:"<color>"; inherits:true; initial-value:transparent; }
+  .sky { position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(110% 62% at 50% 104%, var(--sky), transparent 72%); transition:--sky 1.4s; }
+  .day { position:relative; margin-top:44px; }
+  .line { position:absolute; left:50%; top:0; bottom:0; width:3px; margin-left:-1.5px; border-radius:3px; background:var(--pill); } .line i { position:absolute; inset:0; border-radius:3px; background:linear-gradient(transparent, var(--acc-text) 160px); transform-origin:top; transform:scaleY(var(--p,0)); }
+  .swim { position:absolute; left:50%; top:0; width:72px; height:72px; margin:-36px 0 0 -36px; z-index:1; display:grid; place-items:center; will-change:transform; }
+  .swim::before { content:""; position:absolute; inset:1px; border-radius:50%; background:var(--bg); } .swim img { position:relative; width:48px; height:48px; }
+  .swim svg { position:absolute; inset:0; overflow:visible; animation:ph var(--turn,14s) linear infinite; } .swim circle { fill:none; stroke:var(--r); stroke-width:2.6; stroke-linecap:round; stroke-dasharray:27 11.2; transition:stroke .6s, opacity .8s; }
+  .swim.rest circle { opacity:0; } @media (prefers-reduced-motion:reduce) { .swim svg { animation:none; } }
+  .sc { display:grid; grid-template-columns:1fr 1fr; gap:128px; align-items:center; padding:46px 0; } .sc:nth-of-type(even) .tx { order:2; }
+  .sc time { display:block; font-size:15px; font-weight:700; color:var(--acc-text); font-variant-numeric:tabular-nums; letter-spacing:.4px; } .sc h3 { font-size:25px; line-height:1.3; margin:4px 0 10px; } .sc h3.en { text-wrap:balance; } .w { display:inline-block; } .sc .tx p { margin:0; color:var(--dim); } .sc .tx .fine { margin-top:10px; font-size:13px; }
+  .ui { position:relative; z-index:2; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:0 18px 50px rgba(0,0,0,.20); font-size:15px; line-height:1.55; min-width:0; }
+  .ui .hd { display:flex; align-items:center; gap:9px; font-size:13.5px; color:var(--dim); margin-bottom:12px; } .ui .hd b { color:var(--fg); font-size:15px; } .ui .hd em { margin-left:auto; font-style:normal; }
+  .ui .rec { width:9px; height:9px; border-radius:50%; background:#f2545b; animation:blink 1.6s infinite; } @keyframes blink { 50% { opacity:.25; } } @media (prefers-reduced-motion:reduce) { .ui .rec { animation:none; } }
+  .ui .ev { display:grid; grid-template-columns:104px 1fr; gap:10px; padding:9px 0; border-top:1px solid var(--line); } .ui .ev > span:first-child, .ui .dim { color:var(--dim); } .ui .ev small { display:block; color:var(--dim); font-size:13px; }
+  .pop { border-radius:16px; padding:14px 16px; background:var(--acc-soft); border:1px solid var(--cta-line); } .ui:not(.bare) > .a + .a { margin-top:10px; } .ui > .ev + .ev { margin-top:0 !important; } .pop p { margin:0; } .pop.warn { background:color-mix(in srgb, var(--eye) 13%, transparent); border-color:color-mix(in srgb, var(--eye) 42%, transparent); } .pop.warn b { color:var(--eye); }
+  .bs { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; } .bs span { display:inline-block; } .bs > span { border-radius:999px; padding:6px 16px; font-size:14px; font-weight:600; border:1px solid var(--pill); } .bs > .go { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); }
+  .ln { display:grid; grid-template-columns:46px 1fr; gap:10px; } .ln > span:first-child { color:var(--dim); font-size:13px; padding-top:1px; font-variant-numeric:tabular-nums; }
+  .fix { position:relative; border-bottom:2px dotted var(--acc-text); white-space:nowrap; } .fix s { text-decoration-color:var(--eye); color:var(--dim); margin-right:5px; }
+  .nt { border-top:1px solid var(--line); padding-top:12px; } .nt b { display:block; margin-bottom:3px; } .src { color:var(--acc-text); font-size:13px; white-space:nowrap; } .ui .tk { display:flex; gap:10px; align-items:flex-start; } .ui .tk > i { flex:none; width:17px; height:17px; margin-top:3px; border-radius:5px; border:1.6px solid var(--dim); } .ui .tk > i.on { border-color:var(--acc); background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l3 3 6-6.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat; }
+  .ui .tk small { display:block; color:var(--dim); font-size:13px; } .ok { color:#3fae5a; font-weight:700; }
+  .shot { position:relative; z-index:2; margin:0 auto; width:min(320px,100%); } .shot img { display:block; width:100%; height:auto; aspect-ratio:660/1030; object-fit:cover; object-position:bottom; border-radius:28px; border:1px solid var(--pill); box-shadow:0 24px 60px rgba(0,0,0,.32); } .shot img.en { aspect-ratio:660/1012; } .shot figcaption { margin-top:12px; text-align:center; font-size:13.5px; color:var(--dim); }
+  .small { display:flex; flex-wrap:wrap; gap:9px; } .small > span { background:var(--card); border:1px solid var(--pill); border-radius:999px; padding:8px 15px; font-size:14.5px; } .ui.bare { background:none; border:0; box-shadow:none; padding:0; }
+  /* 滚到那一段，内容才一条条出来；没有脚本时直接全显示 */
+  html.js .a { opacity:0; transform:translateY(10px); } html.js .in .a { opacity:1; transform:none; transition:opacity .5s, transform .5s; transition-delay:calc(var(--n) * .55s + .15s); }
+  @media (prefers-reduced-motion:reduce) { html.js .a { opacity:1; transform:none; transition:none !important; } }
+  .key { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 18px; margin:0; font-size:13.5px; color:var(--dim); } .key i { display:inline-block; width:10px; height:10px; border-radius:50%; border:2.4px solid var(--r); margin-right:7px; vertical-align:-1px; }
+  /* 手机：左边单独留一条窄道给小鲨鱼，文字和卡片都在右边，不会盖住它 */
+  @media (max-width:760px) { .day { margin:34px -8px 0 -12px; } .sc { grid-template-columns:minmax(0,1fr); gap:16px; padding:24px 0 24px 50px; } .sc .tx { order:0 !important; } .sc h3 { font-size:22px; } .line { left:20px; }
+    .swim { left:20px; width:46px; height:46px; margin:-23px 0 0 -23px; } .swim img { width:32px; height:32px; } .swim circle { stroke-width:3.4; }
+    .ui { padding:15px; } .ui .ev { grid-template-columns:92px 1fr; } .ln { grid-template-columns:42px 1fr; gap:8px; } .shot { width:100%; max-width:300px; margin:0; } .small > span { padding:7px 13px; font-size:14px; }
+    .key { gap:5px 14px; } .key > span.zh:first-child, .key > span.en { flex-basis:100%; text-align:center; } }
   /* 点下载后的提示 */
   #dlg { outline:none; width:min(680px, calc(100vw - 28px)); max-height:calc(100dvh - 28px); overflow:auto; padding:28px 26px 24px; border:1px solid var(--line); border-radius:20px; background:var(--card); color:var(--fg); box-shadow:0 30px 90px rgba(0,0,0,.45); }
   #dlg [hidden] { display:none !important; } #dlg::backdrop { background:rgba(3,8,16,.66); }
@@ -148,10 +181,11 @@
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
     document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     if (l === 'zh') document.title = 'SacShark 口袋鲨鱼 · 说一句，事情就办好';
-    var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
+    document.documentElement.classList.add('js'); var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
 </script>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
 <div class="langsw"><button class="theme" id="themeBtn"></button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
 <main>
   <header>
@@ -178,55 +212,52 @@
   </header>
 
   <section>
-    <div class="how">
-    <div>
-    <h2 class="en">Ask, then get on with your day</h2>
-    <h2 class="zh">交代完，就可以去忙别的</h2>
-    <div class="steps">
-      <div class="step"><h3 class="en">Say what you need</h3><h3 class="zh">说出要做的事</h3>
-        <p class="en">Hold to talk, or type. At your desk or from your phone.</p>
-        <p class="zh">按住说话或直接打字，在电脑前或用手机都可以。</p></div>
-      <div class="step"><h3 class="en">Hear back right away</h3><h3 class="zh">马上有回应</h3>
-        <p class="en">Questions get an answer. For bigger jobs, SacShark first tells you what it plans to do.</p>
-        <p class="zh">问题直接回答；需要动手的事，会先告诉你打算怎么做。</p></div>
-      <div class="step"><h3 class="en">Come back when it's done</h3><h3 class="zh">完成后通知你</h3>
-        <p class="en">Up to three tasks run at once. You hear from it when one finishes, needs your approval, or hits a problem.</p>
-        <p class="zh">最多三件事同时进行。完成、需要你批准或出错时，都会通知你。</p></div>
+    <h2 class="en">A day with SacShark</h2><h2 class="zh">从早到晚，都能交给它</h2>
+    <p class="key auto2"><span class="zh">小鲨鱼外圈的颜色和软件里一样：</span><span class="en">The shark’s ring, same as in the app:</span><span><i style="--r:var(--t1)"></i><span class="en">Simple</span><span class="zh">小事</span></span><span><i style="--r:var(--t2)"></i><span class="en">More thought</span><span class="zh">多想一会儿</span></span><span><i style="--r:var(--t3)"></i><span class="en">Hardest</span><span class="zh">最费脑筋</span></span></p>
+    <div class="day" id="day">
+    <div class="line" aria-hidden="true"><i></i></div>
+    <div class="swim auto" aria-hidden="true"><svg viewBox="0 0 68 68"><circle cx="34" cy="34" r="30.4"/></svg><img src="logo.png" alt=""></div>
+    <article class="sc" data-t="low" data-sky="255,178,102,.20">
+      <div class="tx"><time>08:55</time><h3 class="en">It reminds you before class</h3><h3 class="zh"><span class="w">该上课了，</span><span class="w">它先提醒你</span></h3><p class="en">Send it a screenshot of your timetable and confirm. It knows odd and even weeks and one-off changes. Before class it reminds you, and offers to start recording.</p><p class="zh">把课程表截图发给它，确认一下就导入了，单双周和临时调课都认得。上课前提醒你，还会问要不要开始记录。</p></div>
+      <div class="ui" aria-hidden="true"><div class="hd"><b class="en">Today</b><b class="zh">今天</b><em><span class="en">Schedule</span><span class="zh">日程</span></em></div><div class="a ev" style="--n:0"><span>09:00–10:35</span><span><span class="en">Calculus</span><span class="zh">高数</span><small><span class="en">A203 · Prof. Wang</span><span class="zh">A203 · 王老师</span></small></span></div><div class="a ev" style="--n:1"><span>14:00–15:00</span><span><span class="en">Project sync</span><span class="zh">项目周会</span><small><span class="en">Online</span><span class="zh">线上</span></small></span></div><div class="a pop" style="--n:2.4"><p class="en">Calculus starts in 5 min (A203). Start recording?</p><p class="zh">高数 5 分钟后开始（A203）。要开始记录吗？</p><div class="bs"><span class="go"><span class="en">Start recording</span><span class="zh">开始记录</span></span><span><span class="en">Not this time</span><span class="zh">这次不用</span></span></div></div></div>
+    </article>
+    <article class="sc" data-t="medium" data-sky="86,190,255,.20">
+      <div class="tx"><time>09:40</time><h3 class="en">Your teacher talks, it takes notes</h3><h3 class="zh">老师讲，它来记</h3><p class="en">Speech turns into text as you listen, with a summary and exam points after class. Add the course files and it corrects misheard terms and cites the page.</p><p class="zh">边听边转成文字，下课就有纪要和考试重点。放进课件，听错的术语会对照着改对，还标出在第几页。</p></div>
+      <div class="ui" aria-hidden="true"><div class="hd"><i class="rec"></i><b class="en">Calculus · Recording</b><b class="zh">高数 · 正在记录</b><em>23:10</em></div><div class="a ln" style="--n:0"><span>22:51</span><span><span class="en">To differentiate a composite function, use the</span><span class="zh">复合函数求导，要用</span> <span class="fix"><span class="en"><s>train rule</s>chain rule</span><span class="zh"><s>练式法则</s>链式法则</span></span><span class="en">.</span><span class="zh">。</span></span></div><div class="a ln" style="--n:1"><span>23:10</span><span><span class="en">This will be on the final. Differentiate the outside first.</span><span class="zh">这个期末一定考，先对外层求导。</span></span></div><div class="a nt" style="--n:2.4"><b class="en">On the exam</b><b class="zh">考试重点</b><span class="en">Chain rule, outside first.</span><span class="zh">链式法则期末必考，先对外层求导。</span> <span class="src"><span class="en">Ch. 3 Derivatives, p. 12</span><span class="zh">《第三章 导数》第 12 页</span></span></div><div class="a nt" style="--n:3.4"><b class="en">Course info</b><b class="zh">课程信息</b><span class="en">Coursework 40%, final 60%.</span><span class="zh">平时分 40%，期末 60%。</span></div></div>
+    </article>
+    <article class="sc" data-t="low" data-sky="64,140,255,.20">
+      <div class="tx"><time>14:20</time><h3 class="en">Mind wandering? It tells you when your name comes up</h3><h3 class="zh"><span class="w">开会走神了？</span><span class="w">有人叫你，它会说</span></h3><p class="en">The moment someone says your name, you see what was being said and what you were asked. Anything you agreed to ends up in your to-dos.</p><p class="zh">一提到你的名字，马上弹出提醒：刚才在讲什么，问了你什么。答应下来的事，散会后记进你的待办。</p><p class="en fine">Only text is saved, never audio. On the Mac, online meetings need macOS 14.4 or later.</p><p class="zh fine">会议记录只存文字，不存录音。Mac 上记录线上会议需要 macOS 14.4 或更高版本。</p></div>
+      <div class="ui" aria-hidden="true"><div class="hd"><i class="rec"></i><b class="en">Project sync · Recording</b><b class="zh">项目周会 · 正在记录</b><em>20:34</em></div><div class="a ln" style="--n:0"><span>20:21</span><span class="dim"><span class="en">So let’s plan to ship this one on Friday.</span><span class="zh">那这一版就按周五上线来排。</span></span></div><div class="a pop warn" style="--n:1.4"><p><b class="en">Someone said “Kevin”</b><b class="zh">有人提到「小鲨」</b><br><span class="en">Asking if you can send the budget by noon tomorrow. They were planning Friday’s launch.</span><span class="zh">问你预算表明天中午前能不能给。刚才在定周五上线的安排。</span></p></div><div class="a tk nt" style="--n:3.2"><i></i><span><span class="en">Send the budget to Dana</span><span class="zh">把预算表发给老陈</span><small><span class="en">Your to-dos · by noon tomorrow</span><span class="zh">你的待办 · 明天 12:00 前</span></small></span></div></div>
+    </article>
+    <article class="sc" data-t="medium" data-sky="70,190,180,.18">
+      <div class="tx"><time>16:05</time><h3 class="en">The sheet is done. Have another AI check it</h3><h3 class="zh"><span class="w">表做好了，</span><span class="w">再请一个 AI 查一遍</span></h3><p class="en">Click Check it and a different model goes over the work against your request, without changing anything. You tick what to fix.</p><p class="zh">点「检查一遍」，另一个模型会对照你的要求从头核对，只查不改。哪几处要改，你来勾。</p></div>
+      <div class="ui" aria-hidden="true"><div class="hd"><span class="ok">✓</span><b class="en">November summary.csv</b><b class="zh">11月汇总.csv</b><em><span class="en">Just finished</span><span class="zh">刚做好</span></em></div><div class="a " style="--n:1"><b class="en">3 problems found</b><b class="zh">查出 3 处问题</b></div><div class="a tk" style="--n:1.8"><i class="on"></i><span><span class="en">“Zhou’s Noodles” is missing</span><span class="zh">少了「老周面馆」这一行</span><small><span class="en">9 completed orders in November, 4,192 in total</span><span class="zh">11 月有 9 笔已完成订单，共 4,192 元</span></small></span></div><div class="a tk" style="--n:2.5"><i class="on"></i><span><span class="en">“Fuyuan Tea” has one order too many</span><span class="zh">「福源茶行」多算了一笔</span><small><span class="en">A December 1 order was counted in November</span><span class="zh">把 12 月 1 日的订单也算进了 11 月</span></small></span></div><div class="a tk" style="--n:3.2"><i class="on"></i><span><span class="en">“Galaxy Photo” has one order too many</span><span class="zh">「星河影像」多算了一笔</span><small><span class="en">A cancelled order was counted</span><span class="zh">已取消的订单也算了进去</span></small></span></div><div class="a bs" style="--n:4.2"><span class="go"><span class="en">Fix all 3</span><span class="zh">改好这 3 处</span></span><span><span class="en">Leave it</span><span class="zh">不用改</span></span></div></div>
+    </article>
+    <article class="sc" data-t="low" data-sky="255,118,84,.20">
+      <div class="tx"><time>18:30</time><h3 class="en">You’re on the way home. Your computer keeps working</h3><h3 class="zh"><span class="w">人在路上，</span><span class="w">电脑接着干</span></h3><p class="en">Scan a code once to connect. Then ask, approve and get files from anywhere, as long as your computer is on.</p><p class="zh">手机扫一次码就连上。在外面也能交代事情、批准操作、收文件，电脑开着就行。</p></div>
+      <figure class="shot"><img class="en" src="demo-en.webp" width="660" height="1353" loading="lazy" alt="SacShark on a phone: asked to change the date in a PowerPoint deck, it edits the file and sends it back"><img class="zh" src="demo-zh.webp" width="660" height="1353" loading="lazy" alt="手机上的 SacShark：让它把 PPT 的日期改成周五，它改好后把文件发回来"><figcaption><span class="en">A real run, done in under 20 seconds.</span><span class="zh">真实运行，不到 20 秒就改好发回。</span></figcaption></figure>
+    </article>
+    <article class="sc" data-t="high" data-sky="120,92,240,.22">
+      <div class="tx"><time>22:40</time><h3 class="en">Out of quota? The work goes on</h3><h3 class="zh">额度用完了，活儿不停</h3><p class="en">If one AI runs out or has trouble, switch to another and carry on from where it stopped. No need to explain it all again.</p><p class="zh">一家 AI 的额度用完或出了问题，可以换另一家从停下的地方接着做，不用从头再说一遍。</p><p class="en fine">When you switch, this window’s conversation is sent to the new provider. Leaving ChatGPT or Claude, it asks first by default. Between free platforms it switches on its own.</p><p class="zh fine">换过去时，这个窗口的对话内容会发给新的那家。从 ChatGPT、Claude 换出去，默认先问你；几家免费平台之间会自动换。</p></div>
+      <div class="ui" aria-hidden="true"><div class="hd"><b class="en">Weekly report deck</b><b class="zh">周报 PPT</b><em><span class="en">On slide 6</span><span class="zh">做到第 6 页</span></em></div><div class="a pop" style="--n:0.4"><p class="en">Your ChatGPT limit is used up and should reset around 1:20. You can continue with free quota on ModelScope; SacShark switches back after the reset.</p><p class="zh">ChatGPT 的额度已用完，预计 01:20 恢复。可以先改用魔搭的免费额度接着做，恢复后自动换回。</p><div class="bs"><span class="go"><span class="en">Continue with ModelScope</span><span class="zh">改用魔搭继续</span></span></div></div><div class="a " style="--n:2.4"><p><span class="ok">✓</span> <span class="en">Finished on ModelScope: Weekly report.pptx</span><span class="zh">魔搭接着做完了：周报.pptx</span></p></div><div class="a " style="--n:3.4"><p class="dim"><span class="en">1:20 Limit reset. Back on ChatGPT.</span><span class="zh">01:20 额度恢复，已换回 ChatGPT。</span></p></div></div>
+    </article>
+    <article class="sc" data-t="rest" data-sky="40,60,130,.20">
+      <div class="tx"><time>23:50</time><h3 class="en">It keeps an eye on the little things, too</h3><h3 class="zh">还有些小事，它也惦记着</h3><p class="en">The rest of the time it stays in its pouch and out of your way.</p><p class="zh">没事的时候，它就在口袋里待着，不打扰你。</p></div>
+      <div class="ui bare small"><span class="a " style="--n:0.0"><span class="en">Rain on the way: take an umbrella</span><span class="zh">快下雨了，提醒你带伞</span></span><span class="a " style="--n:0.3"><span class="en">Reminders, on time</span><span class="zh">到点叫你</span></span><span class="a " style="--n:0.6"><span class="en">Needs a picture? It draws one</span><span class="zh">要配图，直接画一张</span></span><span class="a " style="--n:0.8999999999999999"><span class="en">Disk nearly full? You see the list first</span><span class="zh">硬盘快满了，先列清单再清理</span></span><span class="a " style="--n:1.2"><span class="en">AirPods case running low (Mac)</span><span class="zh">AirPods 充电盒快没电，提前说（Mac）</span></span><span class="a " style="--n:1.5"><span class="en">Where your tokens went, on one page</span><span class="zh">每天用了多少额度，一页看清</span></span></div>
+    </article>
     </div>
-    </div>
-      <figure>
-        <div class="ph">
-          <img class="en" src="demo-en.webp" width="660" height="1353" loading="lazy" alt="SacShark on a phone: asked to change the date in a PowerPoint deck, it edits the file and sends it back">
-          <img class="zh" src="demo-zh.webp" width="660" height="1353" loading="lazy" alt="手机上的 SacShark：让它把 PPT 的日期改成周五，它改好后把文件发回来">
-          <svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="45.2"/><path id="arc2" d="M54,54 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" fill="none"/><text><textPath href="#arc2" textLength="238.8" lengthAdjust="spacing">AUTO · AUTO · AUTO ·&#160;</textPath></text></svg>
-        </div>
-        <figcaption><span class="en">A real run, done in under 20 seconds.</span><span class="zh">真实运行，不到 20 秒就改好发回。</span></figcaption>
-      </figure>
-    </div>
+    <p class="note" style="text-align:center"><span class="en">Drawn from the app’s interface with sample content. The phone picture is a real run.</span><span class="zh">画面按软件界面绘制，内容为示例；手机那张是真实运行的截图。</span></p>
   </section>
 
   <section>
-    <h2 class="en">It works on its own, and knows when to ask</h2>
-    <h2 class="zh">自己会办事，也知道什么时候该问你</h2>
+    <h2 class="en">It does the work. You stay in charge</h2><h2 class="zh">事情它做，主意你拿</h2>
     <div class="grid">
-      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg><h3 class="en">Thinks as hard as it needs to</h3><h3 class="zh">该快就快，该想就想</h3>
-        <p class="en">Simple requests get done right away. Harder ones get more thought. The ring shows which: blue, teal or red. With Fable, it turns gold.</p>
-        <p class="zh">简单的事马上办，复杂的事多想一会儿。看外圈的颜色就知道是哪一档：蓝、青、红。用 Fable 时是金色。</p></div>
-      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.9-7.5 9.5-4.4-1.6-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg><h3 class="en">Asks before anything risky</h3><h3 class="zh">要紧的事先问你</h3>
-        <p class="en">Routine steps run on their own. Deleting files, or anything involving passwords and keys, needs your OK first.</p>
-        <p class="zh">常规步骤自动执行。删除文件、涉及密码和密钥的操作，都会先征得你的同意。</p></div>
-      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h10a5.5 5.5 0 010 11H9"/><path d="M8 6l-4 4 4 4"/></svg><h3 class="en">Undo what you don't like</h3><h3 class="zh">改得不满意，可以退回</h3>
-        <p class="en">Files are backed up before they change. While an Office document is open, every save keeps a version.</p>
-        <p class="zh">修改文件前会自动备份。Office 文档打开期间，每次保存都会留一个版本。</p></div>
-      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.7 18.4h2.6"/></svg><h3 class="en">Use it from your phone</h3><h3 class="zh">在手机上也能用</h3>
-        <p class="en">Scan a code to pair. Then ask, approve and send files from anywhere, as long as your computer is on.</p>
-        <p class="zh">扫码配对后，在外面也能交代事情、批准操作、互传文件，电脑开着就行。</p></div>
-      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg><h3 class="en">Your voice stays with you</h3><h3 class="zh">录音不离开你的电脑</h3>
-        <p class="en">Speech is turned into text on your own computer. Check the words, fix them, then send.</p>
-        <p class="zh">语音在本机转成文字，录音不会上传。发送前可以先看一遍，改好再发。</p></div>
-      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg><h3 class="en">Takes notes in meetings and class</h3><h3 class="zh">开会、上课帮你记</h3>
-        <p class="en">It writes down what's said, then gives you a summary and a to-do list. No audio is saved. On the Mac, online meetings need macOS 14.4 or later.</p>
-        <p class="zh">边听边转成文字，结束后整理出纪要和待办，不保存录音。Mac 上记录线上会议需要 macOS 14.4 或更高版本。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.9-7.5 9.5-4.4-1.6-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg><h3 class="en">Asks before anything risky</h3><h3 class="zh">要紧的事先问你</h3><p class="en">Routine steps run on their own. Deleting files, or anything involving passwords and keys, needs your OK first.</p><p class="zh">常规步骤自动执行。删除文件、涉及密码和密钥的操作，都会先征得你的同意。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h10a5.5 5.5 0 010 11H9"/><path d="M8 6l-4 4 4 4"/></svg><h3 class="en">Undo what you don’t like</h3><h3 class="zh">改得不满意，可以退回</h3><p class="en">Files are backed up before they change. While an Office document is open, every save keeps a version.</p><p class="zh">修改文件前会自动备份。Office 文档打开期间，每次保存都会留一个版本。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg><h3 class="en">Your voice stays with you</h3><h3 class="zh">录音不离开你的电脑</h3><p class="en">Speech is turned into text on your own computer. Check the words, fix them, then send.</p><p class="zh">语音在本机转成文字，录音不会上传。发送前可以先看一遍，改好再发。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><h3 class="en">No sign-up, no ads</h3><h3 class="zh">不用注册，没有广告</h3><p class="en">Settings, keys and chat history are stored on your computer. The app doesn’t collect who you are, what you say, or what you do.</p><p class="zh">设置、Key 和聊天记录都保存在本机，软件不会收集你是谁、聊了什么、做了什么。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><h3 class="en">Straight to your AI provider</h3><h3 class="zh">直接发给你选的 AI</h3><p class="en">What a task needs goes to the provider you chose, not through us. SacShark never reads your sign-in details.</p><p class="zh">任务需要的内容直接发给你选的服务商，不经过我们。SacShark 不读取你的登录信息。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h3 class="en">Encrypted from your phone</h3><h3 class="zh">手机访问全程加密</h3><p class="en">Only paired devices can connect. Chats, voice and files are end-to-end encrypted on the way.</p><p class="zh">只有配对过的设备能连接，聊天、语音和文件在途中都是端到端加密。</p></div>
     </div>
   </section>
 
@@ -264,24 +295,8 @@
     <h2 class="en">Use the AI account you already have</h2>
     <h2 class="zh">用你已有的 AI 账号就行</h2>
     <p class="lead en">Sign in with ChatGPT (free accounts work too), use your Claude subscription, or add an API key. If your subscription runs out partway through, SacShark can finish the job on another provider you've set up.</p>
-    <p class="lead zh">可以用 ChatGPT 账号（免费账号也行）、Claude 订阅，或者填 API Key。都没有的话，会一步步引导你开通国内平台的免费额度。接上几家后，一家用完会自动换到下一家。</p>
+    <p class="lead zh">可以用 ChatGPT 账号（免费账号也行）、Claude 订阅，或者填 API Key。都没有的话，会一步步引导你开通国内平台的免费额度。接上几家免费平台后，一家用完会自动换到下一家。</p>
     <div class="prov"><span>Claude Code</span><span>Codex</span><span>Anthropic API</span><span>DeepSeek</span><span>Kimi</span><span class="en">Qwen</span><span class="zh">通义千问</span><span class="en">Zhipu GLM</span><span class="zh">智谱 GLM</span><span class="zh">腾讯云 TokenHub</span><span class="zh">魔搭</span><span class="en">Anthropic-compatible APIs</span><span class="zh">兼容 Anthropic 接口的服务</span></div>
-  </section>
-
-  <section>
-    <h2 class="en">Your data is kept on your computer</h2>
-    <h2 class="zh">数据保存在你自己的电脑上</h2>
-    <div class="privacy">
-      <div><h3 class="en">No sign-up, no ads</h3><h3 class="zh">不用注册，没有广告</h3>
-        <p class="en">Settings, keys and chat history are stored on your computer. The app doesn't collect who you are, what you say, or what you do.</p>
-        <p class="zh">设置、Key 和聊天记录都保存在本机，软件不会收集你是谁、聊了什么、做了什么。</p></div>
-      <div><h3 class="en">Straight to your AI provider</h3><h3 class="zh">直接发给你选的 AI</h3>
-        <p class="en">What a task needs goes to the provider you chose, not through us. SacShark never reads your sign-in details.</p>
-        <p class="zh">任务需要的内容直接发给你选的服务商，不经过我们。SacShark 不读取你的登录信息。</p></div>
-      <div><h3 class="en">Encrypted from your phone</h3><h3 class="zh">手机访问全程加密</h3>
-        <p class="en">Only paired devices can connect. Chats, voice and files are end-to-end encrypted on the way.</p>
-        <p class="zh">只有配对过的设备能连接，聊天、语音和文件在途中都是端到端加密。</p></div>
-    </div>
   </section>
 
   <section class="cta">
@@ -422,13 +437,33 @@
 })();
 </script>
 <script>
+// 一天：小鲨鱼跟着滚动沿线往下游，到哪一段就换哪一段的圈色和天色；每段滚到了才一条条出来
+(() => {
+  const day = document.getElementById('day'), sw = day.querySelector('.swim'), bar = day.querySelector('.line i'), sky = document.querySelector('.sky'), sc = [...day.querySelectorAll('.sc')];
+  const TURN = { low: 14, medium: 9.5, high: 6.5, rest: 40 }; let now = -2, busy = 0;
+  function at() {
+    busy = 0; const r = day.getBoundingClientRect(), y = Math.max(0, Math.min(r.height, innerHeight * .42 - r.top));
+    sw.style.transform = `translateY(${y}px)`; bar.style.setProperty('--p', r.height ? y / r.height : 0);
+    const mid = innerHeight * .55; let k = -1; sc.forEach((e, i) => { if (e.getBoundingClientRect().top < mid) k = i; }); if (r.bottom < innerHeight * .25) k = -1;
+    if (k === now) return; now = k; const e = sc[Math.max(0, k)], t = e.dataset.t;
+    if (t !== 'rest') sw.dataset.t = t; sw.classList.toggle('rest', t === 'rest'); sw.style.setProperty('--turn', TURN[t] + 's');
+    sky.style.setProperty('--sky', k < 0 ? 'transparent' : `rgba(${e.dataset.sky})`);
+  }
+  const on = () => { if (!busy) busy = requestAnimationFrame(at); };
+  addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); addEventListener('load', on); at();
+  if (!window.IntersectionObserver) return sc.forEach(e => e.classList.add('in'));
+  const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.parentElement.classList.add('in'); io.unobserve(x.target); } }), { threshold: .3 });
+  sc.forEach(e => io.observe(e.lastElementChild));
+})();
+</script>
+<script>
   document.querySelectorAll('.langsw button').forEach(function(b){
-    if (document.documentElement.className === b.dataset.l) b.classList.add('on');
+    if (document.documentElement.classList.contains(b.dataset.l)) b.classList.add('on');
     b.onclick = function(){ localStorage.setItem('lang', b.dataset.l); location.reload(); };
   });
   // 深色/浅色切换：按钮显示要切到的那个；选过就记住
   (function(){
-    var b = document.getElementById('themeBtn'), zh = document.documentElement.className === 'zh';
+    var b = document.getElementById('themeBtn'), zh = document.documentElement.lang === 'zh-CN';
     function cur(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
     function paint(){ var d = cur() === 'dark'; b.textContent = d ? '☀' : '☾';
       b.title = d ? (zh ? '切换到浅色' : 'Switch to light') : (zh ? '切换到深色' : 'Switch to dark'); b.setAttribute('aria-label', b.title); }
@@ -437,7 +472,7 @@
   })();
   // 分享：手机上弹系统的分享菜单，电脑上复制一句介绍加网址
   (function(){
-    var b = document.getElementById('share'), old = b.innerHTML, zh = document.documentElement.className === 'zh', t = 0, url = 'https://sacshark.com';
+    var b = document.getElementById('share'), old = b.innerHTML, zh = document.documentElement.lang === 'zh-CN', t = 0, url = 'https://sacshark.com';
     var text = zh ? 'SacShark 口袋鲨鱼：免费的桌面 AI 助手，说一句话，事情就在后台办好。' : 'SacShark: a free desktop AI assistant. Ask once, and it gets done in the background.';
     function say(s){ b.textContent = s; clearTimeout(t); t = setTimeout(function(){ b.innerHTML = old; }, 2500); }
     b.onclick = function(){
@@ -447,7 +482,7 @@
   })();
   // 点下载后：电脑上照常下载，同时教怎么过系统的安全提示；手机上装不了，改成把链接发给自己
   (function(){
-    var d = document.getElementById('dlg'), zh = document.documentElement.className === 'zh', url = 'https://sacshark.com'; if (!d || !d.showModal) return;
+    var d = document.getElementById('dlg'), zh = document.documentElement.lang === 'zh-CN', url = 'https://sacshark.com'; if (!d || !d.showModal) return;
     var phone = /iPhone|iPod|Android/i.test(navigator.userAgent) || (matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches);
     function open(k){ d.querySelectorAll('[data-k]').forEach(function(e){ e.hidden = e.dataset.k !== k; }); d.querySelectorAll('[data-k="' + k + '"] img[data-src]').forEach(function(i){ i.src = i.dataset.src; i.removeAttribute('data-src'); }); if (!d.open) d.showModal(); d.focus(); }
     [['.dlWin', 'win'], ['.dlMac', 'mac']].forEach(function(x){ document.querySelectorAll(x[0]).forEach(function(a){ a.addEventListener('click', function(e){
