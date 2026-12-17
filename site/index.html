@@ -65,6 +65,21 @@
   .privacy p { margin:0; color:var(--dim); font-size:14.5px; }
   .prov { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
   .prov span { background:var(--card); border:1px solid var(--pill); border-radius:999px; padding:7px 16px; font-size:14px; }
+  /* 两个角色叠在同一格里，左右切换；高度取高的那个，切换时页面不跳 */
+  .cast { position:relative; display:grid; touch-action:pan-y; }
+  .cast > .iris { grid-area:1/1; padding:24px 68px; transition:opacity .3s, transform .3s, visibility .3s; }
+  .cast > .iris:not(.cur) { opacity:0; visibility:hidden; transform:translateX(28px); }
+  .cast > .iris:not(.cur):first-child { transform:translateX(-28px); }
+  .cast .nav { position:absolute; top:50%; z-index:1; width:38px; height:38px; margin-top:-19px; border-radius:50%; border:1px solid var(--pill); background:var(--bg); cursor:pointer; padding:0; }
+  .cast .nav:hover { border-color:var(--acc); }
+  .cast .nav::before { content:""; display:block; width:9px; height:9px; margin:0 auto; border:solid var(--acc-text); border-width:0 0 2px 2px; transform:translateX(2px) rotate(45deg); }
+  .cast .prev { left:14px; } .cast .next { right:14px; }
+  .cast .next::before { transform:translateX(-2px) rotate(225deg); }
+  .dots { display:flex; justify-content:center; gap:8px; margin-top:14px; }
+  .dots i { width:7px; height:7px; border-radius:50%; background:var(--pill); transition:.3s; }
+  .dots i.cur { width:20px; border-radius:4px; background:var(--acc); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  @media (prefers-reduced-motion:reduce) { .cast > .iris { transition:none; } }
   .iris { display:flex; gap:24px; align-items:center; background:var(--card); border-radius:18px; padding:24px; border:1px solid var(--line); }
   .iris img { width:132px; height:132px; border-radius:50%; flex:none; object-fit:cover; border:3px solid var(--acc); }
   .iris p { margin:6px 0 0; color:var(--dim); }
@@ -84,7 +99,7 @@
   .fbbtn { border:1px solid var(--acc); border-radius:999px; padding:7px 20px; color:var(--fg); font-weight:600; text-decoration:none; }
   .fbbtn:hover { background:var(--acc-soft); }
   @media (max-width:560px) { footer .links > span { flex-basis:100%; } }
-  @media (max-width:760px) { h1 { font-size:36px; } h2 { font-size:25px; } .steps, .grid, .privacy { grid-template-columns:1fr; } .iris { flex-direction:column; text-align:center; } .hear { justify-content:center; } .langsw { top:12px; right:12px; } }
+  @media (max-width:760px) { h1 { font-size:36px; } h2 { font-size:25px; } .steps, .grid, .privacy { grid-template-columns:1fr; } .iris { flex-direction:column; text-align:center; } .cast > .iris { padding:24px 20px; } .cast .nav { top:90px; } .hear { justify-content:center; } .langsw { top:12px; right:12px; } }
 </style>
 <script>
   // 语言：先看上次手动选的，再看浏览器语言
@@ -190,17 +205,33 @@
   </section>
 
   <section>
-    <div class="iris">
-      <img src="iris.jpg" alt="Iris">
-      <div>
+    <div class="cast">
+      <div class="iris cur">
+        <img src="iris.jpg" alt="Iris">
+        <div>
         <h3 class="en">Meet Iris</h3><h3 class="zh">认识一下 Iris</h3>
         <p class="en">Your default assistant: dependable and direct, with a touch of wit. Keep her as she is, or reshape her into an assistant that's entirely your own.</p>
         <p class="zh">你的默认助手：可靠、直接，偶尔带点幽默。你可以保持原样，也可以把她塑造成完全属于你的助手。</p>
         <div class="hear"><span class="en">Hear her voice</span><span class="zh">听听她的声音</span>
-          <button type="button" data-v="zh" aria-pressed="false"><i></i><span class="en">Chinese</span><span class="zh">中文</span></button>
-          <button type="button" data-v="en" aria-pressed="false"><i></i><span class="en">English</span><span class="zh">英文</span></button></div>
+          <button type="button" data-v="zh" data-a="iris-zh.mp3" aria-pressed="false"><i></i><span class="en">Chinese</span><span class="zh">中文</span></button>
+          <button type="button" data-v="en" data-a="iris-en.mp3" aria-pressed="false"><i></i><span class="en">English</span><span class="zh">英文</span></button></div>
+        </div>
       </div>
+      <div class="iris">
+        <img src="sacshark.jpg" alt="SacShark" loading="lazy">
+        <div>
+        <h3 class="en">Meet SacShark</h3><h3 class="zh">认识一下 SacShark</h3>
+        <p class="en">Our mascot: a little shark who lives in a pouch. Quick, crisp, and a bit cocky. Prefer the shark? Switch to it as your assistant any time.</p>
+        <p class="zh">我们的吉祥物：一只住在小布袋里的鲨鱼，反应快、说话干脆，带点小得意。喜欢的话，随时可以换它来当你的助手。</p>
+        <div class="hear"><span class="en">Hear its voice</span><span class="zh">听听它的声音</span>
+          <button type="button" data-v="zh" data-a="sacshark-zh.mp3" aria-pressed="false"><i></i><span class="en">Chinese</span><span class="zh">中文</span></button>
+          <button type="button" data-v="en" data-a="sacshark-en.mp3" aria-pressed="false"><i></i><span class="en">English</span><span class="zh">英文</span></button></div>
+        </div>
+      </div>
+      <button type="button" class="nav prev"><span class="sr en">Previous character</span><span class="sr zh">上一个角色</span></button>
+      <button type="button" class="nav next"><span class="sr en">Next character</span><span class="sr zh">下一个角色</span></button>
     </div>
+    <div class="dots" aria-hidden="true"><i class="cur"></i><i></i></div>
   </section>
 
   <section class="cta">
@@ -234,12 +265,20 @@
   const stop = () => { if (!now) return; const { a, b } = now; now = null; a.pause(); b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); b.style.removeProperty('--p'); };
   document.querySelectorAll('.hear button').forEach(b => b.onclick = () => {
     const same = now && now.b === b; stop(); if (same) return;
-    const a = new Audio(`iris-${b.dataset.v}.mp3`), me = now = { a, b };
+    const a = new Audio(b.dataset.a), me = now = { a, b };
     b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
     a.onended = a.onerror = () => { if (now === me) stop(); };
     a.play().catch(() => { if (now === me) stop(); });
     (function tick() { if (now !== me) return; if (a.duration) b.style.setProperty('--p', Math.min(1, a.currentTime / a.duration)); requestAnimationFrame(tick); })();
   });
+  // 左右切换角色：点箭头，或在手机上左右滑。换人时停掉正在放的声音
+  const cast = document.querySelector('.cast'), who = [...cast.querySelectorAll('.iris')], dots = document.querySelectorAll('.dots i');
+  let at = 0, x0 = null;
+  const go = d => { stop(); at = (at + d + who.length) % who.length; [who, dots].forEach(l => l.forEach((e, i) => e.classList.toggle('cur', i === at))); };
+  cast.querySelector('.prev').onclick = () => go(-1);
+  cast.querySelector('.next').onclick = () => go(1);
+  cast.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  cast.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 45) go(d < 0 ? 1 : -1); });
 })();
 </script>
 <script>
