@@ -112,6 +112,7 @@
   #dlg[data-sys=en] .sz, #dlg[data-sys=zh] .se { display:none; }
   #dlg .sys { display:flex; align-items:center; justify-content:center; gap:8px; margin:0 0 18px; font-size:14px; color:var(--dim); }
   #dlg .sys button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:5px 16px; font:inherit; cursor:pointer; } #dlg .sys button[aria-pressed=true] { color:var(--fg); border-color:var(--acc); background:var(--acc-soft); }
+  #dlg .ask { font-size:15px; } #dlg .ask a { color:var(--acc-text); font-weight:600; }
   .shot { border-radius:8px; color:#fff; padding:16px; font:12px/1.45 "Segoe UI","Microsoft YaHei",-apple-system,"PingFang SC",sans-serif; display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-height:212px; user-select:none; }
   .shot.w { background:#0a5fb4; } .shot.m { background:#2c2c30; border:1px solid #48484e; } .shot b { font-size:16px; font-weight:400; } .shot.m b { font-size:14px; font-weight:600; }
   .shot i { flex:1; } .shot .r { align-self:stretch; display:flex; justify-content:flex-end; gap:12px; } .shot .r > span { border:1px solid rgba(255,255,255,.75); padding:5px 12px; } .shot.m .r > span { border:0; border-radius:6px; background:#5a5a61; }
@@ -290,6 +291,7 @@
     </div>
     <p class="why"><span class="en">Browser held the download? Open your downloads list and choose <b>Keep</b>.</span><span class="zh">浏览器先拦住了？打开下载列表，选<b>「保留」</b>（Keep）。</span></p>
     <p class="why"><span class="en">Why the warning? SacShark is new and its installer isn&#39;t code-signed yet, so Windows doesn&#39;t recognize it. Only do this for files you got from sacshark.com.</span><span class="zh">为什么会提示？SacShark 口袋鲨鱼刚发布，安装包还没有代码签名，Windows 不认识它。请只对从 sacshark.com 下载的文件这样做。</span></p>
+    <p class="why ask"><span class="en">Stuck? <a href="mailto:feedback@sacshark.com" data-feedback>Tell us what you see</a></span><span class="zh">装不上？<a href="mailto:feedback@sacshark.com" data-feedback>告诉我们卡在哪</a></span></p>
   </div>
   <div data-k="mac">
     <h2><span class="en">Downloading. Three quick steps next.</span><span class="zh">正在下载，接下来三步</span></h2>
@@ -305,6 +307,7 @@
     </div>
     <p class="why"><span class="en">Find it under</span><span class="zh">位置：</span> <span class="se">System Settings → Privacy &amp; Security</span><span class="sz">系统设置 → 隐私与安全性</span><span class="en">, near the bottom. If it asks again, click <b>Open Anyway</b> and enter your Mac password.</span><span class="zh">，往下滑到底部附近。如果再弹一次，还是点<b>「仍要打开」</b>，再输入开机密码。</span></p>
     <p class="why"><span class="en">SacShark is new and its installer isn&#39;t code-signed yet. Only do this for files you got from sacshark.com. Apple silicon only.</span><span class="zh">SacShark 口袋鲨鱼刚发布，安装包还没有代码签名。请只对从 sacshark.com 下载的文件这样做。仅支持 Apple 芯片。</span></p>
+    <p class="why ask"><span class="en">Stuck? <a href="mailto:feedback@sacshark.com" data-feedback>Tell us what you see</a></span><span class="zh">装不上？<a href="mailto:feedback@sacshark.com" data-feedback>告诉我们卡在哪</a></span></p>
   </div>
   <div data-k="phone">
     <h2><span class="en">SacShark lives on your computer</span><span class="zh">SacShark 口袋鲨鱼要装在电脑上</span></h2>
