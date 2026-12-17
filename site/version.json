@@ -1,75 +1,69 @@
 {
-  "version": "0.3.3",
+  "version": "0.3.4",
   "date": "2026-12-17",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.3.3",
+  "notes_url": "https://sacshark.com/changelog#v0.3.4",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.3.3/SacShark-Setup-0.3.3.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.3/SacShark-0.3.3-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.3.4/SacShark-Setup-0.3.4.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.4/SacShark-0.3.4-arm64.dmg"
   },
   "notes": {
-    "zh": "开会被叫到名字时，提醒来得更快，也更少漏掉。接好魔搭后，AI 可以直接画图。",
-    "en": "When your name comes up in a meeting, alerts now arrive faster and miss less. With a ModelScope key, the AI can also draw pictures."
+    "zh": "Mac 版现在可以记录上课和线下会议，有人提到你的名字时会提醒你。",
+    "en": "On the Mac, SacShark can now take notes in class and in-person meetings, and alert you when your name comes up."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.3-win-x64.json",
-      "manifestSha": "b93448fd82e56452023ce22b0dcb573a0ed3a0724500a26e3debb399761b329e",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.4-win-x64.json",
+      "manifestSha": "dd7af70a1deab3529f988a10fb10bca068310b95a4b667b7db1652e0aeea28aa",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.3/SacShark-Setup-0.3.3.exe",
-        "sha256": "7adf18f5f0aea9587f5f9e329a6366692c7cad5e2f20bd406b06ea360eee2544",
-        "size": 243847805
+        "url": "https://dl.sacshark.com/releases/v0.3.4/SacShark-Setup-0.3.4.exe",
+        "sha256": "1a1f9a5d1f43e8f34a398820688cc494e37440f43ac873828c51455bcf143abb",
+        "size": 243853872
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.3-mac-arm64.json",
-      "manifestSha": "eaa3c94e3837394205f30454b1a4e6359f41b73f16e5b9501333606fedd34b40",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.4-mac-arm64.json",
+      "manifestSha": "5165c07ce476b83eed1cc44d933edfc932c6434353ba0be7aaca1026aa9af9a2",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.3/SacShark-0.3.3-arm64.dmg",
-        "sha256": "794c2616e92fb489aa32f36402389062a22ece5271a6f7672554a402301a4e48",
-        "size": 312166581
+        "url": "https://dl.sacshark.com/releases/v0.3.4/SacShark-0.3.4-arm64.dmg",
+        "sha256": "55c5f9776d62219c14ab68697947cb73fcfb14face8baf8ecb68f53562b0acf0",
+        "size": 312192179
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "开会被叫到名字时，提醒来得更快，也更少漏掉。接好魔搭后，AI 可以直接画图。",
+      "summary": "Mac 版现在可以记录上课和线下会议，有人提到你的名字时会提醒你。",
       "groups": [
         {
-          "v": "0.3.3",
+          "v": "0.3.4",
           "items": [
-            "开会时有人提到你的名字，会马上弹出提醒，附上刚才在说什么，随后在同一条提醒里补上「问你什么」。（Windows）",
-            "名字后面停顿了一下，或者被听成相近的字，现在大多也能认出来。",
-            "关键词是你的名字时，总结和待办会把它当作你本人。比如会上说「小鲨，预算表你明天中午前给我」，待办会记在你名下，并写好截止时间。",
-            "刚填好关键词后，约需 1 分钟准备同音字，建议开会前先填好。",
-            "新增画图：在「AI 服务」里添加魔搭的 Key 后，可以直接让 AI 画图标、插画或网页背景，做网页和小游戏需要图片时也会自己画。每张约 10 秒，用的是魔搭每天赠送的额度。使用 Codex 时暂不支持。",
-            "助手画的图会显示在聊天里，存到「图片」文件夹；项目里画的图存到项目的 images 文件夹，不会覆盖已有文件。",
-            "画图时，画图的描述会发送给魔搭，不发送聊天记录和文件。可以在设置里关闭。"
+            "Mac 版新增会议记录：打开「会议记录」，点「开始记录」，或者对助手说「开始记会议」。听到的话会转成文字，结束后整理出纪要和待办。",
+            "Mac 版目前只记录麦克风，适合上课和线下会议，暂不支持线上会议。首次使用时，请允许 SacShark 使用麦克风。",
+            "修复：有些中文系统的 Mac 会按英文识别语音，漏掉很多字。如果仍然不准，请在「设置 → 语音」里把识别语言设为中文。",
+            "本机语音念「SacShark」时更连贯。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "When your name comes up in a meeting, alerts now arrive faster and miss less. With a ModelScope key, the AI can also draw pictures.",
+      "summary": "On the Mac, SacShark can now take notes in class and in-person meetings, and alert you when your name comes up.",
       "groups": [
         {
-          "v": "0.3.3",
+          "v": "0.3.4",
           "items": [
-            "When someone says your name in a meeting, an alert appears right away with what was just said, then the same alert fills in what you were asked. (Windows)",
-            "SacShark now catches your name more often when there's a pause after it. In Chinese, it also catches more names that were heard as a similar word.",
-            "If a keyword is your name, the summary and to-dos treat it as you. For example, \"Kevin, send me the budget by noon tomorrow\" becomes your to-do, with the due time filled in.",
-            "After you add a keyword, SacShark needs about a minute to prepare similar-sounding spellings, so add it before the meeting starts.",
-            "New: drawing. Add a ModelScope key in AI service, then ask the AI for an icon, illustration, or page background. It can also draw pictures it needs while building a web page or game. Each one takes about 10 seconds and uses your free daily ModelScope credits. Not available with Codex yet.",
-            "Pictures drawn by the assistant appear in the chat and are saved in your Pictures folder. Pictures drawn in a project are saved in its images folder. Existing files are never overwritten.",
-            "Only the picture description is sent to ModelScope, not your chats or files. You can turn drawing off in Settings."
+            "New on the Mac: meeting notes. Open Meeting notes and click Start recording, or tell the assistant \"start meeting notes\". What's said becomes text, and you get a summary and a to-do list at the end.",
+            "The Mac version records only the microphone for now, so it suits classes and in-person meetings. Online meetings aren't supported yet. The first time, allow SacShark to use the microphone.",
+            "Fixed: on some Macs not set to English, speech was recognized as English and many words were lost. If it's still off, set the recognition language in Settings → Voice.",
+            "The on-device voice now says \"SacShark\" more smoothly."
           ]
         }
       ]
     }
   },
-  "sig": "cE/xcdeUwIfdTr687U9+NRNG6+IbSiNSCmH7GG/HJIWBqthiHNO52ozBuHOVFcmVB7FyBqINTWbUwl4tNi0aDQ=="
+  "sig": "4djU03QcZrED9Jo1kke5/9KTLImWZMQpXe/wKP7oR1IB6Xn+SB+SaHhVf6yvbCpsOb9Jdez7fLHEmRckSDicAQ=="
 }

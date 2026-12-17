@@ -1,6 +1,32 @@
 {
  "versions": [
   {
+   "v": "0.3.4",
+   "date": "2026-12-17",
+   "zh": {
+    "summary": "Mac 版现在可以记录上课和线下会议，有人提到你的名字时会提醒你。",
+    "items": [
+     "Mac 版新增会议记录：打开「会议记录」，点「开始记录」，或者对助手说「开始记会议」。听到的话会转成文字，结束后整理出纪要和待办。",
+     "Mac 版目前只记录麦克风，适合上课和线下会议，暂不支持线上会议。首次使用时，请允许 SacShark 使用麦克风。",
+     "修复：有些中文系统的 Mac 会按英文识别语音，漏掉很多字。如果仍然不准，请在「设置 → 语音」里把识别语言设为中文。",
+     "本机语音念「SacShark」时更连贯。"
+    ]
+   },
+   "en": {
+    "summary": "On the Mac, SacShark can now take notes in class and in-person meetings, and alert you when your name comes up.",
+    "items": [
+     "New on the Mac: meeting notes. Open Meeting notes and click Start recording, or tell the assistant \"start meeting notes\". What's said becomes text, and you get a summary and a to-do list at the end.",
+     "The Mac version records only the microphone for now, so it suits classes and in-person meetings. Online meetings aren't supported yet. The first time, allow SacShark to use the microphone.",
+     "Fixed: on some Macs not set to English, speech was recognized as English and many words were lost. If it's still off, set the recognition language in Settings → Voice.",
+     "The on-device voice now says \"SacShark\" more smoothly."
+    ]
+   },
+   "size": {
+    "win": 243853872,
+    "mac": 312192179
+   }
+  },
+  {
    "v": "0.3.3",
    "date": "2026-12-17",
    "zh": {
