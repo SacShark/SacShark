@@ -1,6 +1,48 @@
 {
  "versions": [
   {
+   "v": "0.3.1",
+   "date": "2026-12-16",
+   "zh": {
+    "summary": "重做了首次使用的引导：一步步选好助手、执行方式和声音，连接 AI 后还有可以直接试的例子。各页面的文字更简洁，朗读只念要点。",
+    "items": [
+     "首次使用时，会依次选择语言、助手、执行方式和是否开启语音，每一步都可以之后再改。",
+     "还没连接 AI 就发消息时，会带你去连接，写好的内容留在输入框里，连好后点发送即可。连接后会给出几个可以直接试的例子。",
+     "设置重新分成五类，每项只留一句说明，其余内容点「详情」查看。选择 AI 服务时，按已有账号、免费额度和按量付费分组，已保存 Key 的会标出来。",
+     "朗读只念一两句要点，不再念整段；较长的回复下方会写出要念的那句。回复旁的「听」改名为「朗读」，没开语音时也能点。开着语音时，任务做完也会说一声。",
+     "回复里的加粗、列表、表格、代码和链接会按格式显示。",
+     "下载本机语音和语音识别模型时，顶部会显示进度。本机语音可以暂停、继续，没下载完会说明原因。",
+     "手机打开时如果连不上电脑，会显示原因和处理办法，连上后自动打开，不再反复加载。",
+     "会话页、选择助手等页面和主界面统一了样式。Windows 上的英文和代码换了更清晰的字体。",
+     "记忆、资源、使用入门等处补充了说明，提示可以一条一条关闭。",
+     "卫星云图补齐了太平洋中部缺少的一块，切换也更快。",
+     "首次使用的默认音量调低到 55。以前开着语音的，音量不变。",
+     "没有上传头像的助手，会用名字的第一个字作头像。"
+    ]
+   },
+   "en": {
+    "summary": "A new first-run guide: choose your assistant, how tasks run, and a voice step by step, then try a few ready-made examples once AI is connected. Text across the app is shorter, and Read aloud now covers just the main point.",
+    "items": [
+     "The first time you open SacShark, you choose a language, an assistant, how tasks run, and whether to turn on voice. You can change each of these later.",
+     "If you send a message before connecting an AI service, SacShark takes you to connect one and keeps your text in the message box. Once connected, you get a few examples to try.",
+     "Settings are now in five groups with one line per item; select Details for more. AI services are grouped by existing account, free quota, and pay as you go, and the ones with a saved key are marked.",
+     "Read aloud now reads a sentence or two with the main point instead of the whole reply. Longer replies show the sentence that will be read. The Listen button is now called Read aloud and works even when voice is off. With voice on, you also hear a short line when a task is done.",
+     "Bold text, lists, tables, code, and links in replies are now formatted.",
+     "Download progress for the on-device voice and the speech recognition model is shown at the top. You can pause and resume the on-device voice, and you'll see the reason if a download doesn't finish.",
+     "If your phone can't reach the computer, it now shows why and what to do, and opens by itself once connected, instead of loading over and over.",
+     "The session page and the assistant picker now match the home page. English text and code are easier to read on Windows.",
+     "Memory, Resources, and Getting started now explain what they do, and tips can be closed one at a time.",
+     "The satellite cloud map no longer has a gap over the central Pacific, and switching views is faster.",
+     "The default volume for new users is now 55. If you already had voice on, your volume stays the same.",
+     "Assistants without a picture now show the first letter of their name."
+    ]
+   },
+   "size": {
+    "win": 243291905,
+    "mac": 311604777
+   }
+  },
+  {
    "v": "0.3.0",
    "date": "2026-12-16",
    "zh": {

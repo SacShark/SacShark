@@ -1,81 +1,85 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "date": "2026-12-16",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.3.0",
+  "notes_url": "https://sacshark.com/changelog#v0.3.1",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.3.0/SacShark-Setup-0.3.0.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.0/SacShark-0.3.0-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.3.1/SacShark-Setup-0.3.1.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.1/SacShark-0.3.1-arm64.dmg"
   },
   "notes": {
-    "zh": "新增本机语音：SacShark 用自己的声音在你的电脑上说话，不用联网。还可以重听最近 7 天的回复，也可以设成说完松手就发送。",
-    "en": "New on-device voice: SacShark speaks in its own voice, made on your computer with no internet needed. You can also listen again to replies from the last 7 days, and choose to send as soon as you let go of Hold to talk."
+    "zh": "重做了首次使用的引导：一步步选好助手、执行方式和声音，连接 AI 后还有可以直接试的例子。各页面的文字更简洁，朗读只念要点。",
+    "en": "A new first-run guide: choose your assistant, how tasks run, and a voice step by step, then try a few ready-made examples once AI is connected. Text across the app is shorter, and Read aloud now covers just the main point."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.0-win-x64.json",
-      "manifestSha": "979091abf4864f046460895b12db5e7fcc1899f6616cb7c49e14d8fa6d16f3b4",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.1-win-x64.json",
+      "manifestSha": "bc12da0b9ad82a473555932cab55ace0788c166e55c57d379fe77706b4076d6e",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.0/SacShark-Setup-0.3.0.exe",
-        "sha256": "9ac858922f5319b854400088953a3ae7851a9cab8400f58818452f84e01a81d8",
-        "size": 243277036
+        "url": "https://dl.sacshark.com/releases/v0.3.1/SacShark-Setup-0.3.1.exe",
+        "sha256": "495db350501165747f2fbf4c185bebc799f9acc5fb94cb4524bfc01ede642faa",
+        "size": 243291905
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.0-mac-arm64.json",
-      "manifestSha": "8aaae37cf9e219f3b3acea9d883491df3be94f83fc9e29251029debac9b56681",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.1-mac-arm64.json",
+      "manifestSha": "e84047657247e9aca744a188c0bc9d19101b5d5439e337333159c861b61bb2b4",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.0/SacShark-0.3.0-arm64.dmg",
-        "sha256": "4ea910aed95db1c2d9d2d32c5a596adcfb28e81d67dc00587e3aeffec74e84c3",
-        "size": 311593994
+        "url": "https://dl.sacshark.com/releases/v0.3.1/SacShark-0.3.1-arm64.dmg",
+        "sha256": "6a95d7bf1e5c030c3f63a0bbb73550fb1ecc307431cf5a7213ea75252da72cae",
+        "size": 311604777
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "新增本机语音：SacShark 用自己的声音在你的电脑上说话，不用联网。还可以重听最近 7 天的回复，也可以设成说完松手就发送。",
+      "summary": "重做了首次使用的引导：一步步选好助手、执行方式和声音，连接 AI 后还有可以直接试的例子。各页面的文字更简洁，朗读只念要点。",
       "groups": [
         {
-          "v": "0.3.0",
+          "v": "0.3.1",
           "items": [
-            "新增本机语音：SacShark 有了自己的声音，直接在你的电脑上合成，下载好以后不需要联网。只有本机语音出错，或电脑正忙时你自己点了「听」，才会临时改用在线语音，把要念的文字发给微软。需要另外下载约 1.3 GB，说话时占用 2–4 GB 内存，几分钟没出声就会退出并让出内存。也可以继续用在线语音。自带声音的角色不受影响。",
-            "第一次打开语音时，会先让你试听并调好音量，再选择声音。",
-            "电脑忙的时候（玩游戏、跑图、训练），本机语音会自动让位，只放一句录好的短提示音并发通知。定好的提醒会趁空闲提前做好声音，到点照样能念出来。也可以在设置里选「忙时也用」。",
-            "每条回复旁边多了「听」，最近 7 天的回复都可以随时重听。声音只存在你的电脑上，清空对话时一起删除。",
-            "只在你正在用的设备上念。手机问完就锁屏的话，先等 20 秒，再换到正在用的电脑；都没人在用时，回复只发通知，不会在没人的房间里出声；你自己定的提醒照常在电脑上念。记会议时不出声；关掉显示器后也不出声，只有叫你起床的提醒例外。",
-            "新设置「按住说话，松手后」：可以选「直接发送」，不用再点一下，上滑再松手可以取消。默认仍然是填入输入框。",
-            "新设置「边说边准备」（默认开启）：松手直接发送，或在电脑上按住按键说话时，你一停顿就先判断要做什么，松手后回应更快。松手前不会动手做任何事。会多用一点 AI 额度；如果最后取消，说过的文字可能已经发给了你选择的 AI 服务。",
-            "新增可选的「蜂群思考动画」，在「设置 → 界面与语言」里可以预览和开启。浅色外观下的思考动画也更清楚。",
-            "充满提醒：Windows 上的罗技无线设备（开着 G HUB、线还插着时），以及 Mac 上的 AirPods 充电盒，充满时提醒一次。Mac 上AirPods 不在旁边、只收到充电盒时，也会显示充电盒电量。",
-            "「陪伴提醒」改名为「日常提醒」，提醒的措辞更简洁。"
+            "首次使用时，会依次选择语言、助手、执行方式和是否开启语音，每一步都可以之后再改。",
+            "还没连接 AI 就发消息时，会带你去连接，写好的内容留在输入框里，连好后点发送即可。连接后会给出几个可以直接试的例子。",
+            "设置重新分成五类，每项只留一句说明，其余内容点「详情」查看。选择 AI 服务时，按已有账号、免费额度和按量付费分组，已保存 Key 的会标出来。",
+            "朗读只念一两句要点，不再念整段；较长的回复下方会写出要念的那句。回复旁的「听」改名为「朗读」，没开语音时也能点。开着语音时，任务做完也会说一声。",
+            "回复里的加粗、列表、表格、代码和链接会按格式显示。",
+            "下载本机语音和语音识别模型时，顶部会显示进度。本机语音可以暂停、继续，没下载完会说明原因。",
+            "手机打开时如果连不上电脑，会显示原因和处理办法，连上后自动打开，不再反复加载。",
+            "会话页、选择助手等页面和主界面统一了样式。Windows 上的英文和代码换了更清晰的字体。",
+            "记忆、资源、使用入门等处补充了说明，提示可以一条一条关闭。",
+            "卫星云图补齐了太平洋中部缺少的一块，切换也更快。",
+            "首次使用的默认音量调低到 55。以前开着语音的，音量不变。",
+            "没有上传头像的助手，会用名字的第一个字作头像。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "New on-device voice: SacShark speaks in its own voice, made on your computer with no internet needed. You can also listen again to replies from the last 7 days, and choose to send as soon as you let go of Hold to talk.",
+      "summary": "A new first-run guide: choose your assistant, how tasks run, and a voice step by step, then try a few ready-made examples once AI is connected. Text across the app is shorter, and Read aloud now covers just the main point.",
       "groups": [
         {
-          "v": "0.3.0",
+          "v": "0.3.1",
           "items": [
-            "On-device voice: SacShark now has its own voice, made right on your computer. It works offline once downloaded. The online voice, which sends the text being read to Microsoft, is used only if the on-device voice fails or if you press Listen while your computer is busy. It's a separate download of about 1.3 GB, uses 2–4 GB of memory while talking, and gives it back after a few quiet minutes. The online voice is still available, and characters with their own voice are unchanged.",
-            "The first time you turn on voice, you can set a comfortable volume and preview the voices before choosing.",
-            "When your computer is busy (gaming, image generation, training), the on-device voice steps aside: you get a short recorded line and a notification instead. Reminders are prepared ahead of time, so they can still be read out in full. You can also choose to use it even when busy.",
-            "Replies now have a Listen button, so you can hear anything from the last 7 days again. The audio stays on your computer and is deleted when you clear the conversation.",
-            "Replies are read only on the device you're using. If you ask from your phone and lock it, SacShark waits 20 seconds, then moves to the computer you're using. If nobody is around, replies only send a notification, while reminders you set are still read out on the computer. It stays silent while recording a meeting, and after you ask it to turn off the display, except for wake-up reminders.",
-            "New setting, \"When you let go of Hold to talk\": choose Send to skip the extra tap, and slide up before letting go to cancel. Filling the box is still the default.",
-            "New setting, \"Get a head start\" (on by default): when your words are sent on release, or when you hold the talk key on your computer, a pause is enough to start working out what you want, so the reply comes sooner. Nothing is done until you let go. It uses a little more of your AI allowance, and words you then cancel may already have reached your AI provider.",
-            "Optional swarm thinking animation: preview it and turn it on under Settings, Display and language. The thinking animation is also clearer in the light theme.",
-            "Fully charged reminders: you're told once when a Logitech wireless device (on Windows, with G HUB running and the cable still in) or your AirPods case (on Mac) is full. On Mac, the case's battery level is also shown when the earbuds aren't nearby.",
-            "The \"Look out for me\" switch is now called \"Daily reminders\", with shorter, plainer wording."
+            "The first time you open SacShark, you choose a language, an assistant, how tasks run, and whether to turn on voice. You can change each of these later.",
+            "If you send a message before connecting an AI service, SacShark takes you to connect one and keeps your text in the message box. Once connected, you get a few examples to try.",
+            "Settings are now in five groups with one line per item; select Details for more. AI services are grouped by existing account, free quota, and pay as you go, and the ones with a saved key are marked.",
+            "Read aloud now reads a sentence or two with the main point instead of the whole reply. Longer replies show the sentence that will be read. The Listen button is now called Read aloud and works even when voice is off. With voice on, you also hear a short line when a task is done.",
+            "Bold text, lists, tables, code, and links in replies are now formatted.",
+            "Download progress for the on-device voice and the speech recognition model is shown at the top. You can pause and resume the on-device voice, and you'll see the reason if a download doesn't finish.",
+            "If your phone can't reach the computer, it now shows why and what to do, and opens by itself once connected, instead of loading over and over.",
+            "The session page and the assistant picker now match the home page. English text and code are easier to read on Windows.",
+            "Memory, Resources, and Getting started now explain what they do, and tips can be closed one at a time.",
+            "The satellite cloud map no longer has a gap over the central Pacific, and switching views is faster.",
+            "The default volume for new users is now 55. If you already had voice on, your volume stays the same.",
+            "Assistants without a picture now show the first letter of their name."
           ]
         }
       ]
     }
   },
-  "sig": "vFUslvYDZI8VSjj5R5U7L67Ks6Uw6xHm9oNAErjopXzZ2z4Ag9WgXR5+391dq96kH+/18crVYNda2dsRnDinDg=="
+  "sig": "+sBoSdRlyohCDVPfMc7GEy2r0h8ccF2vADcvHE1j4SVQ38g+KXyLq0gMUwg5xRfNE68APOe/48M8HL0vf4/eBg=="
 }
