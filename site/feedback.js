@@ -1,7 +1,9 @@
 // 官网的「问题和建议」窗口（首页和更新记录页共用）。点任何带 data-feedback 的链接就打开；脚本没加载时，这些链接仍然是邮箱地址。
 // 内容发到 /api/feedback（worker.js），转成邮件给开发者。和软件里的窗口同一个样子。
 (function () {
-  var zh = document.documentElement.className === 'zh', L = function (z, e) { return zh ? z : e; }, dlg = null;
+  var zh = document.documentElement.className === 'zh', L = function (z, e) { return zh ? z : e; }, dlg = null, told = {};
+  // 只数「打开过窗口」「开始写了」各有多少人，好知道是不是有人想说却没发出来。信号是空的：不带写的内容、联系方式，也不用 cookie
+  function count(k) { if (told[k]) return; told[k] = 1; try { fetch('/api/fb/' + k, { method: 'POST', keepalive: true }).catch(function () {}); } catch (e) { /* 数不到就算了 */ } }
   function info() {
     var u = navigator.userAgent, sys = /Windows/.test(u) ? 'Windows' : /iPhone|iPad/.test(u) ? 'iOS' : /Android/.test(u) ? 'Android' : /Mac OS X/.test(u) ? 'macOS' : /Linux/.test(u) ? 'Linux' : '';
     var br = /MicroMessenger/.test(u) ? L('微信', 'WeChat') : /Edg/.test(u) ? 'Edge' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : '';
@@ -33,6 +35,7 @@
     dlg.onmousedown = function (e) { down = e.target; };   // 点窗口外面关闭；在输入框里拖选文字拖到外面不算
     dlg.onclick = function (e) { if (e.target === dlg && down === dlg) { var r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); } };
     dlg.onclose = function () { if (!sent) return; sent = false; ta.disabled = ct.disabled = ck.disabled = false; st.textContent = ''; go.textContent = L('发送', 'Send'); };   // 没发的草稿留着
+    ta.addEventListener('input', function () { if (ta.value.trim()) count('type'); });
     go.onclick = function () {
       if (sent) return dlg.close();
       var text = ta.value.trim(); st.className = '';
@@ -51,6 +54,6 @@
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-feedback]'); if (!a || !window.HTMLDialogElement) return;
-    e.preventDefault(); if (!dlg) build(); dlg.showModal(); dlg.querySelector('textarea').focus();
+    e.preventDefault(); if (!dlg) build(); dlg.showModal(); dlg.querySelector('textarea').focus(); count('open');
   });
 })();
