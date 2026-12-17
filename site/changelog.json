@@ -1,6 +1,35 @@
 {
  "versions": [
   {
+   "v": "0.3.6",
+   "date": "2026-12-17",
+   "zh": {
+    "summary": "会议和上课的文件夹可以放课件，写纪要时对照；AI 额度用完时照常记录，恢复后再补修。",
+    "items": [
+     "会议记录的文件夹里可以添加课件，支持 PPT（.pptx）、Word（.docx）和 PDF。写纪要时，AI 会对照课件把听错的术语写对，并标出对应的页码，点一下就能打开课件。",
+     "每条记录可以选择参考哪些课件：自动、选定几份、整个文件夹（适合复习课），或者不用。自动时只用和这次内容明显对得上的几页。",
+     "纪要只写课上讲过的内容。如果 AI 把课件里有、但老师没讲的也写了进去，那一条旁边会注明「录音里没找到这条，可能来自课件」，方便你核对。",
+     "课件保存在这台电脑上。写纪要时，相关几页的文字会发送给你选择的 AI 服务。扫描版 PDF 和需要密码才能打开的文件暂不支持。作者限制了复制的 PDF 也能读取，仅供自己学习使用，禁止转售或二次发布。",
+     "记录过程中 AI 额度用完或连不上时，文字照常记录。恢复后点「重试」，会先修正当时没修的听错的字，再重写纪要。你自己改过的字不会变。",
+     "获取 Key 的引导里，每一家都配了图，标出哪些要填、哪些不用动，按钮名称也和各家现在的页面一致。"
+    ]
+   },
+   "en": {
+    "summary": "Add course files to a meeting folder and the notes are checked against them. If your AI quota runs out, recording carries on and corrections are made later.",
+    "items": [
+     "You can add course files to a folder of meeting records: PowerPoint (.pptx), Word (.docx) and PDF. When the notes are written, the AI uses them to spell misheard terms correctly and cites the page. Click a citation to open the file.",
+     "For each record you can choose which files to use: automatic, specific files, the whole folder (good for review classes) or none. Automatic uses only the pages that clearly match what was said.",
+     "The notes cover only what was said. If the AI puts in something that's in the course files but wasn't said in class, that point is marked \"Not found in the recording; may come from the course files\" so you can check it.",
+     "Course files stay on this computer. When notes are written, text from the relevant pages is sent to the AI service you chose. Scanned PDFs and files that need a password to open aren't supported yet. PDFs whose author restricted copying can be read, for your own study only; do not resell or redistribute them.",
+     "If your AI quota runs out or the AI can't be reached while recording, the transcript carries on. Once it's back, click Try again: misheard words from that stretch are corrected first, then the notes are rewritten. Words you corrected yourself are never changed."
+    ]
+   },
+   "size": {
+    "win": 244004828,
+    "mac": 312337114
+   }
+  },
+  {
    "v": "0.3.5",
    "date": "2026-12-17",
    "zh": {

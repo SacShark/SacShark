@@ -1,88 +1,72 @@
 {
-  "version": "0.3.5",
+  "version": "0.3.6",
   "date": "2026-12-17",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.3.5",
+  "notes_url": "https://sacshark.com/changelog#v0.3.6",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.3.5/SacShark-Setup-0.3.5.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.5/SacShark-0.3.5-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.3.6/SacShark-Setup-0.3.6.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.6/SacShark-0.3.6-arm64.dmg"
   },
   "notes": {
-    "zh": "Mac 版可以记录线上会议；上课和线下会议听得更全，中途停过也能接着记；听错的字可以自己改。",
-    "en": "Online meeting notes on the Mac. Classes and in-person meetings are heard more completely, a record can be continued after a break, and you can correct misheard words."
+    "zh": "会议和上课的文件夹可以放课件，写纪要时对照；AI 额度用完时照常记录，恢复后再补修。",
+    "en": "Add course files to a meeting folder and the notes are checked against them. If your AI quota runs out, recording carries on and corrections are made later."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.5-win-x64.json",
-      "manifestSha": "aca85d962c2f2addcb28dbcbba6f2d7fcaab5fa37c35fb556c19dc8579a6e778",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.6-win-x64.json",
+      "manifestSha": "b8a0faf61efdb96a24f953704c1db7826e36a17f50cca3ebc3cf2f1ba75a3802",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.5/SacShark-Setup-0.3.5.exe",
-        "sha256": "0b19ca0a2e37c605dcd9f8435acea35d5a3bb06cfd56393be7aecf31c91bf2b9",
-        "size": 243982913
+        "url": "https://dl.sacshark.com/releases/v0.3.6/SacShark-Setup-0.3.6.exe",
+        "sha256": "6a6d2cec95ae257d0565a704ab84f71fd50e43e9ac15fd5087326fe4f58d8279",
+        "size": 244004828
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.5-mac-arm64.json",
-      "manifestSha": "cfbb1deea7dd2609934268cabbac721fe462a6ba4cfe01669f757b4fa617abf8",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.6-mac-arm64.json",
+      "manifestSha": "8b24f4f70925dcbfec10bdc176a1fd1ae74de98af9265f82953ef2718b5b110a",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.5/SacShark-0.3.5-arm64.dmg",
-        "sha256": "83e63e80ceb8ec2884872f32baefe2a869e6ac4b335f1e1d798c4f4024b6e03f",
-        "size": 312303804
+        "url": "https://dl.sacshark.com/releases/v0.3.6/SacShark-0.3.6-arm64.dmg",
+        "sha256": "84a29e5c47fa0d90737d4b086911a3a3b7097c0a15531eaf4e62fdc34f58adde",
+        "size": 312337114
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "Mac 版可以记录线上会议；上课和线下会议听得更全，中途停过也能接着记；听错的字可以自己改。",
+      "summary": "会议和上课的文件夹可以放课件，写纪要时对照；AI 额度用完时照常记录，恢复后再补修。",
       "groups": [
         {
-          "v": "0.3.5",
+          "v": "0.3.6",
           "items": [
-            "Mac 版支持线上会议：除了麦克风，现在还能听到电脑里播放的声音，对方和你说的话分开记录。点「开始记录」后会自动识别线上或线下。",
-            "首次使用时，Mac 会询问是否允许录制系统音频，请点「允许」。只用来转成文字，不保存录音，也不会录制屏幕。",
-            "记录线上会议需要 macOS 14.4 或更高版本。更早的系统仍可记录上课和线下会议。",
-            "修复：离说话人较远、麦克风收音很轻时，会漏掉大部分内容。现在会先放大再识别。噪音大的地方仍然可能听错。",
-            "说话时会先显示灰色草稿，一句说完后换成正式文字，不用再等十几秒。草稿里听到你的名字，也会更早提醒。",
-            "听错的字可以点「改」自己改。AI 会接着检查这份记录里同一个词的其他错法，以后的记录也会参考。",
-            "在会议页提问时，记录里没有的也能回答：不懂的词和概念直接解释，需要查的会联网搜索并附上来源。提问和回答会带着时间保存在记录里。联网时只发送搜索关键词，不发送会议内容。",
-            "会议记录中途停了，3 小时内可以点「接着记」，续在同一条里，中断处会标出来。中断那段可以写下记得的内容，让 AI 补充，补的内容会注明。忘了接着记，也可以事后合并两条记录。",
-            "会议记录可以放进文件夹。写纪要时会参考同一文件夹里上一次的内容；自动选的文件夹不合适时，AI 会移到合适的文件夹并告诉你，你自己选的不会动。",
-            "记录过程中，实时文字和要点各自滚动，提问框始终可见。",
-            "切换到其他 AI 服务后，会附上此窗口最近的对话，不再从头开始。",
-            "设置里可以随时「重启并更新」。有任务或会议时，可以选择等它们结束后自动更新。从下一次更新起，重启后窗口位置和没发出去的字都会保留。",
-            "修复：Windows 用户名是中文时，会议记录删不掉。",
-            "获取 Key 的引导里，扫码步骤的图容易被当成真的二维码，现在改为提示扫描网页里的二维码；腾讯云创建 Key 时怎么填名称，也一并写在同一步里。"
+            "会议记录的文件夹里可以添加课件，支持 PPT（.pptx）、Word（.docx）和 PDF。写纪要时，AI 会对照课件把听错的术语写对，并标出对应的页码，点一下就能打开课件。",
+            "每条记录可以选择参考哪些课件：自动、选定几份、整个文件夹（适合复习课），或者不用。自动时只用和这次内容明显对得上的几页。",
+            "纪要只写课上讲过的内容。如果 AI 把课件里有、但老师没讲的也写了进去，那一条旁边会注明「录音里没找到这条，可能来自课件」，方便你核对。",
+            "课件保存在这台电脑上。写纪要时，相关几页的文字会发送给你选择的 AI 服务。扫描版 PDF 和需要密码才能打开的文件暂不支持。作者限制了复制的 PDF 也能读取，仅供自己学习使用，禁止转售或二次发布。",
+            "记录过程中 AI 额度用完或连不上时，文字照常记录。恢复后点「重试」，会先修正当时没修的听错的字，再重写纪要。你自己改过的字不会变。",
+            "获取 Key 的引导里，每一家都配了图，标出哪些要填、哪些不用动，按钮名称也和各家现在的页面一致。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Online meeting notes on the Mac. Classes and in-person meetings are heard more completely, a record can be continued after a break, and you can correct misheard words.",
+      "summary": "Add course files to a meeting folder and the notes are checked against them. If your AI quota runs out, recording carries on and corrections are made later.",
       "groups": [
         {
-          "v": "0.3.5",
+          "v": "0.3.6",
           "items": [
-            "Online meetings on the Mac: besides the microphone, SacShark now hears the sound playing on your computer, and keeps what others say apart from what you say. Click Start recording and it works out whether you're online or in person.",
-            "The first time, your Mac asks to allow system audio recording. Click Allow. The sound is only turned into text: no audio is saved, and your screen is never recorded.",
-            "Online meetings need macOS 14.4 or later. On earlier versions, classes and in-person meetings still work.",
-            "Fixed: when the speaker was far away and the microphone picked up very little, most of what was said was missed. Quiet speech is now boosted before it's recognized. Noisy rooms can still cause mistakes.",
-            "While someone is talking, a gray draft appears first and is replaced once the sentence ends, so you no longer wait ten seconds or more. If your name is heard in the draft, you're alerted sooner.",
-            "Click Edit to correct a misheard word. AI then checks the rest of the record for the same word heard differently, and later recordings use your correction too.",
-            "Questions on the meeting page now go beyond the record: terms and concepts are explained, and anything that needs looking up is searched on the web with sources. Questions and answers are kept with the record, with the time. Only the search keywords are sent, never the meeting itself.",
-            "Stopped partway? Within 3 hours you can continue the last record. It stays one record, with the break marked. Write down what you remember of the missing part and AI fills it in, labeled as such. You can also merge two records later.",
-            "Meeting records can go in folders. Notes take the previous record in the same folder into account. If the folder picked for you doesn't fit, AI moves the record and tells you; a folder you chose yourself is never changed.",
-            "While recording, the transcript and the key points now scroll separately, and the question box stays in view.",
-            "After switching to another AI service, the recent conversation in the window is passed on instead of starting over.",
-            "Restart to update at any time from Settings. If a task or meeting is running, you can have the update wait until it ends. Starting with the next update, your window position and any unsent text are kept after the restart.",
-            "Fixed: meeting records couldn't be deleted when the Windows user name contained Chinese characters."
+            "You can add course files to a folder of meeting records: PowerPoint (.pptx), Word (.docx) and PDF. When the notes are written, the AI uses them to spell misheard terms correctly and cites the page. Click a citation to open the file.",
+            "For each record you can choose which files to use: automatic, specific files, the whole folder (good for review classes) or none. Automatic uses only the pages that clearly match what was said.",
+            "The notes cover only what was said. If the AI puts in something that's in the course files but wasn't said in class, that point is marked \"Not found in the recording; may come from the course files\" so you can check it.",
+            "Course files stay on this computer. When notes are written, text from the relevant pages is sent to the AI service you chose. Scanned PDFs and files that need a password to open aren't supported yet. PDFs whose author restricted copying can be read, for your own study only; do not resell or redistribute them.",
+            "If your AI quota runs out or the AI can't be reached while recording, the transcript carries on. Once it's back, click Try again: misheard words from that stretch are corrected first, then the notes are rewritten. Words you corrected yourself are never changed."
           ]
         }
       ]
     }
   },
-  "sig": "+2nHfrRftcZyxFJT217wrT5jberCa/ulctwR9Ee3SL54kGCd736kQIYlzdGsI/cUkZaUDFsn6rAhAFKdH07TAw=="
+  "sig": "NPpSAFwQBMMweft9anQTy5VTkAZkdwmoWWySgEpnuBqGjeWdiLMPIpFhakQIE4GmS506tvkkNjLW0GbaVsZuBQ=="
 }
