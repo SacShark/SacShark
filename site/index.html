@@ -39,15 +39,15 @@
   .langsw .theme { padding:3px 9px; margin-right:6px; }
   main { max-width:960px; margin:0 auto; padding:56px 22px 40px; }
   header { text-align:center; }
-  /* 小鲨鱼外面的圈：和软件里头像的外圈一样。干活时才出现，按档位是蓝 / 青 / 红，越复杂转得越快；休息时只剩小鲨鱼 */
-  .auto { --r:#4da3ff; } .auto[data-t=medium] { --r:#81d8d0; } .auto[data-t=high] { --r:#ff3b4e; }
-  :root[data-theme=light] .auto { --r:#1769e0; } :root[data-theme=light] .auto[data-t=medium] { --r:#0c857b; } :root[data-theme=light] .auto[data-t=high] { --r:#cf0011; }
-  @media (prefers-color-scheme: light) { :root:not([data-theme=dark]) .auto { --r:#1769e0; } :root:not([data-theme=dark]) .auto[data-t=medium] { --r:#0c857b; } :root:not([data-theme=dark]) .auto[data-t=high] { --r:#cf0011; } }
+  /* 小鲨鱼外面的圈：和软件里头像的外圈一样。干活时才出现，按档位是蓝 / 青 / 红，用 Fable 时是流光金（gold.js 画），越复杂转得越快；休息时只剩小鲨鱼 */
+  .auto { --r:#4da3ff; } .auto[data-t=medium] { --r:#81d8d0; } .auto[data-t=high] { --r:#ff3b4e; } .auto[data-t=top] { --r:#f2c14e; }
+  :root[data-theme=light] .auto { --r:#1769e0; } :root[data-theme=light] .auto[data-t=medium] { --r:#0c857b; } :root[data-theme=light] .auto[data-t=high] { --r:#cf0011; } :root[data-theme=light] .auto[data-t=top] { --r:#c48a20; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme=dark]) .auto { --r:#1769e0; } :root:not([data-theme=dark]) .auto[data-t=medium] { --r:#0c857b; } :root:not([data-theme=dark]) .auto[data-t=high] { --r:#cf0011; } :root:not([data-theme=dark]) .auto[data-t=top] { --r:#c48a20; } }
   .orb { position:relative; width:232px; height:232px; margin:0 auto; display:grid; place-items:center; border-radius:50%; }
   .orb::before { content:""; position:absolute; inset:14%; border-radius:50%; background:var(--r); opacity:0; filter:blur(34px); transition:background .6s, opacity 1.2s; }
   .auto.on .orb::before { opacity:.3; }
   .orb img { position:relative; width:136px; height:136px; }
-  .ring { position:absolute; inset:0; width:100%; height:100%; overflow:visible; opacity:0; transition:opacity 1.1s; } .auto.on .ring { opacity:1; transition-duration:.5s; }
+  .ring { position:absolute; inset:0; width:100%; height:100%; overflow:visible; opacity:0; transition:opacity 1.1s; } .auto.on .ring { opacity:1; transition-duration:.5s; } .auto.gold .ring { opacity:0; }
   .ring circle { fill:none; stroke:var(--r); stroke-opacity:.38; stroke-width:1.2; transition:stroke .5s; }
   .ring text { fill:var(--r); font:800 15px system-ui, -apple-system, "Segoe UI", sans-serif; transition:fill .5s; }
   .wave { position:absolute; inset:0; border-radius:50%; border:2px solid var(--r); opacity:0; pointer-events:none; }
@@ -214,8 +214,8 @@
     <h2 class="zh">自己会办事，也知道什么时候该问你</h2>
     <div class="grid">
       <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg><h3 class="en">Thinks as hard as it needs to</h3><h3 class="zh">该快就快，该想就想</h3>
-        <p class="en">Simple requests get done right away. Harder ones get more thought. The ring shows which: blue, teal or red.</p>
-        <p class="zh">简单的事马上办，复杂的事多想一会儿。看外圈的颜色就知道是哪一档：蓝、青、红。</p></div>
+        <p class="en">Simple requests get done right away. Harder ones get more thought. The ring shows which: blue, teal or red. With Fable, it turns gold.</p>
+        <p class="zh">简单的事马上办，复杂的事多想一会儿。看外圈的颜色就知道是哪一档：蓝、青、红。用 Fable 时是金色。</p></div>
       <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.9-7.5 9.5-4.4-1.6-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg><h3 class="en">Asks before anything risky</h3><h3 class="zh">要紧的事先问你</h3>
         <p class="en">Routine steps run on their own. Deleting files, or anything involving passwords and keys, needs your OK first.</p>
         <p class="zh">常规步骤自动执行。删除文件、涉及密码和密钥的操作，都会先征得你的同意。</p></div>
@@ -366,32 +366,38 @@
   </div>
 </dialog>
 <script src="feedback.js" defer></script>
+<script src="gold.js"></script>
 <script>
 // 小鲨鱼外面的圈：干一会儿、歇一会儿。干活时圈出现，按难度变色变速，有时中途换一档；歇着时圈消失。每次多久都不一样。
 // 页面看不见时不换；系统设置了减少动态效果就放一个不动的圈
 (() => {
   const box = document.getElementById('auto'), ring = box.querySelector('.ring'), wave = box.querySelector('.wave'), img = box.querySelector('img');
   if (matchMedia('(prefers-reduced-motion:reduce)').matches || !ring.animate) { box.dataset.t = 'low'; box.classList.add('on'); return; }
-  const TURN = { low: 13, medium: 9.5, high: 6.5 }, SLOW = 40, WORK = { low: [4, 8], medium: [7, 13], high: [10, 19] };   // 转一圈几秒；每档干多久（秒）
+  const TURN = { low: 13, medium: 9.5, high: 6.5, top: 9 }, SLOW = 40, WORK = { low: [4, 8], medium: [7, 13], high: [10, 19], top: [10, 16] };   // 转一圈几秒；每档干多久（秒）
   const rnd = (a, b) => a + Math.random() * (b - a), after = (sec, f) => setTimeout(function go() { !seen || document.hidden ? setTimeout(go, 1000) : f(); }, sec * 1000);
   const spin = ring.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: SLOW * 1000, iterations: Infinity });
   let seen = true, last = '', rate = 1, ramp = 0;
   // 快慢之间平滑过渡，不突然变速
   function speed(to) { clearInterval(ramp); const from = rate; let k = 0;
     ramp = setInterval(() => { const e = ++k / 24; rate = from + (to - from) * (1 - (1 - e) * (1 - e)); if (seen) spin.playbackRate = rate; if (k === 24) clearInterval(ramp); }, 50); }
-  const pick = () => { const l = ['low', 'low', 'medium', 'medium', 'high'].filter(x => x !== last); return last = l[Math.floor(Math.random() * l.length)]; };
+  // 流光金：浏览器支持才加进来，第二次干活先放它，之后和别的颜色一起随机
+  let golden = null, shown = 0;
+  const gold = window.goldRing && goldRing(box.querySelector('.orb'), img, spin, () => { golden = null; box.classList.remove('gold'); });
+  if (gold) setTimeout(() => (window.requestIdleCallback || setTimeout)(() => gold.prepare().then(ok => { golden = ok ? gold : null; })), 1500);
+  const pick = () => { if (golden && !shown && last) { shown = 1; return last = 'top'; } const l = ['low', 'low', 'medium', 'medium', 'high'].concat(golden ? ['top', 'top'] : []).filter(x => x !== last); return last = l[Math.floor(Math.random() * l.length)]; };
   function work(t, again) {
-    box.dataset.t = t; box.classList.add('on'); speed(SLOW / TURN[t]);
+    if (t === 'top' && !golden) t = 'high';
+    box.dataset.t = t; box.classList.toggle('gold', t === 'top'); if (golden) golden.ring(t === 'top'); box.classList.add('on'); speed(SLOW / TURN[t]);
     wave.animate([{ transform: 'scale(.6)', opacity: 0 }, { opacity: .8, offset: .35 }, { transform: 'scale(1.02)', opacity: 0 }], { duration: 800, easing: 'cubic-bezier(.3,.7,.3,1)' });
     if (!again) img.animate([{ transform: 'none' }, { transform: 'translateY(-5px) scale(1.04)', offset: .35 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' });
     after(rnd(...WORK[t]), () => !again && Math.random() < .35 ? work(pick(), true) : rest());
   }
   function rest() {
-    box.classList.remove('on'); speed(1);
+    box.classList.remove('on'); speed(1); if (golden) golden.ring(false);
     const t = pick(); setTimeout(() => { box.dataset.t = t; }, 1300);   // 等圈完全消失再换颜色
     after(Math.random() < .25 ? rnd(13, 20) : rnd(5, 10), () => work(t));
   }
-  if (window.IntersectionObserver) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) { spin.playbackRate = rate; spin.play(); } else spin.pause(); }).observe(box);
+  if (window.IntersectionObserver) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (golden) golden.pause(!seen); if (seen) { spin.playbackRate = rate; spin.play(); } else spin.pause(); }).observe(box);
   const first = pick(); box.dataset.t = first; after(2.2, () => work(first));
 })();
 // 听听她的声音：点一下播放，再点一下停；同时只放一段，点了才下载
