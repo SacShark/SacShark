@@ -102,8 +102,8 @@
     function link(v, name, file, size){ var a = el('a', '', L('下载 ' + name, name)); a.href = 'https://dl.sacshark.com/releases/v' + v + '/' + file; a.appendChild(el('small', '', Math.round(size / 1e6) + ' MB')); return a; }
     fetch('changelog.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
       j.versions.forEach(function(x, i){
-        var t = zh ? x.zh : x.en, a = el('article', i ? '' : 'latest'), top = el('div', 'top'), d = new Date(x.date + 'T12:00:00'); a.id = 'v' + x.v;
-        top.appendChild(el('h2', '', 'v' + x.v)); var time = el('time', '', d.toLocaleDateString(zh ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })); time.dateTime = x.date; top.appendChild(time);
+        var t = zh ? x.zh : x.en, a = el('article', i ? '' : 'latest'), top = el('div', 'top'), day = zh && x.zhDate || x.date, d = new Date(day + 'T12:00:00'); a.id = 'v' + x.v;
+        top.appendChild(el('h2', '', 'v' + x.v)); var time = el('time', '', d.toLocaleDateString(zh ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })); time.dateTime = day; top.appendChild(time);
         if (!i) top.appendChild(el('span', 'new', L('最新版', 'Latest')));
         a.appendChild(top); if (x.label) a.appendChild(el('p', 'label', zh ? x.label.zh : x.label.en)); a.appendChild(el('p', 'sum', t.summary));
         var s = x.size || {}, g = el('div', 'get');
