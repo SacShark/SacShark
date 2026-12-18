@@ -1,81 +1,63 @@
 {
-  "version": "0.3.8",
+  "version": "0.3.9",
   "date": "2026-12-18",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.3.8",
+  "notes_url": "https://sacshark.com/changelog#v0.3.9",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.3.8/SacShark-Setup-0.3.8.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.8/SacShark-0.3.8-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.3.9/SacShark-Setup-0.3.9.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.9/SacShark-0.3.9-arm64.dmg"
   },
   "notes": {
-    "zh": "处理机密文件更安心：AI 读之前会先问你，表格可以只给列名和类型；ChatGPT 付费账号也能画图；AI 没反应时会告诉你，可以换一家接着做。",
-    "en": "Safer with confidential files: the AI asks before reading them, and spreadsheets can be shared as column names and types only. ChatGPT paid plans can draw, and when the AI stops responding you are told and can switch."
+    "zh": "修复：用部分中转站或其他家的 AI 时，打开网页等操作会报错（422）。",
+    "en": "Fix: with some relays and other providers, opening a web page and similar steps failed with error 422."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.8-win-x64.json",
-      "manifestSha": "865c565e885bcd23f72851e9549ca66978ed68719a48512d218329248524f693",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.9-win-x64.json",
+      "manifestSha": "51883c0832cbe694c5ec5533121e0017de3612f57d305b02c0b0a853cc1f3137",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.8/SacShark-Setup-0.3.8.exe",
-        "sha256": "5ac0beb8e396071d72cb0b1059d5736242953f8025a9f60e745c3e258d0cce48",
-        "size": 244135854
+        "url": "https://dl.sacshark.com/releases/v0.3.9/SacShark-Setup-0.3.9.exe",
+        "sha256": "fedbc302d1b007477c928792c32b5f1143e532fd17cce577229d0f69cf78a5e9",
+        "size": 244136210
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.8-mac-arm64.json",
-      "manifestSha": "2b8140f13ed9bf5dabd2480ac498833abb4abc6a7419947e4b549d90ba034437",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.9-mac-arm64.json",
+      "manifestSha": "2c0178bd21f04df7c9b7560d159f060e255bb4e7592b6cc97b0667c0101f298c",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.8/SacShark-0.3.8-arm64.dmg",
-        "sha256": "c063819ea369ef26c2bfb64ddd22cae4bb77be838e5d4c43e5b7dd4f04993093",
-        "size": 312518811
+        "url": "https://dl.sacshark.com/releases/v0.3.9/SacShark-0.3.9-arm64.dmg",
+        "sha256": "448663354d8216e08f7dccf67e27e4aede3a35ff1deb79065b427c82799b1b4d",
+        "size": 312519066
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "处理机密文件更安心：AI 读之前会先问你，表格可以只给列名和类型；ChatGPT 付费账号也能画图；AI 没反应时会告诉你，可以换一家接着做。",
+      "summary": "修复：用部分中转站或其他家的 AI 时，打开网页等操作会报错（422）。",
       "groups": [
         {
-          "v": "0.3.8",
+          "v": "0.3.9",
           "items": [
-            "AI 要读看起来敏感或机密的文件（比如文件名带「合同」「工资」「客户名单」，或者首页标着「机密」）之前，会先问你，并写明内容会发送给哪家 AI。好几个文件会一起列出来。拒绝之后你又说可以读，会再确认一次。",
-            "Excel、CSV、JSON、XML 和 SQLite 数据库可以选「只给列名和类型」：AI 只看到列名、数据类型和一行打乱过的样例，它写的处理脚本在你的电脑上运行，内容不会发出去。",
-            "设置里新增「只用当前的 AI」：开启后，额度用完不会换到其他平台，也不会请其他平台画图，适合处理敏感文件。",
-            "选择 AI 服务时，每家都写明内容发送给谁、会不会用于训练，并附上官方条款链接。第一次附文件时也会提醒一次。",
-            "画图：ChatGPT 付费账号（通过 Codex 登录）也能画图，和魔搭各有一个开关，一家画不了会自动换另一家。",
-            "AI 60 秒没有回应会告诉你，90 秒后可以换一家接着做；没有回应的免费平台会自动跳过。ChatGPT 繁忙时也可以直接换一家。",
-            "用 Claude 订阅时，做好的文件可以每次自动请 Claude Haiku 检查一遍，在设置里开关。同一个文件 30 分钟内最多检查一次。",
-            "会议记录页的文字更清楚：名字那一栏写明是「要留意的名字」；还没听到你关心的内容时，会写「还没听到」。",
-            "海外用户可以接 OpenRouter：用谷歌账号注册，不用绑卡，每天 50 次免费调用，设置里有图文引导。",
-            "关机、删除、移动文件这类操作只问一次：直接弹确认卡片，卡片上写明有什么风险（比如还有没保存的文件），念出来也带上这句。Mac 上关机、睡眠、重启也会先问。"
+            "用中转站或其他家的 AI 时，打开网页、搜索等工具不再报错「Input should be a valid string」。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Safer with confidential files: the AI asks before reading them, and spreadsheets can be shared as column names and types only. ChatGPT paid plans can draw, and when the AI stops responding you are told and can switch.",
+      "summary": "Fix: with some relays and other providers, opening a web page and similar steps failed with error 422.",
       "groups": [
         {
-          "v": "0.3.8",
+          "v": "0.3.9",
           "items": [
-            "Before the AI reads a file that looks sensitive or confidential (a name with \"contract\", \"payroll\" or \"customer list\", or a first page marked \"Confidential\"), you're asked first and told which AI the content goes to. Several files are listed together. If you say no and later say it's fine, you're asked once more.",
-            "Excel, CSV, JSON, XML and SQLite files can be shared as \"Only column names and types\": the AI sees the column names, data types and one scrambled sample row, and the script it writes runs on your computer, so the content is not sent.",
-            "New in Settings: \"Use only this AI\". When on, SacShark won't move to another service when your quota runs out and won't ask another service to draw. Good for sensitive files.",
-            "When choosing an AI service, each one says where your content goes and whether it is used for training, with a link to their terms. You also get a one-time note the first time you attach a file.",
-            "Drawing: ChatGPT paid plans (signed in through Codex) can draw too. ModelScope and ChatGPT each have a switch, and if one can't draw the other takes over.",
-            "If the AI doesn't respond for 60 seconds you're told, and after 90 seconds you can switch to another service and continue. Free platforms that stop responding are skipped automatically. When ChatGPT is busy you can switch right away.",
-            "With a Claude plan, finished files can be checked by Claude Haiku every time. Turn it on or off in Settings. The same file is checked at most once every 30 minutes.",
-            "Clearer meeting page: the name field says it is the name to listen for, and the \"things you care about\" list says when nothing has been heard yet.",
-            "Outside China you can add OpenRouter: sign up with Google, no card needed, 50 free requests a day, with a step-by-step guide in Settings.",
-            "Shutting down, deleting or moving files is asked only once: the approval card pops up straight away and says what is at risk (such as unsaved files), and the spoken prompt says it too. On a Mac, shutting down, sleeping and restarting also ask first."
+            "With relays and other providers, opening web pages, searching and similar tools no longer fail with \"Input should be a valid string\"."
           ]
         }
       ]
     }
   },
-  "sig": "lW3/CKg2G53T+oCiprQ/Vvza9cu5ZsHLf+dFhcczX0GFDjf49bClawNVQHM+NjlVA1rA9Grst1mllZr85MhYAQ=="
+  "sig": "xKp8G4ZtOWjHNRTXAydioNGK8aqUYQsOEEt5xFYgwq2CmZLDzZp9K/p8rXEFxIGsuR7dqL3KnRY1/0Fr3SU5DA=="
 }

@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "v": "0.3.9",
+   "date": "2026-12-18",
+   "zh": {
+    "summary": "修复：用部分中转站或其他家的 AI 时，打开网页等操作会报错（422）。",
+    "items": [
+     "用中转站或其他家的 AI 时，打开网页、搜索等工具不再报错「Input should be a valid string」。"
+    ]
+   },
+   "en": {
+    "summary": "Fix: with some relays and other providers, opening a web page and similar steps failed with error 422.",
+    "items": [
+     "With relays and other providers, opening web pages, searching and similar tools no longer fail with \"Input should be a valid string\"."
+    ]
+   },
+   "size": {
+    "win": 244136210,
+    "mac": 312519066
+   },
+   "zhDate": "2026-12-18"
+  },
+  {
    "v": "0.3.8",
    "date": "2026-12-18",
    "zh": {
