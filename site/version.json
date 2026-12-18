@@ -1,63 +1,65 @@
 {
-  "version": "0.4.1",
+  "version": "0.4.2",
   "date": "2026-12-18",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.4.1",
+  "notes_url": "https://sacshark.com/changelog#v0.4.2",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.4.1/SacShark-Setup-0.4.1.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.4.1/SacShark-0.4.1-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.4.2/SacShark-Setup-0.4.2.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.4.2/SacShark-0.4.2-arm64.dmg"
   },
   "notes": {
-    "zh": "主界面「工具」里的每个按钮，鼠标停一下会显示它是做什么的。",
-    "en": "Hover over any button under Tools on the home screen to see what it does."
+    "zh": "Windows 安装包现在带数字签名；会议点名提醒听错名字的情况更少。",
+    "en": "The Windows installer is now digitally signed, and name alerts in meetings mishear names less."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.1-win-x64.json",
-      "manifestSha": "7ae0f1b669ca07d90b96045cc0e64c86943bec1698b9b610a2429da59e2b4f47",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.2-win-x64.json",
+      "manifestSha": "f12fa55c41b800f7494d45c681e16b6b06b78c34d26a4efd46c7f42e8bfaa52d",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.4.1/SacShark-Setup-0.4.1.exe",
-        "sha256": "e9a67d73b56d05a06efa811d5bc62c9e16b2a1b0660ffda187d05e3fbc0296ae",
-        "size": 244141893
+        "url": "https://dl.sacshark.com/releases/v0.4.2/SacShark-Setup-0.4.2.exe",
+        "sha256": "caf31d8398b10f7d1dfc06dc787d5902d099eff1759e3d605e2d4916298b0434",
+        "size": 244186584
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.1-mac-arm64.json",
-      "manifestSha": "ea53bcdc8d2bca90344feed1052d44d24214e803d93e3ff28a502654ad2e1b47",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.2-mac-arm64.json",
+      "manifestSha": "fd608c99a45944957f400c6d21a8139406f04dd24795eba6b82a0b85bac7b502",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.4.1/SacShark-0.4.1-arm64.dmg",
-        "sha256": "a4434c2df6e7452cbe2bab6cd7b9b01322b6377efe78b6be125dad7f609b3e9c",
-        "size": 312524528
+        "url": "https://dl.sacshark.com/releases/v0.4.2/SacShark-0.4.2-arm64.dmg",
+        "sha256": "f5672e7d098d73bd82dc9d322fa5d0d86cd3a4696549c39994ce3dd29a6c74be",
+        "size": 312525118
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "主界面「工具」里的每个按钮，鼠标停一下会显示它是做什么的。",
+      "summary": "Windows 安装包现在带数字签名；会议点名提醒听错名字的情况更少。",
       "groups": [
         {
-          "v": "0.4.1",
+          "v": "0.4.2",
           "items": [
-            "主界面「工具」里的每个按钮，鼠标停一下会显示一句简短说明。"
+            "Windows 安装包现在带数字签名，安装时显示发布者，不再是「未知发布者」。",
+            "会议里被叫到名字的提醒：听错的名字一次改对，比如 Zach 不会再变成 Zackk。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Hover over any button under Tools on the home screen to see what it does.",
+      "summary": "The Windows installer is now digitally signed, and name alerts in meetings mishear names less.",
       "groups": [
         {
-          "v": "0.4.1",
+          "v": "0.4.2",
           "items": [
-            "Every button under Tools on the home screen now shows a short description when you hover over it."
+            "The Windows installer is now digitally signed: installing shows the publisher instead of \"Unknown publisher\".",
+            "Meeting name alerts fix a misheard name in one go, so Zach no longer turns into Zackk."
           ]
         }
       ]
     }
   },
-  "sig": "np0YZS5x6qa0Ds3LDK9gunLf5kO95657Dh/8dGlKnlJAi9PZqGejG2eKkdb3ubYMCAYWwICaPLu3tLBgo86kBA=="
+  "sig": "vaDkqpIT5VX2oWBd5N7inzCkZRiJ02z4EL2MgtIxO8gRCyFb1RT4a+RekGqxPkfw6jZtubnLs5x+uKphXqHzDA=="
 }

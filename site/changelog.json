@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "v": "0.4.2",
+   "date": "2026-12-18",
+   "zh": {
+    "summary": "Windows 安装包现在带数字签名；会议点名提醒听错名字的情况更少。",
+    "items": [
+     "Windows 安装包现在带数字签名，安装时显示发布者，不再是「未知发布者」。",
+     "会议里被叫到名字的提醒：听错的名字一次改对，比如 Zach 不会再变成 Zackk。"
+    ]
+   },
+   "en": {
+    "summary": "The Windows installer is now digitally signed, and name alerts in meetings mishear names less.",
+    "items": [
+     "The Windows installer is now digitally signed: installing shows the publisher instead of \"Unknown publisher\".",
+     "Meeting name alerts fix a misheard name in one go, so Zach no longer turns into Zackk."
+    ]
+   },
+   "size": {
+    "win": 244186584,
+    "mac": 312525118
+   },
+   "zhDate": "2026-12-18"
+  },
+  {
    "v": "0.4.1",
    "date": "2026-12-18",
    "zh": {
