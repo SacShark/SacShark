@@ -1,63 +1,75 @@
 {
-  "version": "0.3.9",
+  "version": "0.4.0",
   "date": "2026-12-18",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.3.9",
+  "notes_url": "https://sacshark.com/changelog#v0.4.0",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.3.9/SacShark-Setup-0.3.9.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.9/SacShark-0.3.9-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.4.0/SacShark-Setup-0.4.0.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.4.0/SacShark-0.4.0-arm64.dmg"
   },
   "notes": {
-    "zh": "修复：用部分中转站或其他家的 AI 时，打开网页等操作会报错（422）。",
-    "en": "Fix: with some relays and other providers, opening a web page and similar steps failed with error 422."
+    "zh": "会议记录：修好了会上「提问」报错，可以填这次讲什么，软件重启后自动接着记。",
+    "en": "Meeting notes: asking questions works again, you can set a topic, and recording picks up by itself after a restart."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.9-win-x64.json",
-      "manifestSha": "51883c0832cbe694c5ec5533121e0017de3612f57d305b02c0b0a853cc1f3137",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.0-win-x64.json",
+      "manifestSha": "226f331742f1595d7955d8ac6207c143f4103f4b572020483f8ec1a036511137",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.9/SacShark-Setup-0.3.9.exe",
-        "sha256": "fedbc302d1b007477c928792c32b5f1143e532fd17cce577229d0f69cf78a5e9",
-        "size": 244136210
+        "url": "https://dl.sacshark.com/releases/v0.4.0/SacShark-Setup-0.4.0.exe",
+        "sha256": "ea925ef3af04d178f4ee4088c0d0d0ea21937b92d2b93205662a699e74f769c5",
+        "size": 244141369
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.9-mac-arm64.json",
-      "manifestSha": "2c0178bd21f04df7c9b7560d159f060e255bb4e7592b6cc97b0667c0101f298c",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.0-mac-arm64.json",
+      "manifestSha": "5dc9f17422d1741a48a8496c138aa6ac74cb6335abb3d661010404dabcb023f4",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.9/SacShark-0.3.9-arm64.dmg",
-        "sha256": "448663354d8216e08f7dccf67e27e4aede3a35ff1deb79065b427c82799b1b4d",
-        "size": 312519066
+        "url": "https://dl.sacshark.com/releases/v0.4.0/SacShark-0.4.0-arm64.dmg",
+        "sha256": "f500cbd89d46f63e723d9b344cf66976cecefa645bc29dbec87dfb5901ea77ff",
+        "size": 312524236
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "修复：用部分中转站或其他家的 AI 时，打开网页等操作会报错（422）。",
+      "summary": "会议记录：修好了会上「提问」报错，可以填这次讲什么，软件重启后自动接着记。",
       "groups": [
         {
-          "v": "0.3.9",
+          "v": "0.4.0",
           "items": [
-            "用中转站或其他家的 AI 时，打开网页、搜索等工具不再报错「Input should be a valid string」。"
+            "修复：从 0.3.7 起，会议记录里「提问」每次都报错，现在能正常用了。",
+            "开会前可以填「这次讲什么」，记录中和记完后也能改。AI 纠错、你关心的提醒、提问和纪要都会参考它。",
+            "开始记录时先试一次 AI：连上了会显示「AI 已待命」；连不上会说明哪些照常记、哪些先暂停、之后能补。",
+            "录音时软件因为更新或出错重启，起来后会自动接着记，并标出断了几秒。你自己退出的不会自动接。",
+            "录音时去别的页面，顶部会显示「正在记录会议」和时长，点一下回到记录；主界面的「正在记录」也会闪红点。",
+            "主界面的「工具」一栏在打开设置或资源时也固定在顶部。",
+            "使用入门的提示改成 5 秒后自动收起，点一下可以留住。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Fix: with some relays and other providers, opening a web page and similar steps failed with error 422.",
+      "summary": "Meeting notes: asking questions works again, you can set a topic, and recording picks up by itself after a restart.",
       "groups": [
         {
-          "v": "0.3.9",
+          "v": "0.4.0",
           "items": [
-            "With relays and other providers, opening web pages, searching and similar tools no longer fail with \"Input should be a valid string\"."
+            "Fix: since 0.3.7, asking a question during a meeting always failed. It works again.",
+            "You can set what the meeting is about before you start, and change it during or after. Corrections, topic alerts, questions and the summary use it.",
+            "When you start recording, the AI is tried once: you see \"AI ready\", or, if it can't be reached, what keeps working, what waits, and that it can catch up later.",
+            "If the app restarts while recording (an update or a crash), it carries on recording when it is back and marks how many seconds were missed. Quitting it yourself doesn't.",
+            "While recording, other pages show \"Recording a meeting\" and the time at the top; tap it to go back. The home screen tile blinks red too.",
+            "The Tools row on the home screen stays at the top when Settings or Resources is open.",
+            "Getting started tips now close by themselves after 5 seconds; tap one to keep it."
           ]
         }
       ]
     }
   },
-  "sig": "xKp8G4ZtOWjHNRTXAydioNGK8aqUYQsOEEt5xFYgwq2CmZLDzZp9K/p8rXEFxIGsuR7dqL3KnRY1/0Fr3SU5DA=="
+  "sig": "wXmSJhqgvZCkC1A2mfcvz+Vru1b2BY7ieXK6lfX7e+G+aWv2Zzft3M021gyLgTVg/RxrSMB1VIRzkemuORzbAQ=="
 }

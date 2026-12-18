@@ -1,6 +1,39 @@
 {
  "versions": [
   {
+   "v": "0.4.0",
+   "date": "2026-12-18",
+   "zh": {
+    "summary": "会议记录：修好了会上「提问」报错，可以填这次讲什么，软件重启后自动接着记。",
+    "items": [
+     "修复：从 0.3.7 起，会议记录里「提问」每次都报错，现在能正常用了。",
+     "开会前可以填「这次讲什么」，记录中和记完后也能改。AI 纠错、你关心的提醒、提问和纪要都会参考它。",
+     "开始记录时先试一次 AI：连上了会显示「AI 已待命」；连不上会说明哪些照常记、哪些先暂停、之后能补。",
+     "录音时软件因为更新或出错重启，起来后会自动接着记，并标出断了几秒。你自己退出的不会自动接。",
+     "录音时去别的页面，顶部会显示「正在记录会议」和时长，点一下回到记录；主界面的「正在记录」也会闪红点。",
+     "主界面的「工具」一栏在打开设置或资源时也固定在顶部。",
+     "使用入门的提示改成 5 秒后自动收起，点一下可以留住。"
+    ]
+   },
+   "en": {
+    "summary": "Meeting notes: asking questions works again, you can set a topic, and recording picks up by itself after a restart.",
+    "items": [
+     "Fix: since 0.3.7, asking a question during a meeting always failed. It works again.",
+     "You can set what the meeting is about before you start, and change it during or after. Corrections, topic alerts, questions and the summary use it.",
+     "When you start recording, the AI is tried once: you see \"AI ready\", or, if it can't be reached, what keeps working, what waits, and that it can catch up later.",
+     "If the app restarts while recording (an update or a crash), it carries on recording when it is back and marks how many seconds were missed. Quitting it yourself doesn't.",
+     "While recording, other pages show \"Recording a meeting\" and the time at the top; tap it to go back. The home screen tile blinks red too.",
+     "The Tools row on the home screen stays at the top when Settings or Resources is open.",
+     "Getting started tips now close by themselves after 5 seconds; tap one to keep it."
+    ]
+   },
+   "size": {
+    "win": 244141369,
+    "mac": 312524236
+   },
+   "zhDate": "2026-12-18"
+  },
+  {
    "v": "0.3.9",
    "date": "2026-12-18",
    "zh": {
