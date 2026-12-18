@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "v": "0.4.1",
+   "date": "2026-12-18",
+   "zh": {
+    "summary": "主界面「工具」里的每个按钮，鼠标停一下会显示它是做什么的。",
+    "items": [
+     "主界面「工具」里的每个按钮，鼠标停一下会显示一句简短说明。"
+    ]
+   },
+   "en": {
+    "summary": "Hover over any button under Tools on the home screen to see what it does.",
+    "items": [
+     "Every button under Tools on the home screen now shows a short description when you hover over it."
+    ]
+   },
+   "size": {
+    "win": 244141893,
+    "mac": 312524528
+   },
+   "zhDate": "2026-12-18"
+  },
+  {
    "v": "0.4.0",
    "date": "2026-12-18",
    "zh": {

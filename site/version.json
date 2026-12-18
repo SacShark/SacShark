@@ -1,75 +1,63 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "date": "2026-12-18",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.4.0",
+  "notes_url": "https://sacshark.com/changelog#v0.4.1",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.4.0/SacShark-Setup-0.4.0.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.4.0/SacShark-0.4.0-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.4.1/SacShark-Setup-0.4.1.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.4.1/SacShark-0.4.1-arm64.dmg"
   },
   "notes": {
-    "zh": "会议记录：修好了会上「提问」报错，可以填这次讲什么，软件重启后自动接着记。",
-    "en": "Meeting notes: asking questions works again, you can set a topic, and recording picks up by itself after a restart."
+    "zh": "主界面「工具」里的每个按钮，鼠标停一下会显示它是做什么的。",
+    "en": "Hover over any button under Tools on the home screen to see what it does."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.0-win-x64.json",
-      "manifestSha": "226f331742f1595d7955d8ac6207c143f4103f4b572020483f8ec1a036511137",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.1-win-x64.json",
+      "manifestSha": "7ae0f1b669ca07d90b96045cc0e64c86943bec1698b9b610a2429da59e2b4f47",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.4.0/SacShark-Setup-0.4.0.exe",
-        "sha256": "ea925ef3af04d178f4ee4088c0d0d0ea21937b92d2b93205662a699e74f769c5",
-        "size": 244141369
+        "url": "https://dl.sacshark.com/releases/v0.4.1/SacShark-Setup-0.4.1.exe",
+        "sha256": "e9a67d73b56d05a06efa811d5bc62c9e16b2a1b0660ffda187d05e3fbc0296ae",
+        "size": 244141893
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.0-mac-arm64.json",
-      "manifestSha": "5dc9f17422d1741a48a8496c138aa6ac74cb6335abb3d661010404dabcb023f4",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.1-mac-arm64.json",
+      "manifestSha": "ea53bcdc8d2bca90344feed1052d44d24214e803d93e3ff28a502654ad2e1b47",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.4.0/SacShark-0.4.0-arm64.dmg",
-        "sha256": "f500cbd89d46f63e723d9b344cf66976cecefa645bc29dbec87dfb5901ea77ff",
-        "size": 312524236
+        "url": "https://dl.sacshark.com/releases/v0.4.1/SacShark-0.4.1-arm64.dmg",
+        "sha256": "a4434c2df6e7452cbe2bab6cd7b9b01322b6377efe78b6be125dad7f609b3e9c",
+        "size": 312524528
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "会议记录：修好了会上「提问」报错，可以填这次讲什么，软件重启后自动接着记。",
+      "summary": "主界面「工具」里的每个按钮，鼠标停一下会显示它是做什么的。",
       "groups": [
         {
-          "v": "0.4.0",
+          "v": "0.4.1",
           "items": [
-            "修复：从 0.3.7 起，会议记录里「提问」每次都报错，现在能正常用了。",
-            "开会前可以填「这次讲什么」，记录中和记完后也能改。AI 纠错、你关心的提醒、提问和纪要都会参考它。",
-            "开始记录时先试一次 AI：连上了会显示「AI 已待命」；连不上会说明哪些照常记、哪些先暂停、之后能补。",
-            "录音时软件因为更新或出错重启，起来后会自动接着记，并标出断了几秒。你自己退出的不会自动接。",
-            "录音时去别的页面，顶部会显示「正在记录会议」和时长，点一下回到记录；主界面的「正在记录」也会闪红点。",
-            "主界面的「工具」一栏在打开设置或资源时也固定在顶部。",
-            "使用入门的提示改成 5 秒后自动收起，点一下可以留住。"
+            "主界面「工具」里的每个按钮，鼠标停一下会显示一句简短说明。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Meeting notes: asking questions works again, you can set a topic, and recording picks up by itself after a restart.",
+      "summary": "Hover over any button under Tools on the home screen to see what it does.",
       "groups": [
         {
-          "v": "0.4.0",
+          "v": "0.4.1",
           "items": [
-            "Fix: since 0.3.7, asking a question during a meeting always failed. It works again.",
-            "You can set what the meeting is about before you start, and change it during or after. Corrections, topic alerts, questions and the summary use it.",
-            "When you start recording, the AI is tried once: you see \"AI ready\", or, if it can't be reached, what keeps working, what waits, and that it can catch up later.",
-            "If the app restarts while recording (an update or a crash), it carries on recording when it is back and marks how many seconds were missed. Quitting it yourself doesn't.",
-            "While recording, other pages show \"Recording a meeting\" and the time at the top; tap it to go back. The home screen tile blinks red too.",
-            "The Tools row on the home screen stays at the top when Settings or Resources is open.",
-            "Getting started tips now close by themselves after 5 seconds; tap one to keep it."
+            "Every button under Tools on the home screen now shows a short description when you hover over it."
           ]
         }
       ]
     }
   },
-  "sig": "wXmSJhqgvZCkC1A2mfcvz+Vru1b2BY7ieXK6lfX7e+G+aWv2Zzft3M021gyLgTVg/RxrSMB1VIRzkemuORzbAQ=="
+  "sig": "np0YZS5x6qa0Ds3LDK9gunLf5kO95657Dh/8dGlKnlJAi9PZqGejG2eKkdb3ubYMCAYWwICaPLu3tLBgo86kBA=="
 }
