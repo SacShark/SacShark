@@ -1,89 +1,81 @@
 {
-  "version": "0.3.7",
-  "date": "2026-12-17",
+  "version": "0.3.8",
+  "date": "2026-12-18",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.3.7",
+  "notes_url": "https://sacshark.com/changelog#v0.3.8",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.3.7/SacShark-Setup-0.3.7.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.7/SacShark-0.3.7-arm64.dmg"
+    "win-x64": "https://dl.sacshark.com/releases/v0.3.8/SacShark-Setup-0.3.8.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.3.8/SacShark-0.3.8-arm64.dmg"
   },
   "notes": {
-    "zh": "新增日程，可以导入课程表、加到手机日历；上课和开会时讲到考试、成绩、分给你的活会提醒你；AI 服务出问题时可以直接换一家接着做；做好的文件能请另一个模型检查一遍。",
-    "en": "New schedule with timetable import and phone calendars, alerts in class and meetings when exams, grades or your tasks come up, switch AI service when one fails, and have another model check finished files."
+    "zh": "处理机密文件更安心：AI 读之前会先问你，表格可以只给列名和类型；ChatGPT 付费账号也能画图；AI 没反应时会告诉你，可以换一家接着做。",
+    "en": "Safer with confidential files: the AI asks before reading them, and spreadsheets can be shared as column names and types only. ChatGPT paid plans can draw, and when the AI stops responding you are told and can switch."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.7-win-x64.json",
-      "manifestSha": "34dacd8c47b9c7970c2e6f96e26807b68ac9e92d1e5b8777b74fc5a2a1ec6ba1",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.8-win-x64.json",
+      "manifestSha": "865c565e885bcd23f72851e9549ca66978ed68719a48512d218329248524f693",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.7/SacShark-Setup-0.3.7.exe",
-        "sha256": "20d3918e7ef6fc3561ab334a1412f21cd094e591e69ca08a9bb061961d879eb3",
-        "size": 244089863
+        "url": "https://dl.sacshark.com/releases/v0.3.8/SacShark-Setup-0.3.8.exe",
+        "sha256": "5ac0beb8e396071d72cb0b1059d5736242953f8025a9f60e745c3e258d0cce48",
+        "size": 244135854
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.3.7-mac-arm64.json",
-      "manifestSha": "131a5c6d2817022e12075343ff4ccf780af3e00bd878d513808bde7f6d2956f7",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.3.8-mac-arm64.json",
+      "manifestSha": "2b8140f13ed9bf5dabd2480ac498833abb4abc6a7419947e4b549d90ba034437",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.3.7/SacShark-0.3.7-arm64.dmg",
-        "sha256": "b2d9e0cb2fe342971e40e2c73d54195a1f67d5ed59bc2d5ff586256add149f25",
-        "size": 312423536
+        "url": "https://dl.sacshark.com/releases/v0.3.8/SacShark-0.3.8-arm64.dmg",
+        "sha256": "c063819ea369ef26c2bfb64ddd22cae4bb77be838e5d4c43e5b7dd4f04993093",
+        "size": 312518811
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "新增日程，可以导入课程表、加到手机日历；上课和开会时讲到考试、成绩、分给你的活会提醒你；AI 服务出问题时可以直接换一家接着做；做好的文件能请另一个模型检查一遍。",
+      "summary": "处理机密文件更安心：AI 读之前会先问你，表格可以只给列名和类型；ChatGPT 付费账号也能画图；AI 没反应时会告诉你，可以换一家接着做。",
       "groups": [
         {
-          "v": "0.3.7",
+          "v": "0.3.8",
           "items": [
-            "日程：跟助手说「周四下午 3 点和导师开会」，或把课程表截图发给它，确认后就会记下来。支持单双周和临时调课，提前提醒，课前可以问你要不要开始记录，也可以加到手机日历。",
-            "AI 服务欠费、Key 失效或一直报错时，不再只显示一行报错。你可以换一家 AI，从停下的地方接着做，不用重新发送。",
-            "AI 服务暂时报错时，会告诉你正在自动重试、最多约 3 分钟。不想等，可以马上换一家继续。",
-            "做好的文件旁边多了「检查一遍」：另一个模型会对照你的要求重新核对，只查不改。你勾选要改的，再交给 AI 改好。",
-            "上课的纪要会整理老师讲的课程规则：成绩、考试、作业和联系方式。你可以直接问助手「这门课期末占多少分」。",
-            "会议记录多了「你关心的」提醒：上课时讲到成绩占比、考试时间、考试重点、作业和截止，开会时讲到分给你的活、截止时间、要你确认的事、改期，会在旁边列出来并通知你（同一类 10 分钟内只通知一次）。也可以自己加词。是上课还是开会会自动判断，认错了点一下就能改。",
-            "被叫到名字时，页面顶上会出现一张卡片，写明问了你什么，点一下能跳到原句。第一次打开会议记录就能直接填名字。",
-            "主界面的「设置」按钮写出了文字，更好找。",
-            "纪要里的要点、考点和待办会逐条对照录音核对。录音里没找到的会注明，方便你自己判断。",
-            "会议记录的列表更简洁：最近三条记录，加上每个文件夹一行。记录多时可以搜索标题和日期。",
-            "设置里新增「用量」：每天用了多少 Token、用在哪些事情上，以及剩余额度。数据只保存在这台电脑上。",
-            "会议记录和日程页多了「反馈」按钮。发送前会列出要发送的内容。",
-            "获取 Key 的引导补充了收费说明：哪些按钮不收费，哪些开关要自己打开以免扣费。",
-            "修复：更换 AI 服务后，紧接着的第一件事有时没有回答就结束了。"
+            "AI 要读看起来敏感或机密的文件（比如文件名带「合同」「工资」「客户名单」，或者首页标着「机密」）之前，会先问你，并写明内容会发送给哪家 AI。好几个文件会一起列出来。拒绝之后你又说可以读，会再确认一次。",
+            "Excel、CSV、JSON、XML 和 SQLite 数据库可以选「只给列名和类型」：AI 只看到列名、数据类型和一行打乱过的样例，它写的处理脚本在你的电脑上运行，内容不会发出去。",
+            "设置里新增「只用当前的 AI」：开启后，额度用完不会换到其他平台，也不会请其他平台画图，适合处理敏感文件。",
+            "选择 AI 服务时，每家都写明内容发送给谁、会不会用于训练，并附上官方条款链接。第一次附文件时也会提醒一次。",
+            "画图：ChatGPT 付费账号（通过 Codex 登录）也能画图，和魔搭各有一个开关，一家画不了会自动换另一家。",
+            "AI 60 秒没有回应会告诉你，90 秒后可以换一家接着做；没有回应的免费平台会自动跳过。ChatGPT 繁忙时也可以直接换一家。",
+            "用 Claude 订阅时，做好的文件可以每次自动请 Claude Haiku 检查一遍，在设置里开关。同一个文件 30 分钟内最多检查一次。",
+            "会议记录页的文字更清楚：名字那一栏写明是「要留意的名字」；还没听到你关心的内容时，会写「还没听到」。",
+            "海外用户可以接 OpenRouter：用谷歌账号注册，不用绑卡，每天 50 次免费调用，设置里有图文引导。",
+            "关机、删除、移动文件这类操作只问一次：直接弹确认卡片，卡片上写明有什么风险（比如还有没保存的文件），念出来也带上这句。Mac 上关机、睡眠、重启也会先问。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "New schedule with timetable import and phone calendars, alerts in class and meetings when exams, grades or your tasks come up, switch AI service when one fails, and have another model check finished files.",
+      "summary": "Safer with confidential files: the AI asks before reading them, and spreadsheets can be shared as column names and types only. ChatGPT paid plans can draw, and when the AI stops responding you are told and can switch.",
       "groups": [
         {
-          "v": "0.3.7",
+          "v": "0.3.8",
           "items": [
-            "Schedule: tell the assistant \"meeting with my advisor Thursday at 3 pm\", or send it a screenshot of your timetable, and it's saved once you confirm. It handles odd and even weeks and one-off changes, reminds you ahead of time, can offer to start recording before class, and can add items to your phone's calendar.",
-            "When your AI service is out of credit, the key stops working or it keeps failing, you no longer just get an error. Choose another AI service and continue from where it stopped, without sending your request again.",
-            "When an AI service is temporarily failing, you're told it is being retried for up to about 3 minutes. If you'd rather not wait, switch to another one right away.",
-            "Finished files now have a Check it button: another model compares them with your request without changing anything. Tick what you want fixed and the AI fixes it.",
-            "Class notes now collect the course rules your teacher mentions: grading, exams, homework and contact details. You can ask the assistant, for example, \"How much is the final worth in this course?\"",
-            "Meeting notes can now alert you to things you care about: in class, grading, exam dates, what's on the exam, homework and due dates; in meetings, tasks for you, deadlines, things you need to confirm and rescheduling. They're listed beside the transcript and sent as notifications (at most one per topic every 10 minutes), and you can add your own words. Class or meeting is detected automatically; tap to change it if it's wrong.",
-            "When someone says your name, a card at the top says what you were asked, and you can jump to that line. You can enter your name the first time you open Meeting notes.",
-            "The Settings button on the home screen now shows its name, so it's easier to find.",
-            "Key points, exam points and to-dos in the notes are checked against the recording one by one. Items that can't be found are marked so you can judge for yourself.",
-            "The meeting list is simpler: the three latest records, then one row per folder. With many records, you can search titles and dates.",
-            "Settings now has a Usage page: tokens per day, what they were used for, and quota left. The data stays on this computer.",
-            "Meeting notes and Schedule have a Feedback button. What will be sent is shown before you send it.",
-            "The guides for getting a key now explain charges: which buttons are free, and which settings to turn on yourself so you aren't billed.",
-            "Fixed: after switching AI services, the next task could end without an answer."
+            "Before the AI reads a file that looks sensitive or confidential (a name with \"contract\", \"payroll\" or \"customer list\", or a first page marked \"Confidential\"), you're asked first and told which AI the content goes to. Several files are listed together. If you say no and later say it's fine, you're asked once more.",
+            "Excel, CSV, JSON, XML and SQLite files can be shared as \"Only column names and types\": the AI sees the column names, data types and one scrambled sample row, and the script it writes runs on your computer, so the content is not sent.",
+            "New in Settings: \"Use only this AI\". When on, SacShark won't move to another service when your quota runs out and won't ask another service to draw. Good for sensitive files.",
+            "When choosing an AI service, each one says where your content goes and whether it is used for training, with a link to their terms. You also get a one-time note the first time you attach a file.",
+            "Drawing: ChatGPT paid plans (signed in through Codex) can draw too. ModelScope and ChatGPT each have a switch, and if one can't draw the other takes over.",
+            "If the AI doesn't respond for 60 seconds you're told, and after 90 seconds you can switch to another service and continue. Free platforms that stop responding are skipped automatically. When ChatGPT is busy you can switch right away.",
+            "With a Claude plan, finished files can be checked by Claude Haiku every time. Turn it on or off in Settings. The same file is checked at most once every 30 minutes.",
+            "Clearer meeting page: the name field says it is the name to listen for, and the \"things you care about\" list says when nothing has been heard yet.",
+            "Outside China you can add OpenRouter: sign up with Google, no card needed, 50 free requests a day, with a step-by-step guide in Settings.",
+            "Shutting down, deleting or moving files is asked only once: the approval card pops up straight away and says what is at risk (such as unsaved files), and the spoken prompt says it too. On a Mac, shutting down, sleeping and restarting also ask first."
           ]
         }
       ]
     }
   },
-  "sig": "fIvaGG8S1270Fl12kierNoO4eWhKenDCeyCj6r0TIyZS3AgKawDKAkYC+fOPHIEe53YAI74v9Ej9tKAmhc5oDA=="
+  "sig": "lW3/CKg2G53T+oCiprQ/Vvza9cu5ZsHLf+dFhcczX0GFDjf49bClawNVQHM+NjlVA1rA9Grst1mllZr85MhYAQ=="
 }

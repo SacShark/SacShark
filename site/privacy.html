@@ -91,7 +91,7 @@
   <ul class="en">
     <li><b>Your AI provider.</b> Your messages, and any files or screen content needed for a task, go to the provider you pick (for example Anthropic, OpenAI, or another service you connect). Its own privacy policy applies.</li>
     <li><b>Web search.</b> With some providers, and when a question you ask on the meeting page needs looking up, search terms and page addresses go to Exa or Parallel. Meeting content is not sent to them. You can turn this off in Settings.</li>
-    <li><b>Drawing.</b> If you have added a ModelScope key, the AI can draw pictures: only the picture description goes to ModelScope (run by Alibaba, servers in China), not your chats or files. You can turn this off in Settings.</li>
+    <li><b>Drawing.</b> If you have added a ModelScope key or turned on drawing with ChatGPT, the AI can draw pictures: only the picture description goes to ModelScope (run by Alibaba, servers in China) or OpenAI, not your chats or files. You can turn this off in Settings.</li>
     <li><b>Online voice.</b> If you choose it, the text read aloud goes to Microsoft. On-device voices send nothing.</li>
     <li><b>Weather and maps.</b> The chosen city's location goes to Open-Meteo. Maps load from RainViewer, NASA and Windy.</li>
     <li><b>Region check.</b> The app looks up the country of your internet connection through Cloudflare or ipip.net, to warn you about AI services that don't support your region.</li>
@@ -101,13 +101,17 @@
   <ul class="zh">
     <li><b>你选的 AI 服务商。</b>你的消息，以及完成任务需要的文件或屏幕内容，会发给你选的服务商（如 Anthropic、OpenAI 或你接入的其他服务），适用对方的隐私政策。</li>
     <li><b>联网搜索。</b>使用部分服务商时，以及在会议页提问需要查资料时，搜索词和网页地址会发给 Exa 或 Parallel，不发送会议内容，可在设置里关闭。</li>
-    <li><b>画图。</b>添加了魔搭的 Key 后，AI 可以画图：只有画图的描述会发给魔搭（阿里巴巴旗下，服务器在中国），不发送聊天记录和文件，可在设置里关闭。</li>
+    <li><b>画图。</b>添加了魔搭的 Key 或开启了用 ChatGPT 画图后，AI 可以画图：只有画图的描述会发给魔搭（阿里巴巴旗下，服务器在中国）或 OpenAI，不发送聊天记录和文件，可在设置里关闭。</li>
     <li><b>在线语音。</b>选用时，要朗读的文字会发给微软。本机语音不发送任何内容。</li>
     <li><b>天气和地图。</b>所选城市的位置会发给 Open-Meteo；地图来自 RainViewer、NASA 和 Windy。</li>
     <li><b>地区检查。</b>软件通过 Cloudflare 或 ipip.net 查询网络所在的国家或地区，用来提醒哪些 AI 服务不支持你所在的地区。</li>
     <li><b>手机访问。</b>默认关闭。开启后，连接经由 Cloudflare、srv.us 或你自己的 Tailscale 网络；手机通知经由你使用的推送服务（谷歌、苹果、Mozilla、微软或 Bark）。</li>
     <li><b>下载。</b>语音模型等可选组件，在你需要时从发布方下载。</li>
   </ul>
+  <h2 class="en">Confidential files</h2>
+  <h2 class="zh">机密文件</h2>
+  <p class="en">Files stay on your computer, but whatever the AI reads is sent to the AI provider you chose. Providers differ on how long they keep it and whether they use it for training; the app shows this, with a link to their policy, when you pick one. If a file's name or first page suggests it is sensitive or confidential, the app asks before the AI reads it. This check can miss files, so take care with sensitive or confidential files. For spreadsheets and data files (Excel, CSV, JSON, XML, SQLite) you can choose "Only column names and types": the AI sees the column names, data types and one scrambled sample row, and the script it writes runs on your computer, so the content is not sent. Turn on "Use only this AI" in Settings to keep work from moving to another provider.</p>
+  <p class="zh">文件留在你的电脑上，但 AI 读取的内容会发送给你选的 AI 服务商。各家保存多久、是否用于训练都不一样，选择 AI 服务时可以看到说明和官方条款链接。文件名或首页看起来是敏感或机密文件的，AI 读取之前软件会先问你。这个判断可能有遗漏，敏感或机密文件请谨慎使用。表格和数据文件（Excel、CSV、JSON、XML、SQLite 数据库）可以选「只给列名和类型」：AI 只看到列名、数据类型和一行打乱过的样例，它写的处理脚本在你的电脑上运行，表格内容不会发出去。在设置里开启「只用当前的 AI」，可以避免额度用完时换到其他平台。</p>
   <h2 class="en">The little we do receive</h2>
   <h2 class="zh">我们只会收到这些</h2>
   <ul class="en">
