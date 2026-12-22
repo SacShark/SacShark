@@ -55,7 +55,7 @@ const fish=()=>{const w=Math.round(Math.min(W*.74,H*.6));return sample(x=>x.draw
 function plan(){
   P=[];Q=[];const c=calm?[]:['3','2','1'],L=[];c.forEach((n,i)=>L.push([.3+i,()=>{count.innerHTML=`<i>${n}</i>`}]));
   const z=LEAD(),K=[RED,GOLD,BLUE,TEAL,PINK,ORG,WHT],pick=()=>K[Math.floor(R(K.length))],go=(s,x,y,k,a,b)=>L.push([z+s,()=>rocket(W*x,H*y,k,a,b)]),t=yr?0:3.2;
-  L.push([z,()=>{count.textContent='';saw()}]);
+  L.push([z,()=>{count.textContent='';hint();saw()}]);
   go(0,.5,.3,'peony',BLUE,WHT);go(.55,.24,.36,'peony',RED,GOLD);go(.8,.77,.33,'peony',TEAL,WHT);go(1.5,.4,.24,'ring',PINK);go(1.6,.63,.4,'gold',GOLD);go(2.2,.16,.28,'peony',ORG,GOLD);go(2.45,.85,.26,'peony',BLUE,PINK);
   if(yr){L.push([z+3.9,()=>shape(year(),W/2,H*.4,1.7)]);go(3.6,.12,.62,'ring',RED);go(3.6,.88,.62,'ring',TEAL)}
   L.push([z+7.1-t,()=>shape(fish(),W/2,H*.42,1.9,1)]);
@@ -79,7 +79,9 @@ const css=`#fwk{position:fixed;inset:0;z-index:1500;background:radial-gradient(1
 #fwk .s{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#9fb0d0;font-size:14px}`;
 function fit(){const D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;sky.width=Math.max(1,Math.round(W*D));sky.height=Math.max(1,Math.round(H*D));if(sk)sk.setTransform(D,0,0,D,0,0)}
 function frame(ms){raf=requestAnimationFrame(frame);const t=ms/1000,dt=Math.min(.05,Math.max(0,t-last));last=t;now=t;fire(dt)}
-const skip=()=>{saw();over()},key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();skip()}else if(!e.repeat&&!['Shift','Control','Alt','Meta'].includes(e.key))skip()},hid=()=>{if(document.hidden)over()};
+// 倒数时点一下：跳过倒数直接开始放；放起来以后点一下才是关闭。零点那场的倒数是真的，不能跳，点一下就关。连点两下不会误关
+let real=false,jumped=0;const counting=()=>!!show&&!real&&!calm&&now-show.t0<LEAD()-.05,hint=()=>{const e=box?.querySelector('.s');if(e)e.textContent=counting()?(EN?'Click to skip the countdown':'点一下跳过倒数'):(EN?'Click to close':'点一下关闭')};
+const skip=()=>{if(counting()){show.L=show.L.filter(l=>l[0]>=LEAD());show.t0=now-LEAD();count.textContent='';jumped=performance.now();hint();return}if(performance.now()-jumped<700)return;saw();over()},key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();saw();over()}else if(!e.repeat&&!['Shift','Control','Alt','Meta'].includes(e.key))skip()},hid=()=>{if(document.hidden)over()};
 function over(){   // 放完、点了跳过、窗口被藏起来、来了要批准的操作
   if(!box)return;cancelAnimationFrame(raf);show=null;P=[];Q=[];const b=box,f=fw,done=finish;box=fw=sk=sky=finish=seenCb=null;
   removeEventListener('keydown',key,true);removeEventListener('resize',fit);document.removeEventListener('visibilitychange',hid);
@@ -90,7 +92,7 @@ window.fireworks=async({at=0,ready=null,seen=null}={})=>{
   if(box)return;seenCb=seen;const d=new Date(at||Date.now()),m=d.getMonth();yr=m===0&&d.getDate()<=7?d.getFullYear():0;   // 新年到了才拼年份：零点倒数那场（at 就是 1 月 1 日）和元旦头几天
 
   if(!document.getElementById('fwkcss')){const s=document.createElement('style');s.id='fwkcss';s.textContent=css;document.head.append(s)}
-  const b=box=document.createElement('div');b.id='fwk';b.innerHTML='<canvas aria-hidden="true"></canvas><div class="n" aria-hidden="true"></div><div class="s">'+(EN?'Click to skip':'点一下跳过')+'</div>';b.style.visibility='hidden';document.body.append(b);
+  const b=box=document.createElement('div');b.id='fwk';b.innerHTML='<canvas aria-hidden="true"></canvas><div class="n" aria-hidden="true"></div><div class="s"></div>';b.style.visibility='hidden';document.body.append(b);
   sky=b.firstChild;count=b.children[1];HDR=matchMedia('(dynamic-range: high)').matches;fit();
   const ended=new Promise(r=>finish=r);b.onclick=skip;addEventListener('resize',fit);document.addEventListener('visibilitychange',hid);
   try{await pic.decode()}catch{}
@@ -100,6 +102,6 @@ window.fireworks=async({at=0,ready=null,seen=null}={})=>{
   if(at)await new Promise(r=>setTimeout(r,Math.max(0,at-Date.now()-LEAD()*1000-400)));
   if(ready&&!await ready()){if(box===b)over();return ended}
   if(at)await new Promise(r=>setTimeout(r,Math.max(0,at-Date.now()-LEAD()*1000)));
-  if(box!==b)return ended;addEventListener('keydown',key,true);b.style.visibility='';b.getBoundingClientRect();b.classList.add('on');now=last=performance.now()/1000;plan();raf=requestAnimationFrame(frame);return ended};
+  if(box!==b)return ended;addEventListener('keydown',key,true);b.style.visibility='';b.getBoundingClientRect();b.classList.add('on');now=last=performance.now()/1000;real=!!at;plan();hint();raf=requestAnimationFrame(frame);return ended};
 window.fireworks.stop=over;window.fireworks.on=()=>!!box;
 })();
