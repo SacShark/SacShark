@@ -8,7 +8,8 @@
   if (!look) return;
   const st = document.createElement('style');
   st.textContent = `.fes .langsw{top:32px}
-.xhat{position:absolute;left:45%;top:13%;width:37%;height:auto;pointer-events:none;z-index:2;transform:rotate(12deg)}
+.xhat{position:absolute;left:39%;top:0;width:53%;height:auto;pointer-events:none;z-index:2;transform:rotate(4deg)}
+.pal:has(.xhat) img{clip-path:polygon(0 0,69% 0,69% 19%,77% 23.5%,100% 23.5%,100% 100%,0 100%)}
 #xl{position:absolute;left:0;right:0;top:0;height:28px;overflow:hidden;pointer-events:none}
 #xl svg{position:absolute;left:0;top:0;width:100%;height:13px}#xl path{fill:none;stroke:var(--dim);stroke-opacity:.55;vector-effect:non-scaling-stroke}
 #xl i{position:absolute;top:9px;width:8px;height:12px;margin-left:-4px;border-radius:45% 45% 50% 50%;background:var(--c);opacity:.35;transition:opacity .5s,box-shadow .5s}#xl i.lit{opacity:1;box-shadow:0 0 10px 2px var(--c)}
@@ -41,7 +42,7 @@
   function apply() {
     root.classList.toggle('fes', on); ui.querySelector('[data-f]').hidden = !on; ui.querySelector('[data-t]').textContent = on ? L('关闭装扮', 'Turn off') : L('节日装扮', 'Holiday look');
     box.querySelector('.xhat')?.remove(); if (!on) { bar.remove(); cv.remove(); return; }
-    if (look === 'xmas') box.querySelector('.orb').insertAdjacentHTML('beforeend', HAT);
+    if (look === 'xmas') box.querySelector('.pal')?.insertAdjacentHTML('beforeend', HAT);
     document.body.prepend(cv, bar); fit(); hang(); wake();
   }
   // ---- 烟花 ----

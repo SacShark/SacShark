@@ -46,7 +46,7 @@
   .orb { position:relative; width:232px; height:232px; margin:0 auto; display:grid; place-items:center; border-radius:50%; }
   .orb::before { content:""; position:absolute; inset:14%; border-radius:50%; background:var(--r); opacity:0; filter:blur(34px); transition:background .6s, opacity 1.2s; }
   .auto.on .orb::before { opacity:.3; }
-  .orb img { position:relative; width:136px; height:136px; }
+  .pal { position:relative; display:block; width:136px; height:136px; } .pal img { display:block; width:100%; height:100%; }
   .ring { position:absolute; inset:0; width:100%; height:100%; overflow:visible; opacity:0; transition:opacity 1.1s; } .auto.on .ring { opacity:1; transition-duration:.5s; } .auto.gold .ring { opacity:0; }
   .ring circle { fill:none; stroke:var(--r); stroke-opacity:.38; stroke-width:1.2; transition:stroke .5s; }
   .ring text { fill:var(--r); font:800 15px system-ui, -apple-system, "Segoe UI", sans-serif; transition:fill .5s; }
@@ -233,7 +233,7 @@
       <div class="orb">
         <i class="wave" aria-hidden="true"></i>
         <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><path id="arc" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" fill="none"/><text><textPath href="#arc" textLength="527.8" lengthAdjust="spacing">AUTO · AUTO · AUTO · AUTO ·&#160;</textPath></text></svg>
-        <img src="logo.png" alt="SacShark" width="136" height="136">
+        <span class="pal"><img src="logo.png" alt="SacShark" width="136" height="136"></span>
       </div>
       <button type="button" class="say" aria-pressed="false"><b aria-hidden="true"><i></i></b><span><span class="en">Hi, I'm SacShark!</span><span class="zh">嗨，我是 SacShark！</span><small class="en">Tap to hear my voice</small><small class="zh">点一下，听听我的声音</small></span></button>
     </div>
@@ -437,7 +437,7 @@
 // 小鲨鱼外面的圈：干一会儿、歇一会儿。干活时圈出现，按难度变色变速，有时中途换一档；歇着时圈消失。每次多久都不一样。
 // 页面看不见时不换；系统设置了减少动态效果就放一个不动的圈
 (() => {
-  const box = document.getElementById('auto'), ring = box.querySelector('.ring'), wave = box.querySelector('.wave'), img = box.querySelector('img');
+  const box = document.getElementById('auto'), ring = box.querySelector('.ring'), wave = box.querySelector('.wave'), img = box.querySelector('.pal');
   if (matchMedia('(prefers-reduced-motion:reduce)').matches || !ring.animate) { box.dataset.t = 'low'; box.classList.add('on'); return; }
   const TURN = { low: 13, medium: 9.5, high: 6.5, top: 9 }, SLOW = 40, WORK = { low: [4, 8], medium: [7, 13], high: [10, 19], top: [10, 16] };   // 转一圈几秒；每档干多久（秒）
   const rnd = (a, b) => a + Math.random() * (b - a), after = (sec, f) => setTimeout(function go() { !seen || document.hidden ? setTimeout(go, 1000) : f(); }, sec * 1000);
@@ -502,7 +502,7 @@ const SND = (() => {
 // 首屏小鲨鱼下面的按钮：放它当前语言的那段声音，播放时头像和光圈跟着音量动；和下面「听听它的声音」不会同时响。
 // 不支持网页音频的浏览器退回 audio 元素
 (() => {
-  const b = document.querySelector('.say'), box = document.getElementById('auto'), wave = box.querySelector('.wave'), img = box.querySelector('img');
+  const b = document.querySelector('.say'), box = document.getElementById('auto'), wave = box.querySelector('.wave'), img = box.querySelector('.pal');
   const f = 'sacshark-' + (document.documentElement.classList.contains('zh') ? 'zh' : 'en') + '.mp3';
   let an = null, data = new Uint8Array(512), snd = null, el = null, on = false, run = 0;
   SND.load(f).catch(() => {});   // 页面一打开就开始下（文件很小）
