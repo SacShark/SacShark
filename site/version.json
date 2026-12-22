@@ -1,62 +1,64 @@
 {
-  "version": "0.4.4",
+  "version": "0.4.5",
   "date": "2026-12-22",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.4.4",
+  "notes_url": "https://sacshark.com/changelog#v0.4.5",
   "downloads": {
     "win-x64": "https://dl.sacshark.com/releases/v0.4.2/SacShark-Setup-0.4.2.exe",
     "mac-arm64": "https://dl.sacshark.com/releases/v0.4.2/SacShark-0.4.2-arm64.dmg"
   },
   "notes": {
-    "zh": "使用条款重新写过，更清楚好懂；首次确认时可以直接在软件里看全文。",
-    "en": "The terms of use are rewritten to be clearer, and you can read them in full inside the app."
+    "zh": "会议记录可以导入录音，自动转成文字并生成纪要。",
+    "en": "Meeting notes can import recordings, turn them into text and write the notes."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.4-win-x64.json",
-      "manifestSha": "99d94dd02dc32ef84ac2bb2d9bafb19f2ded3d9e101353c4b910eaf5c22293fb",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.5-win-x64.json",
+      "manifestSha": "b962a1061a39fe3da874f549c6415073a531fe69ce8f1e48d6508127737d8a5e",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.4.4/SacShark-Setup-0.4.4.exe",
-        "sha256": "c44530938d55fa8069a9230509c1f6704277da5bf1d918d02527a247130f7695",
-        "size": 244213512
+        "url": "https://dl.sacshark.com/releases/v0.4.5/SacShark-Setup-0.4.5.exe",
+        "sha256": "877c377a6f766c9029e5c5974f5cd9a3664ac983e53019614e77e850db282009",
+        "size": 244225888
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.4-mac-arm64.json",
-      "manifestSha": "5725261f92dde48fc2fafefcad9634852fb9063a440e052a38aa7bd1ccf1cd23",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.5-mac-arm64.json",
+      "manifestSha": "0fff300542fd2a035b8d264bf60a2635c4959700d92b3b619f5c61d80ed402bb",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6"
     }
   },
   "patch": {
     "zh": {
-      "summary": "使用条款重新写过，更清楚好懂；首次确认时可以直接在软件里看全文。",
+      "summary": "会议记录可以导入录音，自动转成文字并生成纪要。",
       "groups": [
         {
-          "v": "0.4.4",
+          "v": "0.4.5",
           "items": [
-            "确认使用条款时，全文直接显示在卡片里，也可以切换成法文。",
-            "使用条款重新编排，更清楚好懂，也说明了源代码可以怎么用。",
-            "已经同意过的，不需要再确认一次。"
+            "会议页新增「导入录音」：支持 m4a、mp3、wav 等常见格式，在电脑上转成文字，再修正错字、写纪要。1 小时的录音，转文字大约需要 3 分钟。",
+            "也可以在手机页面上传录音。大文件会分段上传，显示进度，可以取消；网络中断后接着传。单个文件最大 2 GB。",
+            "识别完成后，SacShark 会删除自己复制的那份录音，只保存文字；你原来的文件不会改动。",
+            "条款里的邮箱链接现在可以点开。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "The terms of use are rewritten to be clearer, and you can read them in full inside the app.",
+      "summary": "Meeting notes can import recordings, turn them into text and write the notes.",
       "groups": [
         {
-          "v": "0.4.4",
+          "v": "0.4.5",
           "items": [
-            "The full terms now appear in the card itself, in French too if you prefer.",
-            "The terms are reorganized and easier to read, and now explain what you can do with the source code.",
-            "If you have already agreed, you won't be asked again."
+            "New \"Import recordings\" button on the meeting page. It takes m4a, mp3, wav and other common formats, turns them into text on your computer, then corrects mistakes and writes the notes. An hour of audio takes about 3 minutes to turn into text.",
+            "You can upload recordings from your phone too. Large files are sent in parts, with progress and cancel, and continue after a dropped connection. Up to 2 GB per file.",
+            "When it's done, SacShark deletes its own copy of the recording and keeps only the text. Your original file is not changed.",
+            "The email link in the terms now opens."
           ]
         }
       ]
     }
   },
-  "sig": "ubuHHYYLEUVaPYUjzW8vCwVCrjGi6xGeRTaHIblfhaklPRO+wwvQQAyWVsnl3S2ikCvh8sgbgNOufGQQWTQEBQ=="
+  "sig": "km3jMJC8kryTREet4UepVs0KoytbYpNNItFUjHUfGx4iVon2/crz8ytf28KmV/bx0jgu/uCKHeplIoiZ6+tSBQ=="
 }
