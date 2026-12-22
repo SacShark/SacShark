@@ -90,7 +90,7 @@ return async btn=>{
   let loading = null, firing = false;
   const load = () => (loading = loading || new Promise((ok, no) => { root.dataset.lang = zh ? 'zh' : 'en'; const s = document.createElement('script'); s.src = 'fireworks.js'; s.onload = ok; s.onerror = () => { loading = null; s.remove(); no(new Error('load')); }; document.head.append(s); }));
   async function fire(o) { if (firing) return; firing = true; try { await load(); await window.fireworks(o); } catch { /* 没加载上，再点一次就行 */ } finally { firing = false; } }
-  ui.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.f !== undefined) { b.blur(); fire({}); } else if (b.dataset.t !== undefined) { on = !on; set('festive', on ? 'on' : 'off'); apply(); } };
+  ui.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.f !== undefined) { b.blur(); if (firing) return; const AC = window.AudioContext || window.webkitAudioContext; let audio = null; try { audio = AC && new AC(); } catch { /* 没声音也照放 */ } fire({ sound: true, audio }); } else if (b.dataset.t !== undefined) { on = !on; set('festive', on ? 'on' : 'off'); apply(); } };
   document.body.append(ui); apply(); sparkBtn(ui.querySelector('[data-f]')).catch(() => {});
   let wide = innerWidth; addEventListener('resize', () => { if (on && innerWidth !== wide) { wide = innerWidth; fit(); hang(); } });   // 手机上收起地址栏也会触发，只认宽度变化
   document.addEventListener('visibilitychange', wake);
@@ -98,6 +98,6 @@ return async btn=>{
   let done = false;
   setInterval(() => {
     if (document.hidden || !on) return; if (seen) light();
-    const t = new Date(); if (!done && !calm && !document.querySelector('dialog[open]') && t.getMonth() === 11 && t.getDate() === 31 && t.getHours() === 23 && t.getMinutes() === 59 && t.getSeconds() >= 45 && t.getSeconds() < 56) { done = true; fire({ at: new Date(t.getFullYear() + 1, 0, 1).getTime() }); }
+    const t = new Date(); if (!done && !calm && !document.querySelector('dialog[open]') && t.getMonth() === 11 && t.getDate() === 31 && t.getHours() === 23 && t.getMinutes() === 59 && t.getSeconds() >= 45 && t.getSeconds() < 56) { done = true; fire({ at: new Date(t.getFullYear() + 1, 0, 1).getTime(), sound: true }); }
   }, 600);
 })();

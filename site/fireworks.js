@@ -39,10 +39,31 @@ let show=null,P=[],Q=[],now=0;const glow={};
 function dot(c){if(glow[c])return glow[c];const s=document.createElement('canvas');s.width=s.height=32;const x=s.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(.1,'#fff');g.addColorStop(.24,c);g.addColorStop(.42,c.replace('rgb','rgba').replace(')',',.22)'));g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return glow[c]=s}
 const soft={},flash=c=>{if(soft[c])return soft[c];const s=document.createElement('canvas');s.width=s.height=128;const x=s.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64),z=a=>c.replace('rgb','rgba').replace(')',`,${a})`);g.addColorStop(0,z(1));g.addColorStop(.25,z(.4));g.addColorStop(.6,z(.09));g.addColorStop(1,z(0));x.fillStyle=g;x.fillRect(0,0,128,128);return soft[c]=s};
 const RED='rgb(255,72,72)',GOLD='rgb(255,200,90)',BLUE='rgb(90,170,255)',TEAL='rgb(90,230,200)',PINK='rgb(255,130,200)',ORG='rgb(255,122,60)',WHT='rgb(235,242,255)';
-const rocket=(x,y,kind,c,c2)=>{const T=R(1.05,.85);P.push({k:'r',x0:x+R(40,-40),x,y0:H+10,y,b:now,T,kind,c,c2})};
+// 声音：全部现场合成，不下载音频。只有调用时给了 sound 才有（软件里不给，所以没声音）；audio=点按钮那一下建好的 AudioContext（苹果浏览器要求在点击里建）
+let S=null;const kit=ac=>{
+  const sr=ac.sampleRate,buf=(s,f)=>{const b=ac.createBuffer(1,Math.round(sr*s),sr),d=b.getChannelData(0);f(d);return b},G=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g};
+  const lim=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=8;lim.attack.value=.012;lim.release.value=.22;lim.connect(ac.destination);const main=G(.4,lim);
+  const nz=buf(2,d=>{for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}),room=ac.createConvolver();
+  const ir=ac.createBuffer(2,Math.round(sr*3.4),sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let l=0;for(let i=0;i<d.length;i++){l+=((Math.random()*2-1)-l)*(.03+.16*Math.exp(-i/sr*2.5));d[i]=l*Math.min(1,i/sr/.03)*Math.exp(-i/sr*1.9)}}room.buffer=ir;room.connect(G(.55,main));
+  const spot=(x,wet)=>{const p=ac.createStereoPanner?ac.createStereoPanner():ac.createGain();if(p.pan)p.pan.value=Math.max(-.7,Math.min(.7,(x/W*2-1)*.8));p.connect(main);p.connect(G(wet,room));return p};
+  const env=(g,t,a,v,d)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
+  const hiss=(to,t,dur,type,f0,f1,Q,a,v)=>{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nz;f.type=type;f.Q.value=Q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);env(g,t,a,v,dur-a);s.connect(f);f.connect(g);g.connect(to);s.start(t,Math.random()*.8);s.stop(t+dur+.05)};
+  const tone=(to,t,f0,f1,ft,a,v,d,type='sine')=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+ft);env(g,t,a,v,d);o.connect(g);g.connect(to);o.start(t);o.stop(t+a+d+.05)};
+  const T=()=>ac.currentTime+.01;
+  let sizz=-9;const fizz=buf(2.2,d=>{const n=d.length;for(let k=0;k<1400;k++){const u=(Math.random()+Math.random()*Math.random())/2,at=Math.floor(u*.98*n),q=at/n,a=(.05+Math.random()**3*.3)*Math.min(1,q*9)*(1-q)**1.6,m=sr*(.00015+Math.random()*.0005);for(let i=0;i<m*5&&at+i<n;i++)d[at+i]+=(Math.random()*2-1)*a*Math.exp(-i/m)}});   // 金色烟花散开的细沙声：一千多个极短的小火星，越来越疏、越来越轻
+  return {ac,main,
+    lift(x,dur){const t=T(),p=spot(x,.5);hiss(p,t,dur,'bandpass',500,2100,1.4,dur*.35,.19);tone(p,t,620+Math.random()*160,1500+Math.random()*300,dur,dur*.4,.024,dur*.55)},
+    // 远处的「砰——」：起音软、没有脆的高频，低频拖长；声音比画面晚一点到，再从远处回一声
+    boom(x,v,gold){const t=T()+.1+Math.random()*.06,p=spot(x,1.5),k=.92+Math.random()*.16;tone(p,t,92*k,36,.5,.016,.8*v,1.15);tone(p,t,230*k,95,.3,.014,.75*v,.5,'triangle');hiss(p,t,1.7,'lowpass',780*k,90,.4,.02,1.9*v);
+      hiss(p,t+.34+Math.random()*.1,1.5,'lowpass',260,60,.4,.09,.4*v);if(gold&&t-sizz>1.2){sizz=t;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createBiquadFilter();s.buffer=fizz;f.type='highpass';f.frequency.value=3800;g.type='lowpass';g.frequency.value=11000;s.connect(f);f.connect(g);g.connect(G(.26*Math.min(1,v*1.3),p));s.start(t+.3)}},
+    bells(notes){const p=spot(W/2,1.1);notes.forEach((f,i)=>{const t=T()+i*.085;tone(p,t,f,f,.1,.005,.26,1.3);tone(p,t,f*2.01,f*2.01,.1,.004,.07,.6)})},
+    tick(last){const p=spot(W/2,.4);tone(p,T(),last?880:660,last?880:660,.1,.004,.2,.16)},
+    mute(m){main.gain.setTargetAtTime(m?0:.4,ac.currentTime,.03)},
+    end(){main.gain.setTargetAtTime(0,ac.currentTime,.35);setTimeout(()=>ac.close().catch(()=>{}),2000)}}};
+const rocket=(x,y,kind,c,c2)=>{const T=R(1.05,.85);S?.lift(x,T);P.push({k:'r',x0:x+R(40,-40),x,y0:H+10,y,b:now,T,kind,c,c2})};
 function burst(p){
   const U=Math.min(W*1.1,H),z=U*(p.kind==='gold'?.36:.3),n=p.kind==='ring'?70:p.kind==='gold'?130:150;
-  Q.push({x:p.x,y:p.y,b:now,c:p.c,r:U*.5});
+  Q.push({x:p.x,y:p.y,b:now,c:p.c,r:U*.5});S?.boom(p.x,p.kind==='ring'?.42:p.kind==='gold'?.75:.62,p.kind==='gold');
   for(let i=0;i<n;i++){const a=p.kind==='ring'?TAU*i/n:R(TAU),v=z*(p.kind==='ring'?1:Math.sqrt(R(1,.12))*(i%3?1:.55));
     P.push({k:'s',x:p.x,y:p.y,vx:Math.cos(a)*v*2.3,vy:Math.sin(a)*v*2.3*(p.kind==='ring'?.45:1),g:p.kind==='gold'?70:85,d:p.kind==='gold'?1.7:2.3,b:now,T:p.kind==='gold'?R(3,2.1):R(1.9,1.1),c:p.c2&&i%3===0?p.c2:p.c,s:R(1.2,.7),tw:p.kind==='gold'||i%4===0})}}
 // 拼字、拼图：从中心散开到位，停一会儿再落下
@@ -53,12 +74,12 @@ const year=()=>{const w=Math.round(Math.min(W*.86,H*1.25)),h=Math.round(w*.42);r
 const fish=()=>{const w=Math.round(Math.min(W*.74,H*.6));return sample(x=>x.drawImage(pic,0,0,w,w),w,w,Math.max(4.5,w/84),(r,g,b)=>r>200&&g>200?WHT:r>200?ORG:g>120?BLUE:b>120?'rgb(38,104,214)':'rgb(20,48,128)')};
 // 编排：倒数 → 三轮烟花 → 拼出年份（只在新年前后）→ 拼出小鲨鱼 → 齐放
 function plan(){
-  P=[];Q=[];const c=calm?[]:['3','2','1'],L=[];c.forEach((n,i)=>L.push([.3+i,()=>{count.innerHTML=`<i>${n}</i>`}]));
+  P=[];Q=[];const c=calm?[]:['3','2','1'],L=[];c.forEach((n,i)=>L.push([.3+i,()=>{count.innerHTML=`<i>${n}</i>`;S?.tick(n==='1')}]));
   const z=LEAD(),K=[RED,GOLD,BLUE,TEAL,PINK,ORG,WHT],pick=()=>K[Math.floor(R(K.length))],go=(s,x,y,k,a,b)=>L.push([z+s,()=>rocket(W*x,H*y,k,a,b)]),t=yr?0:3.2;
   L.push([z,()=>{count.textContent='';hint();saw()}]);
   go(0,.5,.3,'peony',BLUE,WHT);go(.55,.24,.36,'peony',RED,GOLD);go(.8,.77,.33,'peony',TEAL,WHT);go(1.5,.4,.24,'ring',PINK);go(1.6,.63,.4,'gold',GOLD);go(2.2,.16,.28,'peony',ORG,GOLD);go(2.45,.85,.26,'peony',BLUE,PINK);
-  if(yr){L.push([z+3.9,()=>shape(year(),W/2,H*.4,1.7)]);go(3.6,.12,.62,'ring',RED);go(3.6,.88,.62,'ring',TEAL)}
-  L.push([z+7.1-t,()=>shape(fish(),W/2,H*.42,1.9,1)]);
+  if(yr){L.push([z+3.9,()=>{shape(year(),W/2,H*.4,1.7);S?.bells([523.25,659.25,783.99,1046.5,1318.5])}]);go(3.6,.12,.62,'ring',RED);go(3.6,.88,.62,'ring',TEAL)}
+  L.push([z+7.1-t,()=>{shape(fish(),W/2,H*.42,1.9,1);S?.bells([783.99,1046.5,1318.5,1568])}]);
   for(let i=0;i<9;i++)go(8.9-t+i*.13,.1+.1*i,R(.42,.18),i%3===1?'gold':'peony',i%3===1?GOLD:pick(),i%2?WHT:0);
   show={t0:now,L:L.sort((a,b)=>a[0]-b[0]),end:z+13.2-t}}
 function fire(dt){
@@ -76,23 +97,28 @@ function fire(dt){
 const css=`#fwk{position:fixed;inset:0;z-index:1500;background:radial-gradient(120% 80% at 50% 100%,#0a1a3c,#02040c 62%);opacity:0;transition:opacity .7s;cursor:pointer;overflow:hidden}#fwk.on{opacity:1}
 #fwk canvas{position:absolute;inset:0;width:100%;height:100%}#fwk .n{position:absolute;inset:0;display:grid;place-items:center;font:800 min(38vh,46vw)/1 "Segoe UI",Arial,sans-serif;color:#fff}
 #fwk .n i{font-style:normal;animation:fwkpop 1s both}@keyframes fwkpop{0%{opacity:0;transform:scale(1.7)}18%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:scale(.85)}}
-#fwk .s{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#9fb0d0;font-size:14px}`;
+#fwk .s{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#9fb0d0;font-size:14px}
+#fwk .m{position:absolute;top:calc(16px + env(safe-area-inset-top));right:18px;font:13px/1.5 inherit;font-family:inherit;color:#c4d0e8;background:#0b173388;border:1px solid #ffffff2e;border-radius:999px;padding:5px 14px;cursor:pointer}#fwk .m:hover{color:#fff;border-color:#ffffff66}`;
 function fit(){const D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;sky.width=Math.max(1,Math.round(W*D));sky.height=Math.max(1,Math.round(H*D));if(sk)sk.setTransform(D,0,0,D,0,0)}
 function frame(ms){raf=requestAnimationFrame(frame);const t=ms/1000,dt=Math.min(.05,Math.max(0,t-last));last=t;now=t;fire(dt)}
 // 倒数时点一下：跳过倒数直接开始放；放起来以后点一下才是关闭。零点那场的倒数是真的，不能跳，点一下就关。连点两下不会误关
 let real=false,jumped=0;const counting=()=>!!show&&!real&&!calm&&now-show.t0<LEAD()-.05,hint=()=>{const e=box?.querySelector('.s');if(e)e.textContent=counting()?(EN?'Click to skip the countdown':'点一下跳过倒数'):(EN?'Click to close':'点一下关闭')};
 const skip=()=>{if(counting()){show.L=show.L.filter(l=>l[0]>=LEAD());show.t0=now-LEAD();count.textContent='';jumped=performance.now();hint();return}if(performance.now()-jumped<700)return;saw();over()},key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();saw();over()}else if(!e.repeat&&!['Shift','Control','Alt','Meta'].includes(e.key))skip()},hid=()=>{if(document.hidden)over()};
 function over(){   // 放完、点了跳过、窗口被藏起来、来了要批准的操作
-  if(!box)return;cancelAnimationFrame(raf);show=null;P=[];Q=[];const b=box,f=fw,done=finish;box=fw=sk=sky=finish=seenCb=null;
+  if(!box)return;cancelAnimationFrame(raf);show=null;P=[];Q=[];const b=box,f=fw,done=finish;S?.end();S=null;box=fw=sk=sky=finish=seenCb=null;
   removeEventListener('keydown',key,true);removeEventListener('resize',fit);document.removeEventListener('visibilitychange',hid);
   b.classList.remove('on');b.style.pointerEvents='none';setTimeout(()=>{b.remove();try{f?.vb?.destroy();f?.mid?.destroy();f?.ub.destroy()}catch{}},750);done&&done()}
 // 官网没有软件里的 ThinkOrb，自己要一个显卡设备，几场共用；掉了就下次重新要
 let DEV=null;const gpu=async()=>{if(DEV)return DEV;const a=navigator.gpu&&await navigator.gpu.requestAdapter(),v=a&&await a.requestDevice();if(v){DEV=v;v.lost.then(()=>{DEV=null})}return v};
-window.fireworks=async({at=0,ready=null,seen=null}={})=>{
-  if(box)return;seenCb=seen;const d=new Date(at||Date.now()),m=d.getMonth();yr=m===0&&d.getDate()<=7?d.getFullYear():0;   // 新年到了才拼年份：零点倒数那场（at 就是 1 月 1 日）和元旦头几天
+window.fireworks=async({at=0,ready=null,seen=null,sound=false,audio=null}={})=>{
+  if(box){audio?.close();return}seenCb=seen;const d=new Date(at||Date.now()),m=d.getMonth();yr=m===0&&d.getDate()<=7?d.getFullYear():0;   // 新年到了才拼年份：零点倒数那场（at 就是 1 月 1 日）和元旦头几天
 
   if(!document.getElementById('fwkcss')){const s=document.createElement('style');s.id='fwkcss';s.textContent=css;document.head.append(s)}
   const b=box=document.createElement('div');b.id='fwk';b.innerHTML='<canvas aria-hidden="true"></canvas><div class="n" aria-hidden="true"></div><div class="s"></div>';b.style.visibility='hidden';document.body.append(b);
+  if(sound){let off=false;try{off=localStorage.getItem('fwsound')==='off'}catch{}   // 右上角开关声音，选过就记住；自动放的那场没有 audio，默认静音，点一下才出声
+    const m=document.createElement('button'),on=()=>!!S&&!off,say=()=>{m.textContent=EN?(on()?'Sound on':'Sound off'):(on()?'声音：开':'声音：关');m.setAttribute('aria-pressed',on())};m.type='button';m.className='m';
+    const start=a=>{try{S=kit(a);a.resume?.().catch(()=>{});S.mute(off)}catch{S=null}};if(audio)start(audio);say();b.append(m);
+    m.onclick=e=>{e.stopPropagation();if(!S){off=false;start(new (window.AudioContext||window.webkitAudioContext)())}else{off=!off;S.mute(off)}try{localStorage.setItem('fwsound',off?'off':'on')}catch{}say();m.blur()}}
   sky=b.firstChild;count=b.children[1];HDR=matchMedia('(dynamic-range: high)').matches;fit();
   const ended=new Promise(r=>finish=r);b.onclick=skip;addEventListener('resize',fit);document.addEventListener('visibilitychange',hid);
   try{await pic.decode()}catch{}
