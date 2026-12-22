@@ -99,8 +99,9 @@ const css=`#fwk{position:fixed;inset:0;z-index:1500;background:radial-gradient(1
 #fwk .n i{font-style:normal;animation:fwkpop 1s both}@keyframes fwkpop{0%{opacity:0;transform:scale(1.7)}18%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:scale(.85)}}
 #fwk .s{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#9fb0d0;font-size:14px}
 #fwk .m{position:absolute;top:calc(16px + env(safe-area-inset-top));right:18px;font:13px/1.5 inherit;font-family:inherit;color:#c4d0e8;background:#0b173388;border:1px solid #ffffff2e;border-radius:999px;padding:5px 14px;cursor:pointer}#fwk .m:hover{color:#fff;border-color:#ffffff66}`;
-function fit(){const D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;sky.width=Math.max(1,Math.round(W*D));sky.height=Math.max(1,Math.round(H*D));if(sk)sk.setTransform(D,0,0,D,0,0)}
-function frame(ms){raf=requestAnimationFrame(frame);const t=ms/1000,dt=Math.min(.05,Math.max(0,t-last));last=t;now=t;fire(dt)}
+// 量画布真正显示的大小，不用 innerHeight：手机键盘开着时它只有半屏，键盘一收画面就被拉长
+function fit(){const D=Math.min(devicePixelRatio||1,1.5);W=sky.clientWidth||innerWidth;H=sky.clientHeight||innerHeight;sky.width=Math.max(1,Math.round(W*D));sky.height=Math.max(1,Math.round(H*D));if(sk)sk.setTransform(D,0,0,D,0,0)}
+function frame(ms){raf=requestAnimationFrame(frame);if(sky.clientWidth&&(sky.clientWidth!==W||sky.clientHeight!==H))fit();const t=ms/1000,dt=Math.min(.05,Math.max(0,t-last));last=t;now=t;fire(dt)}
 // 倒数时点一下：跳过倒数直接开始放；放起来以后点一下才是关闭。零点那场的倒数是真的，不能跳，点一下就关。连点两下不会误关
 let real=false,jumped=0;const counting=()=>!!show&&!real&&!calm&&now-show.t0<LEAD()-.05,hint=()=>{const e=box?.querySelector('.s');if(e)e.textContent=counting()?(EN?'Click to skip the countdown':'点一下跳过倒数'):(EN?'Click to close':'点一下关闭')};
 const skip=()=>{if(counting()){show.L=show.L.filter(l=>l[0]>=LEAD());show.t0=now-LEAD();count.textContent='';jumped=performance.now();hint();return}if(performance.now()-jumped<700)return;saw();over()},key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();saw();over()}else if(!e.repeat&&!['Shift','Control','Alt','Meta'].includes(e.key))skip()},hid=()=>{if(document.hidden)over()};
