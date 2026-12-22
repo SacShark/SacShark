@@ -84,14 +84,17 @@ function over(){   // 放完、点了跳过、窗口被藏起来、来了要批�
   if(!box)return;cancelAnimationFrame(raf);show=null;P=[];Q=[];const b=box,f=fw,done=finish;box=fw=sk=sky=finish=seenCb=null;
   removeEventListener('keydown',key,true);removeEventListener('resize',fit);document.removeEventListener('visibilitychange',hid);
   b.classList.remove('on');b.style.pointerEvents='none';setTimeout(()=>{b.remove();try{f?.vb?.destroy();f?.mid?.destroy();f?.ub.destroy()}catch{}},750);done&&done()}
+// 官网没有软件里的 ThinkOrb，自己要一个显卡设备，几场共用；掉了就下次重新要
+let DEV=null;const gpu=async()=>{if(DEV)return DEV;const a=navigator.gpu&&await navigator.gpu.requestAdapter(),v=a&&await a.requestDevice();if(v){DEV=v;v.lost.then(()=>{DEV=null})}return v};
 window.fireworks=async({at=0,ready=null,seen=null}={})=>{
-  if(box)return;seenCb=seen;const d=new Date(at||Date.now()),m=d.getMonth();yr=m===11&&d.getDate()>=21?d.getFullYear()+1:m===0&&d.getDate()<=7?d.getFullYear():0;
+  if(box)return;seenCb=seen;const d=new Date(at||Date.now()),m=d.getMonth();yr=m===0&&d.getDate()<=7?d.getFullYear():0;   // 新年到了才拼年份：零点倒数那场（at 就是 1 月 1 日）和元旦头几天
+
   if(!document.getElementById('fwkcss')){const s=document.createElement('style');s.id='fwkcss';s.textContent=css;document.head.append(s)}
   const b=box=document.createElement('div');b.id='fwk';b.innerHTML='<canvas aria-hidden="true"></canvas><div class="n" aria-hidden="true"></div><div class="s">'+(EN?'Click to skip':'点一下跳过')+'</div>';b.style.visibility='hidden';document.body.append(b);
   sky=b.firstChild;count=b.children[1];HDR=matchMedia('(dynamic-range: high)').matches;fit();
   const ended=new Promise(r=>finish=r);b.onclick=skip;addEventListener('resize',fit);document.addEventListener('visibilitychange',hid);
   try{await pic.decode()}catch{}
-  let g=null;try{const dev=typeof ThinkOrb!=='undefined'&&await ThinkOrb.device();if(dev&&box===b){g=await skyGPU(dev);dev.lost.then(()=>{if(box===b)over()})}}catch{}   // 显卡重置：收起，别留一块空的盖着
+  let g=null;try{const dev=await gpu();if(dev&&box===b){g=await skyGPU(dev);dev.lost.then(()=>{if(box===b)over()})}}catch{}   // 显卡重置：收起，别留一块空的盖着
   if(box!==b)return ended;fw=g;
   if(!fw){sk=sky.getContext('2d');if(!sk){const c=sky.cloneNode();sky.replaceWith(c);sky=c;sk=c.getContext('2d')}fit()}   // 显卡画到一半失败的画布不能再当普通画布用，换一张新的
   if(at)await new Promise(r=>setTimeout(r,Math.max(0,at-Date.now()-LEAD()*1000-400)));
