@@ -1,65 +1,72 @@
 {
-  "version": "0.4.2",
-  "date": "2026-12-18",
+  "version": "0.4.3",
+  "date": "2026-12-22",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.4.2",
+  "notes_url": "https://sacshark.com/changelog#v0.4.3",
   "downloads": {
     "win-x64": "https://dl.sacshark.com/releases/v0.4.2/SacShark-Setup-0.4.2.exe",
     "mac-arm64": "https://dl.sacshark.com/releases/v0.4.2/SacShark-0.4.2-arm64.dmg"
   },
   "notes": {
-    "zh": "Windows 安装包现在带数字签名；会议点名提醒听错名字的情况更少。",
-    "en": "The Windows installer is now digitally signed, and name alerts in meetings mishear names less."
+    "zh": "会议记录可以暂停了；修复部分用户在会议中连不上 AI 的问题；首次使用需要同意使用条款。",
+    "en": "Meeting notes can be paused, meetings no longer lose the AI when fast models run out, and there are new terms of use to accept."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.2-win-x64.json",
-      "manifestSha": "f12fa55c41b800f7494d45c681e16b6b06b78c34d26a4efd46c7f42e8bfaa52d",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.3-win-x64.json",
+      "manifestSha": "a86f25a5e69e3208a87b44ec430cda97583713122556a15800bf9762cb45201e",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.4.2/SacShark-Setup-0.4.2.exe",
-        "sha256": "caf31d8398b10f7d1dfc06dc787d5902d099eff1759e3d605e2d4916298b0434",
-        "size": 244186584
+        "url": "https://dl.sacshark.com/releases/v0.4.3/SacShark-Setup-0.4.3.exe",
+        "sha256": "93073ca73d6aae01fef1991ff2652394e6e78d484c397edc44dfe91e6a9c6b59",
+        "size": 244204104
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.2-mac-arm64.json",
-      "manifestSha": "fd608c99a45944957f400c6d21a8139406f04dd24795eba6b82a0b85bac7b502",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.3-mac-arm64.json",
+      "manifestSha": "e444ee4049af10f69c3018356a3eb286d490efb2693b2257703b0d99c619f73f",
       "compat": "7a70179dbcc3cf95",
-      "electron": "38.8.6",
-      "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.4.2/SacShark-0.4.2-arm64.dmg",
-        "sha256": "f5672e7d098d73bd82dc9d322fa5d0d86cd3a4696549c39994ce3dd29a6c74be",
-        "size": 312525118
-      }
+      "electron": "38.8.6"
     }
   },
   "patch": {
     "zh": {
-      "summary": "Windows 安装包现在带数字签名；会议点名提醒听错名字的情况更少。",
+      "summary": "会议记录可以暂停了；修复部分用户在会议中连不上 AI 的问题；首次使用需要同意使用条款。",
       "groups": [
         {
-          "v": "0.4.2",
+          "v": "0.4.3",
           "items": [
-            "Windows 安装包现在带数字签名，安装时显示发布者，不再是「未知发布者」。",
-            "会议里被叫到名字的提醒：听错的名字一次改对，比如 Zach 不会再变成 Zackk。"
+            "会议记录新增「暂停」：暂停时关闭麦克风，点「继续记录」接着记，还是同一份记录。也可以对助手说「暂停记录」「继续记录」。",
+            "暂停 15 分钟会提醒一次，超过 3 小时自动结束并生成纪要。",
+            "修复会议中连不上 AI：几个快模型的免费额度用完后，自动换用其他还有额度的模型。",
+            "会议用的快模型出错或没有回应时，自动改用主界面的模型。",
+            "新增使用条款。更新后会显示一次，同意后即可继续使用。",
+            "「全部允许」等处的说明改得更准确：部分改动可能无法撤销，重要文件请先备份。",
+            "确认删除时，如果可能涉及多个文件，或者删除后不进回收站，会提醒你先备份。",
+            "国内下载语音识别和本机语音的模型不再先等连不上的网站；太慢或中断时自动换下载源，接着已下载的部分继续。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "The Windows installer is now digitally signed, and name alerts in meetings mishear names less.",
+      "summary": "Meeting notes can be paused, meetings no longer lose the AI when fast models run out, and there are new terms of use to accept.",
       "groups": [
         {
-          "v": "0.4.2",
+          "v": "0.4.3",
           "items": [
-            "The Windows installer is now digitally signed: installing shows the publisher instead of \"Unknown publisher\".",
-            "Meeting name alerts fix a misheard name in one go, so Zach no longer turns into Zackk."
+            "Meeting notes have a Pause button. It turns the microphone off, and Resume continues the same record. You can also tell the assistant \"pause recording\" or \"resume recording\".",
+            "You get a reminder after 15 minutes on pause. After 3 hours, recording ends and the notes are written.",
+            "Fixed meetings that couldn't reach the AI: when the free quota of the fast models runs out, other models with quota left take over.",
+            "If the fast model used in meetings fails or doesn't answer, the main screen's model is used instead.",
+            "New terms of use. They appear once after the update; accept them to continue.",
+            "Clearer wording for \"Allow everything\" and similar settings: some changes can't be undone, so back up important files first.",
+            "When a deletion may involve several files or skips the Recycle Bin, the approval card reminds you to back up first.",
+            "Speech recognition and on-device voice downloads switch to another source when one is slow or drops, and pick up where they left off."
           ]
         }
       ]
     }
   },
-  "sig": "vaDkqpIT5VX2oWBd5N7inzCkZRiJ02z4EL2MgtIxO8gRCyFb1RT4a+RekGqxPkfw6jZtubnLs5x+uKphXqHzDA=="
+  "sig": "xZCa8cGUW7oHe2N5Cjt8nnvbYSJaIVprhl+6bjnHeDQUuYbJYFmhSCGlwdKpP8huA+mqxRlQTVM7EXQ766p2CQ=="
 }

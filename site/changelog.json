@@ -1,6 +1,40 @@
 {
  "versions": [
   {
+   "v": "0.4.3",
+   "date": "2026-12-22",
+   "zh": {
+    "summary": "会议记录可以暂停了；修复部分用户在会议中连不上 AI 的问题；首次使用需要同意使用条款。",
+    "items": [
+     "会议记录新增「暂停」：暂停时关闭麦克风，点「继续记录」接着记，还是同一份记录。也可以对助手说「暂停记录」「继续记录」。",
+     "暂停 15 分钟会提醒一次，超过 3 小时自动结束并生成纪要。",
+     "修复会议中连不上 AI：几个快模型的免费额度用完后，自动换用其他还有额度的模型。",
+     "会议用的快模型出错或没有回应时，自动改用主界面的模型。",
+     "新增使用条款。更新后会显示一次，同意后即可继续使用。",
+     "「全部允许」等处的说明改得更准确：部分改动可能无法撤销，重要文件请先备份。",
+     "确认删除时，如果可能涉及多个文件，或者删除后不进回收站，会提醒你先备份。",
+     "国内下载语音识别和本机语音的模型不再先等连不上的网站；太慢或中断时自动换下载源，接着已下载的部分继续。"
+    ]
+   },
+   "en": {
+    "summary": "Meeting notes can be paused, meetings no longer lose the AI when fast models run out, and there are new terms of use to accept.",
+    "items": [
+     "Meeting notes have a Pause button. It turns the microphone off, and Resume continues the same record. You can also tell the assistant \"pause recording\" or \"resume recording\".",
+     "You get a reminder after 15 minutes on pause. After 3 hours, recording ends and the notes are written.",
+     "Fixed meetings that couldn't reach the AI: when the free quota of the fast models runs out, other models with quota left take over.",
+     "If the fast model used in meetings fails or doesn't answer, the main screen's model is used instead.",
+     "New terms of use. They appear once after the update; accept them to continue.",
+     "Clearer wording for \"Allow everything\" and similar settings: some changes can't be undone, so back up important files first.",
+     "When a deletion may involve several files or skips the Recycle Bin, the approval card reminds you to back up first.",
+     "Speech recognition and on-device voice downloads switch to another source when one is slow or drops, and pick up where they left off."
+    ]
+   },
+   "size": {
+    "win": 244204104
+   },
+   "zhDate": "2026-12-22"
+  },
+  {
    "v": "0.4.2",
    "date": "2026-12-18",
    "zh": {

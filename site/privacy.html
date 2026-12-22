@@ -97,7 +97,7 @@
     <li><b>Region check.</b> The app looks up the country of your internet connection through Cloudflare or ipip.net, to warn you about AI services that don't support your region.</li>
     <li><b>Single-player game help.</b> Only when you ask to change a game's difficulty, the Steam store is checked to see whether the game has online play.</li>
     <li><b>Phone access.</b> Off until you turn it on. The connection goes through Cloudflare, srv.us or your own Tailscale network. Phone notifications go through the push service you use (Google, Apple, Mozilla, Microsoft or Bark).</li>
-    <li><b>Downloads.</b> Optional parts, such as voice models, are downloaded from their publishers when you ask for them.</li>
+    <li><b>Downloads.</b> Optional parts, such as voice models, are downloaded when you ask for them, from their publishers, model sites such as Hugging Face (or its mirror hf-mirror) and ModelScope, or our own download site.</li>
   </ul>
   <ul class="zh">
     <li><b>你选的 AI 服务商。</b>你的消息，以及完成任务需要的文件或屏幕内容，会发给你选的服务商（如 Anthropic、OpenAI 或你接入的其他服务），适用对方的隐私政策。</li>
@@ -108,7 +108,7 @@
     <li><b>地区检查。</b>软件通过 Cloudflare 或 ipip.net 查询网络所在的国家或地区，用来提醒哪些 AI 服务不支持你所在的地区。</li>
     <li><b>单机游戏助手。</b>只有你要求调整游戏难度时，才会向 Steam 商店查询这个游戏有没有联机对战。</li>
     <li><b>手机访问。</b>默认关闭。开启后，连接经由 Cloudflare、srv.us 或你自己的 Tailscale 网络；手机通知经由你使用的推送服务（谷歌、苹果、Mozilla、微软或 Bark）。</li>
-    <li><b>下载。</b>语音模型等可选组件，在你需要时从发布方下载。</li>
+    <li><b>下载。</b>语音模型等可选组件，在你需要时从发布方、Hugging Face（或其镜像 hf-mirror）、魔搭等模型网站，或我们自己的下载站下载。</li>
   </ul>
   <p class="en">While the API key guide is open, the desktop app checks the clipboard for a key in that provider's format. Anything else is discarded at once, and checking stops when the guide closes.</p>
   <p class="zh">获取 API Key 的引导打开时，桌面版会查看剪贴板里有没有这家服务商格式的 Key。其他内容当场丢弃，引导关闭后就停止查看。</p>
