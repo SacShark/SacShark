@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "v": "0.4.4",
+   "date": "2026-12-22",
+   "zh": {
+    "summary": "使用条款重新写过，更清楚好懂；首次确认时可以直接在软件里看全文。",
+    "items": [
+     "确认使用条款时，全文直接显示在卡片里，也可以切换成法文。",
+     "使用条款重新编排，更清楚好懂，也说明了源代码可以怎么用。",
+     "已经同意过的，不需要再确认一次。"
+    ]
+   },
+   "en": {
+    "summary": "The terms of use are rewritten to be clearer, and you can read them in full inside the app.",
+    "items": [
+     "The full terms now appear in the card itself, in French too if you prefer.",
+     "The terms are reorganized and easier to read, and now explain what you can do with the source code.",
+     "If you have already agreed, you won't be asked again."
+    ]
+   },
+   "size": {
+    "win": 244213512
+   },
+   "zhDate": "2026-12-22"
+  },
+  {
    "v": "0.4.3",
    "date": "2026-12-22",
    "zh": {
