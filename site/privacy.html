@@ -104,7 +104,7 @@
     <li><b>Online voice.</b> If you choose it, the text read aloud goes to Microsoft. On-device voices send nothing.</li>
     <li><b>Weather and maps.</b> The chosen city's location goes to Open-Meteo. Maps load from RainViewer, NASA and Windy.</li>
     <li><b>Region check.</b> The app looks up the country of your internet connection through Cloudflare or ipip.net, to warn you about AI services that don't support your region. The desktop app also asks OpenAI's sign-in server which country it sees, to decide whether to offer ChatGPT sign-in.</li>
-    <li><b>Free model list.</b> The desktop app reads OpenRouter's public list of models when it starts and about every 12 hours, even if you don't use OpenRouter. The request contains none of your content or keys.</li>
+    <li><b>Free model list.</b> The app reads OpenRouter's public list of models when it starts and about every 12 hours, even if you don't use OpenRouter. The request contains none of your content or keys.</li>
     <li><b>Single-player game help.</b> Only when you ask to change a game's difficulty, the Steam store is checked to see whether the game has online play.</li>
     <li><b>Phone access.</b> Off until you turn it on. The connection goes through Cloudflare, srv.us or your own Tailscale network. Phone notifications go through the push service you use (Google, Apple, Mozilla, Microsoft or Bark).</li>
     <li><b>Downloads.</b> Optional parts, such as voice models, are downloaded when you ask for them, from their publishers, model sites such as Hugging Face (or its mirror hf-mirror) and ModelScope, or our own download site.</li>
@@ -117,13 +117,13 @@
     <li><b>在线语音。</b>选用时，要朗读的文字会发给微软。本机语音不发送任何内容。</li>
     <li><b>天气和地图。</b>所选城市的位置会发给 Open-Meteo；地图来自 RainViewer、NASA 和 Windy。</li>
     <li><b>地区检查。</b>软件通过 Cloudflare 或 ipip.net 查询网络所在的国家或地区，用来提醒哪些 AI 服务不支持你所在的地区。桌面版还会向 OpenAI 的登录服务器查询它看到的国家或地区，用来决定是否显示 ChatGPT 登录。</li>
-    <li><b>免费模型名单。</b>桌面版启动时以及之后大约每 12 小时，会读取 OpenRouter 公开的模型列表，没有使用 OpenRouter 也会读取。请求里不含你的内容和 Key。</li>
+    <li><b>免费模型名单。</b>软件启动时以及之后大约每 12 小时，会读取 OpenRouter 公开的模型列表，没有使用 OpenRouter 也会读取。请求里不含你的内容和 Key。</li>
     <li><b>单机游戏助手。</b>只有你要求调整游戏难度时，才会向 Steam 商店查询这个游戏有没有联机对战。</li>
     <li><b>手机访问。</b>默认关闭。开启后，连接经由 Cloudflare、srv.us 或你自己的 Tailscale 网络；手机通知经由你使用的推送服务（谷歌、苹果、Mozilla、微软或 Bark）。</li>
     <li><b>下载。</b>语音模型等可选组件，在你需要时从发布方、Hugging Face（或其镜像 hf-mirror）、魔搭等模型网站，或我们自己的下载站下载。</li>
   </ul>
-  <p class="en">While the API key guide is open, the desktop app checks the clipboard for a key in that provider's format. Anything else is discarded at once, and checking stops when the guide closes.</p>
-  <p class="zh">获取 API Key 的引导打开时，桌面版会查看剪贴板里有没有这家服务商格式的 Key。其他内容当场丢弃，引导关闭后就停止查看。</p>
+  <p class="en">While the API key guide is open, the desktop app checks the clipboard for a key in that provider's format. Anything else is discarded at once, and checking stops when the guide closes. The iPhone and iPad app only checks text you newly copy while the provider's page is open in the guide. Text copied in other apps is read only when you tap Paste. Anything that isn't a key in that provider's format is discarded there too.</p>
+  <p class="zh">获取 API Key 的引导打开时，桌面版会查看剪贴板里有没有这家服务商格式的 Key。其他内容当场丢弃，引导关闭后就停止查看。手机版只在引导页里的网页开着时，查看你在那里新复制的内容；从其他 App 复制的，要你点「粘贴」才会读取。不是这家服务商格式的内容同样当场丢弃。</p>
   <h2 class="en">Confidential files</h2>
   <h2 class="zh">机密文件</h2>
   <p class="en">Files stay on your computer, but whatever the AI reads is sent to the AI provider you chose. Providers differ on how long they keep it and whether they use it for training; the app shows this, with a link to their policy, when you pick one. If a file's name or first page suggests it is sensitive or confidential, the app asks before the AI reads it. This check can miss files, so take care with sensitive or confidential files. For spreadsheets and data files (Excel, CSV, JSON, XML, SQLite) you can choose "Only column names and types": the AI sees the column names, data types and one scrambled sample row, and the script it writes runs on your computer, so the content is not sent. Turn on "Use only this AI" in Settings to keep work from moving to another provider.</p>
