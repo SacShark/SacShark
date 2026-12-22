@@ -56,12 +56,12 @@ let S=null,VOL=1;const kit=ac=>{
   let tr=null,st=0;track(!!yr).then(b=>b?ac.decodeAudioData(b.slice(0)):null).catch(()=>null).then(b=>{tr=b;st=b?1:-1});   // st：0 还在准备，1 音轨好了，2 正在放，-1 没有音轨、改用合成的
   return {ac,main,
     run(e){if(st!==1||ac.state!=='running'||e<0||e>=tr.duration)return;st=2;const s=ac.createBufferSource();s.buffer=tr;s.connect(G(1.55,main));s.start(0,e)},   // 从第 e 秒接着放：中途才打开声音、跳过倒数都对得上
-    lift(x,dur){if(st>=0)return;const t=T(),p=spot(x,.5);hiss(p,t,dur,'bandpass',500,2100,1.4,dur*.35,.19);tone(p,t,620+Math.random()*160,1500+Math.random()*300,dur,dur*.4,.024,dur*.55)},
+    lift(x,dur){if(st>=0||ac.state!=='running')return;const t=T(),p=spot(x,.5);hiss(p,t,dur,'bandpass',500,2100,1.4,dur*.35,.19);tone(p,t,620+Math.random()*160,1500+Math.random()*300,dur,dur*.4,.024,dur*.55)},
     // 远处的「砰——」：起音软、没有脆的高频，低频拖长；声音比画面晚一点到，再从远处回一声
-    boom(x,v,gold){if(st>=0)return;const t=T()+.1+Math.random()*.06,p=spot(x,1.5),k=.92+Math.random()*.16;tone(p,t,92*k,36,.5,.016,.8*v,1.15);tone(p,t,230*k,95,.3,.014,.75*v,.5,'triangle');hiss(p,t,1.7,'lowpass',780*k,90,.4,.02,1.9*v);
+    boom(x,v,gold){if(st>=0||ac.state!=='running')return;const t=T()+.1+Math.random()*.06,p=spot(x,1.5),k=.92+Math.random()*.16;tone(p,t,92*k,36,.5,.016,.8*v,1.15);tone(p,t,230*k,95,.3,.014,.75*v,.5,'triangle');hiss(p,t,1.7,'lowpass',780*k,90,.4,.02,1.9*v);
       hiss(p,t+.34+Math.random()*.1,1.5,'lowpass',260,60,.4,.09,.4*v);if(gold&&t-sizz>1.2){sizz=t;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createBiquadFilter();s.buffer=fizz;f.type='highpass';f.frequency.value=3800;g.type='lowpass';g.frequency.value=11000;s.connect(f);f.connect(g);g.connect(G(.26*Math.min(1,v*1.3),p));s.start(t+.3)}},
-    bells(notes){if(st>=0)return;const p=spot(W/2,1.1);notes.forEach((f,i)=>{const t=T()+i*.085;tone(p,t,f,f,.1,.005,.26,1.3);tone(p,t,f*2.01,f*2.01,.1,.004,.07,.6)})},
-    tick(last){const p=spot(W/2,.4);tone(p,T(),last?880:660,last?880:660,.1,.004,.2,.16)},
+    bells(notes){if(st>=0||ac.state!=='running')return;const p=spot(W/2,1.1);notes.forEach((f,i)=>{const t=T()+i*.085;tone(p,t,f,f,.1,.005,.26,1.3);tone(p,t,f*2.01,f*2.01,.1,.004,.07,.6)})},
+    tick(last){if(ac.state!=='running')return;const p=spot(W/2,.4);tone(p,T(),last?880:660,last?880:660,.1,.004,.2,.16)},
     mute(m){main.gain.setTargetAtTime(m?0:.4*VOL,ac.currentTime,.03)},
     end(){main.gain.setTargetAtTime(0,ac.currentTime,.35);setTimeout(()=>ac.close().catch(()=>{}),2000)}}};
 const rocket=(x,y,kind,c,c2,T=R(1.05,.85))=>{S?.lift(x,T);P.push({k:'r',x0:x+R(40,-40),x,y0:H+10,y,b:now,T,kind,c,c2})};
@@ -114,7 +114,7 @@ function fit(){const D=Math.min(devicePixelRatio||1,1.5);W=sky.clientWidth||inne
 function frame(ms){raf=requestAnimationFrame(frame);if(sky.clientWidth&&(sky.clientWidth!==W||sky.clientHeight!==H))fit();const t=ms/1000,dt=Math.min(.05,Math.max(0,t-last));last=t;now=t;fire(dt)}
 // 倒数时点一下：跳过倒数直接开始放；放起来以后点一下才是关闭。零点那场的倒数是真的，不能跳，点一下就关。连点两下不会误关
 let real=false,jumped=0;const counting=()=>!!show&&!real&&!calm&&now-show.t0<LEAD()-.05,hint=()=>{const e=box?.querySelector('.s');if(e)e.textContent=counting()?(EN?'Click to skip the countdown':'点一下跳过倒数'):(EN?'Click to close':'点一下关闭')};
-const skip=()=>{if(counting()){show.L=show.L.filter(l=>l[0]>=LEAD());show.t0=now-LEAD();P=[];Q=[];jumped=performance.now();hint();return}if(performance.now()-jumped<700)return;saw();over()},key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();saw();over()}else if(!e.repeat&&!['Shift','Control','Alt','Meta'].includes(e.key)){if(e.key===' '||e.key==='Enter')skip();else{saw();over()}}},hid=()=>{if(document.hidden)over()};
+const skip=()=>{if(counting()){show.L=show.L.filter(l=>l[0]>=LEAD());show.t0=now-LEAD();P=[];Q=[];jumped=performance.now();hint();return}if(performance.now()-jumped<700)return;saw();over()},key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();saw();over()}else if(!e.repeat&&!['Shift','Control','Alt','Meta'].includes(e.key)){if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();skip()}else{saw();over()}}},hid=()=>{if(document.hidden)over()};
 function over(){   // 放完、点了跳过、窗口被藏起来、来了要批准的操作
   if(!box)return;cancelAnimationFrame(raf);show=null;P=[];Q=[];const b=box,f=fw,done=finish;S?.end();S=null;box=fw=sk=sky=finish=seenCb=null;
   removeEventListener('keydown',key,true);removeEventListener('resize',fit);document.removeEventListener('visibilitychange',hid);

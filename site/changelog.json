@@ -1,6 +1,44 @@
 {
  "versions": [
   {
+   "v": "0.4.7",
+   "date": "2026-12-22",
+   "zh": {
+    "summary": "跨年烟花更完整：10 秒倒计时、真实烟花声和音乐。",
+    "items": [
+     "12 月 31 日 23:59:49 左右自动开始 10 秒倒计时，零点放烟花；1 月 1 日到 7 日还会拼出 2027。",
+     "烟花更长，加了烟花声和音乐，右上角可以开关声音。跨年自动放的那场先静音，软件静音时也不出声。",
+     "回复里可以举报不合适的内容：点一下回复，会出现「举报」。",
+     "静音时点「朗读」不再突然出声，会先提示已静音，再点一下才打开声音。",
+     "节日彩灯和小雪改为保留到 1 月 7 日。",
+     "修复：手机上点回复看时间，时间被挤到屏幕外。",
+     "修复：手机键盘开着时放烟花，画面被拉长。",
+     "修复：打开主界面时，聊天记录偶尔空白。",
+     "修复：结束程序后，提示里出现乱码。",
+     "使用条款和隐私政策补充了 iPhone 和 iPad 版的内容。"
+    ]
+   },
+   "en": {
+    "summary": "A fuller New Year show: a ten-second countdown, real firework sounds and music.",
+    "items": [
+     "A ten-second countdown starts by itself at about 23:59:49 on December 31, with fireworks at midnight. From January 1 to 7 the show also spells 2027.",
+     "Fireworks last longer and now have sound and music, with a switch in the top right. The automatic midnight show starts silent, and so does any show while SacShark is muted.",
+     "You can report a reply that isn't appropriate: select the reply and \"Report\" appears.",
+     "\"Read aloud\" no longer plays sound while muted. It tells you first, and a second click turns sound on.",
+     "Holiday lights and snow now stay up through January 7.",
+     "Fixed: on phones, the time shown when you tap a reply ran off the screen.",
+     "Fixed: fireworks looked stretched when a phone's keyboard was open.",
+     "Fixed: the chat was sometimes blank when the home screen opened.",
+     "Fixed: garbled text in the message shown after ending an app.",
+     "The terms and privacy policy now cover the iPhone and iPad app."
+    ]
+   },
+   "size": {
+    "win": 244839016
+   },
+   "zhDate": "2026-12-23"
+  },
+  {
    "v": "0.4.6",
    "date": "2026-12-22",
    "zh": {
