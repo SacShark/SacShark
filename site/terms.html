@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use · SacShark</title>
+<link rel="canonical" href="https://sacshark.com/terms">
+<script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
+<meta name="description" content="Terms for using the SacShark desktop app: AI mistakes, backups, and liability.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  /* 深色、浅色两套，跟随系统主题；颜色取自 logo：鲨鱼蓝 + 感叹号橙 */
+  :root { color-scheme:dark; --bg:#07111f; --glow:#0f2a4d; --card:#0e1b2e; --line:rgba(255,255,255,.08); --pill:rgba(255,255,255,.10);
+    --fg:#eaf1fb; --dim:#97a9c2; --acc:#2b74d6; --acc-fg:#ffffff; --acc-soft:rgba(64,150,240,.18); --acc-text:#6aaef5; --eye:#ff8a4c;
+    --shadow:0 10px 40px rgba(43,116,214,.35); --cta:linear-gradient(135deg, rgba(43,116,214,.24), rgba(43,116,214,.06)); --cta-line:rgba(64,150,240,.35); }
+  /* 手动选过主题就用手动的；没选过就跟随系统 */
+  :root[data-theme=light] { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme=dark]) { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 640px at 50% -10%, var(--glow) 0%, var(--bg) 60%); color:var(--fg);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; min-height:100vh; }
+  html.en .zh, html.en .fr, html.zh .en, html.zh .fr, html.fr .en, html.fr .zh { display:none !important; }
+  .imp { border:1px solid var(--eye); border-radius:12px; padding:4px 18px 14px; margin-top:22px; } .imp h2 { margin-top:14px; } .imp p { font-weight:600; }
+  a { color:inherit; }
+  .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
+  .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
+  .langsw button.on { color:var(--fg); border-color:var(--acc); }
+  .langsw .theme { padding:3px 9px; margin-right:6px; }
+  main { max-width:760px; margin:0 auto; padding:28px 22px 60px; }
+  .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
+  .home img { width:34px; height:34px; }
+  h1 { font-size:34px; line-height:1.25; margin:36px 0 8px; }
+  .lead { color:var(--dim); margin:0; }
+  .lead b { color:var(--fg); font-weight:600; }
+  article { padding:28px 0; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
+  .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+  h2 { font-size:22px; line-height:1.3; margin:0; }
+  .top time { color:var(--dim); font-size:14px; }
+  .new { color:var(--acc-text); font-size:14px; font-weight:600; }
+  .label { margin:8px 0 0; width:fit-content; background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
+  .sum { margin:8px 0 0; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; color:var(--acc-text); width:fit-content; padding:4px 0; }
+  ul { margin:8px 0 0; padding-left:20px; }
+  li { margin:7px 0; color:var(--dim); font-size:15px; }
+  .get { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .get a { text-decoration:none; border:1px solid var(--pill); border-radius:10px; padding:8px 16px; font-size:15px; font-weight:600; }
+  .get a:hover { border-color:var(--acc); }
+  .get small { color:var(--dim); font-weight:400; margin-left:6px; }
+  .latest .get a { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); }
+  .latest .get small { color:inherit; }
+  .gone { color:var(--dim); font-size:14px; margin:12px 0 0; }
+  h2 { margin-top:34px; } .body p { margin:8px 0 0; } .body a { color:var(--acc-text); } .body li { font-size:16px; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
+</style>
+<script>
+  // 法文只有这一页有：用 ?lang=fr 打开，不存成全站的语言
+  (function(){ var q = (/[?&]lang=(en|zh|fr)\b/.exec(location.search) || [])[1], s = localStorage.getItem('lang'), n = (navigator.language || '').toLowerCase();
+    var l = q || s || (n.indexOf('zh') === 0 ? 'zh' : n.indexOf('fr') === 0 ? 'fr' : 'en');
+    document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : l;
+    if (l === 'zh') document.title = '使用条款 · SacShark 口袋鲨鱼'; if (l === 'fr') document.title = 'Conditions d\'utilisation · SacShark';
+    var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
+</script>
+</head>
+<body>
+<div class="langsw"><button class="theme" id="themeBtn"></button><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="zh">中文</button></div>
+<main>
+  <a class="home" href="/"><img src="logo.png" alt="">SacShark<span class="zh">口袋鲨鱼</span></a>
+  <div class="body">
+  <h1 class="en">Terms of Use</h1>
+  <h1 class="fr">Conditions d'utilisation</h1>
+  <h1 class="zh">使用条款</h1>
+  <p class="en lead">Effective December 22, 2026. Applies to the SacShark desktop app. “We” means the developer of SacShark.</p>
+  <p class="fr lead">En vigueur le 22 décembre 2026. S'applique à l'application de bureau SacShark. « Nous » désigne le développeur de SacShark.</p>
+  <p class="zh lead">2026 年 12 月 22 日起生效，适用于 SacShark 口袋鲨鱼桌面版。「我们」指 SacShark 的开发者。</p>
+  <h2 class="en">1. AI makes mistakes</h2>
+  <h2 class="fr">1. L'IA fait des erreurs</h2>
+  <h2 class="zh">1. AI 会出错</h2>
+  <p class="en">SacShark lets the AI you choose act on your computer. It can change, move and delete files, run commands and control other apps. The AI may misunderstand you, give wrong information, or do something you didn't expect.</p>
+  <p class="fr">SacShark permet à l'IA que vous choisissez d'agir sur votre ordinateur. Elle peut modifier, déplacer et supprimer des fichiers, exécuter des commandes et contrôler d'autres applications. L'IA peut mal vous comprendre, donner des informations erronées ou faire quelque chose d'inattendu.</p>
+  <p class="zh">SacShark 让你选择的 AI 在你的电脑上执行操作，包括修改、移动、删除文件，运行命令和操作其他软件。AI 可能误解你的意思、给出错误内容，或做出你没有预料到的操作。</p>
+  <h2 class="en">2. What you need to do</h2>
+  <h2 class="fr">2. Ce que vous devez faire</h2>
+  <h2 class="zh">2. 你需要做的</h2>
+  <p class="en">Keep your own backups of important files. Read each request before you approve it, and check results before you rely on them. You are responsible for the actions you approve, and for turning on Auto mode or “Allow everything”, which let the AI act without asking each time.</p>
+  <p class="fr">Conservez vos propres sauvegardes des fichiers importants. Lisez chaque demande avant de l'approuver et vérifiez les résultats avant de vous y fier. Vous êtes responsable des actions que vous approuvez, ainsi que de l'activation du mode automatique ou de l'option « Tout autoriser », qui permettent à l'IA d'agir sans demander à chaque fois.</p>
+  <p class="zh">重要文件请自行备份。批准操作前请看清内容，使用结果前请自行核对。你批准的操作由你负责；自动模式和「全部允许」会让 AI 不再逐次询问，是否开启也由你决定并负责。</p>
+  <h2 class="en">3. Safeguards are not guarantees</h2>
+  <h2 class="fr">3. Les protections ne sont pas des garanties</h2>
+  <h2 class="zh">3. 保护措施不是保证</h2>
+  <p class="en">Approval prompts, the Recycle Bin, automatic backups and undo lower the risk, but they can miss things or fail. For example, very large folders are not backed up, and changes made before the app was reopened can't be undone. They don't replace your own backups.</p>
+  <p class="fr">Les demandes d'approbation, la corbeille, les sauvegardes automatiques et l'annulation réduisent le risque, mais elles peuvent laisser passer des erreurs ou échouer. Par exemple, les dossiers très volumineux ne sont pas sauvegardés, et les modifications faites avant la réouverture de l'application ne peuvent pas être annulées. Elles ne remplacent pas vos propres sauvegardes.</p>
+  <p class="zh">确认提示、回收站、自动备份和撤销能降低风险，但可能遗漏或失败。例如，过大的文件夹不会备份，软件重新打开之前的改动不能撤销。它们不能代替你自己的备份。</p>
+  <div class="imp">
+  <h2 class="en">4. Liability</h2>
+  <h2 class="fr">4. Responsabilité</h2>
+  <h2 class="zh">4. 责任范围</h2>
+  <p class="en">Québec consumers: this section does not apply in Québec to the extent that the Consumer Protection Act applies to you and prohibits it. Consumers in the EU, the UK and elsewhere: your mandatory rights, including those under product liability law, are not limited by this section.</p>
+  <p class="fr">Consommateurs du Québec : le présent article ne s'applique pas au Québec dans la mesure où la Loi sur la protection du consommateur s'applique à vous et l'interdit. Consommateurs de l'Union européenne, du Royaume-Uni et d'ailleurs : vos droits impératifs, y compris ceux relatifs à la responsabilité du fait des produits, ne sont pas limités par le présent article.</p>
+  <p class="zh">魁北克消费者：在《消费者保护法》适用于你并禁止本条的范围内，本条在魁北克不适用。欧盟、英国及其他地区的消费者：法律赋予你的强制性权利，包括产品责任方面的权利，不受本条限制。</p>
+  <p class="en">The software is provided free of charge and as is, without warranties of any kind. To the fullest extent the law allows, we are not liable for losses caused by using the software or by AI mistakes, including deleted or damaged files, lost data, interrupted work, AI service charges and restricted accounts.</p>
+  <p class="fr">Le logiciel est fourni gratuitement et tel quel, sans garantie d'aucune sorte. Dans toute la mesure permise par la loi, nous ne sommes pas responsables des pertes causées par l'utilisation du logiciel ou par les erreurs de l'IA, y compris les fichiers supprimés ou endommagés, les données perdues, l'interruption du travail, les frais des services d'IA et les restrictions de compte.</p>
+  <p class="zh">软件按现状免费提供，不作任何保证。在法律允许的最大范围内，因使用软件或 AI 出错造成的损失，包括文件误删或损坏、数据丢失、工作中断、AI 服务产生的费用和账号受限，我们不承担责任。</p>
+  <p class="en">Nothing here excludes liability that the law doesn't allow us to exclude, such as liability for intentional or gross fault, or for bodily or moral injury.</p>
+  <p class="fr">Rien dans les présentes n'exclut une responsabilité que la loi ne permet pas d'exclure, notamment en cas de faute intentionnelle ou lourde, ou de préjudice corporel ou moral.</p>
+  <p class="zh">法律不允许免除的责任不受影响，例如故意或重大过失造成的损失，以及人身或精神损害。</p>
+  </div>
+  <h2 class="en">5. Don't rely on AI alone</h2>
+  <h2 class="fr">5. Ne vous fiez pas uniquement à l'IA</h2>
+  <h2 class="zh">5. 不要只依赖 AI</h2>
+  <p class="en">What the AI says is not medical, legal, financial or other professional advice. Meeting notes and reminders can be wrong or miss things.</p>
+  <p class="fr">Ce que dit l'IA ne constitue pas un avis médical, juridique, financier ou professionnel. Les notes de réunion et les rappels peuvent être inexacts ou incomplets.</p>
+  <p class="zh">AI 的内容不是医疗、法律、财务等专业意见。会议记录和提醒可能出错或遗漏。</p>
+  <h2 class="en">6. Other services and recording</h2>
+  <h2 class="fr">6. Autres services et enregistrement</h2>
+  <h2 class="zh">6. 第三方服务与录音</h2>
+  <p class="en">AI services are run by the companies you choose, under their own terms and prices. Get everyone's consent before you record a meeting or class, and follow the law and any rules that apply.</p>
+  <p class="fr">Les services d'IA sont fournis par les entreprises que vous choisissez, selon leurs propres conditions et tarifs. Obtenez le consentement de tous avant d'enregistrer une réunion ou un cours, et respectez la loi et les règles applicables.</p>
+  <p class="zh">AI 服务由你选择的公司提供，适用对方的条款和收费。录制会议或课堂前，请征得在场各方同意，并遵守适用的法律和规定。</p>
+  <h2 class="en">7. General</h2>
+  <h2 class="fr">7. Dispositions générales</h2>
+  <h2 class="zh">7. 其他</h2>
+  <p class="en">If you are under the age of majority where you live, use SacShark only with the consent of a parent or guardian. The source code is covered by the license included with it. If these terms change in an important way, the app will ask you to agree again; until you do, the version you agreed to applies.</p>
+  <p class="fr">Si vous n'avez pas l'âge de la majorité là où vous vivez, n'utilisez SacShark qu'avec le consentement d'un parent ou tuteur. Le code source est régi par la licence qui l'accompagne. Si ces conditions changent de façon importante, l'application vous demandera de les accepter de nouveau; d'ici là, la version que vous avez acceptée s'applique.</p>
+  <p class="zh">未达到所在地成年年龄的，请在父母或监护人同意后使用。源代码的使用适用随附的许可证。条款有重要变动时，软件会再次请你确认；确认之前，适用你同意过的那一版。</p>
+  <p class="en">Questions? Email <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>. See also the <a href="/privacy">privacy policy</a>.</p>
+  <p class="fr">Des questions? Écrivez à <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>. Voir aussi la <a href="/privacy">politique de confidentialité</a> (en anglais et en chinois).</p>
+  <p class="zh">有问题请发邮件到 <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>。另见<a href="/privacy">《隐私政策》</a>。</p>
+  </div>
+</main>
+<script>
+  document.querySelectorAll('.langsw button').forEach(function(b){
+    if (document.documentElement.className === b.dataset.l) b.classList.add('on');
+    b.onclick = function(){ if (b.dataset.l !== 'fr') localStorage.setItem('lang', b.dataset.l); location.href = '/terms?lang=' + b.dataset.l; };
+  });
+  // 深色/浅色切换：按钮显示要切到的那个；选过就记住
+  (function(){
+    var b = document.getElementById('themeBtn'), zh = document.documentElement.className === 'zh';
+    function cur(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+    function paint(){ var d = cur() === 'dark'; b.textContent = d ? '☀' : '☾';
+      b.title = d ? (zh ? '切换到浅色' : 'Switch to light') : (zh ? '切换到深色' : 'Switch to dark'); b.setAttribute('aria-label', b.title); }
+    b.onclick = function(){ var n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); paint(); };
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', paint); paint();
+  })();
+  // 内容来自 changelog.json（发版时由 scripts/release-notes.mjs 生成）
+  (function(){
+    var zh = document.documentElement.className === 'zh', box = document.getElementById('list');
+    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  })();
+</script>
+</body>
+</html>

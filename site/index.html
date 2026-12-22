@@ -249,6 +249,8 @@
     </div>
     <p class="note en">Free for personal and business use<span class="ver"></span>. We'll walk you through any install warnings.</p>
     <p class="note zh">个人和企业都可以免费使用<span class="ver"></span>。安装时系统可能会弹出提示，点下载后会告诉你点哪里。</p>
+    <p class="note en"><b>AI can change or delete the wrong files. Back up important files first.</b> By downloading, you agree to the <a href="/terms">Terms of Use</a>. <a href="/terms?lang=fr" lang="fr">Version française</a></p>
+    <p class="note zh"><b>AI 可能误改或误删文件，重要文件请先备份。</b>下载即表示同意<a href="/terms">《使用条款》</a>。</p>
     <p class="note"><a href="/changelog"><span class="en">Release notes and older versions</span><span class="zh">更新记录与历史版本</span></a></p>
   </header>
 
@@ -293,7 +295,7 @@
   <section>
     <h2 class="en">It does the work. You stay in charge</h2><h2 class="zh">事情它做，主意你拿</h2>
     <div class="grid">
-<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.9-7.5 9.5-4.4-1.6-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg><h3 class="en">Asks before anything risky</h3><h3 class="zh">要紧的事先问你</h3><p class="en">Routine steps run on their own. Deleting files, or anything involving passwords and keys, needs your OK first.</p><p class="zh">常规步骤自动执行。删除文件、涉及密码和密钥的操作，都会先征得你的同意。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.9-7.5 9.5-4.4-1.6-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg><h3 class="en">Asks before anything risky</h3><h3 class="zh">要紧的事先问你</h3><p class="en">Routine steps run on their own. When it detects a step that deletes files or involves passwords and keys, it asks you first.</p><p class="zh">常规步骤自动执行。识别到删除文件、涉及密码和密钥的操作时，会先问你。</p></div>
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h10a5.5 5.5 0 010 11H9"/><path d="M8 6l-4 4 4 4"/></svg><h3 class="en">Undo what you don’t like</h3><h3 class="zh">改得不满意，可以退回</h3><p class="en">Files are backed up before they change. While an Office document is open, every save keeps a version.</p><p class="zh">修改文件前会自动备份。Office 文档打开期间，每次保存都会留一个版本。</p></div>
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg><h3 class="en">Your voice stays with you</h3><h3 class="zh">录音不离开你的电脑</h3><p class="en">Speech is turned into text on your own computer. Check the words, fix them, then send.</p><p class="zh">语音在本机转成文字，录音不会上传。发送前可以先看一遍，改好再发。</p></div>
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><h3 class="en">No sign-up, no ads</h3><h3 class="zh">不用注册，没有广告</h3><p class="en">Settings, keys and chat history are stored on your computer. The app doesn’t collect who you are, what you say, or what you do.</p><p class="zh">设置、Key 和聊天记录都保存在本机，软件不会收集你是谁、聊了什么、做了什么。</p></div>
@@ -369,12 +371,15 @@
       <a class="btn dlMac" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Download for Mac</span><span class="zh">下载 Mac 版</span></a>
       <button type="button" class="btn ghost" id="share"><span class="en">Share</span><span class="zh">分享</span></button>
     </div>
+    <p class="note en">By downloading, you agree to the <a href="/terms">Terms of Use</a>.</p>
+    <p class="note zh">下载即表示同意<a href="/terms">《使用条款》</a>。</p>
   </section>
 
   <footer>
     <p class="links"><a class="fbbtn" href="mailto:feedback@sacshark.com" data-feedback><span class="en">Feedback</span><span class="zh">问题和建议</span></a>
       <span><span class="en">General inquiries: </span><span class="zh">其他事宜：</span><a href="mailto:hi@sacshark.com">hi@sacshark.com</a></span>
       <a href="/changelog"><span class="en">Release notes</span><span class="zh">更新记录</span></a>
+      <a href="/terms"><span class="en">Terms</span><span class="zh">使用条款</span></a>
       <a href="/privacy"><span class="en">Privacy</span><span class="zh">隐私政策</span></a>
       <a href="https://github.com/SacShark/SacShark">GitHub</a></p>
     <p class="en">Source-available under the PolyForm Perimeter License.</p>
@@ -613,7 +618,8 @@
     if (ver) document.querySelectorAll('.ver').forEach(function(e){ e.textContent = ' · v' + String(ver).replace(/^v/, ''); });
   }
   fetch('version.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
-    j = j.next || j; var d = j.downloads || {}; setDl(d['win-x64'], d['mac-arm64'], j.version);
+    j = j.next || j; var d = j.downloads || {}; var dv = /\/v(\d+\.\d+\.\d+)\//.exec(d['win-x64'] || '');   // 安装包可能停在前一版，装好后自动更新：按安装包的版本写
+    setDl(d['win-x64'], d['mac-arm64'], dv ? dv[1] : j.version);
   }).catch(function(){
     fetch('https://api.github.com/repos/SacShark/SacShark/releases/latest').then(function(r){ return r.json(); }).then(function(j){
       var w, m; (j.assets || []).forEach(function(a){ if (/\.exe$/i.test(a.name)) w = a.browser_download_url; if (/arm64\.dmg$/i.test(a.name)) m = a.browser_download_url; });

@@ -76,16 +76,16 @@
   <div class="body">
   <h1 class="en">Privacy policy</h1>
   <h1 class="zh">隐私政策</h1>
-  <p class="en lead">Effective December 17, 2026. Applies to the SacShark desktop app and sacshark.com.</p>
-  <p class="zh lead">2026 年 12 月 17 日起生效，适用于 SacShark 口袋鲨鱼桌面版和 sacshark.com。</p>
+  <p class="en lead">Effective December 22, 2026. Applies to the SacShark desktop app and sacshark.com.</p>
+  <p class="zh lead">2026 年 12 月 22 日起生效，适用于 SacShark 口袋鲨鱼桌面版和 sacshark.com。</p>
   <h2 class="en">In short</h2>
   <h2 class="zh">简单说</h2>
   <p class="en">The app doesn't collect who you are, what you say, or what you do. We run no server that stores your chats, files, settings or keys; they stay on your computer. What you ask goes to the AI provider you choose, not to us. There is no account to sign up for, no ads, and no data for sale.</p>
   <p class="zh">软件不会收集你是谁、聊了什么、做了什么。我们没有存放聊天、文件、设置或 Key 的服务器，它们都留在你的电脑上。你的提问发给你自己选的 AI 服务商，不经过我们。不用注册账号，没有广告，也不出售数据。</p>
   <h2 class="en">What stays on your computer</h2>
   <h2 class="zh">留在你电脑上的</h2>
-  <p class="en">Chat history, memory, settings, API keys, voice recordings and meeting transcripts are stored in the .agent-desk folder in your user folder. Speech recognition runs on your computer. Delete that folder to erase all of it. Files the AI creates for you, such as drawings, stay in your Pictures or project folder.</p>
-  <p class="zh">聊天记录、记忆、设置、API Key、录音和会议转录，都存在用户文件夹下的 .agent-desk 里。语音识别在本机完成。删掉这个文件夹，就全部清除了。AI 替你做的文件（比如画的图）在「图片」或项目文件夹里，不会跟着删。</p>
+  <p class="en">Chat history, memory, settings, API keys, voice recordings and meeting transcripts are stored in the .agent-desk folder in your user folder. Speech recognition runs on your computer. Delete that folder to erase all of it. The app also keeps a local record of the names of the apps you use and for how long, for daily reminders; it doesn't read window titles or take screenshots for this. It notes on your computer which version of the terms you agreed to and when. Files the AI creates for you, such as drawings, stay in your Pictures or project folder.</p>
+  <p class="zh">聊天记录、记忆、设置、API Key、录音和会议转录，都存在用户文件夹下的 .agent-desk 里。语音识别在本机完成。删掉这个文件夹，就全部清除了。为了日常提醒，软件还会在本机记录你用过的程序名称和时长，不读窗口标题，也不为此截屏。你同意了哪一版使用条款、什么时候同意的，也只记在本机。AI 替你做的文件（比如画的图）在「图片」或项目文件夹里，不会跟着删。</p>
   <h2 class="en">What is sent, and to whom</h2>
   <h2 class="zh">会发出去的，以及发给谁</h2>
   <ul class="en">
@@ -95,6 +95,7 @@
     <li><b>Online voice.</b> If you choose it, the text read aloud goes to Microsoft. On-device voices send nothing.</li>
     <li><b>Weather and maps.</b> The chosen city's location goes to Open-Meteo. Maps load from RainViewer, NASA and Windy.</li>
     <li><b>Region check.</b> The app looks up the country of your internet connection through Cloudflare or ipip.net, to warn you about AI services that don't support your region.</li>
+    <li><b>Single-player game help.</b> Only when you ask to change a game's difficulty, the Steam store is checked to see whether the game has online play.</li>
     <li><b>Phone access.</b> Off until you turn it on. The connection goes through Cloudflare, srv.us or your own Tailscale network. Phone notifications go through the push service you use (Google, Apple, Mozilla, Microsoft or Bark).</li>
     <li><b>Downloads.</b> Optional parts, such as voice models, are downloaded from their publishers when you ask for them.</li>
   </ul>
@@ -105,9 +106,12 @@
     <li><b>在线语音。</b>选用时，要朗读的文字会发给微软。本机语音不发送任何内容。</li>
     <li><b>天气和地图。</b>所选城市的位置会发给 Open-Meteo；地图来自 RainViewer、NASA 和 Windy。</li>
     <li><b>地区检查。</b>软件通过 Cloudflare 或 ipip.net 查询网络所在的国家或地区，用来提醒哪些 AI 服务不支持你所在的地区。</li>
+    <li><b>单机游戏助手。</b>只有你要求调整游戏难度时，才会向 Steam 商店查询这个游戏有没有联机对战。</li>
     <li><b>手机访问。</b>默认关闭。开启后，连接经由 Cloudflare、srv.us 或你自己的 Tailscale 网络；手机通知经由你使用的推送服务（谷歌、苹果、Mozilla、微软或 Bark）。</li>
     <li><b>下载。</b>语音模型等可选组件，在你需要时从发布方下载。</li>
   </ul>
+  <p class="en">While the API key guide is open, the desktop app checks the clipboard for a key in that provider's format. Anything else is discarded at once, and checking stops when the guide closes.</p>
+  <p class="zh">获取 API Key 的引导打开时，桌面版会查看剪贴板里有没有这家服务商格式的 Key。其他内容当场丢弃，引导关闭后就停止查看。</p>
   <h2 class="en">Confidential files</h2>
   <h2 class="zh">机密文件</h2>
   <p class="en">Files stay on your computer, but whatever the AI reads is sent to the AI provider you chose. Providers differ on how long they keep it and whether they use it for training; the app shows this, with a link to their policy, when you pick one. If a file's name or first page suggests it is sensitive or confidential, the app asks before the AI reads it. This check can miss files, so take care with sensitive or confidential files. For spreadsheets and data files (Excel, CSV, JSON, XML, SQLite) you can choose "Only column names and types": the AI sees the column names, data types and one scrambled sample row, and the script it writes runs on your computer, so the content is not sent. Turn on "Use only this AI" in Settings to keep work from moving to another provider.</p>
