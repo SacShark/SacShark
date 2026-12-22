@@ -39,7 +39,9 @@ let show=null,P=[],Q=[],now=0;const glow={};
 function dot(c){if(glow[c])return glow[c];const s=document.createElement('canvas');s.width=s.height=32;const x=s.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(.1,'#fff');g.addColorStop(.24,c);g.addColorStop(.42,c.replace('rgb','rgba').replace(')',',.22)'));g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return glow[c]=s}
 const soft={},flash=c=>{if(soft[c])return soft[c];const s=document.createElement('canvas');s.width=s.height=128;const x=s.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64),z=a=>c.replace('rgb','rgba').replace(')',`,${a})`);g.addColorStop(0,z(1));g.addColorStop(.25,z(.4));g.addColorStop(.6,z(.09));g.addColorStop(1,z(0));x.fillStyle=g;x.fillRect(0,0,128,128);return soft[c]=s};
 const RED='rgb(255,72,72)',GOLD='rgb(255,200,90)',BLUE='rgb(90,170,255)',TEAL='rgb(90,230,200)',PINK='rgb(255,130,200)',ORG='rgb(255,122,60)',WHT='rgb(235,242,255)';
-// 声音：全部现场合成，不下载音频。只有调用时给了 sound 才有（软件里不给，所以没声音）；audio=点按钮那一下建好的 AudioContext（苹果浏览器要求在点击里建）
+// 声音：整场是一条混好的音轨（真烟花录音，Freesound 的 CC0 公有领域 789562、193700、193701，按现场录音的音色配平，加余响），和下面 plan() 的发射时间对好的，改了时间要重做音轨。倒数和铃声现场合成；音轨没下载到，就连爆炸也用合成的。
+// 只有调用时给了 sound 才有（软件里不给，所以没声音）；audio=点按钮那一下建好的 AudioContext（苹果浏览器要求在点击里建）
+const TR={};const track=y=>TR[y]=TR[y]||(async()=>{if(window.FWTRACK)return Uint8Array.from(atob(window.FWTRACK),c=>c.charCodeAt(0)).buffer;const r=await fetch(y?'/sfx/fireworks-year.m4a':'/sfx/fireworks.m4a');if(!r.ok)throw 0;return r.arrayBuffer()})().catch(()=>{delete TR[y];return null});
 let S=null;const kit=ac=>{
   const sr=ac.sampleRate,buf=(s,f)=>{const b=ac.createBuffer(1,Math.round(sr*s),sr),d=b.getChannelData(0);f(d);return b},G=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g};
   const lim=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=8;lim.attack.value=.012;lim.release.value=.22;lim.connect(ac.destination);const main=G(.4,lim);
@@ -51,16 +53,18 @@ let S=null;const kit=ac=>{
   const tone=(to,t,f0,f1,ft,a,v,d,type='sine')=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+ft);env(g,t,a,v,d);o.connect(g);g.connect(to);o.start(t);o.stop(t+a+d+.05)};
   const T=()=>ac.currentTime+.01;
   let sizz=-9;const fizz=buf(2.2,d=>{const n=d.length;for(let k=0;k<1400;k++){const u=(Math.random()+Math.random()*Math.random())/2,at=Math.floor(u*.98*n),q=at/n,a=(.05+Math.random()**3*.3)*Math.min(1,q*9)*(1-q)**1.6,m=sr*(.00015+Math.random()*.0005);for(let i=0;i<m*5&&at+i<n;i++)d[at+i]+=(Math.random()*2-1)*a*Math.exp(-i/m)}});   // 金色烟花散开的细沙声：一千多个极短的小火星，越来越疏、越来越轻
+  let tr=null,st=0;track(!!yr).then(b=>b?ac.decodeAudioData(b.slice(0)):null).catch(()=>null).then(b=>{tr=b;st=b?1:-1});   // st：0 还在准备，1 音轨好了，2 正在放，-1 没有音轨、改用合成的
   return {ac,main,
-    lift(x,dur){const t=T(),p=spot(x,.5);hiss(p,t,dur,'bandpass',500,2100,1.4,dur*.35,.19);tone(p,t,620+Math.random()*160,1500+Math.random()*300,dur,dur*.4,.024,dur*.55)},
+    run(e){if(st!==1||e<0||e>=tr.duration)return;st=2;const s=ac.createBufferSource();s.buffer=tr;s.connect(G(1.55,main));s.start(0,e)},   // 从第 e 秒接着放：中途才打开声音、跳过倒数都对得上
+    lift(x,dur){if(st>=0)return;const t=T(),p=spot(x,.5);hiss(p,t,dur,'bandpass',500,2100,1.4,dur*.35,.19);tone(p,t,620+Math.random()*160,1500+Math.random()*300,dur,dur*.4,.024,dur*.55)},
     // 远处的「砰——」：起音软、没有脆的高频，低频拖长；声音比画面晚一点到，再从远处回一声
-    boom(x,v,gold){const t=T()+.1+Math.random()*.06,p=spot(x,1.5),k=.92+Math.random()*.16;tone(p,t,92*k,36,.5,.016,.8*v,1.15);tone(p,t,230*k,95,.3,.014,.75*v,.5,'triangle');hiss(p,t,1.7,'lowpass',780*k,90,.4,.02,1.9*v);
+    boom(x,v,gold){if(st>=0)return;const t=T()+.1+Math.random()*.06,p=spot(x,1.5),k=.92+Math.random()*.16;tone(p,t,92*k,36,.5,.016,.8*v,1.15);tone(p,t,230*k,95,.3,.014,.75*v,.5,'triangle');hiss(p,t,1.7,'lowpass',780*k,90,.4,.02,1.9*v);
       hiss(p,t+.34+Math.random()*.1,1.5,'lowpass',260,60,.4,.09,.4*v);if(gold&&t-sizz>1.2){sizz=t;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createBiquadFilter();s.buffer=fizz;f.type='highpass';f.frequency.value=3800;g.type='lowpass';g.frequency.value=11000;s.connect(f);f.connect(g);g.connect(G(.26*Math.min(1,v*1.3),p));s.start(t+.3)}},
     bells(notes){const p=spot(W/2,1.1);notes.forEach((f,i)=>{const t=T()+i*.085;tone(p,t,f,f,.1,.005,.26,1.3);tone(p,t,f*2.01,f*2.01,.1,.004,.07,.6)})},
     tick(last){const p=spot(W/2,.4);tone(p,T(),last?880:660,last?880:660,.1,.004,.2,.16)},
     mute(m){main.gain.setTargetAtTime(m?0:.4,ac.currentTime,.03)},
     end(){main.gain.setTargetAtTime(0,ac.currentTime,.35);setTimeout(()=>ac.close().catch(()=>{}),2000)}}};
-const rocket=(x,y,kind,c,c2)=>{const T=R(1.05,.85);S?.lift(x,T);P.push({k:'r',x0:x+R(40,-40),x,y0:H+10,y,b:now,T,kind,c,c2})};
+const rocket=(x,y,kind,c,c2,T=R(1.05,.85))=>{S?.lift(x,T);P.push({k:'r',x0:x+R(40,-40),x,y0:H+10,y,b:now,T,kind,c,c2})};
 function burst(p){
   const U=Math.min(W*1.1,H),z=U*(p.kind==='gold'?.36:.3),n=p.kind==='ring'?70:p.kind==='gold'?130:150;
   Q.push({x:p.x,y:p.y,b:now,c:p.c,r:U*.5});S?.boom(p.x,p.kind==='ring'?.42:p.kind==='gold'?.75:.62,p.kind==='gold');
@@ -74,8 +78,8 @@ const year=()=>{const w=Math.round(Math.min(W*.86,H*1.25)),h=Math.round(w*.42);r
 const fish=()=>{const w=Math.round(Math.min(W*.74,H*.6));return sample(x=>x.drawImage(pic,0,0,w,w),w,w,Math.max(4.5,w/84),(r,g,b)=>r>200&&g>200?WHT:r>200?ORG:g>120?BLUE:b>120?'rgb(38,104,214)':'rgb(20,48,128)')};
 // 编排：倒数 → 三轮烟花 → 拼出年份（只在新年前后）→ 拼出小鲨鱼 → 齐放
 function plan(){
-  P=[];Q=[];const c=calm?[]:['3','2','1'],L=[];c.forEach((n,i)=>L.push([.3+i,()=>{count.innerHTML=`<i>${n}</i>`;S?.tick(n==='1')}]));
-  const z=LEAD(),K=[RED,GOLD,BLUE,TEAL,PINK,ORG,WHT],pick=()=>K[Math.floor(R(K.length))],go=(s,x,y,k,a,b)=>L.push([z+s,()=>rocket(W*x,H*y,k,a,b)]),t=yr?0:3.2;
+  let nth=0;P=[];Q=[];const c=calm?[]:['3','2','1'],L=[];c.forEach((n,i)=>L.push([.3+i,()=>{count.innerHTML=`<i>${n}</i>`;S?.tick(n==='1')}]));
+  const z=LEAD(),K=[RED,GOLD,BLUE,TEAL,PINK,ORG,WHT],pick=()=>K[Math.floor(R(K.length))],go=(s,x,y,k,a,b)=>{const T=.85+.2*(nth++*.618034%1);L.push([z+s,()=>rocket(W*x,H*y,k,a,b,T)])},t=yr?0:3.2;
   L.push([z,()=>{count.textContent='';hint();saw()}]);
   go(0,.5,.3,'peony',BLUE,WHT);go(.55,.24,.36,'peony',RED,GOLD);go(.8,.77,.33,'peony',TEAL,WHT);go(1.5,.4,.24,'ring',PINK);go(1.6,.63,.4,'gold',GOLD);go(2.2,.16,.28,'peony',ORG,GOLD);go(2.45,.85,.26,'peony',BLUE,PINK);
   if(yr){L.push([z+3.9,()=>{shape(year(),W/2,H*.4,1.7);S?.bells([523.25,659.25,783.99,1046.5,1318.5])}]);go(3.6,.12,.62,'ring',RED);go(3.6,.88,.62,'ring',TEAL)}
@@ -83,7 +87,7 @@ function plan(){
   for(let i=0;i<9;i++)go(8.9-t+i*.13,.1+.1*i,R(.42,.18),i%3===1?'gold':'peony',i%3===1?GOLD:pick(),i%2?WHT:0);
   show={t0:now,L:L.sort((a,b)=>a[0]-b[0]),end:z+13.2-t}}
 function fire(dt){
-  if(!show)return;const e=now-show.t0;while(show.L.length&&show.L[0][0]<=e)show.L.shift()[1]();if(e>show.end)return over();
+  if(!show)return;const e=now-show.t0;S?.run(e-LEAD());while(show.L.length&&show.L[0][0]<=e)show.L.shift()[1]();if(e>show.end)return over();
   nI=0;if(fw)spr(3,WHT,W/2,H/2,Math.max(W,H)/2,1);else{sk.globalAlpha=1;sk.clearRect(0,0,W,H);sk.globalCompositeOperation='lighter'}
   Q=Q.filter(q=>{const a=1-(now-q.b)/.35;if(a<=0)return false;spr(1,q.c,q.x,q.y,q.r,a*a*.34);return true});
   const B=Math.max(9,Math.min(W,H)*.017),put=(p,a,s=1)=>{const r=B*p.s*s;spr(0,p.c,p.x,p.y,r,a)},N=[];
