@@ -29,7 +29,7 @@
   body { margin:0; background:radial-gradient(1200px 640px at 50% -10%, var(--glow) 0%, var(--bg) 60%); color:var(--fg);
     font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; min-height:100vh; }
   html.en .zh, html.en .fr, html.zh .en, html.zh .fr, html.fr .en, html.fr .zh { display:none !important; }
-  .imp { border:1px solid var(--eye); border-radius:12px; padding:4px 18px 14px; margin-top:22px; } .imp h2 { margin-top:14px; } .imp p { font-weight:600; }
+  .imp { border:1px solid var(--eye); border-radius:12px; padding:4px 18px 14px; margin-top:22px; } .imp h2 { margin-top:14px; } .body .imp li { margin:3px 0; color:var(--fg); }
   a { color:inherit; }
   .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
   .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
@@ -59,7 +59,7 @@
   .latest .get a { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); }
   .latest .get small { color:inherit; }
   .gone { color:var(--dim); font-size:14px; margin:12px 0 0; }
-  h2 { margin-top:34px; } .body p { margin:8px 0 0; } .body a { color:var(--acc-text); } .body li { font-size:16px; }
+  h2 { font-size:19px; margin-top:30px; } .body p { margin:8px 0 0; } .body a { color:var(--acc-text); } .body li { font-size:16px; }
   :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px; }
   @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
 </style>
@@ -92,9 +92,9 @@
   <h2 class="en">2. What you need to do</h2>
   <h2 class="fr">2. Ce que vous devez faire</h2>
   <h2 class="zh">2. 你需要做的</h2>
-  <p class="en">Keep your own backups of important files. Read each request before you approve it, and check results before you rely on them. You are responsible for the actions you approve, and for turning on Auto mode or “Allow everything”, which let the AI act without asking each time.</p>
-  <p class="fr">Conservez vos propres sauvegardes des fichiers importants. Lisez chaque demande avant de l'approuver et vérifiez les résultats avant de vous y fier. Vous êtes responsable des actions que vous approuvez, ainsi que de l'activation du mode automatique ou de l'option « Tout autoriser », qui permettent à l'IA d'agir sans demander à chaque fois.</p>
-  <p class="zh">重要文件请自行备份。批准操作前请看清内容，使用结果前请自行核对。你批准的操作由你负责；自动模式和「全部允许」会让 AI 不再逐次询问，是否开启也由你决定并负责。</p>
+  <p class="en">Before you start, back up important files, such as photos, documents and work files, to a place the AI can't reach, for example an external drive you normally keep unplugged. A cloud folder that syncs with your computer may not be enough: when a file is deleted on the computer, the cloud copy may be deleted too. Read each request before you approve it, and check results before you rely on them. You are responsible for the actions you approve, and for turning on Auto mode or “Allow everything”, which let the AI act without asking each time.</p>
+  <p class="fr">Avant de commencer, sauvegardez vos fichiers importants, comme vos photos, vos documents et vos fichiers de travail, à un endroit que l'IA ne peut pas atteindre, par exemple un disque externe habituellement débranché. Un dossier infonuagique synchronisé avec votre ordinateur peut ne pas suffire : lorsqu'un fichier est supprimé sur l'ordinateur, la copie en ligne peut l'être aussi. Lisez chaque demande avant de l'approuver et vérifiez les résultats avant de vous y fier. Vous êtes responsable des actions que vous approuvez, ainsi que de l'activation du mode automatique ou de l'option « Tout autoriser », qui permettent à l'IA d'agir sans demander à chaque fois.</p>
+  <p class="zh">使用前，请把重要文件（如照片、文档和工作资料）备份到 AI 接触不到的地方，例如平时不连接电脑的移动硬盘。和电脑自动同步的网盘不一定够用：本机删除后，网盘里的文件也可能一起被删。批准操作前请看清内容，使用结果前请自行核对。你批准的操作由你负责；自动模式和「全部允许」会让 AI 不再逐次询问，是否开启也由你决定并负责。</p>
   <h2 class="en">3. Safeguards are not guarantees</h2>
   <h2 class="fr">3. Les protections ne sont pas des garanties</h2>
   <h2 class="zh">3. 保护措施不是保证</h2>
@@ -105,15 +105,30 @@
   <h2 class="en">4. Liability</h2>
   <h2 class="fr">4. Responsabilité</h2>
   <h2 class="zh">4. 责任范围</h2>
-  <p class="en">Québec consumers: this section does not apply in Québec to the extent that the Consumer Protection Act applies to you and prohibits it. Consumers in the EU, the UK and elsewhere: your mandatory rights, including those under product liability law, are not limited by this section.</p>
-  <p class="fr">Consommateurs du Québec : le présent article ne s'applique pas au Québec dans la mesure où la Loi sur la protection du consommateur s'applique à vous et l'interdit. Consommateurs de l'Union européenne, du Royaume-Uni et d'ailleurs : vos droits impératifs, y compris ceux relatifs à la responsabilité du fait des produits, ne sont pas limités par le présent article.</p>
-  <p class="zh">魁北克消费者：在《消费者保护法》适用于你并禁止本条的范围内，本条在魁北克不适用。欧盟、英国及其他地区的消费者：法律赋予你的强制性权利，包括产品责任方面的权利，不受本条限制。</p>
-  <p class="en">The software is provided free of charge and as is, without warranties of any kind. To the fullest extent the law allows, we are not liable for losses caused by using the software or by AI mistakes, including deleted or damaged files, lost data, interrupted work, AI service charges and restricted accounts.</p>
-  <p class="fr">Le logiciel est fourni gratuitement et tel quel, sans garantie d'aucune sorte. Dans toute la mesure permise par la loi, nous ne sommes pas responsables des pertes causées par l'utilisation du logiciel ou par les erreurs de l'IA, y compris les fichiers supprimés ou endommagés, les données perdues, l'interruption du travail, les frais des services d'IA et les restrictions de compte.</p>
-  <p class="zh">软件按现状免费提供，不作任何保证。在法律允许的最大范围内，因使用软件或 AI 出错造成的损失，包括文件误删或损坏、数据丢失、工作中断、AI 服务产生的费用和账号受限，我们不承担责任。</p>
-  <p class="en">Nothing here excludes liability that the law doesn't allow us to exclude, such as liability for intentional or gross fault, or for bodily or moral injury.</p>
-  <p class="fr">Rien dans les présentes n'exclut une responsabilité que la loi ne permet pas d'exclure, notamment en cas de faute intentionnelle ou lourde, ou de préjudice corporel ou moral.</p>
-  <p class="zh">法律不允许免除的责任不受影响，例如故意或重大过失造成的损失，以及人身或精神损害。</p>
+  <p class="en">Liability that the law doesn't allow us to exclude is not affected by this section, such as liability for intentional or gross fault, or for bodily or moral injury. If you are a consumer, the mandatory rights you have under the law where you live are not affected either:</p>
+  <ul class="en">
+    <li>Australia: your consumer guarantees under the Australian Consumer Law are not affected.</li>
+    <li>EU and UK: your rights under product liability law are not affected.</li>
+    <li>Mainland China: your rights under the Civil Code and the consumer protection law are not affected.</li>
+    <li>Québec, Canada: this section does not apply in Québec to the extent that the Consumer Protection Act applies to you and prohibits it.</li>
+  </ul>
+  <p class="en">The software is provided free of charge and as is, without warranties of any kind. <b>To the fullest extent the law allows, we are not liable for losses caused by using the software or by AI mistakes</b>, including deleted or damaged files, lost data, interrupted work, AI service charges and restricted accounts.</p>
+  <p class="fr">Le présent article n'a pas d'effet sur la responsabilité que la loi ne permet pas d'exclure, notamment en cas de faute intentionnelle ou lourde, ou de préjudice corporel ou moral. Si vous êtes un consommateur, il ne limite pas non plus les droits impératifs que vous accorde la loi de votre lieu de résidence :</p>
+  <ul class="fr">
+    <li>Australie : vos garanties prévues par la loi australienne sur la consommation (Australian Consumer Law) ne sont pas touchées.</li>
+    <li>Union européenne et Royaume-Uni : vos droits relatifs à la responsabilité du fait des produits ne sont pas touchés.</li>
+    <li>Chine continentale : vos droits prévus par le Code civil et la loi sur la protection des consommateurs ne sont pas touchés.</li>
+    <li>Québec (Canada) : le présent article ne s'applique pas au Québec dans la mesure où la Loi sur la protection du consommateur s'applique à vous et l'interdit.</li>
+  </ul>
+  <p class="fr">Le logiciel est fourni gratuitement et tel quel, sans garantie d'aucune sorte. <b>Dans toute la mesure permise par la loi, nous ne sommes pas responsables des pertes causées par l'utilisation du logiciel ou par les erreurs de l'IA</b>, y compris les fichiers supprimés ou endommagés, les données perdues, l'interruption du travail, les frais des services d'IA et les restrictions de compte.</p>
+  <p class="zh">法律不允许免除的责任不受本条影响，例如故意或重大过失造成的损失，以及人身或精神损害。如果你是消费者，你所在地法律给你的强制性权利也不受影响：</p>
+  <ul class="zh">
+    <li>澳大利亚：《澳大利亚消费者法》规定的消费者保障不受影响。</li>
+    <li>欧盟和英国：产品责任方面的权利不受影响。</li>
+    <li>中国大陆：《民法典》和《消费者权益保护法》规定的权利不受影响。</li>
+    <li>加拿大魁北克：在《消费者保护法》适用于你并禁止本条的范围内，本条在魁北克不适用。</li>
+  </ul>
+  <p class="zh">软件按现状免费提供，不作任何保证。<b>在法律允许的最大范围内，因使用软件或 AI 出错造成的损失，我们不承担责任</b>，包括文件误删或损坏、数据丢失、工作中断、AI 服务产生的费用和账号受限。</p>
   </div>
   <h2 class="en">5. Don't rely on AI alone</h2>
   <h2 class="fr">5. Ne vous fiez pas uniquement à l'IA</h2>
@@ -127,12 +142,33 @@
   <p class="en">AI services are run by the companies you choose, under their own terms and prices. Get everyone's consent before you record a meeting or class, and follow the law and any rules that apply.</p>
   <p class="fr">Les services d'IA sont fournis par les entreprises que vous choisissez, selon leurs propres conditions et tarifs. Obtenez le consentement de tous avant d'enregistrer une réunion ou un cours, et respectez la loi et les règles applicables.</p>
   <p class="zh">AI 服务由你选择的公司提供，适用对方的条款和收费。录制会议或课堂前，请征得在场各方同意，并遵守适用的法律和规定。</p>
-  <h2 class="en">7. General</h2>
-  <h2 class="fr">7. Dispositions générales</h2>
-  <h2 class="zh">7. 其他</h2>
-  <p class="en">If you are under the age of majority where you live, use SacShark only with the consent of a parent or guardian. The source code is covered by the license included with it. If these terms change in an important way, the app will ask you to agree again; until you do, the version you agreed to applies.</p>
-  <p class="fr">Si vous n'avez pas l'âge de la majorité là où vous vivez, n'utilisez SacShark qu'avec le consentement d'un parent ou tuteur. Le code source est régi par la licence qui l'accompagne. Si ces conditions changent de façon importante, l'application vous demandera de les accepter de nouveau; d'ici là, la version que vous avez acceptée s'applique.</p>
-  <p class="zh">未达到所在地成年年龄的，请在父母或监护人同意后使用。源代码的使用适用随附的许可证。条款有重要变动时，软件会再次请你确认；确认之前，适用你同意过的那一版。</p>
+  <h2 class="en">7. Phone access</h2>
+  <h2 class="fr">7. Accès depuis un téléphone</h2>
+  <h2 class="zh">7. 手机访问</h2>
+  <p class="en">Phone access is off until you turn it on. A paired phone can use SacShark to act on your computer, so pair only devices you trust, and don't share the QR code or pairing code. If a phone is lost or changes hands, choose “Unpair all” under Phone access on your computer. If you connect through Tailscale, also remove the device there.</p>
+  <p class="fr">L'accès depuis un téléphone est désactivé tant que vous ne l'activez pas. Un téléphone jumelé peut agir sur votre ordinateur au moyen de SacShark : ne jumelez que des appareils de confiance et ne partagez ni le code QR ni le code de jumelage. Si un téléphone est perdu ou change de mains, annulez tous les jumelages dans les options d'accès depuis un téléphone, sur votre ordinateur. Si vous vous connectez au moyen de Tailscale, retirez-y aussi l'appareil.</p>
+  <p class="zh">手机访问默认关闭。配对过的手机可以通过 SacShark 操作你的电脑，请只配对你信任的设备，不要把二维码或配对码给别人。手机丢失或转给别人时，请在电脑上的「手机访问」里点「解除所有配对」；通过 Tailscale 连接的，还要在 Tailscale 里移除那台设备。</p>
+  <h2 class="en">8. Using SacShark</h2>
+  <h2 class="fr">8. Utilisation de SacShark</h2>
+  <h2 class="zh">8. 使用范围</h2>
+  <p class="en">You may install and use the app free of charge, for yourself or for work. The source code, and changing or sharing the software, are covered by the license included with it. Use SacShark only on computers, accounts and files you have the right to use. Don't use it to break the law, get into other people's devices or accounts, or violate other people's rights.</p>
+  <p class="fr">Vous pouvez installer et utiliser l'application gratuitement, à titre personnel ou professionnel. Le code source, ainsi que la modification et le partage du logiciel, sont régis par la licence qui l'accompagne. N'utilisez SacShark que sur des ordinateurs, des comptes et des fichiers que vous avez le droit d'utiliser. Ne l'utilisez pas pour enfreindre la loi, accéder sans autorisation aux appareils ou aux comptes d'autrui, ou porter atteinte aux droits d'autrui.</p>
+  <p class="zh">你可以免费安装和使用本软件，个人和工作用途都可以。源代码，以及修改和分发本软件，适用随附的许可证。请只在你有权使用的电脑、账号和文件上使用 SacShark，不得用来违反法律、侵入他人的设备或账号，或侵犯他人的权利。</p>
+  <h2 class="en">9. Updates and availability</h2>
+  <h2 class="fr">9. Mises à jour et disponibilité</h2>
+  <h2 class="zh">9. 更新与停止提供</h2>
+  <p class="en">The app may download and install updates automatically. Features may be added, changed or removed, and we may stop offering or updating SacShark. AI and other services run by other companies can change, limit or end their service at any time; we don't control that. You can stop using SacShark and uninstall it at any time.</p>
+  <p class="fr">L'application peut télécharger et installer des mises à jour automatiquement. Des fonctions peuvent être ajoutées, modifiées ou retirées, et nous pouvons cesser d'offrir SacShark ou de le mettre à jour. Les services d'IA et les autres services exploités par d'autres entreprises peuvent être modifiés, limités ou interrompus à tout moment, ce qui est indépendant de notre volonté. Vous pouvez cesser d'utiliser SacShark et le désinstaller à tout moment.</p>
+  <p class="zh">软件可能会自动下载并安装更新。功能可能增加、改动或取消，我们也可能停止提供或更新 SacShark。AI 等由其他公司提供的服务，可能随时变更、限制或停用，不由我们控制。你可以随时停止使用并卸载 SacShark。</p>
+  <h2 class="en">10. General</h2>
+  <h2 class="fr">10. Dispositions générales</h2>
+  <h2 class="zh">10. 其他</h2>
+  <p class="en">If you are under the age of majority where you live, use SacShark only with the consent of a parent or guardian. If these terms change in an important way, the app will ask you to agree again; until you do, the version you agreed to applies.</p>
+  <p class="fr">Si vous n'avez pas l'âge de la majorité là où vous vivez, n'utilisez SacShark qu'avec le consentement d'un parent ou tuteur. Si ces conditions changent de façon importante, l'application vous demandera de les accepter de nouveau; d'ici là, la version que vous avez acceptée s'applique.</p>
+  <p class="zh">未达到所在地成年年龄的，请在父母或监护人同意后使用。条款有重要变动时，软件会再次请你确认；确认之前，适用你同意过的那一版。</p>
+  <p class="en">If part of these terms turns out to be invalid, the rest still applies.</p>
+  <p class="fr">Si une partie des présentes conditions est invalide, le reste demeure applicable.</p>
+  <p class="zh">条款中某一部分无效时，其余部分仍然有效。</p>
   <p class="en">Questions? Email <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>. See also the <a href="/privacy">privacy policy</a>.</p>
   <p class="fr">Des questions? Écrivez à <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>. Voir aussi la <a href="/privacy">politique de confidentialité</a> (en anglais et en chinois).</p>
   <p class="zh">有问题请发邮件到 <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>。另见<a href="/privacy">《隐私政策》</a>。</p>
