@@ -1,10 +1,10 @@
-// 官网节日装扮，日子和软件一样（按访客自己的时间，每年固定）：12 月 21 到 26 日帽子 + 彩灯 + 小雪，27 日到 1 月 1 日摘帽子，1 月 2 日起自动收起。
+// 官网节日装扮，日子和软件一样（按访客自己的时间，每年固定）：12 月 21 到 26 日帽子 + 彩灯 + 小雪，27 日到 1 月 3 日摘帽子，1 月 4 日起自动收起（宣传视频里写了 1 月 4 日下线，改日期前先想到它）。
 // 只装扮首页。烟花（fireworks.js）点按钮才加载；跨年零点页面正开着时自动放一次，别的时候不自动盖住页面。网址加 ?xmas=1 可以提前看。
 (() => {
   const root = document.documentElement, zh = root.classList.contains('zh'), L = (a, b) => (zh ? a : b), box = document.getElementById('auto'); if (!box) return;
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } }, set = (k, v) => { try { localStorage.setItem(k, v); } catch { /* 存不了就只管这次 */ } };
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, d = new Date(), m = d.getMonth() + 1, n = d.getDate();
-  const look = /[?&]xmas=1/.test(location.search) ? 'xmas' : m === 12 && n >= 21 ? (n <= 26 ? 'xmas' : 'newyear') : m === 1 && n === 1 ? 'newyear' : '';
+  const look = /[?&]xmas=1/.test(location.search) ? 'xmas' : m === 12 && n >= 21 ? (n <= 26 ? 'xmas' : 'newyear') : m === 1 && n <= 3 ? 'newyear' : '';
   if (!look) return;
   const st = document.createElement('style');
   st.textContent = `.fes .langsw{top:32px}
