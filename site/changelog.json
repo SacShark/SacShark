@@ -1,6 +1,40 @@
 {
  "versions": [
   {
+   "v": "0.4.6",
+   "date": "2026-12-22",
+   "zh": {
+    "summary": "节日装扮上线：圣诞帽、彩灯和小雪，跨年零点放烟花。",
+    "items": [
+     "每年 12 月 21 日到元旦，主界面自动挂上彩灯和小雪；26 日及之前还有圣诞帽。",
+     "节日期间，思考动画换成彩灯：亮 1、2、3 颗，对应低、中、高强度。",
+     "跨年零点放一场烟花；零点时没打开的话，元旦当天打开会补放。支持 HDR 屏幕。",
+     "对助手说「放烟花」随时能看，点一下或开始打字就会收起。",
+     "在「设置 → 显示与语言 → 节日装扮」里可以选自动、一直开或关闭。",
+     "会议纪要可以下载成 Word 文档：待办排成表格，全文另起一页。以前的记录也能下载，.md 仍然保留。",
+     "SacShark 这个角色说中文有了新版声音，更利落。用 SacShark 时第一次下载本机语音，会自动装上；已经装过的，先选 SacShark，再到「设置 → 语音 → 本机语音」里点「改用新版」，下载约 80 MB。原版会保留，随时可以换回。",
+     "修复：Windows 用户名或数据文件夹里有中文时，本机语音无法启动。"
+    ]
+   },
+   "en": {
+    "summary": "Holiday look: a Santa hat, string lights and light snow, plus fireworks at midnight on New Year's Eve.",
+    "items": [
+     "From December 21 to New Year's Day every year, the home page gets string lights and light snow, with a Santa hat through the 26th.",
+     "During the holidays, the thinking animation becomes lights: 1, 2 or 3 lit bulbs mean low, medium or high effort.",
+     "Fireworks go off at midnight on New Year's Eve. If the app isn't open then, they play when you open it on New Year's Day. HDR screens are supported.",
+     "Say \"show me fireworks\" any time to watch them. Click or start typing to close them.",
+     "Choose Automatic, Always on or Off under Settings → Display & language → Holiday look.",
+     "Meeting notes can be downloaded as a Word document, with to-dos in a table and the transcript on its own page. This works for past records too, and .md is still available.",
+     "The SacShark assistant has a new, crisper voice in Chinese. It installs by itself if SacShark is selected when you first download the on-device voice. If you already have the on-device voice, choose SacShark, then select \"Use the new one\" under Settings → Voice → On-device voice (about 80 MB). The original stays, and you can switch back any time.",
+     "Fixed: the on-device voice couldn't start when the Windows user name or data folder contained Chinese characters."
+    ]
+   },
+   "size": {
+    "win": 244262640
+   },
+   "zhDate": "2026-12-23"
+  },
+  {
    "v": "0.4.5",
    "date": "2026-12-22",
    "zh": {

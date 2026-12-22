@@ -1,64 +1,72 @@
 {
-  "version": "0.4.5",
+  "version": "0.4.6",
   "date": "2026-12-22",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.4.5",
+  "notes_url": "https://sacshark.com/changelog#v0.4.6",
   "downloads": {
     "win-x64": "https://dl.sacshark.com/releases/v0.4.2/SacShark-Setup-0.4.2.exe",
     "mac-arm64": "https://dl.sacshark.com/releases/v0.4.2/SacShark-0.4.2-arm64.dmg"
   },
   "notes": {
-    "zh": "会议记录可以导入录音，自动转成文字并生成纪要。",
-    "en": "Meeting notes can import recordings, turn them into text and write the notes."
+    "zh": "节日装扮上线：圣诞帽、彩灯和小雪，跨年零点放烟花。",
+    "en": "Holiday look: a Santa hat, string lights and light snow, plus fireworks at midnight on New Year's Eve."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.5-win-x64.json",
-      "manifestSha": "b962a1061a39fe3da874f549c6415073a531fe69ce8f1e48d6508127737d8a5e",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.6-win-x64.json",
+      "manifestSha": "91fdbbed6f944ca6ccb51762f8a4dbec64b0edb7d97773b77b7260a7b7523ba6",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.4.5/SacShark-Setup-0.4.5.exe",
-        "sha256": "877c377a6f766c9029e5c5974f5cd9a3664ac983e53019614e77e850db282009",
-        "size": 244225888
+        "url": "https://dl.sacshark.com/releases/v0.4.6/SacShark-Setup-0.4.6.exe",
+        "sha256": "796fde16c0c4dbcf065572e21c268ecaee9e800f31fe74049c81654eb0b2c8c0",
+        "size": 244262640
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.5-mac-arm64.json",
-      "manifestSha": "0fff300542fd2a035b8d264bf60a2635c4959700d92b3b619f5c61d80ed402bb",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.6-mac-arm64.json",
+      "manifestSha": "dd798c6d474b667d8db0dd9256f4dad9ed40d465439cacde09c65a0ee85feb41",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6"
     }
   },
   "patch": {
     "zh": {
-      "summary": "会议记录可以导入录音，自动转成文字并生成纪要。",
+      "summary": "节日装扮上线：圣诞帽、彩灯和小雪，跨年零点放烟花。",
       "groups": [
         {
-          "v": "0.4.5",
+          "v": "0.4.6",
           "items": [
-            "会议页新增「导入录音」：支持 m4a、mp3、wav 等常见格式，在电脑上转成文字，再修正错字、写纪要。1 小时的录音，转文字大约需要 3 分钟。",
-            "也可以在手机页面上传录音。大文件会分段上传，显示进度，可以取消；网络中断后接着传。单个文件最大 2 GB。",
-            "识别完成后，SacShark 会删除自己复制的那份录音，只保存文字；你原来的文件不会改动。",
-            "条款里的邮箱链接现在可以点开。"
+            "每年 12 月 21 日到元旦，主界面自动挂上彩灯和小雪；26 日及之前还有圣诞帽。",
+            "节日期间，思考动画换成彩灯：亮 1、2、3 颗，对应低、中、高强度。",
+            "跨年零点放一场烟花；零点时没打开的话，元旦当天打开会补放。支持 HDR 屏幕。",
+            "对助手说「放烟花」随时能看，点一下或开始打字就会收起。",
+            "在「设置 → 显示与语言 → 节日装扮」里可以选自动、一直开或关闭。",
+            "会议纪要可以下载成 Word 文档：待办排成表格，全文另起一页。以前的记录也能下载，.md 仍然保留。",
+            "SacShark 这个角色说中文有了新版声音，更利落。用 SacShark 时第一次下载本机语音，会自动装上；已经装过的，先选 SacShark，再到「设置 → 语音 → 本机语音」里点「改用新版」，下载约 80 MB。原版会保留，随时可以换回。",
+            "修复：Windows 用户名或数据文件夹里有中文时，本机语音无法启动。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Meeting notes can import recordings, turn them into text and write the notes.",
+      "summary": "Holiday look: a Santa hat, string lights and light snow, plus fireworks at midnight on New Year's Eve.",
       "groups": [
         {
-          "v": "0.4.5",
+          "v": "0.4.6",
           "items": [
-            "New \"Import recordings\" button on the meeting page. It takes m4a, mp3, wav and other common formats, turns them into text on your computer, then corrects mistakes and writes the notes. An hour of audio takes about 3 minutes to turn into text.",
-            "You can upload recordings from your phone too. Large files are sent in parts, with progress and cancel, and continue after a dropped connection. Up to 2 GB per file.",
-            "When it's done, SacShark deletes its own copy of the recording and keeps only the text. Your original file is not changed.",
-            "The email link in the terms now opens."
+            "From December 21 to New Year's Day every year, the home page gets string lights and light snow, with a Santa hat through the 26th.",
+            "During the holidays, the thinking animation becomes lights: 1, 2 or 3 lit bulbs mean low, medium or high effort.",
+            "Fireworks go off at midnight on New Year's Eve. If the app isn't open then, they play when you open it on New Year's Day. HDR screens are supported.",
+            "Say \"show me fireworks\" any time to watch them. Click or start typing to close them.",
+            "Choose Automatic, Always on or Off under Settings → Display & language → Holiday look.",
+            "Meeting notes can be downloaded as a Word document, with to-dos in a table and the transcript on its own page. This works for past records too, and .md is still available.",
+            "The SacShark assistant has a new, crisper voice in Chinese. It installs by itself if SacShark is selected when you first download the on-device voice. If you already have the on-device voice, choose SacShark, then select \"Use the new one\" under Settings → Voice → On-device voice (about 80 MB). The original stays, and you can switch back any time.",
+            "Fixed: the on-device voice couldn't start when the Windows user name or data folder contained Chinese characters."
           ]
         }
       ]
     }
   },
-  "sig": "km3jMJC8kryTREet4UepVs0KoytbYpNNItFUjHUfGx4iVon2/crz8ytf28KmV/bx0jgu/uCKHeplIoiZ6+tSBQ=="
+  "sig": "2yceKnxXdDWs7Svn0pRpw3JlmSeU9xgiXLKXqd6+9h66jDAyjlRt4SAkvykUHU7xXcLRpYA/I2vMuXa6sn7rDA=="
 }
