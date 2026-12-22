@@ -465,24 +465,48 @@
   if (window.IntersectionObserver) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (golden) golden.pause(!seen); if (seen) { spin.playbackRate = rate; spin.play(); } else spin.pause(); }).observe(box);
   const first = pick(); box.dataset.t = first; after(2.2, () => work(first));
 })();
+// 网站上所有声音都从这里放：先整段下载并解码好，再唤醒声卡，然后才出声，开头不会被吞。
+// 蓝牙耳机、音箱闲着时会休眠，刚出声的那一下会被吞掉：先放约半秒听不见的极轻底噪叫醒它（每次播完再留 20 秒，连着点就不用再等）
+const SND = (() => {
+  const AC = window.AudioContext || window.webkitAudioContext, bytes = new Map(), bufs = new Map(); let ctx = null, hum = null, off = 0;
+  const load = f => { if (!bytes.has(f)) { const p = fetch(f).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); bytes.set(f, p); p.catch(() => bytes.delete(f)); } return bytes.get(f); };
+  const decode = async f => {
+    if (!bufs.has(f)) { const ab = (await load(f)).slice(0); bufs.set(f, await new Promise((ok, no) => { const p = ctx.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); })); }
+    return bufs.get(f);
+  };
+  const rest = () => { clearTimeout(off); off = setTimeout(() => { if (hum) { try { hum.stop(); } catch (_) {} hum.disconnect(); hum = null; } if (ctx) ctx.suspend().catch(() => {}); }, 20000); };
+  // 放一段，live() 为假表示等的时候用户已经点了停。放不了就抛错，由调用的地方退回 audio 元素
+  const play = async (f, live, ended) => {
+    if (!AC) throw 0;
+    clearTimeout(off);
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {}   // iPhone 静音键打开时也能听到
+    if (!ctx) ctx = new AC();
+    try {
+      await Promise.race([Promise.all([ctx.resume(), decode(f)]), new Promise((_, no) => setTimeout(no, 8000))]);
+    } catch (e) { rest(); throw e; }
+    if (!live()) { rest(); return null; }
+    const cold = !hum;
+    if (cold) {
+      const n = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), x = n.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() - .5) * .0006;
+      hum = ctx.createBufferSource(); hum.buffer = n; hum.loop = true; hum.connect(ctx.destination); hum.start();
+    }
+    const src = ctx.createBufferSource(), an = ctx.createAnalyser(), t0 = ctx.currentTime + (cold ? .5 : .03), d = bufs.get(f); an.fftSize = 512;
+    src.buffer = d; src.connect(an); an.connect(ctx.destination); src.start(t0, 0);
+    let over = false; const end = () => { if (over) return false; over = true; src.onended = null; rest(); return true; };
+    src.onended = () => { if (end()) ended(); };
+    return { an, dur: d.duration, pos: () => Math.max(0, ctx.currentTime - t0), stop: () => { if (end()) { try { src.stop(); } catch (_) {} src.disconnect(); } } };
+  };
+  return { load, play };
+})();
 // 首屏小鲨鱼下面的按钮：放它当前语言的那段声音，播放时头像和光圈跟着音量动；和下面「听听它的声音」不会同时响。
-// 每次都从头放：先把整段下载并解码好，每次点都新起一段从第 0 秒开始（以前用 audio 元素拨回开头，接了音量分析后经常从中间开始）
-// 文件开头已补约 0.25 秒留白；不支持网页音频的浏览器退回 audio 元素
+// 不支持网页音频的浏览器退回 audio 元素
 (() => {
   const b = document.querySelector('.say'), box = document.getElementById('auto'), wave = box.querySelector('.wave'), img = box.querySelector('img');
   const f = 'sacshark-' + (document.documentElement.classList.contains('zh') ? 'zh' : 'en') + '.mp3';
-  const AC = window.AudioContext || window.webkitAudioContext;
-  let bytes = null, buf = null, ctx = null, an = null, data = null, src = null, el = null, t0 = 0, on = false, run = 0;
-  const load = () => bytes || (bytes = fetch(f).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }));
-  load().catch(() => { bytes = null; });   // 页面一打开就开始下（文件很小）
-  const decode = async () => {
-    if (buf) return buf;
-    const ab = (await load()).slice(0);
-    buf = await new Promise((ok, no) => { const p = ctx.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); });
-    return buf;
-  };
+  let an = null, data = new Uint8Array(512), snd = null, el = null, on = false, run = 0;
+  SND.load(f).catch(() => {});   // 页面一打开就开始下（文件很小）
   const stop = () => { if (!on) return; on = false; run++;
-    if (src) { src.onended = null; try { src.stop(); } catch (_) {} src.disconnect(); src = null; }
+    if (snd) { snd.stop(); snd = null; }
     if (el) el.pause();
     b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); b.style.removeProperty('--p'); img.style.transform = ''; wave.style.opacity = ''; wave.style.transform = ''; };
   document.querySelectorAll('.hear button').forEach(x => x.addEventListener('click', stop));
@@ -492,14 +516,9 @@
     const r = ++run; on = true; b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
     let dur = 0, pos = () => 0;
     try {
-      if (!AC) throw 0;
-      if (!ctx) { ctx = new AC(); an = ctx.createAnalyser(); an.fftSize = 512; an.connect(ctx.destination); data = new Uint8Array(an.fftSize); }
-      const [, d] = await Promise.all([ctx.resume(), decode()]);
-      if (r !== run) return;
-      src = ctx.createBufferSource(); src.buffer = d; src.connect(an);
-      src.onended = () => { if (r === run) stop(); };
-      t0 = ctx.currentTime + .02; src.start(t0, 0);
-      dur = d.duration; pos = () => Math.max(0, ctx.currentTime - t0);
+      const p = await SND.play(f, () => r === run, () => { if (r === run) stop(); });
+      if (!p || r !== run) return p && p.stop();
+      snd = p; an = p.an; dur = p.dur; pos = p.pos;
     } catch (_) {   // 退回 audio 元素（没有音量分析，头像按固定节奏动）
       if (r !== run) return;
       an = null; if (!el) el = new Audio(f);
@@ -523,21 +542,30 @@
     })();
   };
 })();
-// 听听她的声音：点一下播放，再点一下停；同时只放一段，点了才下载
+// 听听她的声音：点一下播放，再点一下停；同时只放一段
 (() => {
   let now = null;
-  const stop = () => { if (!now) return; const { a, b } = now; now = null; a.pause(); b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); b.style.removeProperty('--p'); };
-  // 鼠标移上去或手指按下时就先下载，点的时候已经在本地，开头不会被吞
-  const pre = new Map(), warm = b => { if (!pre.has(b)) { const a = new Audio(b.dataset.a); a.preload = 'auto'; a.load(); pre.set(b, a); } };
+  const stop = () => { if (!now) return; const { a, b } = now; now = null; if (a.stop) a.stop(); else if (a.pause) a.pause(); b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); b.style.removeProperty('--p'); };
+  // 鼠标移上去或手指按下时就先下载，点了以后等得更短
+  const warm = b => SND.load(b.dataset.a).catch(() => {});
   document.querySelectorAll('.hear button').forEach(b => { b.addEventListener('pointerenter', () => warm(b)); b.addEventListener('pointerdown', () => warm(b)); b.addEventListener('focus', () => warm(b)); });
-  document.querySelectorAll('.hear button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.hear button').forEach(b => b.onclick = async () => {
     const same = now && now.b === b; stop(); if (same) return;
-    const a = pre.get(b) || new Audio(b.dataset.a), me = now = { a, b }; pre.delete(b);
+    const me = now = { a: {}, b };
     b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
-    a.onended = a.onerror = () => { if (now === me) stop(); };
-    a.play().catch(() => { if (now === me) stop(); });
+    const over = () => { if (now === me) stop(); };
+    let len = () => 0, pos = () => 0;
+    try {
+      const p = await SND.play(b.dataset.a, () => now === me, over);
+      if (!p || now !== me) return p && p.stop();
+      me.a = p; len = () => p.dur; pos = p.pos;
+    } catch (_) {   // 退回 audio 元素
+      if (now !== me) return;
+      const a = me.a = new Audio(b.dataset.a); a.onended = a.onerror = over; a.play().catch(over);
+      len = () => a.duration; pos = () => a.currentTime;
+    }
     fetch('/api/hear/' + b.dataset.a.replace('.mp3', ''), { method: 'POST', keepalive: true }).catch(() => {});   // 只数每段声音被播了几次：信号是空的，不用 cookie
-    (function tick() { if (now !== me) return; if (a.duration) b.style.setProperty('--p', Math.min(1, a.currentTime / a.duration)); requestAnimationFrame(tick); })();
+    (function tick() { if (now !== me) return; if (len()) b.style.setProperty('--p', Math.min(1, pos() / len())); requestAnimationFrame(tick); })();
   });
   // 左右切换角色：点箭头，或在手机上左右滑。换人时停掉正在放的声音
   const cast = document.querySelector('.cast'), who = [...cast.querySelectorAll('.iris')], dots = document.querySelectorAll('.dots i');
