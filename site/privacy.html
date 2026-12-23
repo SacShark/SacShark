@@ -107,6 +107,7 @@
     <li><b>Free model list.</b> The app reads OpenRouter's public list of models when it starts and about every 12 hours, even if you don't use OpenRouter. The request contains none of your content or keys.</li>
     <li><b>Single-player game help.</b> Only when you ask to change a game's difficulty, the Steam store is checked to see whether the game has online play.</li>
     <li><b>Phone access.</b> Off until you turn it on. The connection goes through Cloudflare, srv.us or your own Tailscale network. Phone notifications go through the push service you use (Google, Apple, Mozilla, Microsoft or Bark).</li>
+    <li><b>Syncing keys from your computer.</b> You can copy the API keys saved on your computer to your own phone. Each time, you choose the services on the computer and enter the code shown on your phone. Keys are encrypted on the computer and decrypted only on your phone. We never receive or store them. The phone keeps its own copy, so deleting a key on the computer does not remove it from the phone.</li>
     <li><b>Downloads.</b> Optional parts, such as voice models, are downloaded when you ask for them, from their publishers, model sites such as Hugging Face (or its mirror hf-mirror) and ModelScope, or our own download site.</li>
   </ul>
   <ul class="zh">
@@ -120,6 +121,7 @@
     <li><b>免费模型名单。</b>软件启动时以及之后大约每 12 小时，会读取 OpenRouter 公开的模型列表，没有使用 OpenRouter 也会读取。请求里不含你的内容和 Key。</li>
     <li><b>单机游戏助手。</b>只有你要求调整游戏难度时，才会向 Steam 商店查询这个游戏有没有联机对战。</li>
     <li><b>手机访问。</b>默认关闭。开启后，连接经由 Cloudflare、srv.us 或你自己的 Tailscale 网络；手机通知经由你使用的推送服务（谷歌、苹果、Mozilla、微软或 Bark）。</li>
+    <li><b>从电脑同步 Key。</b>你可以把电脑上保存的 API Key 复制到自己的手机。每次都要在电脑上选择服务，并输入手机上显示的核对码。Key 在电脑上加密，到你的手机上才解开，我们不会收到或保存。手机上存的是一份副本，以后在电脑上删除 Key，手机上的不会跟着删除。</li>
     <li><b>下载。</b>语音模型等可选组件，在你需要时从发布方、Hugging Face（或其镜像 hf-mirror）、魔搭等模型网站，或我们自己的下载站下载。</li>
   </ul>
   <p class="en">While the API key guide is open, the desktop app checks the clipboard for a key in that provider's format. Anything else is discarded at once, and checking stops when the guide closes. The iPhone and iPad app only checks text you newly copy while the provider's page is open in the guide. Text copied in other apps is read only when you tap Paste. Anything that isn't a key in that provider's format is discarded there too.</p>
