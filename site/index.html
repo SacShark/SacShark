@@ -640,7 +640,7 @@ const SND = (() => {
     if (ver) document.querySelectorAll('.ver').forEach(function(e){ e.textContent = ' · v' + String(ver).replace(/^v/, ''); });
   }
   fetch('version.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
-    j = j.next || j; var d = j.downloads || {}; var dv = /\/v(\d+\.\d+\.\d+)\//.exec(d['win-x64'] || '');   // 安装包可能停在前一版，装好后自动更新：按安装包的版本写
+    j = j.next || j; var d = j.downloads || {}; var dv = /\/v(\d+\.\d+\.\d+)\//.exec(d[/Mac/.test(navigator.platform) ? 'mac-arm64' : 'win-x64'] || '');   // 安装包可能停在前一版，装好后自动更新：按安装包的版本写
     setDl(d['win-x64'], d['mac-arm64'], dv ? dv[1] : j.version);
   }).catch(function(){
     fetch('https://api.github.com/repos/SacShark/SacShark/releases/latest').then(function(r){ return r.json(); }).then(function(j){

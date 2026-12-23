@@ -5,7 +5,7 @@
   "notes_url": "https://sacshark.com/changelog#v0.4.7",
   "downloads": {
     "win-x64": "https://dl.sacshark.com/releases/v0.4.2/SacShark-Setup-0.4.2.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.4.2/notarized/SacShark-0.4.2-arm64.dmg"
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.4.7/SacShark-0.4.7-arm64.dmg"
   },
   "notes": {
     "zh": "跨年烟花更完整：10 秒倒计时、真实烟花声和音乐。",
@@ -27,7 +27,12 @@
       "manifest": "https://dl.sacshark.com/app/manifests/0.4.7-mac-arm64.json",
       "manifestSha": "71e237f40df29e7bbd526920e9b15ab7164b76c6fdb0e91937c12558292d7eca",
       "compat": "7a70179dbcc3cf95",
-      "electron": "38.8.6"
+      "electron": "38.8.6",
+      "installer": {
+        "url": "https://dl.sacshark.com/releases/v0.4.7/SacShark-0.4.7-arm64.dmg",
+        "sha256": "fd92af4c9cfb67da6800b01bb8a533e4053a88c148e081429655d9bf8e05aa2a",
+        "size": 313121316
+      }
     }
   },
   "patch": {
@@ -72,5 +77,5 @@
       ]
     }
   },
-  "sig": "d29jeCv4iVcItiild+GCfbccS/TrVS1x1s4uV2c3LHPPgKT6WJqkFKKdvi95k/uryYuruBJ/6Dpf2xl9jGrCCQ=="
+  "sig": "/zCG09HHur73VeyvOQHtMNU/sz7o+Ya0tg1gN5Sx1bnIciMrmUgJJ6G1NqXAk1pMwBOjsp70Bhy8sRHT0SA9BA=="
 }
