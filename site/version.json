@@ -1,73 +1,72 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "date": "2026-12-23",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.5.0",
+  "notes_url": "https://sacshark.com/changelog#v0.5.1",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.5.0/SacShark-Setup-0.5.0.exe",
+    "win-x64": "https://dl.sacshark.com/releases/v0.5.1/SacShark-Setup-0.5.1.exe",
     "mac-arm64": "https://dl.sacshark.com/releases/v0.5.0/SacShark-0.5.0-arm64.dmg"
   },
   "notes": {
-    "zh": "助手可以操作电脑上的软件；API Key 不再默认明文保存。",
-    "en": "The assistant can use apps on your computer, and API keys are no longer saved unencrypted by default."
+    "zh": "叫一声名字就能说话，新增备忘录，中文听得更准。",
+    "en": "Say a name to talk, take notes by voice, and get better Chinese speech recognition."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.5.0-win-x64.json",
-      "manifestSha": "f3d0498fc42e32f241a70746cfad2d9a35cb61c640e1c4c705d65bd68944bb1d",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.5.1-win-x64.json",
+      "manifestSha": "890f40d5cda153d2a59110e39fae1955134b8534ae92d8084b6dbb8379180d7f",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.5.0/SacShark-Setup-0.5.0.exe",
-        "sha256": "290f854226687140e4c941122883ef0cad35834770808ee3e0745067daa78063",
-        "size": 244986144
+        "url": "https://dl.sacshark.com/releases/v0.5.1/SacShark-Setup-0.5.1.exe",
+        "sha256": "2f31138aab54d87a9b4fcb0cea104e838d59bb18cbb647bf3865ded5ac605994",
+        "size": 245088144
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.5.0-mac-arm64.json",
-      "manifestSha": "8fbcc7e396118e4bda20d1744a8ed021f6f99f10dbb57660f69c929b1bf4ef56",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.5.1-mac-arm64.json",
+      "manifestSha": "c9a81f96721f4d1b1c349ce08d4289705e1d0b1cf6a57c581211dcd22ea98c1c",
       "compat": "7a70179dbcc3cf95",
-      "electron": "38.8.6",
-      "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.5.0/SacShark-0.5.0-arm64.dmg",
-        "sha256": "b6efb913e5972523c504dfc5cbc6c0883215957eec2f0a7e5938b2517db43668",
-        "size": 313319357
-      }
+      "electron": "38.8.6"
     }
   },
   "patch": {
     "zh": {
-      "summary": "助手可以操作电脑上的软件；API Key 不再默认明文保存。",
+      "summary": "叫一声名字就能说话，新增备忘录，中文听得更准。",
       "groups": [
         {
-          "v": "0.5.0",
+          "v": "0.5.1",
           "items": [
-            "新增「操作电脑上的软件」：说一句话，助手就能用记事本、计算器、系统设置和浏览器。发送、付款、删除前会先问你，屏幕上方有停止按钮，连按两下 Esc 也能停。默认关闭，在「设置 → AI 与助手」里打开。",
-            "支持 Claude 订阅、ChatGPT 账号（免费账号也可以）、DeepSeek、通义千问、腾讯云、魔搭、OpenRouter 和 Kimi 等。",
-            "改动：Claude 账号里连接的邮件、日历、网盘等服务，以前会自动带上，现在默认关闭。需要时在「设置 → AI 与助手」里打开。",
-            "API Key 更安全：填写后马上加密保存。电脑的系统加密用不了时，Key 只留在内存里，并会告诉你；重新打开软件后要再填一次，也可以选择仍然保存。",
-            "Mac 菜单栏换成单色的鲨鱼鳍图标，会跟随菜单栏深浅变色。",
-            "修复：第一次打开软件时，自动选用的 AI 可能替换掉你刚选好的 AI。"
+            "新增「语音唤醒」：在电脑旁叫一声「Iris」或角色的名字就能说话，不用按键。还可以说「往下滚」「停」「放大」来看网页和文档（Windows）。唤醒词可以自己改；拿不准读音时，会请你念几遍。默认关闭，在「设置 → 语音」里打开。",
+            "打开语音唤醒后，麦克风会一直启用。没叫名字的话只在本机识别，马上丢弃，不保存也不上传；叫到以后、停止收听之前（约 45 秒没人说话就停）听到的话，会转成文字发给你选的 AI。",
+            "新增「备忘录」：说「记一下……」或直接打字，带时间的会到点提醒。在 Windows 上选中文字说「把这个存下来」也能记。需要时可以让 AI 整理重点。",
+            "新的中文识别模型，听得更准，数字和时间写得更规范。已经在用的，请到「设置 → 语音」把识别语言设为中文，再点「更准的中文识别」，需要下载约 175 MB。",
+            "新增「在画图里画画」（实验功能，Windows 11）：看助手在系统自带的画图里一笔一笔画出来。需要使用 Claude 或 ChatGPT 的模型。默认关闭，先打开「操作电脑上的软件」，再打开它。",
+            "聊天文字默认调小一点，可以在「设置 → 显示与语言」里改。",
+            "使用 ChatGPT 账号时，快速回复和检查不再出现在 Codex 的对话列表里。",
+            "注明各家 AI 服务对使用年龄有各自的要求；补全英文界面里没翻译的几处文字。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "The assistant can use apps on your computer, and API keys are no longer saved unencrypted by default.",
+      "summary": "Say a name to talk, take notes by voice, and get better Chinese speech recognition.",
       "groups": [
         {
-          "v": "0.5.0",
+          "v": "0.5.1",
           "items": [
-            "New: use apps on this computer. Ask, and the assistant uses your text editor, calculator, system settings and browser. It asks before sending, paying or deleting. Press Stop at the top of the screen, or Esc twice, to stop it. Off by default; turn it on in Settings → AI & assistant.",
-            "Works with a Claude subscription, ChatGPT accounts (free ones too), DeepSeek, OpenRouter, Kimi and more.",
-            "Changed: email, calendar, cloud drive and other services linked to your Claude account used to be included automatically. They are now off by default. Turn them on in Settings → AI & assistant when you need them.",
-            "Safer API keys: they are encrypted as soon as you enter them. If system encryption isn't available, keys stay in memory only and you're told so. You'll need to enter them again after reopening the app, or you can choose to save them anyway.",
-            "On Mac, the menu bar icon is now a single-color shark fin that follows light and dark menu bars.",
-            "Fixed: the first time you opened the app, the AI picked automatically could replace the one you had just chosen."
+            "New: voice wake-up. Say “Iris” or your character's name near the computer and start talking, no key needed. On Windows you can also say “scroll down”, “stop” or “zoom in” while reading. You can set your own wake word, and if SacShark isn't sure how it sounds, it asks you to say it a few times. Off by default; turn it on in Settings → Voice.",
+            "While voice wake-up is on, the microphone stays open. Anything said without the name is checked on this computer and discarded right away, not saved or uploaded. After you say the name, what is heard until it stops listening (after about 45 seconds of silence) is sent as text to the AI you chose.",
+            "New: Notes. Say “make a note…” or type. Notes with a time remind you. On Windows, you can also select text and say “save this”. Ask the AI to sort them into key points when you want.",
+            "A new Chinese speech recognition model that is more accurate and writes numbers and times properly. If you already use SacShark, go to Settings → Voice, set the recognition language to Chinese, and download it there (about 175 MB).",
+            "New: draw in Paint (experimental, Windows 11). Watch the assistant draw in the built-in Paint app, stroke by stroke. Needs a Claude or ChatGPT model. Off by default; turn on “Use apps on this computer” first, then this.",
+            "Chat text is a little smaller by default. You can change it in Settings → Display & language.",
+            "With a ChatGPT account, quick replies and checks no longer show up in your Codex chat list.",
+            "Added a note that AI services have their own age requirements, and translated a few missing parts of the English interface."
           ]
         }
       ]
     }
   },
-  "sig": "6VYaHTny6ho9YnN8bdsMH7rRZMUj4X0/qU6wr3GoSDviYmasNQlPW0OSKy9WZitIQKqFXHKcoRE5PUnzExOADA=="
+  "sig": "lohYy9dkyuKM2vvqWblK3jc50HxXZDrHgd+n0EfsCuSTGzPaPBKFDz+1l4J/DTN6veupWfgzKFFp+C6E44NTAA=="
 }

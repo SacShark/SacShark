@@ -1,6 +1,40 @@
 {
  "versions": [
   {
+   "v": "0.5.1",
+   "date": "2026-12-23",
+   "zh": {
+    "summary": "叫一声名字就能说话，新增备忘录，中文听得更准。",
+    "items": [
+     "新增「语音唤醒」：在电脑旁叫一声「Iris」或角色的名字就能说话，不用按键。还可以说「往下滚」「停」「放大」来看网页和文档（Windows）。唤醒词可以自己改；拿不准读音时，会请你念几遍。默认关闭，在「设置 → 语音」里打开。",
+     "打开语音唤醒后，麦克风会一直启用。没叫名字的话只在本机识别，马上丢弃，不保存也不上传；叫到以后、停止收听之前（约 45 秒没人说话就停）听到的话，会转成文字发给你选的 AI。",
+     "新增「备忘录」：说「记一下……」或直接打字，带时间的会到点提醒。在 Windows 上选中文字说「把这个存下来」也能记。需要时可以让 AI 整理重点。",
+     "新的中文识别模型，听得更准，数字和时间写得更规范。已经在用的，请到「设置 → 语音」把识别语言设为中文，再点「更准的中文识别」，需要下载约 175 MB。",
+     "新增「在画图里画画」（实验功能，Windows 11）：看助手在系统自带的画图里一笔一笔画出来。需要使用 Claude 或 ChatGPT 的模型。默认关闭，先打开「操作电脑上的软件」，再打开它。",
+     "聊天文字默认调小一点，可以在「设置 → 显示与语言」里改。",
+     "使用 ChatGPT 账号时，快速回复和检查不再出现在 Codex 的对话列表里。",
+     "注明各家 AI 服务对使用年龄有各自的要求；补全英文界面里没翻译的几处文字。"
+    ]
+   },
+   "en": {
+    "summary": "Say a name to talk, take notes by voice, and get better Chinese speech recognition.",
+    "items": [
+     "New: voice wake-up. Say “Iris” or your character's name near the computer and start talking, no key needed. On Windows you can also say “scroll down”, “stop” or “zoom in” while reading. You can set your own wake word, and if SacShark isn't sure how it sounds, it asks you to say it a few times. Off by default; turn it on in Settings → Voice.",
+     "While voice wake-up is on, the microphone stays open. Anything said without the name is checked on this computer and discarded right away, not saved or uploaded. After you say the name, what is heard until it stops listening (after about 45 seconds of silence) is sent as text to the AI you chose.",
+     "New: Notes. Say “make a note…” or type. Notes with a time remind you. On Windows, you can also select text and say “save this”. Ask the AI to sort them into key points when you want.",
+     "A new Chinese speech recognition model that is more accurate and writes numbers and times properly. If you already use SacShark, go to Settings → Voice, set the recognition language to Chinese, and download it there (about 175 MB).",
+     "New: draw in Paint (experimental, Windows 11). Watch the assistant draw in the built-in Paint app, stroke by stroke. Needs a Claude or ChatGPT model. Off by default; turn on “Use apps on this computer” first, then this.",
+     "Chat text is a little smaller by default. You can change it in Settings → Display & language.",
+     "With a ChatGPT account, quick replies and checks no longer show up in your Codex chat list.",
+     "Added a note that AI services have their own age requirements, and translated a few missing parts of the English interface."
+    ]
+   },
+   "size": {
+    "win": 245088144
+   },
+   "zhDate": "2026-12-24"
+  },
+  {
    "v": "0.5.0",
    "date": "2026-12-23",
    "zh": {
