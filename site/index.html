@@ -617,9 +617,9 @@ const SND = (() => {
       (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.reject()).then(function(){ say(zh ? '✓ 已复制' : '✓ Copied'); }, function(){ say('sacshark.com'); });
     };
   })();
-  // 安卓手机：安卓版放第一个，点一下就开始下载，并转到安装说明
+  // 安卓手机：安卓版放第一个；点了只进安卓页，不自动下载（用户 12-23 定）
   if (/Android/i.test(navigator.userAgent)) document.querySelectorAll('.dlAnd').forEach(function(a){
-    a.href = '/android?dl=1'; a.classList.remove('ghost'); a.parentNode.prepend(a); a.parentNode.querySelectorAll('.dlWin,.dlMac').forEach(function(b){ b.classList.add('ghost'); });
+    a.classList.remove('ghost'); a.parentNode.prepend(a); a.parentNode.querySelectorAll('.dlWin,.dlMac').forEach(function(b){ b.classList.add('ghost'); });
   });
   // 点下载后：电脑上照常下载，同时教怎么过系统的安全提示；手机上装不了，改成把链接发给自己
   (function(){

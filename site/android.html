@@ -63,7 +63,6 @@
   @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
   .get a.dl { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); } .get a.dl small { color:inherit; }
   ol { margin:8px 0 0; padding-left:22px; } ol li { color:var(--fg); }
-  .going { margin:14px 0 0 !important; padding:10px 14px; border-radius:10px; background:var(--acc-soft); } .going[hidden] { display:none; }
   .sum256 { font-size:14px; color:var(--dim); } .sum256 code { word-break:break-all; font-size:13px; }
 </style>
 <script>
@@ -82,7 +81,6 @@
   <h1 class="zh">SacShark 口袋鲨鱼 安卓版</h1>
   <p class="en lead">Runs on your phone by itself, no computer needed. Free. Android 10 or later, 64-bit.</p>
   <p class="zh lead">在手机上独立运行，不需要电脑。免费。需要 64 位的安卓 10 或更高版本。</p>
-  <p class="going" id="going" role="status" hidden><span class="en"><b>Downloading.</b> When it finishes, follow the steps below. Didn't start? Tap Download APK.</span><span class="zh"><b>正在下载。</b>下载完按下面的步骤安装。没有开始的话，点「下载安装包」。</span></p>
   <p class="get"><a class="dl" href="https://dl.sacshark.com/android/SacShark-0.4.7.apk"><span class="en">Download APK</span><span class="zh">下载安装包（APK）</span><small>v0.4.7 · 95 MB</small></a></p>
   <p class="en"><b>AI can change or delete the wrong files. Back up important files first.</b> By downloading, you agree to the <a href="/terms">Terms of Use</a>. See also the <a href="/privacy">Privacy policy</a>.</p>
   <p class="zh"><b>AI 可能误改或误删文件，重要文件请先备份。</b>下载即表示同意<a href="/terms">《使用条款》</a>。另见<a href="/privacy">《隐私政策》</a>。</p>
@@ -125,12 +123,6 @@
       b.title = d ? (zh ? '切换到浅色' : 'Switch to light') : (zh ? '切换到深色' : 'Switch to dark'); b.setAttribute('aria-label', b.title); }
     b.onclick = function(){ var n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); paint(); };
     matchMedia('(prefers-color-scheme: light)').addEventListener('change', paint); paint();
-  })();
-  // 从首页点「安卓版」过来（?dl=1）：直接开始下载。先把网址改回来，刷新或返回时不会再下一遍
-  (function(){
-    if (new URLSearchParams(location.search).get('dl') !== '1') return;
-    history.replaceState(null, '', location.pathname);
-    document.getElementById('going').hidden = false; location.href = document.querySelector('a.dl').href;
   })();
 </script>
 </body>
