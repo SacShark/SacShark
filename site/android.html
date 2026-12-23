@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SacShark for Android</title>
+<link rel="canonical" href="https://sacshark.com/android">
+<script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
+<meta name="description" content="Download SacShark for Android and see how to install it.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  /* 深色、浅色两套，跟随系统主题；颜色取自 logo：鲨鱼蓝 + 感叹号橙 */
+  :root { color-scheme:dark; --bg:#07111f; --glow:#0f2a4d; --card:#0e1b2e; --line:rgba(255,255,255,.08); --pill:rgba(255,255,255,.10);
+    --fg:#eaf1fb; --dim:#97a9c2; --acc:#2b74d6; --acc-fg:#ffffff; --acc-soft:rgba(64,150,240,.18); --acc-text:#6aaef5; --eye:#ff8a4c;
+    --shadow:0 10px 40px rgba(43,116,214,.35); --cta:linear-gradient(135deg, rgba(43,116,214,.24), rgba(43,116,214,.06)); --cta-line:rgba(64,150,240,.35); }
+  /* 手动选过主题就用手动的；没选过就跟随系统 */
+  :root[data-theme=light] { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme=dark]) { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 640px at 50% -10%, var(--glow) 0%, var(--bg) 60%); color:var(--fg);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; min-height:100vh; }
+  html.en .zh, html.zh .en { display:none !important; }
+  a { color:inherit; }
+  .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
+  .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
+  .langsw button.on { color:var(--fg); border-color:var(--acc); }
+  .langsw .theme { padding:3px 9px; margin-right:6px; }
+  main { max-width:760px; margin:0 auto; padding:28px 22px 60px; }
+  .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
+  .home img { width:34px; height:34px; }
+  h1 { font-size:34px; line-height:1.25; margin:36px 0 8px; }
+  .lead { color:var(--dim); margin:0; }
+  .lead b { color:var(--fg); font-weight:600; }
+  article { padding:28px 0; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
+  .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+  h2 { font-size:22px; line-height:1.3; margin:0; }
+  .top time { color:var(--dim); font-size:14px; }
+  .new { color:var(--acc-text); font-size:14px; font-weight:600; }
+  .label { margin:8px 0 0; width:fit-content; background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
+  .sum { margin:8px 0 0; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; color:var(--acc-text); width:fit-content; padding:4px 0; }
+  ul { margin:8px 0 0; padding-left:20px; }
+  li { margin:7px 0; color:var(--dim); font-size:15px; }
+  .get { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .get a { text-decoration:none; border:1px solid var(--pill); border-radius:10px; padding:8px 16px; font-size:15px; font-weight:600; }
+  .get a:hover { border-color:var(--acc); }
+  .get small { color:var(--dim); font-weight:400; margin-left:6px; }
+  .latest .get a { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); }
+  .latest .get small { color:inherit; }
+  .gone { color:var(--dim); font-size:14px; margin:12px 0 0; }
+  h2 { margin-top:34px; } .body p { margin:8px 0 0; } .body a { color:var(--acc-text); } .body li { font-size:16px; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
+  .get a.dl { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); } .get a.dl small { color:inherit; }
+  ol { margin:8px 0 0; padding-left:22px; } ol li { color:var(--fg); }
+  .going { margin:14px 0 0 !important; padding:10px 14px; border-radius:10px; background:var(--acc-soft); } .going[hidden] { display:none; }
+  .sum256 { font-size:14px; color:var(--dim); } .sum256 code { word-break:break-all; font-size:13px; }
+</style>
+<script>
+  (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+    document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+    if (l === 'zh') document.title = 'SacShark 口袋鲨鱼 安卓版';
+    var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
+</script>
+</head>
+<body>
+<div class="langsw"><button class="theme" id="themeBtn"></button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
+<main>
+  <a class="home" href="/"><img src="logo.png" alt="">SacShark<span class="zh">口袋鲨鱼</span></a>
+  <div class="body">
+  <h1 class="en">SacShark for Android</h1>
+  <h1 class="zh">SacShark 口袋鲨鱼 安卓版</h1>
+  <p class="en lead">Runs on your phone by itself, no computer needed. Free. Android 10 or later, 64-bit.</p>
+  <p class="zh lead">在手机上独立运行，不需要电脑。免费。需要 64 位的安卓 10 或更高版本。</p>
+  <p class="going" id="going" role="status" hidden><span class="en"><b>Downloading.</b> When it finishes, follow the steps below. Didn't start? Tap Download APK.</span><span class="zh"><b>正在下载。</b>下载完按下面的步骤安装。没有开始的话，点「下载安装包」。</span></p>
+  <p class="get"><a class="dl" href="https://dl.sacshark.com/android/SacShark-0.4.7.apk"><span class="en">Download APK</span><span class="zh">下载安装包（APK）</span><small>v0.4.7 · 95 MB</small></a></p>
+  <p class="en"><b>AI can change or delete the wrong files. Back up important files first.</b> By downloading, you agree to the <a href="/terms">Terms of Use</a>. See also the <a href="/privacy">Privacy policy</a>.</p>
+  <p class="zh"><b>AI 可能误改或误删文件，重要文件请先备份。</b>下载即表示同意<a href="/terms">《使用条款》</a>。另见<a href="/privacy">《隐私政策》</a>。</p>
+  <h2 class="en">Install</h2>
+  <h2 class="zh">怎么安装</h2>
+  <ol class="en"><li>Tap Download. If your browser warns that the file might be harmful, keep it only if you got it from sacshark.com.</li><li>Open the downloaded file. The first time, Android asks you to allow installs from your browser. Turn that on, then go back.</li><li>Tap Install. Google Play Protect may offer to scan the app first. That's fine.</li></ol>
+  <ol class="zh"><li>点「下载安装包」。浏览器如果提示文件可能有害，确认是从 sacshark.com 下载的再保留。</li><li>打开下载好的文件。第一次安装时，系统会让你允许浏览器安装应用，打开开关后返回。</li><li>点「安装」。Google Play 保护机制可能会先扫描，照常扫描即可。</li></ol>
+  <h2 class="en">Samsung phone says the app was blocked?</h2>
+  <h2 class="zh">三星手机提示已拦截？</h2>
+  <p class="en">Newer Samsung phones block every app from outside the Galaxy Store and Google Play. To install SacShark:</p>
+  <p class="zh">较新的三星手机默认不让安装应用商店以外的应用。要安装 SacShark：</p>
+  <ol class="en"><li>Open Settings → Security and privacy → Auto Blocker. If you can't find it, search for “Auto Blocker” in Settings.</li><li>Turn it off, then open the downloaded file again.</li><li>After installing, turn Auto Blocker back on. It protects your phone. You'll need to turn it off again briefly for each SacShark update.</li></ol>
+  <ol class="zh"><li>打开「设置 → 安全和隐私」，找到 Auto Blocker（中文名称因地区和版本不同，可以在设置里搜索「Auto Blocker」或「拦截」）。</li><li>先关掉它，再打开下载好的安装包。</li><li>装好后请重新打开，它能保护你的手机。以后每次更新 SacShark，也要先临时关一下。</li></ol>
+  <h2 class="en">Update</h2>
+  <h2 class="zh">怎么更新</h2>
+  <p class="en">The app tells you when there's a new version. Download it here and install it over the current one. <b>Don't uninstall first</b>: that deletes your chats, recordings, settings and keys.</p>
+  <p class="zh">有新版本时，App 里会提示。在这里下载后直接安装，会覆盖旧版本。<b>不要先卸载</b>，卸载会删除聊天、录音、设置和 Key。</p>
+  <h2 class="en">How it differs from the desktop app</h2>
+  <h2 class="zh">和桌面版有什么不同</h2>
+  <p class="en">It can chat, take meeting notes, set reminders and create documents. It can't run commands or control other apps. Replies are read in your phone's own voice; the Iris and SacShark voices play only recorded short phrases.</p>
+  <p class="zh">可以聊天、记会议、设提醒、做文档，不能运行命令或控制其他 App。朗读回复时用手机自带的声音，Iris 和 SacShark 的声音只用于录好的短句。</p>
+  <h2 class="en">Check the file</h2>
+  <h2 class="zh">核对安装包</h2>
+  <p class="en">Optional. These should match the file you downloaded.</p>
+  <p class="zh">可以不看。想确认文件没被改过，可以核对下面两串。</p>
+  <p class="sum256">SHA-256<br><code>aae997355c880a8886f1525491052f6807ae8dbe95c57b737c94462ed535a737</code></p>
+  <p class="sum256"><span class="en">Signing certificate SHA-256</span><span class="zh">签名证书 SHA-256</span><br><code>0280d6436f973d495e0d57cfe92b012e455c3cc851bd69e218c5aea4d006c991</code></p>
+  </div>
+</main>
+<script>
+  document.querySelectorAll('.langsw button').forEach(function(b){
+    if (document.documentElement.className === b.dataset.l) b.classList.add('on');
+    b.onclick = function(){ localStorage.setItem('lang', b.dataset.l); location.reload(); };
+  });
+  // 深色/浅色切换：按钮显示要切到的那个；选过就记住
+  (function(){
+    var b = document.getElementById('themeBtn'), zh = document.documentElement.className === 'zh';
+    function cur(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+    function paint(){ var d = cur() === 'dark'; b.textContent = d ? '☀' : '☾';
+      b.title = d ? (zh ? '切换到浅色' : 'Switch to light') : (zh ? '切换到深色' : 'Switch to dark'); b.setAttribute('aria-label', b.title); }
+    b.onclick = function(){ var n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); paint(); };
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', paint); paint();
+  })();
+  // 从首页点「安卓版」过来（?dl=1）：直接开始下载。先把网址改回来，刷新或返回时不会再下一遍
+  (function(){
+    if (new URLSearchParams(location.search).get('dl') !== '1') return;
+    history.replaceState(null, '', location.pathname);
+    document.getElementById('going').hidden = false; location.href = document.querySelector('a.dl').href;
+  })();
+</script>
+</body>
+</html>
