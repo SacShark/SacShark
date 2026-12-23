@@ -27,7 +27,7 @@ TLS and the basic algorithms come from OpenSSL or BoringSSL, the browser's Web C
 
 **Stored API keys.** Each key is encrypted as `iv (12 bytes) | ciphertext | tag (16 bytes)` with a random 256-bit master key. The master key is protected by Windows DPAPI, the macOS or iOS Keychain, or a key held in the Android Keystore.
 
-If that system protection isn't available, the desktop app stores API keys unencrypted. The phone apps keep them only in memory, and store them unencrypted only if the user chooses to.
+If that system protection isn't available, the apps keep newly entered API keys only in memory, and store them unencrypted only if the user chooses to. (Desktop versions before 0.5.0 stored them unencrypted in that case. Unencrypted keys left by those versions stay until they can be encrypted or the user removes them.)
 
 ## Notation
 
