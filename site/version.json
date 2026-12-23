@@ -5,7 +5,7 @@
   "notes_url": "https://sacshark.com/changelog#v0.5.0",
   "downloads": {
     "win-x64": "https://dl.sacshark.com/releases/v0.5.0/SacShark-Setup-0.5.0.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.4.8/SacShark-0.4.8-arm64.dmg"
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.5.0/SacShark-0.5.0-arm64.dmg"
   },
   "notes": {
     "zh": "助手可以操作电脑上的软件；API Key 不再默认明文保存。",
@@ -27,7 +27,12 @@
       "manifest": "https://dl.sacshark.com/app/manifests/0.5.0-mac-arm64.json",
       "manifestSha": "8fbcc7e396118e4bda20d1744a8ed021f6f99f10dbb57660f69c929b1bf4ef56",
       "compat": "7a70179dbcc3cf95",
-      "electron": "38.8.6"
+      "electron": "38.8.6",
+      "installer": {
+        "url": "https://dl.sacshark.com/releases/v0.5.0/SacShark-0.5.0-arm64.dmg",
+        "sha256": "b6efb913e5972523c504dfc5cbc6c0883215957eec2f0a7e5938b2517db43668",
+        "size": 313319357
+      }
     }
   },
   "patch": {
@@ -64,5 +69,5 @@
       ]
     }
   },
-  "sig": "kO8zjJU4CV3J4ZKInN0X7a64oBlZ79mz4M5TMfJxBp6Hu5lQKLVwUi+Hl90LYY/2TSbZgCJo5alKqSdrw38eBw=="
+  "sig": "6VYaHTny6ho9YnN8bdsMH7rRZMUj4X0/qU6wr3GoSDviYmasNQlPW0OSKy9WZitIQKqFXHKcoRE5PUnzExOADA=="
 }
