@@ -1,83 +1,72 @@
 {
-  "version": "0.4.8",
+  "version": "0.4.9",
   "date": "2026-12-23",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.4.8",
+  "notes_url": "https://sacshark.com/changelog#v0.4.9",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.4.8/SacShark-Setup-0.4.8.exe",
+    "win-x64": "https://dl.sacshark.com/releases/v0.4.9/SacShark-Setup-0.4.9.exe",
     "mac-arm64": "https://dl.sacshark.com/releases/v0.4.8/SacShark-0.4.8-arm64.dmg"
   },
   "notes": {
-    "zh": "语音输入更准：自动改正听错的字，不再漏掉最后一个词。",
-    "en": "More accurate voice input: misheard words are corrected, and the last word is no longer cut off."
+    "zh": "可以开机自动启动，改错字更快，还会提前一晚告诉你明天的雨雪。",
+    "en": "Open at login, faster voice correction, and a heads-up the evening before rain or snow."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.8-win-x64.json",
-      "manifestSha": "644bb48df0dd1caa70183a73ae0a9add14c8115715928ddb157c723f405d06e6",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.9-win-x64.json",
+      "manifestSha": "f1b1b1616dd7b8dbbf916bdb8fa802bc713cd3b4d77458a4c0cb6fbdbd32db1b",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.4.8/SacShark-Setup-0.4.8.exe",
-        "sha256": "a5b34ef48c8991fa0464ecf9725ac56de913b70ab3f1334ef28d5e3320d551d6",
-        "size": 244877024
+        "url": "https://dl.sacshark.com/releases/v0.4.9/SacShark-Setup-0.4.9.exe",
+        "sha256": "44b42be3357398bc277d40316e888cc9fbf6dda297cf8e21895f1636363512f7",
+        "size": 244886064
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.8-mac-arm64.json",
-      "manifestSha": "35ffe013e88c1aac71b6fb1455a2e7658df8acf1a3ef904f11439d3deedbb993",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.9-mac-arm64.json",
+      "manifestSha": "ef9606e016ff4e372197625e9c1b6028be8729e9b35eef0bbfb55950da5c2016",
       "compat": "7a70179dbcc3cf95",
-      "electron": "38.8.6",
-      "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.4.8/SacShark-0.4.8-arm64.dmg",
-        "sha256": "6548e4bec3b04ae31637c8d4e6e9fc0b2be4324fe58e99bf733df5a311b33e0a",
-        "size": 313196721
-      }
+      "electron": "38.8.6"
     }
   },
   "patch": {
     "zh": {
-      "summary": "语音输入更准：自动改正听错的字，不再漏掉最后一个词。",
+      "summary": "可以开机自动启动，改错字更快，还会提前一晚告诉你明天的雨雪。",
       "groups": [
         {
-          "v": "0.4.8",
+          "v": "0.4.9",
           "items": [
-            "松手后自动改正听错的字词，不满意可以点「还原」。识别出的文字会在发送前先发给你选择的 AI 服务；可以在设置里关闭「自动纠错」。",
-            "松手后多录 0.3 秒，说完立刻松手也不容易漏掉最后一个词。",
-            "识别语言选「英语」时，可以使用更准的英语模型（130 MB），按住说话和会议都能用。以前下载过模型的，在「设置 → 语音」里点下载即可更换。",
-            "Mac 也可以按键说话，默认关闭，在设置里打开。Windows 和 Mac 都可以自己选按哪个键。",
-            "手机连上后，主界面顶部会显示这台手机是否在线。",
-            "为手机 App 做好准备：App 上线后，可以把电脑上存的 Key 加密同步过去，要先在电脑上确认。",
-            "Mac 收文件时，不再因为系统询问「下载」权限而卡住。",
-            "修复：Mac 上导入有些录音笔的 WAV 录音会失败。",
-            "修复：同时收到几个同名文件时，可能互相覆盖。",
-            "修复：会议提醒里，听错的英文名字有时没有改过来。",
-            "修复：英文界面里有几处文字没有翻译。"
+            "新增「开机自动启动」：登录电脑后在后台启动，手机随时能连上。默认关闭，在「设置 → 通用」里打开。",
+            "「使用入门」新增会议和上课记录、按住说话、调低游戏难度。以前关闭过使用入门的，会看到「新功能」，只列新增的内容。",
+            "语音自动改错字更快：按下说话时提前准备，并为每家 AI 换用更快的设置。",
+            "晚上 8 点后，如果明天有雨雪、大风、明显降温或极端气温，会提前告诉你。可以在「设置 → 通知与提醒」里关闭。",
+            "有雨雪时，天气会直接显示雨雪情况，更新也更及时。",
+            "Mac 第一次关闭窗口时，会提示软件仍在后台运行、从哪里打开。",
+            "修复：英语识别把“between one hundred and fifty and two hundred”这类范围的数字写错。",
+            "修复：Mac 刚打开软件就自动更新时，可能弹出「启动失败」而停住。重新下载安装后生效。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "More accurate voice input: misheard words are corrected, and the last word is no longer cut off.",
+      "summary": "Open at login, faster voice correction, and a heads-up the evening before rain or snow.",
       "groups": [
         {
-          "v": "0.4.8",
+          "v": "0.4.9",
           "items": [
-            "Misheard words are corrected after you let go, and \"Undo\" brings back the original. The recognized text goes to your chosen AI service before you send it. You can turn off auto-correct in Settings.",
-            "Recording continues for 0.3 seconds after you let go, so the last word is less likely to be lost.",
-            "When the recognition language is English, you can use a more accurate English model (130 MB) for hold to talk and meetings. If you already have a speech model, download it in Settings → Voice to switch.",
-            "Push to talk now works on Mac. It is off by default; turn it on in Settings. On both Windows and Mac, you can choose which key to hold.",
-            "When a phone is connected, the top of the home screen shows whether it's online.",
-            "Ready for the phone app: once it's out, you can sync the API keys saved on your computer to it, encrypted, after you confirm on the computer.",
-            "On Mac, receiving files no longer freezes the app while macOS asks for access to Downloads.",
-            "Fixed: on Mac, WAV files from some voice recorders couldn't be imported.",
-            "Fixed: files with the same name received at the same time could overwrite each other.",
-            "Fixed: misheard English names were sometimes left uncorrected in meeting alerts.",
-            "Fixed: a few untranslated labels in the English interface."
+            "New: open at login. SacShark starts in the background when you sign in, so your phone can always connect. It is off by default; turn it on in Settings → General.",
+            "Getting started now covers meeting and class notes, hold to talk, and making a game easier. If you closed it before, you'll see “New features” with only what was added.",
+            "Faster voice correction: it gets ready while you're still speaking, with faster settings for each AI service.",
+            "After 8 pm, you're told if tomorrow brings rain, snow, strong wind, a sharp drop in temperature or extreme temperatures. You can turn this off in Settings → Notifications.",
+            "The weather tile shows rain and snow when there is any, and updates sooner.",
+            "On Mac, the first time you close the window, you're told that SacShark is still running and where to open it.",
+            "Fixed: English speech recognition got the numbers wrong in ranges like “between one hundred and fifty and two hundred”.",
+            "Fixed: on Mac, an update right after opening the app could stop at “Failed to start”. Takes effect after you download and install the app again."
           ]
         }
       ]
     }
   },
-  "sig": "1LgMzfxSdlY49EG33CC8mUFeKNaCthQ1B56IWRCUEyMqd6W9OQyVb4pFlSum2QhgAhaz/gdqUkEA3DgDY6pIBg=="
+  "sig": "rk51vaHywg2ptmzhNKuKCJQ7CFdG7YCdmuAxe+nCBJ4dR84LmUaD1TrxOWzGhn0B4ENVfLIsJ7nTkfcowRYIDg=="
 }
