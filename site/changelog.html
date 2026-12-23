@@ -108,7 +108,7 @@
         a.appendChild(top); if (x.label) a.appendChild(el('p', 'label', zh ? x.label.zh : x.label.en)); a.appendChild(el('p', 'sum', t.summary));
         var s = x.size || {}, g = el('div', 'get');
         if (s.win) g.appendChild(link(x.v, L('Windows 版', 'Windows'), 'SacShark-Setup-' + x.v + '.exe', s.win));
-        if (s.mac) g.appendChild(link(x.v, L('Mac 版', 'Mac'), 'SacShark-' + x.v + '-arm64.dmg', s.mac));
+        if (s.mac) g.appendChild(link(x.v, L('Mac 版', 'Mac'), (s.macDir || '') + 'SacShark-' + x.v + '-arm64.dmg', s.mac));
         a.appendChild(g.children.length ? g : el('p', 'gone', L('这个版本已不提供安装包。', 'The installer for this version is no longer available.')));
         var de = el('details'), ul = el('ul'); de.appendChild(el('summary', '', L('更新内容（' + t.items.length + ' 项）', "What's new (" + t.items.length + ')')));
         t.items.forEach(function(s){ ul.appendChild(el('li', '', s)); }); de.appendChild(ul); if (!i || location.hash === '#v' + x.v) de.open = true; a.appendChild(de);
