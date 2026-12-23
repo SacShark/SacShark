@@ -1,8 +1,8 @@
 {
- "code": 1,
- "version": "0.4.7",
+ "code": 5,
+ "version": "0.4.7.4",
  "notes": {
-  "zh": "",
-  "en": ""
+  "zh": "可以导出和导入数据，换手机时带走聊天和文件。不再支持 http:// 开头的中转站地址，因为不加密。",
+  "en": "Export and import your data to take chats and files to a new phone. Relay addresses starting with http:// are no longer supported because they aren't encrypted."
  }
 }
