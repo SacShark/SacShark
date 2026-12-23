@@ -1,66 +1,59 @@
 {
-  "version": "0.5.2",
+  "version": "0.5.3",
   "date": "2026-12-23",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.5.2",
+  "notes_url": "https://sacshark.com/changelog#v0.5.3",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.5.2/SacShark-Setup-0.5.2.exe",
+    "win-x64": "https://dl.sacshark.com/releases/v0.5.3/SacShark-Setup-0.5.3.exe",
     "mac-arm64": "https://dl.sacshark.com/releases/v0.5.0/SacShark-0.5.0-arm64.dmg"
   },
   "notes": {
-    "zh": "Mac 上也能用语音滚动和放大，放大会对准正文。",
-    "en": "Scroll and zoom by voice on Mac too, with zoom that fits the main text."
+    "zh": "说「放大」「往上」，听得更准。",
+    "en": "Better recognition of “zoom in” and “scroll up” in Chinese."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.5.2-win-x64.json",
-      "manifestSha": "f368b4f7ef3fc7ba2a31e352087442998b1bc68ecca6f62d28519d5d584fecf7",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.5.3-win-x64.json",
+      "manifestSha": "094a3897f427e7ea8e1118006ec746fa4e4dd7b4bbd95deff091499b4c76438a",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.5.2/SacShark-Setup-0.5.2.exe",
-        "sha256": "d30e472a01fdbc253307de92278f51c08cc56ad3073ff236a5cea0f22ebbd0d5",
-        "size": 245161000
+        "url": "https://dl.sacshark.com/releases/v0.5.3/SacShark-Setup-0.5.3.exe",
+        "sha256": "b36c3bb6859a1229ba72ff2d8915880cf0a16489a7a2554d0ff11a889b2a2a0c",
+        "size": 245161528
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.5.2-mac-arm64.json",
-      "manifestSha": "d5c889e33d0d1ad8d267b0a812a0e79c7a2fadb82bdc13f903225d1a4322bcf5",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.5.3-mac-arm64.json",
+      "manifestSha": "4c9d2024d583d356525fac236b2d8409c8ef72928d69699d2cbcbce065f0ea5d",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6"
     }
   },
   "patch": {
     "zh": {
-      "summary": "Mac 上也能用语音滚动和放大，放大会对准正文。",
+      "summary": "说「放大」「往上」，听得更准。",
       "groups": [
         {
-          "v": "0.5.2",
+          "v": "0.5.3",
           "items": [
-            "叫名字以后，在 Apple 芯片的 Mac 上也能说「往下滚」「停」「放大」了，说法和 Windows 一样。第一次用需要在「系统设置 → 隐私与安全性 → 辅助功能」里允许 SacShark。",
-            "说「放大」会对准网页正文，放到差不多占满窗口，版面不会重排。按 Esc，或者说「恢复」「没事了」就还原。",
-            "「往下往下」「放大放大」这样连着说两遍，现在也听得懂。",
-            "修复：电脑上装了好几份 Codex 时，可能选中旧的那份，导致使用 ChatGPT 账号的任务每次都出错。",
-            "选的模型当前账号用不了时，会说明原因和怎么解决。"
+            "修复：叫名字以后说「放大」「往上」，有时会被听成「放假」「晚上」，结果没有放大或滚动。现在整句只有这几个字时，会按「放大」「往上」来做。Windows 和 Mac 都改了。",
+            "单说「晚上」不会滚动，要连说两遍，或者 15 秒内滚动过才算。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Scroll and zoom by voice on Mac too, with zoom that fits the main text.",
+      "summary": "Better recognition of “zoom in” and “scroll up” in Chinese.",
       "groups": [
         {
-          "v": "0.5.2",
+          "v": "0.5.3",
           "items": [
-            "After you say the name, “scroll down”, “stop” and “zoom in” now also work on Macs with Apple silicon, just like on Windows. The first time, allow SacShark in System Settings → Privacy & Security → Accessibility.",
-            "“Zoom in” now fits the main text of a page to the window without changing its layout. Press Esc, or say “reset” or “never mind”, to undo it.",
-            "Saying a command twice in a row, like “scroll down, scroll down”, now works.",
-            "Fixed: with more than one copy of Codex installed, SacShark could pick an old one, and every task using a ChatGPT account failed.",
-            "If your account can't use the selected model, the message now explains why and what to do."
+            "Fixed: after the name, the Chinese commands for “zoom in” and “scroll up” were sometimes misheard as similar-sounding words, so nothing happened. SacShark now recognizes them, on both Windows and Mac."
           ]
         }
       ]
     }
   },
-  "sig": "+5NziNekvJjgfexpQZfbBB0tcuQg8Elw24kNNd4AdvpgR75eJpCCoeC+fvomlqjHI90ykhWCiy5kuNnyuzlICQ=="
+  "sig": "5v2HP/8hkEzqHD323g7MslRGMDZ3lWl9GK3OyXVpVAtUcoUrpituPIuUv5v1sOCuFNvGubJKEpGSd7o5W5VfDw=="
 }

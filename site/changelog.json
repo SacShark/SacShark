@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "v": "0.5.3",
+   "date": "2026-12-23",
+   "zh": {
+    "summary": "说「放大」「往上」，听得更准。",
+    "items": [
+     "修复：叫名字以后说「放大」「往上」，有时会被听成「放假」「晚上」，结果没有放大或滚动。现在整句只有这几个字时，会按「放大」「往上」来做。Windows 和 Mac 都改了。",
+     "单说「晚上」不会滚动，要连说两遍，或者 15 秒内滚动过才算。"
+    ]
+   },
+   "en": {
+    "summary": "Better recognition of “zoom in” and “scroll up” in Chinese.",
+    "items": [
+     "Fixed: after the name, the Chinese commands for “zoom in” and “scroll up” were sometimes misheard as similar-sounding words, so nothing happened. SacShark now recognizes them, on both Windows and Mac."
+    ]
+   },
+   "size": {
+    "win": 245161528
+   },
+   "zhDate": "2026-12-24"
+  },
+  {
    "v": "0.5.2",
    "date": "2026-12-23",
    "zh": {
