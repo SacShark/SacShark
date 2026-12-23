@@ -5,7 +5,7 @@
   "notes_url": "https://sacshark.com/changelog#v0.5.3",
   "downloads": {
     "win-x64": "https://dl.sacshark.com/releases/v0.5.3/SacShark-Setup-0.5.3.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.5.0/SacShark-0.5.0-arm64.dmg"
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.5.3/SacShark-0.5.3-arm64.dmg"
   },
   "notes": {
     "zh": "说「放大」「往上」，听得更准。",
@@ -55,5 +55,5 @@
       ]
     }
   },
-  "sig": "5v2HP/8hkEzqHD323g7MslRGMDZ3lWl9GK3OyXVpVAtUcoUrpituPIuUv5v1sOCuFNvGubJKEpGSd7o5W5VfDw=="
+  "sig": "DxGQ1VfegJVgHxwMJjyCO/J/jzr6RfVnkZsl4wdO85RusZqF4ASov5MX7pnYWh53Xnk3o/fuuHSsmSmml4t6DA=="
 }
