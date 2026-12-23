@@ -64,6 +64,7 @@
   .get a.dl { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); } .get a.dl small { color:inherit; }
   ol { margin:8px 0 0; padding-left:22px; } ol li { color:var(--fg); }
   .sum256 { font-size:14px; color:var(--dim); } .sum256 code { word-break:break-all; font-size:13px; }
+  .play { margin-top:22px; padding:16px 18px 18px; border:1px solid var(--cta-line); border-radius:14px; background:var(--cta); } .play p:first-child, .play .en:first-child + .zh { margin-top:0; } .play .note { font-size:14px; color:var(--dim); margin-top:12px; }
 </style>
 <script>
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
@@ -84,6 +85,15 @@
   <p class="get"><a class="dl" href="https://dl.sacshark.com/android/SacShark-0.4.7.apk"><span class="en">Download APK</span><span class="zh">下载安装包（APK）</span><small>v0.4.7 · 95 MB</small></a></p>
   <p class="en"><b>AI can change or delete the wrong files. Back up important files first.</b> By downloading, you agree to the <a href="/terms">Terms of Use</a>. See also the <a href="/privacy">Privacy policy</a>.</p>
   <p class="zh"><b>AI 可能误改或误删文件，重要文件请先备份。</b>下载即表示同意<a href="/terms">《使用条款》</a>。另见<a href="/privacy">《隐私政策》</a>。</p>
+  <section class="play">
+    <p class="en"><b>Help us get SacShark on Google Play.</b> Join the test group with your Google account, then install SacShark from Google Play. It's free. We'd love to have you with us for a couple of weeks, and you can leave at any time.</p>
+    <p class="zh"><b>帮我们把 SacShark 送上 Google Play。</b>用谷歌账号加入测试群组，再从 Google Play 安装就行。免费，欢迎多用两周，帮我们把它做得更好，也可以随时退出。</p>
+    <p class="get"><a href="https://groups.google.com/g/sacshark-testers" target="_blank" rel="noopener"><span class="en">1. Join the test group</span><span class="zh">1. 加入测试群组</span></a><a href="https://play.google.com/apps/testing/com.sacshark.android" target="_blank" rel="noopener"><span class="en">2. Join the test and install</span><span class="zh">2. 参加测试并安装</span></a></p>
+    <p class="en note">Use the same Google account for both steps. Not available in mainland China or France yet.</p>
+    <p class="en note">Already using the version from our website? Don't uninstall it. Open SacShark in the Google Play Store app on your phone and tap “Update from Play”. Your chats and settings stay. In a browser, the button may still say “Install”. That's normal.</p>
+    <p class="zh note">两步要用同一个谷歌账号。中国大陆和法国暂不支持。</p>
+    <p class="zh note">手机上装过官网版也没关系，不用卸载。在手机的 Google Play 商店 App 里打开 SacShark，点更新按钮，聊天和设置都会保留。浏览器网页上的按钮可能仍显示「安装」，这是正常的。</p>
+  </section>
   <h2 class="en">Install</h2>
   <h2 class="zh">怎么安装</h2>
   <ol class="en"><li>Tap Download. If your browser warns that the file might be harmful, keep it only if you got it from sacshark.com.</li><li>Open the downloaded file. The first time, Android asks you to allow installs from your browser. Turn that on, then go back.</li><li>Tap Install. Google Play Protect may offer to scan the app first. That's fine.</li></ol>
