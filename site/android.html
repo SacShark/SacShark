@@ -64,7 +64,17 @@
   .get a.dl { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); } .get a.dl small { color:inherit; }
   ol { margin:8px 0 0; padding-left:22px; } ol li { color:var(--fg); }
   .sum256 { font-size:14px; color:var(--dim); } .sum256 code { word-break:break-all; font-size:13px; }
-  .play { margin-top:22px; padding:16px 18px 18px; border:1px solid var(--cta-line); border-radius:14px; background:var(--cta); } .play p:first-child, .play .en:first-child + .zh { margin-top:0; } .play .note { font-size:14px; color:var(--dim); margin-top:12px; }
+  /* 招募测试：深浅两套主题都用同一块品牌蓝，白字白按钮 */
+  .play { position:relative; overflow:hidden; margin-top:28px; padding:26px 28px 24px; border-radius:20px; color:#fff; background:radial-gradient(420px 300px at 92% 0%, #58b4ff 0%, rgba(88,180,255,0) 70%), linear-gradient(135deg, #1550ad 0%, #1f6fdc 100%); box-shadow:0 14px 36px rgba(20,80,173,.28); }
+  .play .fin { position:absolute; right:20px; top:20px; width:226px; height:auto; filter:drop-shadow(0 8px 16px rgba(4,24,64,.35)); }
+  .play .tag { margin:0; font-size:14px; font-weight:600; color:#d3e8ff; } .play h2 { margin:4px 250px 0 0; font-size:28px; line-height:1.28; }
+  .play .auto { display:flex; align-items:center; gap:8px; margin:12px 250px 0 0; font-size:17px; font-weight:600; line-height:1.45; } .play .auto svg { flex:none; width:22px; height:22px; }
+  html.en .play .auto.zh, html.zh .play .auto.en { display:none; }
+  .play .say { margin-top:14px; color:#eaf4ff; }
+  .play .get { margin-top:18px; } .play .get a { flex:1 1 220px; display:flex; align-items:center; justify-content:center; gap:10px; padding:12px 16px; font-size:16px; background:#fff; border-color:#fff; color:#124a9f; box-shadow:0 4px 12px rgba(4,24,64,.18); } .play .get a:hover { background:#eaf4ff; border-color:#eaf4ff; }
+  .play .get i { display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#124a9f; color:#fff; font-style:normal; font-size:14px; }
+  .play .note { font-size:14px; color:#dcecff; margin-top:14px; } .play .note + .note, .play .note + .note + .note { margin-top:8px; } .play :focus-visible { outline-color:#fff; }
+  @media (max-width:640px) { .play { padding:20px 18px; } .play .fin { position:static; display:block; width:210px; margin:0 auto 12px; } .play h2 { font-size:24px; margin-right:0; } .play .auto { margin-right:0; align-items:flex-start; } }
 </style>
 <script>
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
@@ -86,9 +96,21 @@
   <p class="en"><b>AI can change or delete the wrong files. Back up important files first.</b> By downloading, you agree to the <a href="/terms">Terms of Use</a>. See also the <a href="/privacy">Privacy policy</a>.</p>
   <p class="zh"><b>AI 可能误改或误删文件，重要文件请先备份。</b>下载即表示同意<a href="/terms">《使用条款》</a>。另见<a href="/privacy">《隐私政策》</a>。</p>
   <section class="play">
-    <p class="en"><b>Help us get SacShark on Google Play.</b> Join the test group with your Google account, then install SacShark from Google Play. It's free. We'd love to have you with us for a couple of weeks, and you can leave at any time.</p>
-    <p class="zh"><b>帮我们把 SacShark 送上 Google Play。</b>用谷歌账号加入测试群组，再从 Google Play 安装就行。免费，欢迎多用两周，帮我们把它做得更好，也可以随时退出。</p>
-    <p class="get"><a href="https://groups.google.com/g/sacshark-testers" target="_blank" rel="noopener"><span class="en">1. Join the test group</span><span class="zh">1. 加入测试群组</span></a><a href="https://play.google.com/apps/testing/com.sacshark.android" target="_blank" rel="noopener"><span class="en">2. Join the test and install</span><span class="zh">2. 参加测试并安装</span></a></p>
+    <svg class="fin" viewBox="0 0 270 150" aria-hidden="true">
+      <image href="logo.png" x="0" y="14" width="126" height="126"/>
+      <path d="M112 40 C134 14 160 14 176 34" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/><path d="M166 34l12 4 3-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="rotate(7 222 82)"><rect x="185" y="18" width="74" height="126" rx="14" fill="#0b2c66"/><rect x="190" y="23" width="64" height="116" rx="10" fill="#f3f9ff"/><rect x="211" y="28" width="22" height="5" rx="2.5" fill="#0b2c66"/>
+        <rect x="201" y="44" width="42" height="42" rx="11" fill="#cfe6ff"/><image href="logo.png" x="203" y="46" width="38" height="38"/>
+        <rect x="201" y="96" width="42" height="7" rx="3.5" fill="#c3d8f0"/><rect x="201" y="96" width="31" height="7" rx="3.5" fill="#1f6fdc"/><rect x="201" y="110" width="42" height="16" rx="8" fill="#1f6fdc"/><path d="M216 118l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </svg>
+    <p class="tag"><span class="en">Testers wanted</span><span class="zh">招募测试</span></p>
+    <h2 class="en">Join the Google Play test and get automatic updates</h2>
+    <h2 class="zh">加入 Google Play 测试，<span style="white-space:nowrap">即可自动更新</span></h2>
+    <p class="en auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 00-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0014.3 4l1.7-2M20 20v-5h-5"/></svg><span>Starts once you install from Google Play.</span></p>
+    <p class="zh auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 00-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0014.3 4l1.7-2M20 20v-5h-5"/></svg><span>从 Google Play 装好就生效，<span style="white-space:nowrap">不用再手动下载安装包。</span></span></p>
+    <p class="en say">Join the test group with your Google account, then install SacShark from Google Play. It's free, and you can leave at any time. Staying for a couple of weeks helps us launch on Google Play.</p>
+    <p class="zh say">用谷歌账号加入测试群组，再从 Google Play 安装就行。免费，随时可以退出。欢迎多用两周，帮我们正式上架 Google Play。</p>
+    <p class="get"><a href="https://groups.google.com/g/sacshark-testers" target="_blank" rel="noopener"><i>1</i><span class="en">Join the test group</span><span class="zh">加入测试群组</span></a><a href="https://play.google.com/apps/testing/com.sacshark.android" target="_blank" rel="noopener"><i>2</i><span class="en">Join the test and install</span><span class="zh">参加测试并安装</span></a></p>
     <p class="en note">Use the same Google account for both steps. Not available in mainland China or France yet.</p>
     <p class="en note">Already using the version from our website? Don't uninstall it. Open SacShark in the Google Play Store app on your phone and tap “Update from Play”. Your chats and settings stay. In a browser, the button may still say “Install”. That's normal.</p>
     <p class="zh note">两步要用同一个谷歌账号。中国大陆和法国暂不支持。</p>
