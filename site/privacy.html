@@ -76,8 +76,8 @@
   <div class="body">
   <h1 class="en">Privacy policy</h1>
   <h1 class="zh">隐私政策</h1>
-  <p class="en lead">Effective December 22, 2026. Applies to the SacShark desktop app, the iPhone and iPad app, the Android app, and sacshark.com.</p>
-  <p class="zh lead">2026 年 12 月 22 日起生效，适用于 SacShark 口袋鲨鱼桌面版、iPhone 和 iPad 版、安卓版，以及 sacshark.com。</p>
+  <p class="en lead">Effective December 23, 2026. Applies to the SacShark desktop app, the iPhone and iPad app, the Android app, and sacshark.com.</p>
+  <p class="zh lead">2026 年 12 月 23 日起生效，适用于 SacShark 口袋鲨鱼桌面版、iPhone 和 iPad 版、安卓版，以及 sacshark.com。</p>
   <h2 class="en">In short</h2>
   <h2 class="zh">简单说</h2>
   <p class="en">The app doesn't collect who you are, what you say, or what you do. We run no server that stores your chats, files, settings or keys; they stay on your device. What you ask goes to the AI provider you choose, not to us. There is no account to sign up for, no ads, and no data for sale.</p>
@@ -117,6 +117,8 @@
     <li><b>Weather and maps.</b> The chosen city's location goes to Open-Meteo. Maps load from RainViewer, NASA and Windy.</li>
     <li><b>Region check.</b> The app looks up the country of your internet connection through Cloudflare or ipip.net, to warn you about AI services that don't support your region. The desktop app also asks OpenAI's sign-in server which country it sees, to decide whether to offer ChatGPT sign-in.</li>
     <li><b>Free model list.</b> The app reads OpenRouter's public list of models when it starts and about every 12 hours, even if you don't use OpenRouter. The request contains none of your content or keys.</li>
+    <li><b>Using apps on your computer.</b> Off by default. When it is on, the AI can use your text editor, calculator, system settings and a browser window it opens itself (signed in as you are), when you ask it to. To do the task, the text in those windows is sent to the AI provider you chose. It takes no screenshots, and does not read password fields or your other windows.</li>
+    <li><b>Services linked to your Claude account.</b> Off by default, and only available with a Claude subscription. When on, the AI can read and work with content in services you connected on claude.ai (such as Gmail, calendars and cloud drives) when you ask it to. Anthropic handles that content under your Claude account; it does not pass through us.</li>
     <li><b>Single-player game help.</b> Only when you ask to change a game's difficulty, the Steam store is checked to see whether the game has online play.</li>
     <li><b>Phone access.</b> Off until you turn it on. The connection goes through Cloudflare, srv.us or your own Tailscale network. Phone notifications go through the push service you use (Google, Apple, Mozilla, Microsoft or Bark).</li>
     <li><b>Syncing keys from your computer.</b> You can copy the API keys saved on your computer to your own phone. Each time, you choose the services on the computer and enter the code shown on your phone. Keys are encrypted on the computer and decrypted only on your phone. We never receive or store them. The phone keeps its own copy, so deleting a key on the computer does not remove it from the phone.</li>
@@ -131,6 +133,8 @@
     <li><b>天气和地图。</b>所选城市的位置会发给 Open-Meteo；地图来自 RainViewer、NASA 和 Windy。</li>
     <li><b>地区检查。</b>软件通过 Cloudflare 或 ipip.net 查询网络所在的国家或地区，用来提醒哪些 AI 服务不支持你所在的地区。桌面版还会向 OpenAI 的登录服务器查询它看到的国家或地区，用来决定是否显示 ChatGPT 登录。</li>
     <li><b>免费模型名单。</b>软件启动时以及之后大约每 12 小时，会读取 OpenRouter 公开的模型列表，没有使用 OpenRouter 也会读取。请求里不含你的内容和 Key。</li>
+    <li><b>操作电脑上的软件。</b>默认关闭。开启后，AI 可以按你的要求使用记事本或文本编辑、计算器、系统设置，以及它自己新开的浏览器窗口（带着你的登录状态）。为了完成任务，这些窗口里的文字会发给你选的 AI 服务商。不截图，不读取密码框，也不读取你的其他窗口。</li>
+    <li><b>Claude 账号连接的服务。</b>默认关闭，只在使用 Claude 订阅时可用。开启后，AI 可以按你的要求读取和处理你在 claude.ai 里连接的服务（如 Gmail、日历、网盘）里的内容。这些内容由 Anthropic 按你的 Claude 账号处理，不经过我们。</li>
     <li><b>单机游戏助手。</b>只有你要求调整游戏难度时，才会向 Steam 商店查询这个游戏有没有联机对战。</li>
     <li><b>手机访问。</b>默认关闭。开启后，连接经由 Cloudflare、srv.us 或你自己的 Tailscale 网络；手机通知经由你使用的推送服务（谷歌、苹果、Mozilla、微软或 Bark）。</li>
     <li><b>从电脑同步 Key。</b>你可以把电脑上保存的 API Key 复制到自己的手机。每次都要在电脑上选择服务，并输入手机上显示的核对码。Key 在电脑上加密，到你的手机上才解开，我们不会收到或保存。手机上存的是一份副本，以后在电脑上删除 Key，手机上的不会跟着删除。</li>

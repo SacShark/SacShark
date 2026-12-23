@@ -1,72 +1,68 @@
 {
-  "version": "0.4.9",
+  "version": "0.5.0",
   "date": "2026-12-23",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.4.9",
+  "notes_url": "https://sacshark.com/changelog#v0.5.0",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.4.9/SacShark-Setup-0.4.9.exe",
+    "win-x64": "https://dl.sacshark.com/releases/v0.5.0/SacShark-Setup-0.5.0.exe",
     "mac-arm64": "https://dl.sacshark.com/releases/v0.4.8/SacShark-0.4.8-arm64.dmg"
   },
   "notes": {
-    "zh": "可以开机自动启动，改错字更快，还会提前一晚告诉你明天的雨雪。",
-    "en": "Open at login, faster voice correction, and a heads-up the evening before rain or snow."
+    "zh": "助手可以操作电脑上的软件；API Key 不再默认明文保存。",
+    "en": "The assistant can use apps on your computer, and API keys are no longer saved unencrypted by default."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.9-win-x64.json",
-      "manifestSha": "f1b1b1616dd7b8dbbf916bdb8fa802bc713cd3b4d77458a4c0cb6fbdbd32db1b",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.5.0-win-x64.json",
+      "manifestSha": "f3d0498fc42e32f241a70746cfad2d9a35cb61c640e1c4c705d65bd68944bb1d",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.4.9/SacShark-Setup-0.4.9.exe",
-        "sha256": "44b42be3357398bc277d40316e888cc9fbf6dda297cf8e21895f1636363512f7",
-        "size": 244886064
+        "url": "https://dl.sacshark.com/releases/v0.5.0/SacShark-Setup-0.5.0.exe",
+        "sha256": "290f854226687140e4c941122883ef0cad35834770808ee3e0745067daa78063",
+        "size": 244986144
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.9-mac-arm64.json",
-      "manifestSha": "ef9606e016ff4e372197625e9c1b6028be8729e9b35eef0bbfb55950da5c2016",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.5.0-mac-arm64.json",
+      "manifestSha": "8fbcc7e396118e4bda20d1744a8ed021f6f99f10dbb57660f69c929b1bf4ef56",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6"
     }
   },
   "patch": {
     "zh": {
-      "summary": "可以开机自动启动，改错字更快，还会提前一晚告诉你明天的雨雪。",
+      "summary": "助手可以操作电脑上的软件；API Key 不再默认明文保存。",
       "groups": [
         {
-          "v": "0.4.9",
+          "v": "0.5.0",
           "items": [
-            "新增「开机自动启动」：登录电脑后在后台启动，手机随时能连上。默认关闭，在「设置 → 通用」里打开。",
-            "「使用入门」新增会议和上课记录、按住说话、调低游戏难度。以前关闭过使用入门的，会看到「新功能」，只列新增的内容。",
-            "语音自动改错字更快：按下说话时提前准备，并为每家 AI 换用更快的设置。",
-            "晚上 8 点后，如果明天有雨雪、大风、明显降温或极端气温，会提前告诉你。可以在「设置 → 通知与提醒」里关闭。",
-            "有雨雪时，天气会直接显示雨雪情况，更新也更及时。",
-            "Mac 第一次关闭窗口时，会提示软件仍在后台运行、从哪里打开。",
-            "修复：英语识别把“between one hundred and fifty and two hundred”这类范围的数字写错。",
-            "修复：Mac 刚打开软件就自动更新时，可能弹出「启动失败」而停住。重新下载安装后生效。"
+            "新增「操作电脑上的软件」：说一句话，助手就能用记事本、计算器、系统设置和浏览器。发送、付款、删除前会先问你，屏幕上方有停止按钮，连按两下 Esc 也能停。默认关闭，在「设置 → AI 与助手」里打开。",
+            "支持 Claude 订阅、ChatGPT 账号（免费账号也可以）、DeepSeek、通义千问、腾讯云、魔搭、OpenRouter 和 Kimi 等。",
+            "改动：Claude 账号里连接的邮件、日历、网盘等服务，以前会自动带上，现在默认关闭。需要时在「设置 → AI 与助手」里打开。",
+            "API Key 更安全：填写后马上加密保存。电脑的系统加密用不了时，Key 只留在内存里，并会告诉你；重新打开软件后要再填一次，也可以选择仍然保存。",
+            "Mac 菜单栏换成单色的鲨鱼鳍图标，会跟随菜单栏深浅变色。",
+            "修复：第一次打开软件时，自动选用的 AI 可能替换掉你刚选好的 AI。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Open at login, faster voice correction, and a heads-up the evening before rain or snow.",
+      "summary": "The assistant can use apps on your computer, and API keys are no longer saved unencrypted by default.",
       "groups": [
         {
-          "v": "0.4.9",
+          "v": "0.5.0",
           "items": [
-            "New: open at login. SacShark starts in the background when you sign in, so your phone can always connect. It is off by default; turn it on in Settings → General.",
-            "Getting started now covers meeting and class notes, hold to talk, and making a game easier. If you closed it before, you'll see “New features” with only what was added.",
-            "Faster voice correction: it gets ready while you're still speaking, with faster settings for each AI service.",
-            "After 8 pm, you're told if tomorrow brings rain, snow, strong wind, a sharp drop in temperature or extreme temperatures. You can turn this off in Settings → Notifications.",
-            "The weather tile shows rain and snow when there is any, and updates sooner.",
-            "On Mac, the first time you close the window, you're told that SacShark is still running and where to open it.",
-            "Fixed: English speech recognition got the numbers wrong in ranges like “between one hundred and fifty and two hundred”.",
-            "Fixed: on Mac, an update right after opening the app could stop at “Failed to start”. Takes effect after you download and install the app again."
+            "New: use apps on this computer. Ask, and the assistant uses your text editor, calculator, system settings and browser. It asks before sending, paying or deleting. Press Stop at the top of the screen, or Esc twice, to stop it. Off by default; turn it on in Settings → AI & assistant.",
+            "Works with a Claude subscription, ChatGPT accounts (free ones too), DeepSeek, OpenRouter, Kimi and more.",
+            "Changed: email, calendar, cloud drive and other services linked to your Claude account used to be included automatically. They are now off by default. Turn them on in Settings → AI & assistant when you need them.",
+            "Safer API keys: they are encrypted as soon as you enter them. If system encryption isn't available, keys stay in memory only and you're told so. You'll need to enter them again after reopening the app, or you can choose to save them anyway.",
+            "On Mac, the menu bar icon is now a single-color shark fin that follows light and dark menu bars.",
+            "Fixed: the first time you opened the app, the AI picked automatically could replace the one you had just chosen."
           ]
         }
       ]
     }
   },
-  "sig": "rk51vaHywg2ptmzhNKuKCJQ7CFdG7YCdmuAxe+nCBJ4dR84LmUaD1TrxOWzGhn0B4ENVfLIsJ7nTkfcowRYIDg=="
+  "sig": "kO8zjJU4CV3J4ZKInN0X7a64oBlZ79mz4M5TMfJxBp6Hu5lQKLVwUi+Hl90LYY/2TSbZgCJo5alKqSdrw38eBw=="
 }

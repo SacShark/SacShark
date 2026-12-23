@@ -1,6 +1,36 @@
 {
  "versions": [
   {
+   "v": "0.5.0",
+   "date": "2026-12-23",
+   "zh": {
+    "summary": "助手可以操作电脑上的软件；API Key 不再默认明文保存。",
+    "items": [
+     "新增「操作电脑上的软件」：说一句话，助手就能用记事本、计算器、系统设置和浏览器。发送、付款、删除前会先问你，屏幕上方有停止按钮，连按两下 Esc 也能停。默认关闭，在「设置 → AI 与助手」里打开。",
+     "支持 Claude 订阅、ChatGPT 账号（免费账号也可以）、DeepSeek、通义千问、腾讯云、魔搭、OpenRouter 和 Kimi 等。",
+     "改动：Claude 账号里连接的邮件、日历、网盘等服务，以前会自动带上，现在默认关闭。需要时在「设置 → AI 与助手」里打开。",
+     "API Key 更安全：填写后马上加密保存。电脑的系统加密用不了时，Key 只留在内存里，并会告诉你；重新打开软件后要再填一次，也可以选择仍然保存。",
+     "Mac 菜单栏换成单色的鲨鱼鳍图标，会跟随菜单栏深浅变色。",
+     "修复：第一次打开软件时，自动选用的 AI 可能替换掉你刚选好的 AI。"
+    ]
+   },
+   "en": {
+    "summary": "The assistant can use apps on your computer, and API keys are no longer saved unencrypted by default.",
+    "items": [
+     "New: use apps on this computer. Ask, and the assistant uses your text editor, calculator, system settings and browser. It asks before sending, paying or deleting. Press Stop at the top of the screen, or Esc twice, to stop it. Off by default; turn it on in Settings → AI & assistant.",
+     "Works with a Claude subscription, ChatGPT accounts (free ones too), DeepSeek, OpenRouter, Kimi and more.",
+     "Changed: email, calendar, cloud drive and other services linked to your Claude account used to be included automatically. They are now off by default. Turn them on in Settings → AI & assistant when you need them.",
+     "Safer API keys: they are encrypted as soon as you enter them. If system encryption isn't available, keys stay in memory only and you're told so. You'll need to enter them again after reopening the app, or you can choose to save them anyway.",
+     "On Mac, the menu bar icon is now a single-color shark fin that follows light and dark menu bars.",
+     "Fixed: the first time you opened the app, the AI picked automatically could replace the one you had just chosen."
+    ]
+   },
+   "size": {
+    "win": 244986144
+   },
+   "zhDate": "2026-12-23"
+  },
+  {
    "v": "0.4.9",
    "date": "2026-12-23",
    "zh": {
