@@ -1,72 +1,66 @@
 {
-  "version": "0.5.1",
+  "version": "0.5.2",
   "date": "2026-12-23",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.5.1",
+  "notes_url": "https://sacshark.com/changelog#v0.5.2",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.5.1/SacShark-Setup-0.5.1.exe",
+    "win-x64": "https://dl.sacshark.com/releases/v0.5.2/SacShark-Setup-0.5.2.exe",
     "mac-arm64": "https://dl.sacshark.com/releases/v0.5.0/SacShark-0.5.0-arm64.dmg"
   },
   "notes": {
-    "zh": "叫一声名字就能说话，新增备忘录，中文听得更准。",
-    "en": "Say a name to talk, take notes by voice, and get better Chinese speech recognition."
+    "zh": "Mac 上也能用语音滚动和放大，放大会对准正文。",
+    "en": "Scroll and zoom by voice on Mac too, with zoom that fits the main text."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.5.1-win-x64.json",
-      "manifestSha": "890f40d5cda153d2a59110e39fae1955134b8534ae92d8084b6dbb8379180d7f",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.5.2-win-x64.json",
+      "manifestSha": "f368b4f7ef3fc7ba2a31e352087442998b1bc68ecca6f62d28519d5d584fecf7",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.5.1/SacShark-Setup-0.5.1.exe",
-        "sha256": "2f31138aab54d87a9b4fcb0cea104e838d59bb18cbb647bf3865ded5ac605994",
-        "size": 245088144
+        "url": "https://dl.sacshark.com/releases/v0.5.2/SacShark-Setup-0.5.2.exe",
+        "sha256": "d30e472a01fdbc253307de92278f51c08cc56ad3073ff236a5cea0f22ebbd0d5",
+        "size": 245161000
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.5.1-mac-arm64.json",
-      "manifestSha": "c9a81f96721f4d1b1c349ce08d4289705e1d0b1cf6a57c581211dcd22ea98c1c",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.5.2-mac-arm64.json",
+      "manifestSha": "d5c889e33d0d1ad8d267b0a812a0e79c7a2fadb82bdc13f903225d1a4322bcf5",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6"
     }
   },
   "patch": {
     "zh": {
-      "summary": "叫一声名字就能说话，新增备忘录，中文听得更准。",
+      "summary": "Mac 上也能用语音滚动和放大，放大会对准正文。",
       "groups": [
         {
-          "v": "0.5.1",
+          "v": "0.5.2",
           "items": [
-            "新增「语音唤醒」：在电脑旁叫一声「Iris」或角色的名字就能说话，不用按键。还可以说「往下滚」「停」「放大」来看网页和文档（Windows）。唤醒词可以自己改；拿不准读音时，会请你念几遍。默认关闭，在「设置 → 语音」里打开。",
-            "打开语音唤醒后，麦克风会一直启用。没叫名字的话只在本机识别，马上丢弃，不保存也不上传；叫到以后、停止收听之前（约 45 秒没人说话就停）听到的话，会转成文字发给你选的 AI。",
-            "新增「备忘录」：说「记一下……」或直接打字，带时间的会到点提醒。在 Windows 上选中文字说「把这个存下来」也能记。需要时可以让 AI 整理重点。",
-            "新的中文识别模型，听得更准，数字和时间写得更规范。已经在用的，请到「设置 → 语音」把识别语言设为中文，再点「更准的中文识别」，需要下载约 175 MB。",
-            "新增「在画图里画画」（实验功能，Windows 11）：看助手在系统自带的画图里一笔一笔画出来。需要使用 Claude 或 ChatGPT 的模型。默认关闭，先打开「操作电脑上的软件」，再打开它。",
-            "聊天文字默认调小一点，可以在「设置 → 显示与语言」里改。",
-            "使用 ChatGPT 账号时，快速回复和检查不再出现在 Codex 的对话列表里。",
-            "注明各家 AI 服务对使用年龄有各自的要求；补全英文界面里没翻译的几处文字。"
+            "叫名字以后，在 Apple 芯片的 Mac 上也能说「往下滚」「停」「放大」了，说法和 Windows 一样。第一次用需要在「系统设置 → 隐私与安全性 → 辅助功能」里允许 SacShark。",
+            "说「放大」会对准网页正文，放到差不多占满窗口，版面不会重排。按 Esc，或者说「恢复」「没事了」就还原。",
+            "「往下往下」「放大放大」这样连着说两遍，现在也听得懂。",
+            "修复：电脑上装了好几份 Codex 时，可能选中旧的那份，导致使用 ChatGPT 账号的任务每次都出错。",
+            "选的模型当前账号用不了时，会说明原因和怎么解决。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Say a name to talk, take notes by voice, and get better Chinese speech recognition.",
+      "summary": "Scroll and zoom by voice on Mac too, with zoom that fits the main text.",
       "groups": [
         {
-          "v": "0.5.1",
+          "v": "0.5.2",
           "items": [
-            "New: voice wake-up. Say “Iris” or your character's name near the computer and start talking, no key needed. On Windows you can also say “scroll down”, “stop” or “zoom in” while reading. You can set your own wake word, and if SacShark isn't sure how it sounds, it asks you to say it a few times. Off by default; turn it on in Settings → Voice.",
-            "While voice wake-up is on, the microphone stays open. Anything said without the name is checked on this computer and discarded right away, not saved or uploaded. After you say the name, what is heard until it stops listening (after about 45 seconds of silence) is sent as text to the AI you chose.",
-            "New: Notes. Say “make a note…” or type. Notes with a time remind you. On Windows, you can also select text and say “save this”. Ask the AI to sort them into key points when you want.",
-            "A new Chinese speech recognition model that is more accurate and writes numbers and times properly. If you already use SacShark, go to Settings → Voice, set the recognition language to Chinese, and download it there (about 175 MB).",
-            "New: draw in Paint (experimental, Windows 11). Watch the assistant draw in the built-in Paint app, stroke by stroke. Needs a Claude or ChatGPT model. Off by default; turn on “Use apps on this computer” first, then this.",
-            "Chat text is a little smaller by default. You can change it in Settings → Display & language.",
-            "With a ChatGPT account, quick replies and checks no longer show up in your Codex chat list.",
-            "Added a note that AI services have their own age requirements, and translated a few missing parts of the English interface."
+            "After you say the name, “scroll down”, “stop” and “zoom in” now also work on Macs with Apple silicon, just like on Windows. The first time, allow SacShark in System Settings → Privacy & Security → Accessibility.",
+            "“Zoom in” now fits the main text of a page to the window without changing its layout. Press Esc, or say “reset” or “never mind”, to undo it.",
+            "Saying a command twice in a row, like “scroll down, scroll down”, now works.",
+            "Fixed: with more than one copy of Codex installed, SacShark could pick an old one, and every task using a ChatGPT account failed.",
+            "If your account can't use the selected model, the message now explains why and what to do."
           ]
         }
       ]
     }
   },
-  "sig": "lohYy9dkyuKM2vvqWblK3jc50HxXZDrHgd+n0EfsCuSTGzPaPBKFDz+1l4J/DTN6veupWfgzKFFp+C6E44NTAA=="
+  "sig": "+5NziNekvJjgfexpQZfbBB0tcuQg8Elw24kNNd4AdvpgR75eJpCCoeC+fvomlqjHI90ykhWCiy5kuNnyuzlICQ=="
 }

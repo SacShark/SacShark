@@ -1,6 +1,34 @@
 {
  "versions": [
   {
+   "v": "0.5.2",
+   "date": "2026-12-23",
+   "zh": {
+    "summary": "Mac 上也能用语音滚动和放大，放大会对准正文。",
+    "items": [
+     "叫名字以后，在 Apple 芯片的 Mac 上也能说「往下滚」「停」「放大」了，说法和 Windows 一样。第一次用需要在「系统设置 → 隐私与安全性 → 辅助功能」里允许 SacShark。",
+     "说「放大」会对准网页正文，放到差不多占满窗口，版面不会重排。按 Esc，或者说「恢复」「没事了」就还原。",
+     "「往下往下」「放大放大」这样连着说两遍，现在也听得懂。",
+     "修复：电脑上装了好几份 Codex 时，可能选中旧的那份，导致使用 ChatGPT 账号的任务每次都出错。",
+     "选的模型当前账号用不了时，会说明原因和怎么解决。"
+    ]
+   },
+   "en": {
+    "summary": "Scroll and zoom by voice on Mac too, with zoom that fits the main text.",
+    "items": [
+     "After you say the name, “scroll down”, “stop” and “zoom in” now also work on Macs with Apple silicon, just like on Windows. The first time, allow SacShark in System Settings → Privacy & Security → Accessibility.",
+     "“Zoom in” now fits the main text of a page to the window without changing its layout. Press Esc, or say “reset” or “never mind”, to undo it.",
+     "Saying a command twice in a row, like “scroll down, scroll down”, now works.",
+     "Fixed: with more than one copy of Codex installed, SacShark could pick an old one, and every task using a ChatGPT account failed.",
+     "If your account can't use the selected model, the message now explains why and what to do."
+    ]
+   },
+   "size": {
+    "win": 245161000
+   },
+   "zhDate": "2026-12-24"
+  },
+  {
    "v": "0.5.1",
    "date": "2026-12-23",
    "zh": {
