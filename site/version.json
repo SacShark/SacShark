@@ -1,81 +1,78 @@
 {
-  "version": "0.4.7",
-  "date": "2026-12-22",
+  "version": "0.4.8",
+  "date": "2026-12-23",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.4.7",
+  "notes_url": "https://sacshark.com/changelog#v0.4.8",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.4.2/SacShark-Setup-0.4.2.exe",
+    "win-x64": "https://dl.sacshark.com/releases/v0.4.8/SacShark-Setup-0.4.8.exe",
     "mac-arm64": "https://dl.sacshark.com/releases/v0.4.7/SacShark-0.4.7-arm64.dmg"
   },
   "notes": {
-    "zh": "跨年烟花更完整：10 秒倒计时、真实烟花声和音乐。",
-    "en": "A fuller New Year show: a ten-second countdown, real firework sounds and music."
+    "zh": "语音输入更准：自动改正听错的字，不再漏掉最后一个词。",
+    "en": "More accurate voice input: misheard words are corrected, and the last word is no longer cut off."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.7-win-x64.json",
-      "manifestSha": "dea774317fe675316370245a81ab435e75166033ca64cf0bb19e9f1914df4ee9",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.8-win-x64.json",
+      "manifestSha": "644bb48df0dd1caa70183a73ae0a9add14c8115715928ddb157c723f405d06e6",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.4.7/SacShark-Setup-0.4.7.exe",
-        "sha256": "e175cc775f4ad8cfc586f82321389f474d04c8c6d9586ec8952a43ae3cf920ad",
-        "size": 244839016
+        "url": "https://dl.sacshark.com/releases/v0.4.8/SacShark-Setup-0.4.8.exe",
+        "sha256": "a5b34ef48c8991fa0464ecf9725ac56de913b70ab3f1334ef28d5e3320d551d6",
+        "size": 244877024
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.4.7-mac-arm64.json",
-      "manifestSha": "71e237f40df29e7bbd526920e9b15ab7164b76c6fdb0e91937c12558292d7eca",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.4.8-mac-arm64.json",
+      "manifestSha": "35ffe013e88c1aac71b6fb1455a2e7658df8acf1a3ef904f11439d3deedbb993",
       "compat": "7a70179dbcc3cf95",
-      "electron": "38.8.6",
-      "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.4.7/SacShark-0.4.7-arm64.dmg",
-        "sha256": "fd92af4c9cfb67da6800b01bb8a533e4053a88c148e081429655d9bf8e05aa2a",
-        "size": 313121316
-      }
+      "electron": "38.8.6"
     }
   },
   "patch": {
     "zh": {
-      "summary": "跨年烟花更完整：10 秒倒计时、真实烟花声和音乐。",
+      "summary": "语音输入更准：自动改正听错的字，不再漏掉最后一个词。",
       "groups": [
         {
-          "v": "0.4.7",
+          "v": "0.4.8",
           "items": [
-            "12 月 31 日 23:59:49 左右自动开始 10 秒倒计时，零点放烟花；1 月 1 日到 7 日还会拼出 2027。",
-            "烟花更长，加了烟花声和音乐，右上角可以开关声音。跨年自动放的那场先静音，软件静音时也不出声。",
-            "回复里可以举报不合适的内容：点一下回复，会出现「举报」。",
-            "静音时点「朗读」不再突然出声，会先提示已静音，再点一下才打开声音。",
-            "节日彩灯和小雪改为保留到 1 月 7 日。",
-            "修复：手机上点回复看时间，时间被挤到屏幕外。",
-            "修复：手机键盘开着时放烟花，画面被拉长。",
-            "修复：打开主界面时，聊天记录偶尔空白。",
-            "修复：结束程序后，提示里出现乱码。",
-            "使用条款和隐私政策补充了 iPhone 和 iPad 版的内容。"
+            "松手后自动改正听错的字词，不满意可以点「还原」。识别出的文字会在发送前先发给你选择的 AI 服务；可以在设置里关闭「自动纠错」。",
+            "松手后多录 0.3 秒，说完立刻松手也不容易漏掉最后一个词。",
+            "识别语言选「英语」时，可以使用更准的英语模型（130 MB），按住说话和会议都能用。以前下载过模型的，在「设置 → 语音」里点下载即可更换。",
+            "Mac 也可以按键说话，默认关闭，在设置里打开。Windows 可以自己选按哪个键。",
+            "手机连上后，主界面顶部会显示这台手机是否在线。",
+            "为手机 App 做好准备：App 上线后，可以把电脑上存的 Key 加密同步过去，要先在电脑上确认。",
+            "Mac 收文件时，不再因为系统询问「下载」权限而卡住。",
+            "修复：Mac 上导入有些录音笔的 WAV 录音会失败。",
+            "修复：同时收到几个同名文件时，可能互相覆盖。",
+            "修复：会议提醒里，听错的英文名字有时没有改过来。",
+            "修复：英文界面里有几处文字没有翻译。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "A fuller New Year show: a ten-second countdown, real firework sounds and music.",
+      "summary": "More accurate voice input: misheard words are corrected, and the last word is no longer cut off.",
       "groups": [
         {
-          "v": "0.4.7",
+          "v": "0.4.8",
           "items": [
-            "A ten-second countdown starts by itself at about 23:59:49 on December 31, with fireworks at midnight. From January 1 to 7 the show also spells 2027.",
-            "Fireworks last longer and now have sound and music, with a switch in the top right. The automatic midnight show starts silent, and so does any show while SacShark is muted.",
-            "You can report a reply that isn't appropriate: select the reply and \"Report\" appears.",
-            "\"Read aloud\" no longer plays sound while muted. It tells you first, and a second click turns sound on.",
-            "Holiday lights and snow now stay up through January 7.",
-            "Fixed: on phones, the time shown when you tap a reply ran off the screen.",
-            "Fixed: fireworks looked stretched when a phone's keyboard was open.",
-            "Fixed: the chat was sometimes blank when the home screen opened.",
-            "Fixed: garbled text in the message shown after ending an app.",
-            "The terms and privacy policy now cover the iPhone and iPad app."
+            "Misheard words are corrected after you let go, and \"Undo\" brings back the original. The recognized text goes to your chosen AI service before you send it. You can turn off auto-correct in Settings.",
+            "Recording continues for 0.3 seconds after you let go, so the last word is less likely to be lost.",
+            "When the recognition language is English, you can use a more accurate English model (130 MB) for hold to talk and meetings. If you already have a speech model, download it in Settings → Voice to switch.",
+            "Push to talk now works on Mac. It's off by default; turn it on in Settings. On Windows you can choose the key.",
+            "When a phone is connected, the top of the home screen shows whether it's online.",
+            "Ready for the phone app: once it's out, you can sync the API keys saved on your computer to it, encrypted, after you confirm on the computer.",
+            "On Mac, receiving files no longer freezes the app while macOS asks for access to Downloads.",
+            "Fixed: on Mac, WAV files from some voice recorders couldn't be imported.",
+            "Fixed: files with the same name received at the same time could overwrite each other.",
+            "Fixed: misheard English names were sometimes left uncorrected in meeting alerts.",
+            "Fixed: a few untranslated labels in the English interface."
           ]
         }
       ]
     }
   },
-  "sig": "/zCG09HHur73VeyvOQHtMNU/sz7o+Ya0tg1gN5Sx1bnIciMrmUgJJ6G1NqXAk1pMwBOjsp70Bhy8sRHT0SA9BA=="
+  "sig": "eWBbZAXsdKX9ixk/jX4qNUIEd3U0s+U7pRV0gPGyQiL3HpmNQnOkE1fCfNjs3HpVFekNLMNQqfAFgUi7cfnYBw=="
 }
