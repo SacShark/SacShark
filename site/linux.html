@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SacShark for Linux (beta)</title>
+<link rel="canonical" href="https://sacshark.com/linux">
+<script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
+<meta name="description" content="Download the SacShark beta for Linux: a .deb for Ubuntu and Debian, an AppImage for Arch, CachyOS, Fedora and others. Free.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  /* 深色、浅色两套，跟随系统主题；颜色取自 logo：鲨鱼蓝 + 感叹号橙 */
+  :root { color-scheme:dark; --bg:#07111f; --glow:#0f2a4d; --card:#0e1b2e; --line:rgba(255,255,255,.08); --pill:rgba(255,255,255,.10);
+    --fg:#eaf1fb; --dim:#97a9c2; --acc:#2b74d6; --acc-fg:#ffffff; --acc-soft:rgba(64,150,240,.18); --acc-text:#6aaef5; --eye:#ff8a4c;
+    --shadow:0 10px 40px rgba(43,116,214,.35); --cta:linear-gradient(135deg, rgba(43,116,214,.24), rgba(43,116,214,.06)); --cta-line:rgba(64,150,240,.35); }
+  /* 手动选过主题就用手动的；没选过就跟随系统 */
+  :root[data-theme=light] { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme=dark]) { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 640px at 50% -10%, var(--glow) 0%, var(--bg) 60%); color:var(--fg);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; min-height:100vh; }
+  html.en .zh, html.zh .en { display:none !important; }
+  a { color:inherit; }
+  .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
+  .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
+  .langsw button.on { color:var(--fg); border-color:var(--acc); }
+  .langsw .theme { padding:3px 9px; margin-right:6px; }
+  main { max-width:760px; margin:0 auto; padding:28px 22px 60px; }
+  .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
+  .home img { width:34px; height:34px; }
+  h1 { font-size:34px; line-height:1.25; margin:36px 0 8px; }
+  .lead { color:var(--dim); margin:0; }
+  .lead b { color:var(--fg); font-weight:600; }
+  article { padding:28px 0; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
+  .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+  h2 { font-size:22px; line-height:1.3; margin:0; }
+  .top time { color:var(--dim); font-size:14px; }
+  .new { color:var(--acc-text); font-size:14px; font-weight:600; }
+  .label { margin:8px 0 0; width:fit-content; background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
+  .sum { margin:8px 0 0; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; color:var(--acc-text); width:fit-content; padding:4px 0; }
+  ul { margin:8px 0 0; padding-left:20px; }
+  li { margin:7px 0; color:var(--dim); font-size:15px; }
+  .get { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .get a { text-decoration:none; border:1px solid var(--pill); border-radius:10px; padding:8px 16px; font-size:15px; font-weight:600; }
+  .get a:hover { border-color:var(--acc); }
+  .get small { color:var(--dim); font-weight:400; margin-left:6px; }
+  .latest .get a { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); }
+  .latest .get small { color:inherit; }
+  .gone { color:var(--dim); font-size:14px; margin:12px 0 0; }
+  h2 { margin-top:34px; } .body p { margin:8px 0 0; } .body a { color:var(--acc-text); } .body li { font-size:16px; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
+  .get a.dl { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); } .get a.dl small { color:inherit; }
+  ol { margin:8px 0 0; padding-left:22px; } ol li { color:var(--fg); }
+  .sum256 { font-size:14px; color:var(--dim); } .sum256 code { word-break:break-all; font-size:13px; }
+  pre { margin:8px 0 0; padding:12px 14px; overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; font:14px/1.6 ui-monospace, Consolas, monospace; }
+  .get a { display:flex; flex-direction:column; } .get small { margin-left:0; }
+</style>
+<script>
+  (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+    document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+    if (l === 'zh') document.title = 'SacShark 口袋鲨鱼 Linux 测试版';
+    var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
+</script>
+</head>
+<body>
+<div class="langsw"><button class="theme" id="themeBtn"></button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
+<main>
+  <a class="home" href="/"><img src="logo.png" alt="">SacShark<span class="zh">口袋鲨鱼</span></a>
+  <div class="body">
+  <h1 class="en">SacShark for Linux <span class="new">Beta</span></h1>
+  <h1 class="zh">SacShark 口袋鲨鱼 <span style="white-space:nowrap">Linux 版</span> <span class="new">测试版</span></h1>
+  <p class="en lead">Free. For 64-bit Intel and AMD computers. Version 0.6.1.</p>
+  <p class="zh lead">免费。支持 64 位的 Intel 和 AMD 电脑。版本 0.6.1。</p>
+  <p class="get"><a class="dl" href="https://dl.sacshark.com/releases/v0.6.1/SacShark-0.6.1-amd64.deb"><span class="en">Download .deb</span><span class="zh">下载 .deb</span><small class="en">Ubuntu, Debian, Linux Mint · 269 MB</small><small class="zh">Ubuntu、Debian、Linux Mint · 269 MB</small></a><a class="dl" href="https://dl.sacshark.com/releases/v0.6.1/SacShark-0.6.1-x86_64.AppImage"><span class="en">Download AppImage</span><span class="zh">下载 AppImage</span><small class="en">CachyOS, Arch, Fedora and others · 313 MB</small><small class="zh">CachyOS、Arch、Fedora 等 · 313 MB</small></a></p>
+  <p class="en"><b>AI can change or delete the wrong files. Back up important files first.</b> By downloading, you agree to the <a href="/terms">Terms of Use</a>. See also the <a href="/privacy">Privacy policy</a>.</p>
+  <p class="zh"><b>AI 可能误改或误删文件，重要文件请先备份。</b>下载即表示同意<a href="/terms">《使用条款》</a>。另见<a href="/privacy">《隐私政策》</a>。</p>
+  <h2 class="en">Install</h2>
+  <h2 class="zh">安装</h2>
+  <p class="en">Open a terminal in your downloads folder.</p>
+  <p class="zh">在下载文件夹里打开终端。</p>
+  <p>.deb</p>
+  <pre>sudo apt install ./SacShark-0.6.1-amd64.deb</pre>
+  <p>AppImage</p>
+  <pre>chmod +x SacShark-0.6.1-x86_64.AppImage
+./SacShark-0.6.1-x86_64.AppImage</pre>
+  <h2 class="en">Before you start</h2>
+  <h2 class="zh">开始之前</h2>
+  <ul class="en"><li>This is an early beta. So far we have only tested it on a virtual Ubuntu desktop, so you may run into problems on your computer.</li><li>It doesn't update itself yet. Check this page for new versions.</li><li>Your AI service keys are encrypted with GNOME Keyring or KDE Wallet. Without one of them, you choose whether to save keys unencrypted.</li><li>Closing the window keeps SacShark running. To quit, go to Settings → General → Quit SacShark.</li></ul>
+  <ul class="zh"><li>这是早期测试版。目前只在虚拟的 Ubuntu 桌面上测过，在你的电脑上可能会遇到问题。</li><li>暂时不会自动更新，新版本请来这个页面下载。</li><li>AI 服务的 Key 用 GNOME 密钥环或 KDE 钱包加密。两个都没有时，由你决定要不要不加密保存。</li><li>关闭窗口后 SacShark 仍在运行。要退出，请打开「设置 → 通用 → 退出 SacShark」。</li></ul>
+  <h2 class="en">Not on Linux yet</h2>
+  <h2 class="zh">Linux 上暂时没有</h2>
+  <ul class="en"><li>Using other apps for you, and scrolling or zooming by voice</li><li>A talk key that works in every app</li><li>Recording the other side of online meetings. Meeting notes only hear your microphone.</li><li>Importing recordings</li></ul>
+  <ul class="zh"><li>替你操作其他软件，用语音滚动和放大</li><li>在任何软件里都能用的说话键</li><li>录下线上会议里对方的声音。会议记录只能听到麦克风。</li><li>导入录音</li></ul>
+  <h2 class="en">Found a problem?</h2>
+  <h2 class="zh">遇到问题？</h2>
+  <p class="en">In SacShark, go to Settings → General → Feedback. Please include your distribution and desktop, for example CachyOS with KDE.</p>
+  <p class="zh">在 SacShark 里打开「设置 → 通用 → 意见反馈」告诉我们，请写上你的发行版和桌面环境，例如 CachyOS + KDE。</p>
+  <p class="sum256">SHA-256<br>.deb <code>b6abf6536d5db05605bc9659bb0d967b6d6ddb95bd01b821dac1f185b097c2dc</code><br>AppImage <code>9bae503579928cb18141ec0ea9235d4bce469eb4fdd7c7f7c2c59a1f1f4ff175</code></p>
+  </div>
+</main>
+<script>
+  document.querySelectorAll('.langsw button').forEach(function(b){
+    if (document.documentElement.classList.contains(b.dataset.l)) b.classList.add('on');
+    b.onclick = function(){ localStorage.setItem('lang', b.dataset.l); location.reload(); };
+  });
+  // 深色/浅色切换：按钮显示要切到的那个；选过就记住
+  (function(){
+    var b = document.getElementById('themeBtn'), zh = document.documentElement.classList.contains('zh');
+    function cur(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+    function paint(){ var d = cur() === 'dark'; b.textContent = d ? '☀' : '☾';
+      b.title = d ? (zh ? '切换到浅色' : 'Switch to light') : (zh ? '切换到深色' : 'Switch to dark'); b.setAttribute('aria-label', b.title); }
+    b.onclick = function(){ var n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); paint(); };
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', paint); paint();
+  })();
+</script>
+</body>
+</html>
