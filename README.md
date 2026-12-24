@@ -8,7 +8,7 @@ She answers in a second or two and gets the work done through Claude Code or Cod
 <p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
 
 <p align="center">
-  <a href="https://github.com/SacShark/SacShark/releases/latest"><b>Download</b></a> ·
+  <a href="https://sacshark.com"><b>Download</b></a> ·
   <a href="https://sacshark.com">Website</a> ·
   <a href="https://github.com/SacShark/SacShark/issues">Feedback</a>
 </p>
@@ -33,12 +33,12 @@ She answers in a second or two and gets the work done through Claude Code or Cod
 
 ## Download
 
-Get the installer for your platform from [Releases](https://github.com/SacShark/SacShark/releases/latest).
+Get the latest installer from [sacshark.com](https://sacshark.com). New versions appear there first; the code and releases in this repository can be older.
 
 | Platform | File | Notes |
 |---|---|---|
-| Windows 10 / 11 | `SacShark-Setup-x.y.z.exe` | The installer is not yet code-signed. If you see "Windows protected your PC", click **More info → Run anyway**. |
-| macOS (Apple silicon) | `SacShark-x.y.z-arm64.dmg` | If macOS says the developer can't be verified, right-click the app in Finder and choose **Open**, or go to **System Settings → Privacy & Security → Open Anyway**. Intel Macs are not supported yet. |
+| Windows 10 / 11 | `SacShark-Setup-x.y.z.exe` | The installer is code-signed. |
+| macOS (Apple silicon) | `SacShark-x.y.z-arm64.dmg` | The installer is signed and notarized by Apple. Intel Macs are not supported yet. |
 
 SacShark updates itself: it normally downloads only the changed files in the background and switches over when idle; when the app framework changes, it asks first, then installs and restarts by itself. You can also install a new version over the old one. Settings, characters and chat history are kept, and a backup is made automatically before each upgrade.
 

@@ -8,7 +8,7 @@
 <p align="center"><a href="README.md">English</a> · 简体中文</p>
 
 <p align="center">
-  <a href="https://github.com/SacShark/SacShark/releases/latest"><b>下载</b></a> ·
+  <a href="https://sacshark.com"><b>下载</b></a> ·
   <a href="https://sacshark.com">官网</a> ·
   <a href="https://github.com/SacShark/SacShark/issues">反馈</a>
 </p>
@@ -33,12 +33,12 @@
 
 ## 下载与安装
 
-前往 [Releases](https://github.com/SacShark/SacShark/releases/latest) 下载对应平台的安装包。
+前往官网 [sacshark.com](https://sacshark.com) 下载最新安装包。新版本会先在官网发布，本仓库的代码和 Releases 可能较旧。
 
 | 平台 | 文件 | 说明 |
 |---|---|---|
-| Windows 10 / 11 | `SacShark-Setup-x.y.z.exe` | 安装包暂未进行代码签名。若出现「Windows 已保护你的电脑」，请点击「更多信息」→「仍要运行」。 |
-| macOS（Apple 芯片） | `SacShark-x.y.z-arm64.dmg` | 首次打开若提示无法验证开发者，请在「访达」中右键点击应用 →「打开」；或前往「系统设置 → 隐私与安全性」选择「仍要打开」。暂不支持 Intel 芯片的 Mac。 |
+| Windows 10 / 11 | `SacShark-Setup-x.y.z.exe` | 安装包已进行代码签名。 |
+| macOS（Apple 芯片） | `SacShark-x.y.z-arm64.dmg` | 安装包已签名并通过 Apple 公证。暂不支持 Intel 芯片的 Mac。 |
 
 新版本会自动更新：平时只在后台下载变化的文件，空闲时换上；程序框架有变化时会先询问，再自动安装并重启。也可以手动下载新安装包直接覆盖安装。设置、角色与聊天记录均会保留，升级前自动备份。
 
