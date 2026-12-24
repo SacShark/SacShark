@@ -69,11 +69,13 @@
   .join .steps { flex:1; min-width:0; } .join h2 { margin:0; font-size:26px; } .join p { color:#eaf4ff; }
   .join .get { flex-direction:column; margin-top:18px; } .join .get a { display:flex; align-items:center; gap:10px; padding:12px 16px; font-size:16px; background:#fff; border-color:#fff; color:#124a9f; } .join .get a:hover { background:#eaf4ff; border-color:#eaf4ff; }
   .join .get i { flex:none; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#124a9f; color:#fff; font-style:normal; font-size:14px; }
-  /* 两种装法：第一种用白色实心按钮，第二种用描边，主次分明 */
+  /* 两种装法：TestFlight 排第二时用描边按钮，主次分明 */
   .join .steps { display:flex; flex-direction:column; } .join .way + .way { margin-top:24px; padding-top:22px; border-top:1px solid rgba(255,255,255,.28); }
   .tfirst .join .flight { order:-1; margin-top:0; padding-top:0; border-top:0; } .tfirst .join .store { margin-top:24px; padding-top:22px; border-top:1px solid rgba(255,255,255,.28); }
-  html:not(.tfirst) .join .flight h2, .tfirst .join .store h2 { font-size:20px; } html:not(.tfirst) .join .flight .get a, .tfirst .join .store .get a { background:transparent; border-color:rgba(255,255,255,.6); color:#fff; }
-  html:not(.tfirst) .join .flight .get a:hover, .tfirst .join .store .get a:hover { background:rgba(255,255,255,.14); border-color:#fff; } .join .note { font-size:14px; margin-top:12px; }
+  html:not(.tfirst) .join .flight h2, .tfirst .join .store h2 { font-size:20px; } html:not(.tfirst) .join .flight .get a { background:transparent; border-color:rgba(255,255,255,.6); color:#fff; }
+  html:not(.tfirst) .join .flight .get a:hover { background:rgba(255,255,255,.14); border-color:#fff; } .join .note { font-size:14px; margin-top:12px; }
+  .body .tm { margin-top:44px; color:var(--dim); font-size:12px; line-height:1.5; }
+  .join .badge { margin-top:18px; } .join .badge a { display:inline-block; border-radius:9px; } .join .badge img { display:block; height:54px; width:auto; }   /* 苹果官方徽章：原图不改色、不加效果，四周留白 */
   .join .miss { margin-top:12px; font-size:15px; } .join .miss a { color:#fff; }
   .join .scan { flex:none; width:168px; text-align:center; } .join .qr { display:block; width:168px; height:168px; border-radius:12px; } .join .scan p { margin:8px 0 0; font-size:14px; } .join :focus-visible { outline-color:#fff; }
   @media (max-width:640px) { .join { padding:22px 18px; } .join h2 { font-size:23px; } .join .scan { display:none; } }
@@ -95,39 +97,44 @@
   <div class="body">
   <h1 class="en">SacShark for iPhone and iPad</h1>
   <h1 class="zh">SacShark 口袋鲨鱼 <span style="white-space:nowrap">iPhone 版</span></h1>
-  <p class="en lead">Runs on your phone by itself, no computer needed. Free. iPhone or iPad with iOS / iPadOS 16 or later.</p>
-  <p class="zh lead">在手机上独立运行，不需要电脑。免费。支持 iPhone 和 iPad，需要 iOS 16 或更高版本。</p>
+  <p class="en lead">Works on its own, no computer needed. Free for iPhone and iPad with iOS 16 or later.</p>
+  <p class="zh lead">有手机就能用，不用开电脑。免费，iPhone 和 iPad 都能装（iOS 16 以上）。</p>
   <section class="join">
     <div class="steps">
       <div class="way store">
         <h2 class="en">Get it on the App Store</h2><h2 class="zh">从 App Store 下载</h2>
-        <p class="en">Not on the App Store in mainland China or France. If your Apple Account is from either place, use TestFlight.</p><p class="zh">中国大陆和法国的 App Store 没有上架。Apple 账户在这两个地区的，请用 TestFlight 安装。</p>
-        <p class="get"><a href="https://apps.apple.com/app/id6849971076" target="_blank" rel="noopener"><span class="en">Download on the App Store</span><span class="zh">App Store 下载</span></a></p>
+        <p class="en">It isn't in the mainland China or France stores yet. If that's where your Apple Account is, use TestFlight instead.</p><p class="zh">国区和法国区暂时搜不到。你的 Apple 账户如果是这两个区的，用 TestFlight 装就行。</p>
+        <p class="badge"><a href="https://apps.apple.com/app/id6849971076" target="_blank" rel="noopener"><img class="en" src="/appstore-en.svg" width="162" height="54" alt="Download on the App Store"><img class="zh" src="/appstore-zh.svg" width="147" height="54" alt="App Store 下载"></a></p>
       </div>
       <div class="way flight">
         <h2 class="en">Install with TestFlight</h2><h2 class="zh">用 TestFlight 安装</h2>
-        <p class="en">For Apple Accounts in mainland China or France, or to try new versions early. TestFlight is Apple's free app for installing beta versions.</p><p class="zh">适合 Apple 账户在中国大陆或法国的用户，也适合想提前试新版的人。TestFlight 是苹果自家的免费 App，用来安装测试版。</p>
-        <p class="get"><a href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener"><i>1</i><span class="en">Install TestFlight</span><span class="zh">安装 TestFlight</span></a><a id="tf" href="https://testflight.apple.com/join/adYQma2k" target="_blank" rel="noopener"><i>2</i><span class="en">Join and install SacShark</span><span class="zh">加入测试，安装 SacShark</span></a></p>
-        <p class="miss" id="miss" role="status" hidden><span class="en">Didn't open? Finish step 1 to install TestFlight, then tap again. Or <a href="https://testflight.apple.com/join/adYQma2k">open the web page</a>.</span><span class="zh">没有打开？请先完成第 1 步，装好 TestFlight 再点一次。也可以<a href="https://testflight.apple.com/join/adYQma2k">用网页打开</a>。</span></p>
-        <p class="note en">Each beta build works for 90 days. TestFlight installs new ones for you if automatic updates are on.</p><p class="note zh">每个测试版可以用 90 天。在 TestFlight 里打开自动更新，新版会自动装上。</p>
+        <p class="en">The way to go if your Apple Account is in mainland China or France, or if you like getting new versions early. TestFlight is a free app from Apple.</p><p class="zh">国区、法国区的 Apple 账户走这里，想抢先用新版也可以。TestFlight 是苹果官方的免费 App，先装它，再装 SacShark。</p>
+        <p class="get"><a href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener"><i>1</i><span class="en">Install TestFlight</span><span class="zh">安装 TestFlight</span></a><a id="tf" href="https://testflight.apple.com/join/adYQma2k" target="_blank" rel="noopener"><i>2</i><span class="en">Get SacShark in TestFlight</span><span class="zh">在 TestFlight 里装 SacShark</span></a></p>
+        <p class="miss" id="miss" role="status" hidden><span class="en">Nothing happened? Install TestFlight first (step 1), then tap again. Or <a href="https://testflight.apple.com/join/adYQma2k">open the web page</a>.</span><span class="zh">没反应？先装好第 1 步的 TestFlight，再点一次。也可以<a href="https://testflight.apple.com/join/adYQma2k">用网页打开</a>。</span></p>
+        <p class="note en">Each version runs for 90 days. Turn on automatic updates in TestFlight and you'll always have a fresh one.</p><p class="note zh">每个版本能用 90 天。在 TestFlight 里打开自动更新，到期前就会换成新的。</p>
       </div>
     </div>
     <div class="scan"><svg class="qr" viewBox="0 0 31 31" role="img" aria-label="sacshark.com/ios"><rect width="100%" height="100%" rx="2" fill="#fff"/><path d="M3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM3 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM27 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM27 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM3 8h1v1h-1zM9 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM21 8h1v1h-1zM27 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM18 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM26 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM4 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM3 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM27 18h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM19 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM3 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM3 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM3 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM3 26h1v1h-1zM9 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM23 26h1v1h-1zM25 26h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1z" fill="#0b2c66"/></svg><p class="en">Scan with your iPhone</p><p class="zh">用 iPhone 扫码打开</p></div>
   </section>
   <p class="en"><b>AI can change or delete the wrong files. Back up important files first.</b> By installing, you agree to the <a href="/terms">Terms of Use</a>. See also the <a href="/privacy">Privacy policy</a>.</p>
   <p class="zh"><b>AI 可能误改或误删文件，重要文件请先备份。</b>安装即表示同意<a href="/terms">《使用条款》</a>。另见<a href="/privacy">《隐私政策》</a>。</p>
-  <h2 class="en">Before you start</h2>
-  <h2 class="zh">开始之前</h2>
-  <p class="en">You need a key from an AI service. The app walks you through getting one, and some are free to start with. Already saved keys in SacShark on your computer? You can scan a code to copy them to your phone, encrypted.</p>
-  <p class="zh">需要一个 AI 服务的 Key。App 里会一步步教你申请，有的可以免费开始用。电脑版里已经存了 Key 的，可以扫码加密复制到手机，不用重新申请。</p>
+  <h2 class="en">First time here?</h2>
+  <h2 class="zh">第一次用</h2>
+  <p class="en">SacShark needs an AI service to talk to. The app helps you set one up, step by step, and some are free to start with. Already using SacShark on your computer? Scan a code and your keys come over, encrypted.</p>
+  <p class="zh">SacShark 要接上一家 AI 才能聊天。打开后会一步步带你弄好，有几家可以先免费用。电脑上已经在用 SacShark 的话，扫个码，Key 就会加密传到手机上。</p>
   <h2 class="en">What it can do</h2>
   <h2 class="zh">能做什么</h2>
-  <p class="en">Chat, take meeting notes, set reminders, and create Word, Excel and PowerPoint files. Connect SacShark on your computer to give it tasks from your phone and sync chats, notes and reminders. The computer needs SacShark 0.6.0 or later, and both must be on the same Wi-Fi or use Tailscale. Unlike the desktop app, it can't run commands or control other apps. iOS may pause a long task when you leave the app; come back to continue.</p>
-  <p class="zh">聊天、记会议、设提醒，做 Word、Excel 和 PPT。连上电脑上的 SacShark，还能在手机上让电脑做事，同步聊天、备忘和提醒；电脑要装 0.6.0 或更高版本，并和手机连同一个 Wi-Fi，或者两边都用 Tailscale。和桌面版不同，它不能运行命令，也不能控制其他 App。切到别的 App 时，系统可能会暂停较长的任务，回来就能接着做。</p>
-  <h2 class="en">Found a problem?</h2>
-  <h2 class="zh">遇到问题？</h2>
-  <p class="en">In SacShark, go to Settings → General → Feedback. If you installed it with TestFlight, you can also take a screenshot and share it as beta feedback.</p>
-  <p class="zh">在 SacShark 里打开「设置 → 通用 → 意见反馈」告诉我们。用 TestFlight 安装的，也可以截图后选择分享测试反馈。</p>
+  <p class="en">Chat, take meeting notes, set reminders, and make Word, Excel and PowerPoint files.</p>
+  <p class="zh">陪你聊天、帮你记会议、到点提醒你，还能做 Word、Excel 和 PPT。</p>
+  <p class="en">Have SacShark on your computer too? Connect them and you can put your computer to work from your phone. Your chats, notes and reminders show up on both. You'll need version 0.6.0 or later on the computer, and the same Wi-Fi. If you're away, use Tailscale on both.</p>
+  <p class="zh">电脑上也装了 SacShark？连上以后，拿着手机就能让电脑干活，聊天、备忘和提醒两边都有。电脑版要 0.6.0 以上，和手机连同一个 <span style="white-space:nowrap">Wi-Fi</span>；人在外面时，两边都开着 Tailscale 也行。</p>
+  <p class="en">On its own, the phone app can't run commands or use your other apps. If you switch away during a long task, iOS may pause it. Just come back and it carries on.</p>
+  <p class="zh">手机版自己不能运行命令，也动不了别的 App。任务做到一半切出去，系统可能会让它先停下，切回来就会接着做。</p>
+  <h2 class="en">Something not working?</h2>
+  <h2 class="zh">遇到问题</h2>
+  <p class="en">Tell us in Settings → General → Feedback. If you're using TestFlight, you can also take a screenshot and send it to us from there.</p>
+  <p class="zh">到「设置 → 通用 → 意见反馈」跟我们说一声。用 TestFlight 装的，截个图也能直接发给我们。</p>
+  <p class="tm">Apple, the Apple logo, iPhone, iPad and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc., registered in the U.S. and other countries.</p>
   </div>
 </main>
 <script>
