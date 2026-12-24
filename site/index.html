@@ -58,6 +58,9 @@
   .dl { margin-top:30px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   .dl.own:not(.all) .oth { display:none; } .dl .more { flex-basis:100%; display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; background:none; border:0; color:var(--dim); font:inherit; font-size:15px; cursor:pointer; } .dl.all .more svg { transform:rotate(180deg); }
   .btn { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; padding:11px 26px; border-radius:14px; background:var(--acc); color:var(--acc-fg); font-weight:600; text-decoration:none; min-width:210px; }
+  html.phone .note .pc { display:none; }   /* 版本号和安装提示只和电脑版有关 */
+  .dl .store { display:block; border-radius:9px; } .dl .store img { display:block; height:56px; width:auto; }   /* 苹果官方徽章，原图不改 */
+  .dl .tfl { flex-basis:100%; margin:6px 0 0; font-size:14px; color:var(--dim); text-align:center; } .dl .tfl a { color:inherit; white-space:nowrap; } header > .dl { max-width:740px; margin-left:auto; margin-right:auto; }
   .btn small { font-weight:400; font-size:12px; opacity:.85; }
   .btn.ghost { background:transparent; border:1px solid var(--acc); color:var(--fg); }
   button.btn { font:inherit; font-weight:600; cursor:pointer; min-width:120px; }
@@ -249,10 +252,9 @@
       <a class="btn ghost dlIos" href="/ios"><span class="en">Download for iPhone</span><span class="zh">下载 iPhone 版</span><small class="en">Free · iOS 16+</small><small class="zh">免费 · iOS 16 以上</small></a>
       <a class="btn ghost dlAnd" href="/android"><span class="en">Download for Android</span><span class="zh">下载安卓版</span><small class="en">Works without a computer · Android 10+</small><small class="zh">不需要电脑 · 安卓 10 以上</small></a>
       <a class="btn ghost dlLin" href="/linux"><span class="en">Beta for Linux</span><span class="zh">Linux 测试版</span><small class="en">.deb · AppImage</small><small class="zh">.deb · AppImage</small></a>
-      <a class="btn ghost" href="https://github.com/SacShark/SacShark">GitHub</a>
     </div>
-    <p class="note en">Free for personal and business use<span class="ver"></span>. We'll walk you through any install warnings.</p>
-    <p class="note zh">个人和企业都可以免费使用<span class="ver"></span>。安装时系统可能会弹出提示，点下载后会告诉你点哪里。</p>
+    <p class="note en">Free for personal and business use<span class="pc"><span class="ver"></span>. We'll walk you through any install warnings</span>.</p>
+    <p class="note zh">个人和企业都可以免费使用<span class="pc"><span class="ver"></span>。安装时系统可能会弹出提示，点下载后会告诉你点哪里</span>。</p>
     <p class="note en"><b>AI can change or delete the wrong files. Back up important files first.</b> By downloading, you agree to the <a href="/terms">Terms of Use</a>. <a href="/terms?lang=fr" lang="fr">Version française</a></p>
     <p class="note zh"><b>AI 可能误改或误删文件，重要文件请先备份。</b>下载即表示同意<a href="/terms">《使用条款》</a>。</p>
     <p class="note"><a href="/changelog"><span class="en">Release notes and older versions</span><span class="zh">更新记录与历史版本</span></a></p>
@@ -281,15 +283,15 @@
       <div class="ui" aria-hidden="true"><div class="hd"><span class="ok">✓</span><b class="en">November summary.csv</b><b class="zh">11月汇总.csv</b><em><span class="en">Just finished</span><span class="zh">刚做好</span></em></div><div class="a " style="--n:1"><b class="en">3 problems found</b><b class="zh">查出 3 处问题</b></div><div class="a tk" style="--n:1.8"><i class="on"></i><span><span class="en">“Zhou’s Noodles” is missing</span><span class="zh">少了「老周面馆」这一行</span><small><span class="en">9 completed orders in November, 4,192 in total</span><span class="zh">11 月有 9 笔已完成订单，共 4,192 元</span></small></span></div><div class="a tk" style="--n:2.5"><i class="on"></i><span><span class="en">“Fuyuan Tea” has one order too many</span><span class="zh">「福源茶行」多算了一笔</span><small><span class="en">A December 1 order was counted in November</span><span class="zh">把 12 月 1 日的订单也算进了 11 月</span></small></span></div><div class="a tk" style="--n:3.2"><i class="on"></i><span><span class="en">“Galaxy Photo” has one order too many</span><span class="zh">「星河影像」多算了一笔</span><small><span class="en">A cancelled order was counted</span><span class="zh">已取消的订单也算了进去</span></small></span></div><div class="a bs" style="--n:4.2"><span class="go"><span class="en">Fix all 3</span><span class="zh">改好这 3 处</span></span><span><span class="en">Leave it</span><span class="zh">不用改</span></span></div></div>
     </article>
     <article class="sc" data-t="low" data-sky="255,118,84,.20">
-      <div class="tx"><time>18:30</time><h3 class="en">You’re on the way home. Your computer keeps working</h3><h3 class="zh"><span class="w">人在路上，</span><span class="w">电脑接着干</span></h3><p class="en">Scan a code once to connect. Then ask, approve and get files from anywhere, as long as your computer is on.</p><p class="zh">手机扫一次码就连上。在外面也能交代事情、批准操作、收文件，电脑开着就行。</p></div>
+      <div class="tx"><time>18:30</time><h3 class="en">You’re on the way home. Your computer keeps working</h3><h3 class="zh"><span class="w">出门在外，</span><span class="w">电脑继续工作</span></h3><p class="en">Scan a code once to connect. Then ask, approve and get files from anywhere, as long as your computer is on. The iPhone and Android apps also work on their own.</p><p class="zh">手机扫一次码就连上。在外面也能交代事情、批准操作、收文件，电脑开着就行。iPhone 和安卓 App 也可以独立使用。</p></div>
       <figure class="shot"><img class="en" src="demo-en.webp" width="660" height="1353" loading="lazy" alt="SacShark on a phone: asked to change the date in a PowerPoint deck, it edits the file and sends it back"><img class="zh" src="demo-zh.webp" width="660" height="1353" loading="lazy" alt="手机上的 SacShark：让它把 PPT 的日期改成周五，它改好后把文件发回来"><figcaption><span class="en">A real run, done in under 20 seconds.</span><span class="zh">真实运行，不到 20 秒就改好发回。</span></figcaption></figure>
     </article>
     <article class="sc" data-t="high" data-sky="120,92,240,.22">
-      <div class="tx"><time>22:40</time><h3 class="en">Out of quota? The work goes on</h3><h3 class="zh">额度用完了，活儿不停</h3><p class="en">If one AI runs out or has trouble, switch to another and carry on from where it stopped. No need to explain it all again.</p><p class="zh">一家 AI 的额度用完或出了问题，可以换另一家从停下的地方接着做，不用从头再说一遍。</p><p class="en fine">When you switch, this window’s conversation is sent to the new provider. Leaving ChatGPT or Claude, it asks first by default. Between free platforms it switches on its own.</p><p class="zh fine">换过去时，这个窗口的对话内容会发给新的那家。从 ChatGPT、Claude 换出去，默认先问你；几家免费平台之间会自动换。</p></div>
+      <div class="tx"><time>22:40</time><h3 class="en">Out of quota? The work goes on</h3><h3 class="zh">额度用完，任务不中断</h3><p class="en">If one AI runs out or has trouble, switch to another and carry on from where it stopped. No need to explain it all again.</p><p class="zh">一家 AI 的额度用完或出了问题，可以换另一家从停下的地方接着做，不用从头再说一遍。</p><p class="en fine">When you switch, this window’s conversation is sent to the new provider. Leaving ChatGPT or Claude, it asks first by default. Between free platforms it switches on its own.</p><p class="zh fine">换过去时，这个窗口的对话内容会发给新的那家。从 ChatGPT、Claude 换出去，默认先问你；几家免费平台之间会自动换。</p></div>
       <div class="ui" aria-hidden="true"><div class="hd"><b class="en">Weekly report deck</b><b class="zh">周报 PPT</b><em><span class="en">On slide 6</span><span class="zh">做到第 6 页</span></em></div><div class="a pop" style="--n:0.4"><p class="en">Your ChatGPT limit is used up and should reset around 1:20. You can continue with free quota on ModelScope; SacShark switches back after the reset.</p><p class="zh">ChatGPT 的额度已用完，预计 01:20 恢复。可以先改用魔搭的免费额度接着做，恢复后自动换回。</p><div class="bs"><span class="go"><span class="en">Continue with ModelScope</span><span class="zh">改用魔搭继续</span></span></div></div><div class="a " style="--n:2.4"><p><span class="ok">✓</span> <span class="en">Finished on ModelScope: Weekly report.pptx</span><span class="zh">魔搭接着做完了：周报.pptx</span></p></div><div class="a " style="--n:3.4"><p class="dim"><span class="en">1:20 Limit reset. Back on ChatGPT.</span><span class="zh">01:20 额度恢复，已换回 ChatGPT。</span></p></div></div>
     </article>
     <article class="sc" data-t="rest" data-sky="40,60,130,.20">
-      <div class="tx"><time>23:50</time><h3 class="en">It keeps an eye on the little things, too</h3><h3 class="zh">还有些小事，它也惦记着</h3><p class="en">The rest of the time it stays in its pouch and out of your way.</p><p class="zh">没事的时候，它就在口袋里待着，不打扰你。</p></div>
+      <div class="tx"><time>23:50</time><h3 class="en">It keeps an eye on the little things, too</h3><h3 class="zh">日常小事，也会留意</h3><p class="en">The rest of the time it stays in its pouch and out of your way.</p><p class="zh">没事的时候，它就在口袋里待着，不打扰你。</p></div>
       <div class="ui bare small"><span class="a " style="--n:0.0"><span class="en">Rain on the way: take an umbrella</span><span class="zh">快下雨了，提醒你带伞</span></span><span class="a " style="--n:0.3"><span class="en">Reminders, on time</span><span class="zh">到点叫你</span></span><span class="a " style="--n:0.6"><span class="en">Needs a picture? It draws one</span><span class="zh">要配图，直接画一张</span></span><span class="a " style="--n:0.8999999999999999"><span class="en">Disk nearly full? You see the list first</span><span class="zh">硬盘快满了，先列清单再清理</span></span><span class="a " style="--n:1.2"><span class="en">AirPods case running low (Mac)</span><span class="zh">AirPods 充电盒快没电，提前说（Mac）</span></span><span class="a " style="--n:1.5"><span class="en">Where your tokens went, on one page</span><span class="zh">每天用了多少额度，一页看清</span></span></div>
     </article>
     </div>
@@ -391,8 +393,8 @@
       <a href="https://github.com/SacShark/SacShark">GitHub</a></p>
     <p class="en">Source-available under the PolyForm Perimeter License.</p>
     <p class="zh">源代码公开，采用 PolyForm Perimeter 许可。</p>
-    <p class="en" style="font-size:12px">SacShark is an independent project and is not affiliated with Anthropic or OpenAI. Claude and Claude Code are trademarks of Anthropic; ChatGPT and Codex are trademarks of OpenAI.</p>
-    <p class="zh" style="font-size:12px">SacShark 口袋鲨鱼为独立项目，与 Anthropic、OpenAI 无任何关联。Claude、Claude Code 为 Anthropic 的商标；ChatGPT、Codex 为 OpenAI 的商标。</p>
+    <p class="en" style="font-size:12px">SacShark is an independent project and is not affiliated with Anthropic or OpenAI. Claude and Claude Code are trademarks of Anthropic; ChatGPT and Codex are trademarks of OpenAI; Apple, iPhone and iPad are trademarks, and App Store is a service mark, of Apple Inc.</p>
+    <p class="zh" style="font-size:12px">SacShark 口袋鲨鱼为独立项目，与 Anthropic、OpenAI 无任何关联。Claude、Claude Code 为 Anthropic 的商标；ChatGPT、Codex 为 OpenAI 的商标；Apple、iPhone、iPad 为 Apple Inc. 的商标，App Store 为 Apple Inc. 的服务标记。</p>
     <p style="font-size:12px">© 2026 SacShark</p>
   </footer>
 </main>
@@ -636,6 +638,15 @@ const SND = (() => {
     more.onclick = function(){ more.setAttribute('aria-expanded', String(d.classList.toggle('all'))); };
     d.insertBefore(more, d.querySelector('.oth')); if (d.querySelector('#share')) a.after(d.querySelector('#share'));
   });
+  if (mine) document.documentElement.classList.add('phone');
+  // iPhone、iPad：直接进 App Store，最上面放苹果官方徽章（一页只放一个）。中国大陆和法国没有上架，按时区猜，照旧进 /ios 用 TestFlight
+  if (ios) (function(){
+    try { if (/^(Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar)|PRC|Europe\/Paris)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) return; } catch (_) {}
+    var store = 'https://apps.apple.com/app/id6849971076', all = document.querySelectorAll('.dlIos'), a = all[0], zh = document.documentElement.lang === 'zh-CN', p = document.createElement('p');
+    all.forEach(function(x){ x.href = store; });
+    a.className = 'store dlIos'; a.innerHTML = zh ? '<img src="/appstore-zh.svg" width="152" height="56" alt="App Store 下载">' : '<img src="/appstore-en.svg" width="168" height="56" alt="Download on the App Store">';
+    p.className = 'tfl'; p.innerHTML = zh ? 'Apple 账户在中国大陆或法国？<a href="/ios">通过 TestFlight 安装</a>' : 'Apple Account in mainland China or France? <a href="/ios">Install with TestFlight</a>'; a.after(p);
+  })();
   // 点下载后：电脑上照常下载，同时教怎么过系统的安全提示；手机上装不了，改成把链接发给自己
   (function(){
     var d = document.getElementById('dlg'), zh = document.documentElement.lang === 'zh-CN', url = 'https://sacshark.com'; if (!d || !d.showModal) return;
