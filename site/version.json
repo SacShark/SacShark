@@ -5,7 +5,7 @@
   "notes_url": "https://sacshark.com/changelog#v0.6.0",
   "downloads": {
     "win-x64": "https://dl.sacshark.com/releases/v0.6.0/SacShark-Setup-0.6.0.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.5.3/SacShark-0.5.3-arm64.dmg"
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.6.0/SacShark-0.6.0-arm64.dmg"
   },
   "notes": {
     "zh": "开会上课能加课件、图片和笔记，看到的内容说一句就能存下来，电脑版也准备好和手机同步了。",
@@ -27,7 +27,12 @@
       "manifest": "https://dl.sacshark.com/app/manifests/0.6.0-mac-arm64.json",
       "manifestSha": "72e204c76d8dafb417157afdf0b4a96d7f743b597ac9add2f566b6bed8715d44",
       "compat": "7a70179dbcc3cf95",
-      "electron": "38.8.6"
+      "electron": "38.8.6",
+      "installer": {
+        "url": "https://dl.sacshark.com/releases/v0.6.0/SacShark-0.6.0-arm64.dmg",
+        "sha256": "c17a0ef22132c7e64ee4c7d31273881e8f45faba37aa505b67f2c0bfd1c2e465",
+        "size": 313984818
+      }
     }
   },
   "patch": {
@@ -80,5 +85,5 @@
       ]
     }
   },
-  "sig": "4I6mZCWUTmAefgjX1PE8b0i+uQ9wzXDQNc8wYSGBqMF9H2DZapL3FDcshP8Ol6ecMMdnukX3lXsrkWLpI/myAg=="
+  "sig": "g7Mr0HbCxMvrHOaQE6w47Lw/o0bhjI78uSSc9aPPw6g6phtM2lnblg3p3hX45ZjVCybGqMH8YeO/aZ+IG7PZCA=="
 }
