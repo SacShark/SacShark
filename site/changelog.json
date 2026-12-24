@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "v": "0.6.1",
+   "date": "2026-12-24",
+   "zh": {
+    "summary": "修复 OpenRouter 免费用户聊天一直报错。",
+    "items": [
+     "修复：OpenRouter 停用了一个免费模型后，SacShark 没有自动换下一个，聊天会一直报错。现在会跳过用不了的模型，自动用下一个。",
+     "修复：连接 OpenRouter 时，如果第一个免费模型正好用不了，可能连不上。现在会接着试其他免费模型。"
+    ]
+   },
+   "en": {
+    "summary": "Fixes chats that kept failing for OpenRouter free users.",
+    "items": [
+     "Fixed: after OpenRouter switched off one of its free models, SacShark didn't move to the next one, so every chat failed. It now skips models that don't work and uses the next one.",
+     "Fixed: connecting OpenRouter could fail if the first free model happened to be unavailable. SacShark now tries the other free models too."
+    ]
+   },
+   "size": {
+    "win": 245569624
+   },
+   "zhDate": "2026-12-25"
+  },
+  {
    "v": "0.6.0",
    "date": "2026-12-24",
    "zh": {
@@ -42,7 +64,8 @@
     ]
    },
    "size": {
-    "win": 245568968
+    "win": 245568968,
+    "mac": 313984818
    },
    "zhDate": "2026-12-24"
   },

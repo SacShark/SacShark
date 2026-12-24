@@ -1,89 +1,60 @@
 {
-  "version": "0.6.0",
+  "version": "0.6.1",
   "date": "2026-12-24",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.6.0",
+  "notes_url": "https://sacshark.com/changelog#v0.6.1",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.6.0/SacShark-Setup-0.6.0.exe",
+    "win-x64": "https://dl.sacshark.com/releases/v0.6.1/SacShark-Setup-0.6.1.exe",
     "mac-arm64": "https://dl.sacshark.com/releases/v0.6.0/SacShark-0.6.0-arm64.dmg"
   },
   "notes": {
-    "zh": "开会上课能加课件、图片和笔记，看到的内容说一句就能存下来，电脑版也准备好和手机同步了。",
-    "en": "Add slides, images and notes to meetings and classes, save what you're looking at by voice, and get the desktop app ready to sync with your phone."
+    "zh": "修复 OpenRouter 免费用户聊天一直报错。",
+    "en": "Fixes chats that kept failing for OpenRouter free users."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.6.0-win-x64.json",
-      "manifestSha": "0911880349e00c219ac2cb4801a1e90741dee9ce5f2979a20b99314adb6e282d",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.6.1-win-x64.json",
+      "manifestSha": "9d1de0a73fd5a8c0698d011fac5fa60800912276d5c3eaa6f99eb6fd51ae2922",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.6.0/SacShark-Setup-0.6.0.exe",
-        "sha256": "10680c52bb85cc0596555907a7ec5c84134769d0e361ff48ed4b47e9d877e072",
-        "size": 245568968
+        "url": "https://dl.sacshark.com/releases/v0.6.1/SacShark-Setup-0.6.1.exe",
+        "sha256": "ee11cb7736969c8380bd6f7e9ef00378fc1a606c7766489d4b2cc1886d5ccedd",
+        "size": 245569624
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.6.0-mac-arm64.json",
-      "manifestSha": "72e204c76d8dafb417157afdf0b4a96d7f743b597ac9add2f566b6bed8715d44",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.6.1-mac-arm64.json",
+      "manifestSha": "85221a750aed60eb9c5e0c6c9361ace25a4a0b587b7c2a6c3c462d5231feaa2c",
       "compat": "7a70179dbcc3cf95",
-      "electron": "38.8.6",
-      "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.6.0/SacShark-0.6.0-arm64.dmg",
-        "sha256": "c17a0ef22132c7e64ee4c7d31273881e8f45faba37aa505b67f2c0bfd1c2e465",
-        "size": 313984818
-      }
+      "electron": "38.8.6"
     }
   },
   "patch": {
     "zh": {
-      "summary": "开会上课能加课件、图片和笔记，看到的内容说一句就能存下来，电脑版也准备好和手机同步了。",
+      "summary": "修复 OpenRouter 免费用户聊天一直报错。",
       "groups": [
         {
-          "v": "0.6.0",
+          "v": "0.6.1",
           "items": [
-            "记录会议或上课时，可以拖入课件（PPT、Word、PDF）和图片，也可以随手记笔记。它们会用来修正听错的词，写进纪要，提问时还能标出课件的页码。图片在本机认字，图片本身不会发出去，认出的文字会和记录一起交给 AI 写纪要。",
-            "会议纪要可以换一个 AI 重写。最多保留 5 个版本，随时切换。",
-            "说「把这个存下来」，会框出你正在看的那一段，存进备忘录。Windows 和 Mac 都可以用。",
-            "屏幕上显示完整的回复，朗读时只念重点。",
-            "和手机 App 同步：聊天（最近 30 天）、备忘、提醒、日程和记忆在电脑和手机上保持一致。每台电脑可以选择存全部内容，还是仅此电脑的内容；第一次同步后可以撤销。需要手机版 0.6.0，正在准备。",
-            "新增「剪贴板」：保留最近复制的 10 段文字，24 小时后自动删除。密码、Key 和验证码会尽量避开，但可能有遗漏。默认关闭，在「工具 → 剪贴板」里打开。",
-            "提醒默认在电脑和手机上都响，也可以改成「智能切换」，只在你正在用的设备上响。",
-            "叫名字唤醒后会有一声提示音，可以在设置里关闭。",
-            "Windows 上检测到游戏的反作弊程序在运行时，屏幕光效、语音滚动和放大、「把这个存下来」、截屏、操作电脑都会停用。",
-            "「设置 → 通用」里可以清空聊天。",
-            "新连接的 Claude Key 默认使用 Opus 5.6 和 Sonnet 5.6，价格和 5.5 一样。以前连接的不变，可以自己换。",
-            "AI 出错时说得更准：分得清请求太快、额度用完和 Key 没有权限。会议里连不上 AI 时，会写明原因，并自动换成能用的模型；可能更贵的会先问你。",
-            "修复：腾讯云的 Key 只勾选部分模型时，可能存不进去。",
-            "修复：手机离线超过 10 分钟，不再一直显示在顶部。"
+            "修复：OpenRouter 停用了一个免费模型后，SacShark 没有自动换下一个，聊天会一直报错。现在会跳过用不了的模型，自动用下一个。",
+            "修复：连接 OpenRouter 时，如果第一个免费模型正好用不了，可能连不上。现在会接着试其他免费模型。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "Add slides, images and notes to meetings and classes, save what you're looking at by voice, and get the desktop app ready to sync with your phone.",
+      "summary": "Fixes chats that kept failing for OpenRouter free users.",
       "groups": [
         {
-          "v": "0.6.0",
+          "v": "0.6.1",
           "items": [
-            "While recording a meeting or class, you can drop in course files (PowerPoint, Word, PDF) and images, and write notes. They help fix misheard words, go into the notes, and let answers cite the page. Text in images is read on your computer. The images are not sent anywhere; the text goes to your AI with the transcript to write the notes.",
-            "Meeting notes can be rewritten by a different AI. Up to 5 versions are kept, and you can switch between them.",
-            "Say “save this” and SacShark frames the part you're looking at and files it in Notes. Works on Windows and Mac.",
-            "The full reply is shown on screen, and only the key points are read aloud.",
-            "Sync with the phone app: chat (last 30 days), notes, reminders, schedule and memory stay the same on your computer and phone. Each computer can keep everything or only its own content, and you can undo the first sync. Needs phone app 0.6.0, which is on the way.",
-            "New: Clipboard. Keeps the last 10 pieces of text you copied and deletes them after 24 hours. It tries to skip passwords, keys and codes, but can miss some. Off by default; turn it on in Tools → Clipboard.",
-            "Reminders ring on both your computer and phone by default. You can switch to Smart, which rings only on the device you're using.",
-            "A short sound plays after voice wake-up. You can turn it off in Settings.",
-            "On Windows, while a game's anti-cheat is running, screen glow, voice scrolling and zooming, “save this”, screenshots and computer control are all paused.",
-            "You can clear the chat in Settings → General.",
-            "Newly added Claude keys use Opus 5.6 and Sonnet 5.6 by default, at the same price as 5.5. Keys you added before stay as they are, and you can switch yourself.",
-            "Clearer AI errors: SacShark now tells apart sending too fast, running out of quota, and a key without permission. In meetings, it says why the AI can't be reached and moves to a model that works, asking first if it may cost more.",
-            "Fixed: a Tencent Cloud key limited to some models might not save.",
-            "Fixed: phones that have been offline for more than 10 minutes no longer stay at the top."
+            "Fixed: after OpenRouter switched off one of its free models, SacShark didn't move to the next one, so every chat failed. It now skips models that don't work and uses the next one.",
+            "Fixed: connecting OpenRouter could fail if the first free model happened to be unavailable. SacShark now tries the other free models too."
           ]
         }
       ]
     }
   },
-  "sig": "g7Mr0HbCxMvrHOaQE6w47Lw/o0bhjI78uSSc9aPPw6g6phtM2lnblg3p3hX45ZjVCybGqMH8YeO/aZ+IG7PZCA=="
+  "sig": "IhFJFLohNp0K8Sk3h5o3Cr0PCRR9TJckBt6nHT2iXawCHZzIcXZu62IhgQxPuBmxqU4BkNdBfbvFJwLW+UWsDg=="
 }
