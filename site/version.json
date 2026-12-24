@@ -5,7 +5,7 @@
   "notes_url": "https://sacshark.com/changelog#v0.6.1",
   "downloads": {
     "win-x64": "https://dl.sacshark.com/releases/v0.6.1/SacShark-Setup-0.6.1.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.6.0/SacShark-0.6.0-arm64.dmg"
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.6.1/SacShark-0.6.1-arm64.dmg"
   },
   "notes": {
     "zh": "修复 OpenRouter 免费用户聊天一直报错。",
@@ -27,7 +27,12 @@
       "manifest": "https://dl.sacshark.com/app/manifests/0.6.1-mac-arm64.json",
       "manifestSha": "85221a750aed60eb9c5e0c6c9361ace25a4a0b587b7c2a6c3c462d5231feaa2c",
       "compat": "7a70179dbcc3cf95",
-      "electron": "38.8.6"
+      "electron": "38.8.6",
+      "installer": {
+        "url": "https://dl.sacshark.com/releases/v0.6.1/SacShark-0.6.1-arm64.dmg",
+        "sha256": "d76a28dcf307468436081046fd12dfea238cec907189885b5985b35bde78908d",
+        "size": 313985579
+      }
     }
   },
   "patch": {
@@ -56,5 +61,5 @@
       ]
     }
   },
-  "sig": "IhFJFLohNp0K8Sk3h5o3Cr0PCRR9TJckBt6nHT2iXawCHZzIcXZu62IhgQxPuBmxqU4BkNdBfbvFJwLW+UWsDg=="
+  "sig": "PnXqK7yxTVAyZDdsJtP45b8DNNJ4LOXF+7s8u3ei06o29ChxkIvR8WGItxfr7anvQ37DTUW3JOqdXZLibfNLCg=="
 }
