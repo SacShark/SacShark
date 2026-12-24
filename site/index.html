@@ -56,6 +56,7 @@
   h1 { font-size:48px; line-height:1.15; margin:8px 0 14px; letter-spacing:.3px; }
   .sub { color:var(--dim); margin:0 auto; font-size:18px; max-width:640px; }
   .dl { margin-top:30px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .dl.own:not(.all) .oth { display:none; } .dl .more { flex-basis:100%; display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; background:none; border:0; color:var(--dim); font:inherit; font-size:15px; cursor:pointer; } .dl.all .more svg { transform:rotate(180deg); }
   .btn { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; padding:11px 26px; border-radius:14px; background:var(--acc); color:var(--acc-fg); font-weight:600; text-decoration:none; min-width:210px; }
   .btn small { font-weight:400; font-size:12px; opacity:.85; }
   .btn.ghost { background:transparent; border:1px solid var(--acc); color:var(--fg); }
@@ -421,7 +422,7 @@
     <p class="why ask"><span class="en">Stuck? <a href="mailto:feedback@sacshark.com" data-feedback>Tell us what you see</a></span><span class="zh">装不上？<a href="mailto:feedback@sacshark.com" data-feedback>告诉我们卡在哪</a></span></p>
   </div>
   <div data-k="phone">
-    <h2><span class="en">SacShark lives on your computer</span><span class="zh">SacShark 口袋鲨鱼要装在电脑上</span></h2>
+    <h2><span class="en">This version is for computers</span><span class="zh">这个版本要装在电脑上</span></h2>
     <p class="lead"><span class="en">Install it on your Windows PC or Mac, then scan a code to use it from this phone. Send yourself the link for later:</span><span class="zh">先装在 Windows 电脑或 Mac 上，再用手机扫码，就能在手机上用。先把链接发给自己：</span></p>
     <div class="acts"><button type="button" class="btn" id="sendMe"><span class="en">Send me the link</span><span class="zh">把链接发给自己</span></button><button type="button" class="btn ghost" id="copyMe"><span class="en">Copy link</span><span class="zh">复制链接</span></button></div>
     <p class="why">sacshark.com</p>
@@ -622,8 +623,14 @@ const SND = (() => {
   // 安卓手机：安卓版放第一个；点了只进安卓页，不自动下载（用户 12-23 定）
   // iPhone、iPad 同样把自己的放第一个（iPad 会自称 Mac，靠触摸点数认）
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), mine = /Android/i.test(navigator.userAgent) ? '.dlAnd' : ios ? '.dlIos' : '';
+  // 手机上只留自己平台的，其余收进「其他平台」，点一下展开（用户 12-24 定）
   if (mine) document.querySelectorAll(mine).forEach(function(a){
-    a.classList.remove('ghost'); a.parentNode.prepend(a); a.parentNode.querySelectorAll('.dlWin,.dlMac').forEach(function(b){ b.classList.add('ghost'); });
+    var d = a.parentNode, more = document.createElement('button'); a.classList.remove('ghost'); d.prepend(a); d.classList.add('own');
+    d.querySelectorAll('.btn').forEach(function(b){ if (b !== a && b.id !== 'share') { b.classList.add('ghost', 'oth'); } });
+    more.type = 'button'; more.className = 'more'; more.setAttribute('aria-expanded', 'false');
+    more.innerHTML = '<span class="en">Other platforms</span><span class="zh">其他平台</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    more.onclick = function(){ more.setAttribute('aria-expanded', String(d.classList.toggle('all'))); };
+    d.insertBefore(more, d.querySelector('.oth')); if (d.querySelector('#share')) a.after(d.querySelector('#share'));
   });
   // 点下载后：电脑上照常下载，同时教怎么过系统的安全提示；手机上装不了，改成把链接发给自己
   (function(){
@@ -631,7 +638,6 @@ const SND = (() => {
     var phone = /iPhone|iPod|Android/i.test(navigator.userAgent) || (matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches);
     function open(k){ d.querySelectorAll('[data-k]').forEach(function(e){ e.hidden = e.dataset.k !== k; }); d.querySelectorAll('[data-k="' + k + '"] img[data-src]').forEach(function(i){ i.src = i.dataset.src; i.removeAttribute('data-src'); }); if (!d.open) d.showModal(); d.focus(); }
     [['.dlWin', 'win'], ['.dlMac', 'mac']].forEach(function(x){ document.querySelectorAll(x[0]).forEach(function(a){ a.addEventListener('click', function(e){
-      if (/Android/i.test(navigator.userAgent)) { e.preventDefault(); location.href = '/android'; return; }   // 安卓手机装不了电脑版，去看安卓版
       if (phone) { e.preventDefault(); return open('phone'); }
       if (/\.(exe|dmg)$/i.test(a.href)) open(x[1]);   // 0.4.2 起安装包签了名，Edge 下载时不再拦（12-18 实测），和 Chrome 一样只教打开时的蓝色提示
         // 还没读到安装包地址时会跳到 GitHub，就不弹
