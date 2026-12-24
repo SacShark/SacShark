@@ -245,6 +245,7 @@
     <div class="dl">
       <a class="btn dlWin" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Download for Windows</span><span class="zh">下载 Windows 版</span><small>Windows 10 / 11</small></a>
       <a class="btn dlMac" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Download for Mac</span><span class="zh">下载 Mac 版</span><small class="en">Apple silicon · Notarized by Apple</small><small class="zh">Apple 芯片 · 已通过苹果公证</small></a>
+      <a class="btn ghost dlIos" href="/ios"><span class="en">Beta for iPhone</span><span class="zh">iPhone 测试版</span><small class="en">Free · iOS 15+</small><small class="zh">免费 · iOS 15 以上</small></a>
       <a class="btn ghost dlAnd" href="/android"><span class="en">Download for Android</span><span class="zh">下载安卓版</span><small class="en">Works without a computer · Android 10+</small><small class="zh">不需要电脑 · 安卓 10 以上</small></a>
       <a class="btn ghost" href="https://github.com/SacShark/SacShark">GitHub</a>
     </div>
@@ -370,6 +371,7 @@
     <div class="dl" style="margin-top:0">
       <a class="btn dlWin" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Download for Windows</span><span class="zh">下载 Windows 版</span></a>
       <a class="btn dlMac" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Download for Mac</span><span class="zh">下载 Mac 版</span></a>
+      <a class="btn ghost dlIos" href="/ios"><span class="en">Beta for iPhone</span><span class="zh">iPhone 测试版</span></a>
       <a class="btn ghost dlAnd" href="/android"><span class="en">Download for Android</span><span class="zh">下载安卓版</span></a>
       <button type="button" class="btn ghost" id="share"><span class="en">Share</span><span class="zh">分享</span></button>
     </div>
@@ -618,7 +620,9 @@ const SND = (() => {
     };
   })();
   // 安卓手机：安卓版放第一个；点了只进安卓页，不自动下载（用户 12-23 定）
-  if (/Android/i.test(navigator.userAgent)) document.querySelectorAll('.dlAnd').forEach(function(a){
+  // iPhone、iPad 同样把自己的放第一个（iPad 会自称 Mac，靠触摸点数认）
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), mine = /Android/i.test(navigator.userAgent) ? '.dlAnd' : ios ? '.dlIos' : '';
+  if (mine) document.querySelectorAll(mine).forEach(function(a){
     a.classList.remove('ghost'); a.parentNode.prepend(a); a.parentNode.querySelectorAll('.dlWin,.dlMac').forEach(function(b){ b.classList.add('ghost'); });
   });
   // 点下载后：电脑上照常下载，同时教怎么过系统的安全提示；手机上装不了，改成把链接发给自己
