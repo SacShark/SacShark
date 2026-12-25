@@ -1,4 +1,4 @@
-// 右上角的语言菜单。加一种语言：在 L 里加一行（代码、本族语名字、字标），再跑 node scripts/site-lang.mjs。英文、中文在同一个网址，其它语言是 /<代码>、/<代码>/ios 这样的独立网址。
+// 右上角的语言菜单。加一种语言：在 L 里加一行（代码、本族语名字、字标），再跑 node scripts/site-lang.mjs。英文是不带代码的网址，其它语言（含中文）是 /<代码>、/<代码>/ios 这样的独立网址。
 // 条款和隐私政策（window.SITE_LANGS 列出有哪些语言）所有语言在同一个网址，用 ?lang= 切换；法文只有条款有，不当成全站的语言。
 // 按钮上用地球：看不懂当前语言的人也认得出这是换语言的；字标只放在展开的列表里。
 (function () {
@@ -43,7 +43,7 @@
   function go(v) {
     if (here) { if (v !== 'fr') localStorage.setItem('lang', v); location.href = location.pathname + '?lang=' + v; return; }
     var p = location.pathname; if (own) p = p.replace(new RegExp('^/' + own + '(?=/|$)'), '') || '/';
-    localStorage.setItem('lang', v); var to = v === 'en' || v === 'zh' ? p : '/' + v + (p === '/' ? '' : p);
+    localStorage.setItem('lang', v); var to = v === 'en' ? p : '/' + v + (p === '/' ? '' : p);
     if (to === location.pathname) location.reload(); else location.href = to + location.hash;
   }
 })();

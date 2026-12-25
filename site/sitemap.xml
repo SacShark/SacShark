@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 由 scripts/site-lang.mjs 生成，别直接改 -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://sacshark.com/</loc></url>
+  <url><loc>https://sacshark.com/ios</loc></url>
+  <url><loc>https://sacshark.com/android</loc></url>
+  <url><loc>https://sacshark.com/linux</loc></url>
+  <url><loc>https://sacshark.com/changelog</loc></url>
+  <url><loc>https://sacshark.com/ja</loc></url>
+  <url><loc>https://sacshark.com/ja/ios</loc></url>
+  <url><loc>https://sacshark.com/ja/android</loc></url>
+  <url><loc>https://sacshark.com/ja/linux</loc></url>
+  <url><loc>https://sacshark.com/ja/changelog</loc></url>
+  <url><loc>https://sacshark.com/ko</loc></url>
+  <url><loc>https://sacshark.com/ko/ios</loc></url>
+  <url><loc>https://sacshark.com/ko/android</loc></url>
+  <url><loc>https://sacshark.com/ko/linux</loc></url>
+  <url><loc>https://sacshark.com/ko/changelog</loc></url>
+  <url><loc>https://sacshark.com/zh</loc></url>
+  <url><loc>https://sacshark.com/zh/ios</loc></url>
+  <url><loc>https://sacshark.com/zh/android</loc></url>
+  <url><loc>https://sacshark.com/zh/linux</loc></url>
+  <url><loc>https://sacshark.com/zh/changelog</loc></url>
+  <url><loc>https://sacshark.com/privacy</loc></url>
+  <url><loc>https://sacshark.com/terms</loc></url>
+</urlset>

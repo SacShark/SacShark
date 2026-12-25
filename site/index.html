@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SacShark · Ask once. It gets done.</title>
 <link rel="canonical" href="https://sacshark.com/">
-<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/"><link rel="alternate" hreflang="en" href="https://sacshark.com/"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko"><!-- /langs -->
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/"><link rel="alternate" hreflang="en" href="https://sacshark.com/"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh"><!-- /langs -->
 <script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
 <meta name="description" content="SacShark is a voice-first desktop AI assistant. It replies in a second or two, then puts Claude Code or Codex to work in the background. Free for Windows and macOS.">
 <meta property="og:title" content="SacShark · Ask once. It gets done.">
 <meta property="og:description" content="A voice-first desktop AI assistant that replies in a second or two and gets the work done in the background.">
 <meta property="og:image" content="https://sacshark.com/icon.png">
+<!-- ld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sacshark.com/#org","name":"SacShark","alternateName":["SacShark 口袋鲨鱼","口袋鲨鱼"],"url":"https://sacshark.com/","logo":"https://sacshark.com/icon.png","sameAs":["https://github.com/SacShark","https://www.youtube.com/@SacShark","https://www.youtube.com/@SacShark_JP","https://www.tiktok.com/@sacshark","https://www.instagram.com/sacshark/","https://x.com/SacSharkApp","https://x.com/SacShark_JP","https://www.reddit.com/r/SacShark/"]},{"@type":"WebSite","@id":"https://sacshark.com/#website","name":"SacShark","alternateName":["SacShark 口袋鲨鱼","口袋鲨鱼"],"url":"https://sacshark.com/","inLanguage":["en","ja","ko","zh-CN"],"publisher":{"@id":"https://sacshark.com/#org"}},{"@type":"SoftwareApplication","@id":"https://sacshark.com/#app","name":"SacShark","alternateName":["SacShark 口袋鲨鱼","口袋鲨鱼"],"description":"SacShark is a voice-first desktop AI assistant. It replies in a second or two, then puts Claude Code or Codex to work in the background. Free for Windows and macOS.","disambiguatingDescription":"AI assistant software, not the sawshark (a fish).","url":"https://sacshark.com/","inLanguage":"en","image":"https://sacshark.com/icon.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, macOS (Apple silicon), Linux, Android 10+, iOS 16+, iPadOS 16+","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":"https://apps.microsoft.com/detail/9PBL2SDB7BWZ","publisher":{"@id":"https://sacshark.com/#org"}}]}</script><!-- /ld -->
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -222,7 +223,7 @@
 <script>
   // 语言：先看上次手动选的，再看浏览器语言
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-    var o = /^(ja|ko)/.exec(s || (navigator.language || '').toLowerCase()); if (o) { l = 'en'; location.replace('/' + o[1] + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash); }   // 有独立网址的语言
+    var o = /^(ja|ko|zh)/.exec(s || (navigator.language || '').toLowerCase()); if (o) { l = o[1] === 'zh' ? 'zh' : 'en'; location.replace('/' + o[1] + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash); }   // 有独立网址的语言
     document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     if (l === 'zh') document.title = 'SacShark 口袋鲨鱼 · 说一句，事情就办好';
     document.documentElement.classList.add('js'); var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
