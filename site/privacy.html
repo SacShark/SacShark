@@ -286,13 +286,17 @@
   <p class="zh">SacShark 不面向 13 岁以下儿童。政策有变动时，新内容和日期会更新在本页。</p>
   <p class="ko">SacShark는 13세 미만의 아동을 대상으로 하지 않습니다. 이 개인정보 처리방침이 변경되는 경우 새로운 내용과 날짜를 이 페이지에 게시합니다.</p>
   <p class="ja">SacSharkは、13歳未満のお子様を対象としていません。このポリシーを変更した場合は、新しい内容と日付をこのページに掲載します。</p>
+  <p class="en">See also: <a href="/safety">Safety and FAQ</a></p>
+  <p class="zh">另见：<a href="/safety">安全与常见问题</a></p>
+  <p class="ko">함께 보기: <a href="/safety">안전 및 자주 묻는 질문</a></p>
+  <p class="ja">関連ページ：<a href="/safety">安全性とよくある質問</a></p>
   </div>
 </main>
 <script>
   // 返回首页、去隐私政策时带着当前语言（从别人发的链接进来的，浏览器语言和页面不一定一样）
   (function(){ var l = document.documentElement.className.split(' ')[0]; if (l === 'fr') return;
     if (l !== 'en') document.querySelector('a.home').setAttribute('href', '/' + l);
-    document.querySelectorAll('a[href="/privacy"]').forEach(function(a){ a.setAttribute('href', '/privacy?lang=' + l); }); })();
+    document.querySelectorAll('a[href="/privacy"],a[href="/safety"]').forEach(function(a){ a.setAttribute('href', a.getAttribute('href') + '?lang=' + l); }); })();
 </script>
 <script src="langsw.js"></script>
 <script>
