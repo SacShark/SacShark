@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SacShark · Ask once. It gets done.</title>
 <link rel="canonical" href="https://sacshark.com/">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/"><link rel="alternate" hreflang="en" href="https://sacshark.com/"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko"><!-- /langs -->
 <script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
 <meta name="description" content="SacShark is a voice-first desktop AI assistant. It replies in a second or two, then puts Claude Code or Codex to work in the background. Free for Windows and macOS.">
 <meta property="og:title" content="SacShark · Ask once. It gets done.">
@@ -35,7 +36,6 @@
   a { color:inherit; }
   .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
   .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
-  .langsw button.on { color:var(--fg); border-color:var(--acc); }
   .langsw .theme { padding:3px 9px; margin-right:6px; }
   main { max-width:960px; margin:0 auto; padding:56px 22px 40px; }
   header { text-align:center; }
@@ -131,6 +131,7 @@
     animation:sayin .35s ease-out both; transition:border-color .2s, background .2s; }
   .say::before { content:""; position:absolute; inset:0; background:var(--acc-soft); transform:scaleX(var(--p,0)); transform-origin:left; }
   .say > * { position:relative; }
+  .auto > .say { margin-left:50%; margin-right:0; translate:-50%; max-width:calc(100vw - 24px); }   /* 字比外框宽时也居中 */
   .say:hover { border-color:var(--acc); background:var(--acc-soft); }
   .say b { flex:none; width:28px; height:28px; border-radius:50%; background:var(--acc); display:grid; place-items:center; }
   .say b i { width:0; height:0; margin-left:2px; border-left:9px solid var(--acc-fg); border-top:6px solid transparent; border-bottom:6px solid transparent; }
@@ -220,6 +221,7 @@
 <script>
   // 语言：先看上次手动选的，再看浏览器语言
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+    var o = /^(ja|ko)/.exec(s || (navigator.language || '').toLowerCase()); if (o) { l = 'en'; location.replace('/' + o[1] + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash); }   // 有独立网址的语言
     document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     if (l === 'zh') document.title = 'SacShark 口袋鲨鱼 · 说一句，事情就办好';
     document.documentElement.classList.add('js'); var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
@@ -227,7 +229,8 @@
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
-<div class="langsw"><button class="theme" id="themeBtn"></button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
+<div class="langsw"><button class="theme" id="themeBtn"></button></div>
+<script src="langsw.js"></script>
 <main>
   <header>
     <div class="auto" id="auto">
@@ -599,10 +602,6 @@ const SND = (() => {
 })();
 </script>
 <script>
-  document.querySelectorAll('.langsw button').forEach(function(b){
-    if (document.documentElement.classList.contains(b.dataset.l)) b.classList.add('on');
-    b.onclick = function(){ localStorage.setItem('lang', b.dataset.l); location.reload(); };
-  });
   // 深色/浅色切换：按钮显示要切到的那个；选过就记住
   (function(){
     var b = document.getElementById('themeBtn'), zh = document.documentElement.lang === 'zh-CN';

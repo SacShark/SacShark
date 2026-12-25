@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SacShark for Linux (beta)</title>
 <link rel="canonical" href="https://sacshark.com/linux">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/linux"><link rel="alternate" hreflang="en" href="https://sacshark.com/linux"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/linux"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/linux"><!-- /langs -->
 <script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
 <meta name="description" content="Download the SacShark beta for Linux: a .deb for Ubuntu and Debian, an AppImage for Arch, CachyOS, Fedora and others. Free.">
 <link rel="icon" href="favicon.png">
@@ -32,7 +33,6 @@
   a { color:inherit; }
   .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
   .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
-  .langsw button.on { color:var(--fg); border-color:var(--acc); }
   .langsw .theme { padding:3px 9px; margin-right:6px; }
   main { max-width:760px; margin:0 auto; padding:28px 22px 60px; }
   .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
@@ -69,21 +69,23 @@
 </style>
 <script>
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+    var o = /^(ja|ko)/.exec(s || (navigator.language || '').toLowerCase()); if (o) { l = 'en'; location.replace('/' + o[1] + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash); }   // 有独立网址的语言
     document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     if (l === 'zh') document.title = 'SacShark 口袋鲨鱼 Linux 测试版';
     var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
 </script>
 </head>
 <body>
-<div class="langsw"><button class="theme" id="themeBtn"></button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
+<div class="langsw"><button class="theme" id="themeBtn"></button></div>
+<script src="langsw.js"></script>
 <main>
   <a class="home" href="/"><img src="logo.png" alt="">SacShark<span class="zh">口袋鲨鱼</span></a>
   <div class="body">
   <h1 class="en">SacShark for Linux <span class="new">Beta</span></h1>
   <h1 class="zh">SacShark 口袋鲨鱼 <span style="white-space:nowrap">Linux 版</span> <span class="new">测试版</span></h1>
-  <p class="en lead">Free. For 64-bit Intel and AMD computers. Version 0.6.1.</p>
-  <p class="zh lead">免费。支持 64 位的 Intel 和 AMD 电脑。版本 0.6.1。</p>
-  <p class="get"><a class="dl" href="https://dl.sacshark.com/releases/v0.6.1/SacShark-0.6.1-amd64.deb"><span class="en">Download .deb</span><span class="zh">下载 .deb</span><small class="en">Ubuntu, Debian, Linux Mint · 269 MB</small><small class="zh">Ubuntu、Debian、Linux Mint · 269 MB</small></a><a class="dl" href="https://dl.sacshark.com/releases/v0.6.1-linux2/SacShark-0.6.1-x86_64.AppImage"><span class="en">Download AppImage</span><span class="zh">下载 AppImage</span><small class="en">CachyOS, Arch, Fedora and others · 313 MB</small><small class="zh">CachyOS、Arch、Fedora 等 · 313 MB</small></a></p>
+  <p class="en lead">Free. For 64-bit Intel and AMD computers. Version 0.6.2.</p>
+  <p class="zh lead">免费。支持 64 位的 Intel 和 AMD 电脑。版本 0.6.2。</p>
+  <p class="get"><a class="dl" href="https://dl.sacshark.com/releases/v0.6.2/SacShark-0.6.2-amd64.deb"><span class="en">Download .deb</span><span class="zh">下载 .deb</span><small class="en">Ubuntu, Debian, Linux Mint · 269 MB</small><small class="zh">Ubuntu、Debian、Linux Mint · 269 MB</small></a><a class="dl" href="https://dl.sacshark.com/releases/v0.6.2/SacShark-0.6.2-x86_64.AppImage"><span class="en">Download AppImage</span><span class="zh">下载 AppImage</span><small class="en">CachyOS, Arch, Fedora and others · 314 MB</small><small class="zh">CachyOS、Arch、Fedora 等 · 314 MB</small></a></p>
   <p class="en"><b>AI can change or delete the wrong files. Back up important files first.</b> By downloading, you agree to the <a href="/terms">Terms of Use</a>. See also the <a href="/privacy">Privacy policy</a>.</p>
   <p class="zh"><b>AI 可能误改或误删文件，重要文件请先备份。</b>下载即表示同意<a href="/terms">《使用条款》</a>。另见<a href="/privacy">《隐私政策》</a>。</p>
   <h2 class="en">Install</h2>
@@ -91,10 +93,10 @@
   <p class="en">Open a terminal in your downloads folder.</p>
   <p class="zh">在下载文件夹里打开终端。</p>
   <p>.deb</p>
-  <pre>sudo apt install ./SacShark-0.6.1-amd64.deb</pre>
+  <pre>sudo apt install ./SacShark-0.6.2-amd64.deb</pre>
   <p>AppImage</p>
-  <pre>chmod +x SacShark-0.6.1-x86_64.AppImage
-./SacShark-0.6.1-x86_64.AppImage</pre>
+  <pre>chmod +x SacShark-0.6.2-x86_64.AppImage
+./SacShark-0.6.2-x86_64.AppImage</pre>
   <h2 class="en">Before you start</h2>
   <h2 class="zh">开始之前</h2>
   <ul class="en"><li>This is an early beta. So far we have only tested it on a virtual Ubuntu desktop, so you may run into problems on your computer.</li><li>New versions download in the background. To switch, choose to update in SacShark, or quit and open it again.</li><li>Your AI service keys are encrypted with GNOME Keyring or KDE Wallet. Without one of them, you choose whether to save keys unencrypted.</li><li>Closing the window keeps SacShark running. To quit, go to Settings → General → Quit SacShark.</li></ul>
@@ -107,14 +109,10 @@
   <h2 class="zh">遇到问题？</h2>
   <p class="en">In SacShark, go to Settings → General → Feedback. Please include your distribution and desktop, for example CachyOS with KDE.</p>
   <p class="zh">在 SacShark 里打开「设置 → 通用 → 意见反馈」告诉我们，请写上你的发行版和桌面环境，例如 CachyOS + KDE。</p>
-  <p class="sum256">SHA-256<br>.deb <code>b6abf6536d5db05605bc9659bb0d967b6d6ddb95bd01b821dac1f185b097c2dc</code><br>AppImage <code>48938ae3b7763b23326d2c033a2f1684994c9eac0d2fc7072fe62d644ba4c184</code></p>
+  <p class="sum256">SHA-256<br>.deb <code>a7fd2ad0ee851fe0c665cdbd20f60e0c19b34570a04f2d53a52b440abce0fc89</code><br>AppImage <code>2c69844ffe824236e2978b6e0af11597b9e25bd7fc2c5e99f9992f297de78b2d</code></p>
   </div>
 </main>
 <script>
-  document.querySelectorAll('.langsw button').forEach(function(b){
-    if (document.documentElement.classList.contains(b.dataset.l)) b.classList.add('on');
-    b.onclick = function(){ localStorage.setItem('lang', b.dataset.l); location.reload(); };
-  });
   // 深色/浅色切换：按钮显示要切到的那个；选过就记住
   (function(){
     var b = document.getElementById('themeBtn'), zh = document.documentElement.classList.contains('zh');
