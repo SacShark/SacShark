@@ -58,6 +58,7 @@
   .dl { margin-top:30px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   .dl.own:not(.all) .oth { display:none; } .dl .more { flex-basis:100%; display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; background:none; border:0; color:var(--dim); font:inherit; font-size:15px; cursor:pointer; } .dl.all .more svg { transform:rotate(180deg); }
   .btn { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; padding:11px 26px; border-radius:14px; background:var(--acc); color:var(--acc-fg); font-weight:600; text-decoration:none; min-width:210px; }
+  .btn.dlMs { flex-direction:row; gap:12px; padding:11px 20px; background:#202020; color:#fff; } .btn.dlMs[hidden] { display:none; } .btn.dlMs > span { display:flex; flex-direction:column; align-items:center; }   .btn.dlWin:has(+ .dlMs:not([hidden])) { padding:11px 41px; }   /* 微软商店版，只给 Windows 电脑看；两个按钮一样宽 */
   .btn small { font-weight:400; font-size:12px; opacity:.85; }
   .btn.ghost { background:transparent; border:1px solid var(--acc); color:var(--fg); }
   button.btn { font:inherit; font-weight:600; cursor:pointer; min-width:120px; }
@@ -248,6 +249,7 @@
     
     <div class="dl">
       <a class="btn dlWin" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Windows版をダウンロード</span><small>Windows 10 / 11</small></a>
+      <a class="btn dlMs" href="https://apps.microsoft.com/detail/9PBL2SDB7BWZ" hidden><img src="/ms-store.svg" width="30" height="30" alt=""><span><span class="en">Windows版をダウンロード</span><small class="en">Microsoft Storeからインストール</small></span></a>
       <a class="btn dlMac" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Mac版をダウンロード</span><small class="en">Appleシリコン · Apple公証済み</small></a>
       <a class="btn ghost dlIos" href="/ja/ios"><span class="en">iPhone版（ベータ）</span><small class="en">無料 · iOS 16以降</small></a>
       <a class="btn ghost dlAnd" href="/ja/android"><span class="en">Android版をダウンロード</span><small class="en">パソコン不要 · Android 10以降</small></a>
@@ -616,13 +618,13 @@ const SND = (() => {
   })();
   // 安卓手机：安卓版放第一个；点了只进安卓页，不自动下载（用户 12-23 定）
   // iPhone、iPad 同样把自己的放第一个（iPad 会自称 Mac，靠触摸点数认）
-  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), mine = /Android/i.test(navigator.userAgent) ? '.dlAnd' : ios ? '.dlIos' : '';
-  // Linux 电脑：Linux 版放第一个，别的照样显示
-  if (!mine && /Linux/.test(navigator.userAgent) && !/CrOS/.test(navigator.userAgent)) document.querySelectorAll('.dlLin').forEach(function(a){ a.classList.remove('ghost'); a.parentNode.prepend(a); });
-  // 手机上只留自己平台的，其余收进「其他平台」，点一下展开（用户 12-24 定）
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), ua = navigator.userAgent,
+    mine = /Android/i.test(ua) ? '.dlAnd' : ios ? '.dlIos' : /Windows NT/.test(ua) ? '.dlWin' : /Macintosh/.test(ua) ? '.dlMac' : /Linux/.test(ua) && !/CrOS/.test(ua) ? '.dlLin' : '';
+  // 只留自己平台的，其余收进「其他平台」，点一下展开（手机 12-24 定，电脑 12-25 定）。Windows 电脑另外多一个微软商店；认不出是什么系统的全部显示
   if (mine) document.querySelectorAll(mine).forEach(function(a){
     var d = a.parentNode, more = document.createElement('button'); a.classList.remove('ghost'); d.prepend(a); d.classList.add('own');
-    d.querySelectorAll('.btn').forEach(function(b){ if (b !== a && b.id !== 'share') { b.classList.add('ghost', 'oth'); } });
+    var ms = mine === '.dlWin' && d.querySelector('.dlMs'); if (ms) { ms.hidden = false; a.after(ms); }
+    d.querySelectorAll('.btn').forEach(function(b){ if (b !== a && b !== ms && b.id !== 'share') { b.classList.add('ghost', 'oth'); } });
     more.type = 'button'; more.className = 'more'; more.setAttribute('aria-expanded', 'false');
     more.innerHTML = '<span class="en">ほかのOS</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     more.onclick = function(){ more.setAttribute('aria-expanded', String(d.classList.toggle('all'))); };
