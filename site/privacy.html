@@ -288,6 +288,12 @@
   <p class="ja">SacSharkは、13歳未満のお子様を対象としていません。このポリシーを変更した場合は、新しい内容と日付をこのページに掲載します。</p>
   </div>
 </main>
+<script>
+  // 返回首页、去隐私政策时带着当前语言（从别人发的链接进来的，浏览器语言和页面不一定一样）
+  (function(){ var l = document.documentElement.className.split(' ')[0]; if (l === 'fr') return;
+    if (l !== 'en') document.querySelector('a.home').setAttribute('href', '/' + l);
+    document.querySelectorAll('a[href="/privacy"]').forEach(function(a){ a.setAttribute('href', '/privacy?lang=' + l); }); })();
+</script>
 <script src="langsw.js"></script>
 <script>
   // 深色/浅色切换：按钮显示要切到的那个；选过就记住

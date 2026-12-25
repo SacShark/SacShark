@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SacShark for iPhone and iPad</title>
 <link rel="canonical" href="https://sacshark.com/ios">
-<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/ios"><link rel="alternate" hreflang="en" href="https://sacshark.com/ios"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/ios"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/ios"><!-- /langs -->
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/ios"><link rel="alternate" hreflang="en" href="https://sacshark.com/ios"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/ios"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/ios"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/ios"><!-- /langs -->
 <script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
 <meta name="description" content="Get SacShark for iPhone and iPad. Free, no computer needed.">
 <link rel="icon" href="favicon.png">
@@ -83,7 +83,7 @@
 </style>
 <script>
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-    var o = /^(ja|ko)/.exec(s || (navigator.language || '').toLowerCase()); if (o) { l = 'en'; location.replace('/' + o[1] + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash); }   // 有独立网址的语言
+    var o = /^(ja|ko|zh)/.exec(s || (navigator.language || '').toLowerCase()); if (o) { l = o[1] === 'zh' ? 'zh' : 'en'; location.replace('/' + o[1] + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash); }   // 有独立网址的语言
     document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     if (l === 'zh') document.title = 'SacShark 口袋鲨鱼 iPhone 版';
     var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();

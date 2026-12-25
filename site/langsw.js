@@ -1,9 +1,11 @@
-// 右上角的语言菜单。加一种语言：在 L 里加一行（代码、本族语名字、字标），再跑 node scripts/site-lang.mjs。英文、中文在同一个网址，其它语言是 /<代码>、/<代码>/ios 这样的独立网址。
+// 右上角的语言菜单。加一种语言：在 L 里加一行（代码、本族语名字、字标），再跑 node scripts/site-lang.mjs。英文是不带代码的网址，其它语言（含中文）是 /<代码>、/<代码>/ios 这样的独立网址。
 // 条款和隐私政策（window.SITE_LANGS 列出有哪些语言）所有语言在同一个网址，用 ?lang= 切换；法文只有条款有，不当成全站的语言。
 // 按钮上用地球：看不懂当前语言的人也认得出这是换语言的；字标只放在展开的列表里。
 (function () {
   var L = [['en', 'English', 'A'], ['fr', 'Français', 'F'], ['zh', '中文', '中'], ['ja', '日本語', 'あ'], ['ko', '한국어', '한']], here = window.SITE_LANGS, box = document.querySelector('.langsw'), own = window.SITE_LANG;
   L = L.filter(function (x) { return here ? here.indexOf(x[0]) >= 0 : x[0] !== 'fr'; });
+  // 用户自己的语言排第一：按浏览器的语言偏好（默认跟随系统）找第一个我们有的，其余顺序不变
+  (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).some(function (t) { var c = String(t).toLowerCase().split('-')[0], i = L.findIndex(function (x) { return x[0] === c; }); if (i > 0) L.unshift(L.splice(i, 1)[0]); return i >= 0; });
   var now = own || (here ? document.documentElement.className.split(' ').filter(function (c) { return here.indexOf(c) >= 0; })[0] : document.documentElement.classList.contains('zh') ? 'zh' : 'en') || 'en';
   var st = document.createElement('style'), w = document.createElement('div'), b = document.createElement('button'), m = document.createElement('div'), rows = [];
   st.textContent = '.langsw{align-items:center;z-index:20}.langsw .theme.theme{display:grid;place-items:center;width:34px;height:34px;padding:0;margin-right:4px}.lgs{position:relative}.lgs svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}'
@@ -41,7 +43,7 @@
   function go(v) {
     if (here) { if (v !== 'fr') localStorage.setItem('lang', v); location.href = location.pathname + '?lang=' + v; return; }
     var p = location.pathname; if (own) p = p.replace(new RegExp('^/' + own + '(?=/|$)'), '') || '/';
-    localStorage.setItem('lang', v); var to = v === 'en' || v === 'zh' ? p : '/' + v + (p === '/' ? '' : p);
+    localStorage.setItem('lang', v); var to = v === 'en' ? p : '/' + v + (p === '/' ? '' : p);
     if (to === location.pathname) location.reload(); else location.href = to + location.hash;
   }
 })();

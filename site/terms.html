@@ -308,6 +308,12 @@
   <p class="ja">お困りのことやご提案がありましたら、<a href="mailto:hi@sacshark.com">hi@sacshark.com</a>までご連絡ください。できる限り対応します。<a href="/privacy?lang=ja">プライバシーポリシー</a>もあわせてご覧ください。</p>
   </div>
 </main>
+<script>
+  // 返回首页、去隐私政策时带着当前语言（从别人发的链接进来的，浏览器语言和页面不一定一样）
+  (function(){ var l = document.documentElement.className.split(' ')[0]; if (l === 'fr') return;
+    if (l !== 'en') document.querySelector('a.home').setAttribute('href', '/' + l);
+    document.querySelectorAll('a[href="/privacy"]').forEach(function(a){ a.setAttribute('href', '/privacy?lang=' + l); }); })();
+</script>
 <script src="langsw.js"></script>
 <script>
   // 深色/浅色切换：按钮显示要切到的那个；选过就记住
