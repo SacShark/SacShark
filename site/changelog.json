@@ -1,6 +1,39 @@
 {
  "versions": [
   {
+   "v": "0.6.3",
+   "date": "2026-12-25",
+   "zh": {
+    "summary": "修复：等你确认时反问「可以？」，会被当成同意。",
+    "items": [
+     "修复：助手等你确认时，你反问「可以？」「确认？」，会被当成同意，直接开始做。现在会再问你一次，说「可以」才会做，说「不要」就跳过。"
+    ]
+   },
+   "en": {
+    "summary": "Fixes a bug where replying with a question, such as \"Yes?\", counted as approval.",
+    "items": [
+     "Fixed: when SacShark was waiting for your OK, replying with a question such as \"Yes?\" or \"OK?\" counted as approval, and it went ahead. It now asks you again. Say \"go ahead\" to allow the step, or \"no\" to skip it."
+    ]
+   },
+   "ja": {
+    "summary": "確認待ちのときに「OK？」のように聞き返すと、承認したと見なされる不具合を修正しました。",
+    "items": [
+     "確認待ちのときに「OK？」のように聞き返すと、承認したと見なされて実行される不具合を修正しました。聞き返した場合は、もう一度確認するようになりました。実行するときは「はい」、やめるときは「いいえ」と言ってください。"
+    ]
+   },
+   "ko": {
+    "summary": "확인을 기다릴 때 \"OK?\"처럼 되물으면 승인한 것으로 처리되던 문제를 수정했습니다.",
+    "items": [
+     "확인을 기다릴 때 \"OK?\"처럼 되물으면 승인한 것으로 처리되어 바로 실행되던 문제를 수정했습니다. 이제 되물으면 한 번 더 확인합니다. 진행하려면 \"네\", 건너뛰려면 \"아니요\"라고 말하세요."
+    ]
+   },
+   "size": {
+    "win": 249085648,
+    "mac": 317557642
+   },
+   "zhDate": "2026-12-25"
+  },
+  {
    "v": "0.6.2",
    "date": "2026-12-25",
    "zh": {
