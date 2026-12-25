@@ -4,6 +4,8 @@
 (function () {
   var L = [['en', 'English', 'A'], ['fr', 'Français', 'F'], ['zh', '中文', '中'], ['ja', '日本語', 'あ'], ['ko', '한국어', '한']], here = window.SITE_LANGS, box = document.querySelector('.langsw'), own = window.SITE_LANG;
   L = L.filter(function (x) { return here ? here.indexOf(x[0]) >= 0 : x[0] !== 'fr'; });
+  // 用户自己的语言排第一：按浏览器的语言偏好（默认跟随系统）找第一个我们有的，其余顺序不变
+  (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).some(function (t) { var c = String(t).toLowerCase().split('-')[0], i = L.findIndex(function (x) { return x[0] === c; }); if (i > 0) L.unshift(L.splice(i, 1)[0]); return i >= 0; });
   var now = own || (here ? document.documentElement.className.split(' ').filter(function (c) { return here.indexOf(c) >= 0; })[0] : document.documentElement.classList.contains('zh') ? 'zh' : 'en') || 'en';
   var st = document.createElement('style'), w = document.createElement('div'), b = document.createElement('button'), m = document.createElement('div'), rows = [];
   st.textContent = '.langsw{align-items:center;z-index:20}.langsw .theme.theme{display:grid;place-items:center;width:34px;height:34px;padding:0;margin-right:4px}.lgs{position:relative}.lgs svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}'
