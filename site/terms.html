@@ -28,7 +28,9 @@
   * { box-sizing: border-box; }
   body { margin:0; background:radial-gradient(1200px 640px at 50% -10%, var(--glow) 0%, var(--bg) 60%); color:var(--fg);
     font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; min-height:100vh; }
-  html.en .zh, html.en .fr, html.zh .en, html.zh .fr, html.fr .en, html.fr .zh { display:none !important; }
+  html.ja body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic Medium", "Meiryo", sans-serif; }
+  html.ko body { font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", "Malgun Gothic", sans-serif; } html.ko { word-break:keep-all; overflow-wrap:break-word; }
+  html:not(.en) .en, html:not(.fr) .fr, html:not(.zh) .zh, html:not(.ja) .ja, html:not(.ko) .ko { display:none !important; }
   .imp { border:1px solid var(--eye); border-radius:12px; padding:4px 18px 14px; margin-top:22px; } .imp h2 { margin-top:14px; } .body .imp li { margin:3px 0; color:var(--fg); }
   a { color:inherit; }
   .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
@@ -64,60 +66,88 @@
   @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
 </style>
 <script>
-  // 法文只有这一页有：用 ?lang=fr 打开，不存成全站的语言
-  (function(){ var q = (/[?&]lang=(en|zh|fr)\b/.exec(location.search) || [])[1], s = localStorage.getItem('lang'), n = (navigator.language || '').toLowerCase();
-    var l = q || s || (n.indexOf('zh') === 0 ? 'zh' : n.indexOf('fr') === 0 ? 'fr' : 'en');
-    document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : l;
-    if (l === 'zh') document.title = '使用条款 · SacShark 口袋鲨鱼'; if (l === 'fr') document.title = 'Conditions d\'utilisation · SacShark';
+  // 看哪种语言：网址里的 ?lang=，其次是在官网选过的，再其次看浏览器；这页没有的语言用英文
+  (function(){ var A = ['en', 'fr', 'zh', 'ja', 'ko'], ok = function(x){ return A.indexOf(x) >= 0 && x; };
+    var l = ok((/[?&]lang=([a-z]{2})\b/.exec(location.search) || [])[1]) || ok(localStorage.getItem('lang')) || ok((navigator.language || '').toLowerCase().slice(0, 2)) || 'en';
+    document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : l; window.SITE_LANGS = A;
+    var title = {fr:'Conditions d\'utilisation · SacShark', zh:'使用条款 · SacShark 口袋鲨鱼', ja:'利用規約 · SacShark', ko:'이용약관 · SacShark'}[l]; if (title) document.title = title;
     var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
 </script>
 </head>
 <body>
-<div class="langsw"><button class="theme" id="themeBtn"></button><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="zh">中文</button></div>
+<div class="langsw"><button class="theme" id="themeBtn"></button></div>
 <main>
   <a class="home" href="/"><img src="logo.png" alt="">SacShark<span class="zh">口袋鲨鱼</span></a>
   <div class="body">
   <h1 class="en">Terms of Use</h1>
   <h1 class="fr">Conditions d'utilisation</h1>
   <h1 class="zh">使用条款</h1>
+  <h1 class="ko">이용약관</h1>
+  <h1 class="ja">利用規約</h1>
   <p class="en lead">Thank you for using SacShark!</p>
   <p class="fr lead">Merci d'utiliser SacShark!</p>
   <p class="zh lead">感谢你使用 SacShark 口袋鲨鱼！</p>
+  <p class="ko lead">SacShark를 이용해 주셔서 감사합니다.</p>
+  <p class="ja lead">SacSharkをご利用いただき、ありがとうございます。</p>
   <p class="en lead">These terms explain how SacShark works, what to keep in mind, and who is responsible for what. They took effect on December 22, 2026 and apply to the desktop app, the iPhone and iPad app, and the Android app. “We” means the developer of SacShark.</p>
   <p class="fr lead">Ces conditions expliquent comment fonctionne SacShark, ce qu'il faut garder à l'esprit et qui est responsable de quoi. Elles sont en vigueur depuis le 22 décembre 2026 et s'appliquent à l'application de bureau, à l'application pour iPhone et iPad et à l'application Android. « Nous » désigne le développeur de SacShark.</p>
   <p class="zh lead">这份条款说明 SacShark 怎么工作、有哪些地方需要留意，以及责任怎么划分。2026 年 12 月 22 日起生效，适用于桌面版、iPhone 和 iPad 版，以及安卓版。「我们」指 SacShark 的开发者。</p>
+  <p class="ko lead">이 약관은 SacShark의 작동 방식, 이용 시 유의할 사항, 책임의 범위를 정합니다. 2026년 12월 22일부터 시행되며, 데스크톱 앱, iPhone·iPad 앱, Android 앱에 적용됩니다. 이 약관에서 '운영자'란 SacShark의 개발자를 말합니다.</p>
+  <p class="ja lead">この規約では、SacSharkの仕組み、ご利用にあたって注意していただきたい点、責任の範囲について定めます。2026年12月22日に発効し、パソコン版、iPhone・iPad版、Android版に適用されます。「当方」とは、SacSharkの開発者を指します。</p>
   <h2 class="en">1. About the AI</h2>
   <h2 class="fr">1. À propos de l'IA</h2>
   <h2 class="zh">1. 关于 AI</h2>
+  <h2 class="ko">제1조(AI에 관한 안내)</h2>
+  <h2 class="ja">第1条（AIについて）</h2>
   <p class="en">SacShark lets the AI you choose help you on your computer. It can change, move and delete files, run commands and control other apps.</p>
   <p class="en">AI can do a lot, but it also makes mistakes. It may misunderstand you, give wrong information, or do something you didn't expect. Meeting notes and reminders can be wrong or miss things too, so please check results before you rely on them. What the AI says is not medical, legal, financial or other professional advice; for important decisions, it's worth asking a professional.</p>
   <p class="fr">SacShark permet à l'IA que vous choisissez de vous aider sur votre ordinateur. Elle peut modifier, déplacer et supprimer des fichiers, exécuter des commandes et contrôler d'autres applications.</p>
   <p class="fr">L'IA peut faire beaucoup, mais elle se trompe aussi. Elle peut mal vous comprendre, donner des informations erronées ou faire quelque chose d'inattendu. Les notes de réunion et les rappels peuvent aussi être inexacts ou incomplets : vérifiez les résultats avant de vous y fier. Ce que dit l'IA ne constitue pas un avis médical, juridique, financier ou professionnel; pour les décisions importantes, mieux vaut consulter un professionnel.</p>
   <p class="zh">SacShark 让你选择的 AI 在你的电脑上帮你做事，包括修改、移动、删除文件，运行命令和操作其他软件。</p>
   <p class="zh">AI 能做很多事，但也会出错：它可能误解你的意思、给出错误内容，或做出你没有预料到的操作。会议记录和提醒也可能出错或遗漏，使用结果前请先核对一下。AI 的内容不是医疗、法律、财务等专业意见，重要的决定最好再问问专业人士。</p>
+  <p class="ko">SacShark는 이용자가 선택한 AI가 이용자의 컴퓨터에서 작업을 돕도록 하는 소프트웨어입니다. AI는 파일을 변경·이동·삭제하고, 명령을 실행하며, 다른 앱을 조작할 수 있습니다.</p>
+  <p class="ko">AI는 많은 일을 할 수 있지만 실수도 합니다. 이용자의 의도를 잘못 이해하거나, 잘못된 정보를 제공하거나, 예상하지 못한 작업을 수행할 수 있습니다. 회의록과 미리 알림에도 오류나 누락이 있을 수 있으므로, 결과를 확인한 후 이용하시기 바랍니다. AI가 제공하는 내용은 의료, 법률, 재무 등에 관한 전문적인 조언이 아닙니다. 중요한 결정을 내릴 때는 전문가와 상담할 것을 권장합니다.</p>
+  <p class="ja">SacSharkは、お客様が選んだAIがパソコンでの作業を手伝うソフトウェアです。AIは、ファイルの変更・移動・削除、コマンドの実行、ほかのアプリの操作を行うことがあります。</p>
+  <p class="ja">AIはさまざまなことができますが、間違えることもあります。指示を誤って理解したり、正しくない情報を示したり、予期しない操作をしたりする可能性があります。会議の議事録やリマインダーにも、誤りや漏れが生じることがあります。結果は、内容を確認してからお使いください。AIの回答は、医療・法律・財務などの専門的な助言ではありません。重要な判断は、専門家への相談をおすすめします。</p>
   <h2 class="en">2. Keeping your files safe</h2>
   <h2 class="fr">2. Protéger vos fichiers</h2>
   <h2 class="zh">2. 保护你的文件</h2>
+  <h2 class="ko">제2조(파일의 보호)</h2>
+  <h2 class="ja">第2条（ファイルの保護）</h2>
   <p class="en">SacShark has approval prompts, the Recycle Bin, automatic backups and undo to soften the effect of mistakes. They help, but they can miss things or fail. For example, very large folders are not backed up, and changes made before the app was reopened can't be undone.</p>
   <p class="en">The safest thing is a backup of your own, kept somewhere the AI can't reach, such as an external drive you normally keep unplugged. A cloud folder that syncs with your computer may not be enough: when a file is deleted on the computer, the cloud copy may be deleted too.</p>
   <p class="fr">SacShark offre des demandes d'approbation, la corbeille, des sauvegardes automatiques et l'annulation pour atténuer l'effet des erreurs. Ces protections aident, mais elles peuvent laisser passer des erreurs ou échouer. Par exemple, les dossiers très volumineux ne sont pas sauvegardés, et les modifications faites avant la réouverture de l'application ne peuvent pas être annulées.</p>
   <p class="fr">Le plus sûr est d'avoir votre propre sauvegarde, à un endroit que l'IA ne peut pas atteindre, comme un disque externe habituellement débranché. Un dossier infonuagique synchronisé avec votre ordinateur peut ne pas suffire : lorsqu'un fichier est supprimé sur l'ordinateur, la copie en ligne peut l'être aussi.</p>
   <p class="zh">SacShark 有确认提示、回收站、自动备份和撤销，用来减轻出错的影响。它们能帮上忙，但也可能遗漏或失败。例如，过大的文件夹不会备份，软件重新打开之前的改动不能撤销。</p>
   <p class="zh">最稳妥的办法，是自己另外留一份备份，放在 AI 接触不到的地方，例如平时不连接电脑的移动硬盘。和电脑自动同步的网盘不一定够用：本机删除后，网盘里的文件也可能一起被删。</p>
+  <p class="ko">SacShark는 실수로 인한 영향을 줄이기 위해 실행 전 승인 요청, 휴지통, 자동 백업, 실행 취소 기능을 제공합니다. 다만 이러한 기능도 일부를 놓치거나 제대로 작동하지 않을 수 있습니다. 예를 들어 용량이 매우 큰 폴더는 백업되지 않으며, 앱을 다시 열기 전에 변경한 내용은 실행 취소할 수 없습니다.</p>
+  <p class="ko">가장 안전한 방법은 AI가 접근할 수 없는 곳에 이용자가 직접 백업을 보관하는 것입니다. 평소 컴퓨터에 연결하지 않는 외장 드라이브가 그 예입니다. 컴퓨터와 자동으로 동기화되는 클라우드 폴더만으로는 충분하지 않을 수 있습니다. 컴퓨터에서 파일을 삭제하면 클라우드에 있는 파일도 함께 삭제될 수 있기 때문입니다.</p>
+  <p class="ja">SacSharkには、誤操作の影響を抑えるために、実行前の確認、ごみ箱、自動バックアップ、元に戻す機能があります。ただし、これらの機能にも漏れや失敗が生じることがあります。たとえば、容量の大きすぎるフォルダーはバックアップされず、アプリを開き直す前の変更は元に戻せません。</p>
+  <p class="ja">大切なファイルは、AIがアクセスできない場所に、お客様ご自身でもバックアップを保管してください。ふだんパソコンに接続していない外付けドライブなどが確実です。パソコンと自動で同期するクラウドストレージだけでは、十分でない場合があります。パソコンで削除したファイルが、クラウド側でも削除されることがあるためです。</p>
   <h2 class="en">3. You decide what the AI may do</h2>
   <h2 class="fr">3. Vous décidez de ce que l'IA peut faire</h2>
   <h2 class="zh">3. AI 能做什么，由你决定</h2>
+  <h2 class="ko">제3조(작업의 승인과 책임)</h2>
+  <h2 class="ja">第3条（AIに許可する操作）</h2>
   <p class="en">Please take a look at each request before you approve it; you are responsible for the actions you approve. Auto mode and “Allow everything” let the AI work without asking each time. That is more convenient and also riskier, so turning them on is your choice and your responsibility.</p>
   <p class="fr">Prenez un moment pour lire chaque demande avant de l'approuver; vous êtes responsable des actions que vous approuvez. Le mode automatique et l'option « Tout autoriser » permettent à l'IA de travailler sans demander à chaque fois. C'est plus pratique, mais aussi plus risqué : les activer relève de votre choix et de votre responsabilité.</p>
   <p class="zh">批准操作前，请先看一眼内容；你批准的操作由你负责。自动模式和「全部允许」会让 AI 不再逐次询问，用起来更方便，风险也更高，是否开启由你决定并负责。</p>
+  <p class="ko">작업을 승인하기 전에 요청 내용을 확인하시기 바랍니다. 이용자가 승인한 작업에 대한 책임은 이용자에게 있습니다. '자동 모드'나 '모두 허용'을 켜면 AI가 매번 확인을 요청하지 않고 작업을 진행합니다. 이 경우 더 편리해지지만 위험도 커지므로, 이러한 기능을 켤지는 이용자가 스스로 결정하고 그에 따른 책임을 집니다.</p>
+  <p class="ja">操作を承認する前に、内容を確認してください。お客様が承認した操作については、お客様の責任となります。「自動モード」や「すべて許可」をオンにすると、AIは毎回の確認なしに操作を進めます。便利になる一方でリスクも高くなりますので、オンにするかどうかは、お客様の判断と責任で決めてください。</p>
   <h2 class="en">4. Phone access</h2>
   <h2 class="fr">4. Accès depuis un téléphone</h2>
   <h2 class="zh">4. 手机访问</h2>
+  <h2 class="ko">제4조(휴대폰에서 접속)</h2>
+  <h2 class="ja">第4条（スマートフォンからのアクセス）</h2>
   <p class="en">Phone access is off until you turn it on. A paired phone can use SacShark to act on your computer, so pair only devices you trust and keep the QR code and pairing code to yourself. If a phone is lost or changes hands, choose “Unpair all” under Phone access on your computer. If you connect through Tailscale, remove the device there as well.</p>
   <p class="fr">L'accès depuis un téléphone est désactivé tant que vous ne l'activez pas. Un téléphone jumelé peut agir sur votre ordinateur au moyen de SacShark : ne jumelez que des appareils de confiance et gardez pour vous le code QR et le code de jumelage. Si un téléphone est perdu ou change de mains, annulez tous les jumelages dans les options d'accès depuis un téléphone, sur votre ordinateur. Si vous vous connectez au moyen de Tailscale, retirez-y aussi l'appareil.</p>
   <p class="zh">手机访问默认关闭，需要时由你开启。配对过的手机可以通过 SacShark 操作你的电脑，所以请只配对你信任的设备，二维码和配对码也不要给别人。手机丢失或转给别人时，在电脑上的「手机访问」里点「解除所有配对」即可；通过 Tailscale 连接的，还要在 Tailscale 里移除那台设备。</p>
+  <p class="ko">'휴대폰에서 접속' 기능은 이용자가 켜기 전까지 꺼져 있습니다. 페어링된 휴대폰은 SacShark를 이용해 이용자의 컴퓨터를 조작할 수 있으므로, 신뢰할 수 있는 기기만 페어링하고 QR 코드와 페어링 코드를 다른 사람에게 알려 주지 마시기 바랍니다. 휴대폰을 분실했거나 다른 사람에게 넘기는 경우에는 컴퓨터의 '휴대폰에서 접속'에서 '모든 페어링 해제'를 선택하시기 바랍니다. Tailscale로 연결한 경우에는 Tailscale에서도 해당 기기를 삭제해야 합니다.</p>
+  <p class="ja">スマートフォンからのアクセスは、お客様がオンにするまで無効です。ペアリングしたスマートフォンは、SacSharkを通じてパソコンを操作できます。信頼できる端末だけをペアリングし、QRコードとペアリングコードは他人に教えないでください。スマートフォンを紛失したときや人に譲るときは、パソコンの「スマートフォンからアクセス」で「すべてのペアリングを解除」を選んでください。Tailscaleで接続している場合は、Tailscaleでもその端末を削除してください。</p>
   <h2 class="en">5. iPhone, iPad and Android apps</h2>
   <h2 class="zh">5. iPhone、iPad 和安卓版</h2>
+  <h2 class="ko">제5조(iPhone·iPad 앱과 Android 앱)</h2>
+  <h2 class="ja">第5条（iPhone・iPad版とAndroid版）</h2>
   <h2 class="fr">5. Applications pour iPhone, iPad et Android</h2>
   <p class="en">The phone and tablet apps run on their own, without a computer. They can only work with files in SacShark's own folder and with what you send them. They can't run commands, control other apps or change system settings. The parts above about computer actions and phone access don't apply to them.</p>
   <p class="en">Deleted files first move to the Recently Deleted folder. Deleting them again there is permanent. Deleting the app also deletes its chats, recordings, settings and files, so save anything you need elsewhere first.</p>
@@ -125,6 +155,12 @@
   <p class="zh">手机版独立运行，不需要电脑。它只能处理 SacShark 自己文件夹里的文件，以及你发给它的内容，不能运行命令、控制其他 App 或更改系统设置。上文关于电脑操作和「手机访问」的内容不适用于手机版。</p>
   <p class="zh">删除的文件会先移到「最近删除」文件夹；在那里再次删除，就无法恢复。删除 App 会同时删除其中的聊天、录音、设置和文件，请先把需要的文件存到别处。</p>
   <p class="zh">系统可能暂停后台任务，提醒和任务可能延迟，重要的事请不要只依赖它。iPhone 和 iPad 版通过 App Store 更新。安卓版从官网安装的，会提示你下载新版本；从应用商店安装的，由商店更新。</p>
+  <p class="ko">iPhone·iPad 앱과 Android 앱(이하 '모바일 앱')은 컴퓨터 없이 독립적으로 작동합니다. 모바일 앱은 SacShark 전용 폴더에 있는 파일과 이용자가 모바일 앱에 보낸 내용만 처리할 수 있으며, 명령을 실행하거나 다른 앱을 조작하거나 시스템 설정을 변경할 수 없습니다. 앞의 조항 중 컴퓨터에서의 작업과 '휴대폰에서 접속'에 관한 내용은 모바일 앱에 적용되지 않습니다.</p>
+  <p class="ko">삭제한 파일은 먼저 '최근 삭제된 항목' 폴더로 이동하며, 그곳에서 다시 삭제하면 복구할 수 없습니다. 앱을 삭제하면 앱에 있는 채팅, 녹음, 설정, 파일도 함께 삭제되므로, 필요한 파일은 미리 다른 곳에 저장하시기 바랍니다.</p>
+  <p class="ko">시스템이 백그라운드 작업을 일시 정지할 수 있고 미리 알림과 작업이 지연될 수 있으므로, 중요한 일은 이러한 기능에만 맡기지 마시기 바랍니다. iPhone·iPad 앱은 App Store에서 업데이트됩니다. Android 앱은 공식 웹사이트에서 설치한 경우 다운로드할 새 버전이 있을 때 앱에서 안내하고, 앱 스토어에서 설치한 경우 해당 스토어에서 업데이트됩니다.</p>
+  <p class="ja">スマートフォン・タブレット版は、パソコンがなくても単独で動作します。扱えるのは、SacShark専用フォルダー内のファイルと、お客様がSacSharkに渡した内容だけです。コマンドの実行、ほかのアプリの操作、システム設定の変更はできません。パソコンの操作とスマートフォンからのアクセスに関する前条までの定めは、スマートフォン・タブレット版には適用されません。</p>
+  <p class="ja">削除したファイルは、まず「最近削除した項目」に移動します。そこからさらに削除すると、元に戻せません。アプリを削除すると、アプリ内のチャット、録音、設定、ファイルもすべて削除されます。必要なファイルは、事前に別の場所へ保存してください。</p>
+  <p class="ja">バックグラウンドのタスクはシステムによって一時停止されることがあり、リマインダーやタスクが遅れる場合があります。大切な用件は、SacSharkだけに頼らないようにしてください。iPhone・iPad版はApp Storeを通じてアップデートされます。Android版は、公式サイトからインストールした場合は新しいバージョンをアプリ内でお知らせし、アプリストアからインストールした場合はストアを通じてアップデートされます。</p>
   <p class="fr">Les applications pour téléphone et tablette fonctionnent seules, sans ordinateur. Elles ne peuvent utiliser que les fichiers du dossier de SacShark et ce que vous leur envoyez. Elles ne peuvent pas exécuter de commandes, contrôler d'autres applications ni modifier les réglages du système. Ce qui est dit plus haut sur les actions sur l'ordinateur et l'accès depuis un téléphone ne s'y applique pas.</p>
   <p class="fr">Les fichiers supprimés vont d'abord dans le dossier des suppressions récentes. Les supprimer de nouveau à cet endroit est définitif. Supprimer l'application supprime aussi ses conversations, ses enregistrements, ses réglages et ses fichiers : enregistrez d'abord ailleurs ce dont vous avez besoin.</p>
   <p class="fr">Le système peut suspendre les tâches en arrière-plan, et les rappels et les tâches peuvent être retardés : ne comptez pas uniquement sur eux pour ce qui est important. L'application pour iPhone et iPad est mise à jour par l'App Store. Si vous avez installé l'application Android depuis notre site, elle vous prévient lorsqu'une nouvelle version peut être téléchargée. Si vous l'avez installée depuis une boutique d'applications, c'est la boutique qui la met à jour.</p>
@@ -132,37 +168,59 @@
   <h2 class="en">6. Recording meetings and classes</h2>
   <h2 class="fr">6. Enregistrer des réunions et des cours</h2>
   <h2 class="zh">6. 录制会议和课堂</h2>
+  <h2 class="ko">제6조(회의와 수업의 녹음 및 기록)</h2>
+  <h2 class="ja">第6条（会議や授業の記録）</h2>
   <p class="en">Before you record, please let everyone there know and get their consent, and follow the law and any school or workplace rules that apply.</p>
   <p class="fr">Avant d'enregistrer, prévenez toutes les personnes présentes et obtenez leur consentement, et respectez la loi ainsi que les règles de votre école ou de votre milieu de travail.</p>
   <p class="zh">录制之前，请先告诉在场的人并征得同意，也请遵守适用的法律，以及学校或公司的规定。</p>
+  <p class="ko">회의나 수업을 녹음하거나 기록하기 전에 그 자리에 있는 모든 사람에게 알리고 동의를 받아야 합니다. 또한 적용되는 법령과 학교 또는 직장의 규정을 준수해야 합니다.</p>
+  <p class="ja">記録を始める前に、その場にいる全員に伝え、同意を得てください。また、適用される法律や、学校・勤務先の規則を守ってください。</p>
   <h2 class="en">7. Using and sharing SacShark</h2>
   <h2 class="fr">7. Utiliser et partager SacShark</h2>
   <h2 class="zh">7. 使用和分享 SacShark</h2>
+  <h2 class="ko">제7조(SacShark의 이용과 배포)</h2>
+  <h2 class="ja">第7条（利用と配布）</h2>
   <p class="en">You are welcome to install and use SacShark free of charge, for yourself or for work. The source code is public: you may read it, change it and share it, but not use it to offer others a product that competes with SacShark, even for free. The full terms are in the <a href="https://github.com/SacShark/SacShark/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Perimeter License 1.0.0</a>. The SacShark name, icon and characters are not covered by that license; see <a href="https://github.com/SacShark/SacShark/blob/main/TRADEMARKS.md" target="_blank" rel="noopener">Name and brand</a>.</p>
   <p class="en">Please use SacShark only on computers, accounts and files you have the right to use. It may not be used to break the law, get into other people's devices or accounts, or violate other people's rights.</p>
   <p class="fr">Vous pouvez installer et utiliser SacShark gratuitement, à titre personnel ou professionnel. Le code source est public : vous pouvez le lire, le modifier et le partager, mais pas vous en servir pour offrir à d'autres un produit qui concurrence SacShark, même gratuitement. Les conditions complètes figurent dans la <a href="https://github.com/SacShark/SacShark/blob/main/LICENSE" target="_blank" rel="noopener">licence PolyForm Perimeter 1.0.0</a> (en anglais). Le nom, l'icône et les personnages de SacShark ne sont pas visés par cette licence; voir <a href="https://github.com/SacShark/SacShark/blob/main/TRADEMARKS.md" target="_blank" rel="noopener">Nom et marque</a> (en anglais).</p>
   <p class="fr">N'utilisez SacShark que sur des ordinateurs, des comptes et des fichiers que vous avez le droit d'utiliser. Il est interdit de l'utiliser pour enfreindre la loi, accéder sans autorisation aux appareils ou aux comptes d'autrui, ou porter atteinte aux droits d'autrui.</p>
   <p class="zh">欢迎免费安装和使用 SacShark，自己用、工作用都可以。源代码是公开的，你可以查看、修改和分享，但不能用来向别人提供和 SacShark 竞争的产品，免费的也不行，具体以<a href="https://github.com/SacShark/SacShark/blob/main/LICENSE" target="_blank" rel="noopener">《PolyForm Perimeter 许可证 1.0.0》</a>（英文）为准。SacShark 的名称、图标和角色形象不在许可范围内，见<a href="https://github.com/SacShark/SacShark/blob/main/TRADEMARKS.md" target="_blank" rel="noopener">《名称与品牌》</a>。</p>
   <p class="zh">请只在你有权使用的电脑、账号和文件上使用 SacShark，不得用来违反法律、侵入他人的设备或账号，或侵犯他人的权利。</p>
+  <p class="ko">SacShark는 개인용이든 업무용이든 무료로 설치하고 이용할 수 있습니다. 소스 코드는 공개되어 있으며, 누구나 열람하고 수정하고 배포할 수 있습니다. 다만 SacShark와 경쟁하는 제품을 다른 사람에게 제공하는 데에는 이를 이용할 수 없으며, 그 제품이 무료인 경우에도 마찬가지입니다. 자세한 조건은 <a href="https://github.com/SacShark/SacShark/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Perimeter License 1.0.0</a>(영문)에 따릅니다. SacShark의 이름, 아이콘, 캐릭터는 이 라이선스의 대상이 아니며, 자세한 내용은 <a href="https://github.com/SacShark/SacShark/blob/main/TRADEMARKS.md" target="_blank" rel="noopener">「이름과 브랜드」</a>(영문)에서 확인할 수 있습니다.</p>
+  <p class="ko">이용자는 자신이 이용할 권한이 있는 컴퓨터, 계정, 파일에만 SacShark를 이용해야 합니다. 법령을 위반하거나, 다른 사람의 기기 또는 계정에 침입하거나, 다른 사람의 권리를 침해하는 데 SacShark를 이용해서는 안 됩니다.</p>
+  <p class="ja">SacSharkは、個人でも仕事でも、無料でインストールして利用できます。ソースコードは公開しており、閲覧、変更、配布が可能です。ただし、SacSharkと競合する製品を他者に提供する目的では、無料の製品であっても利用できません。詳しい条件は<a href="https://github.com/SacShark/SacShark/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Perimeter License 1.0.0</a>（英語）に従います。SacSharkの名称、アイコン、キャラクターは、このライセンスの対象外です。詳しくは<a href="https://github.com/SacShark/SacShark/blob/main/TRADEMARKS.md" target="_blank" rel="noopener">「名称とブランド」</a>（英語）をご覧ください。</p>
+  <p class="ja">SacSharkは、お客様が利用する権利を持つパソコン、アカウント、ファイルに対してのみ使用してください。法令に違反する行為、他人の端末やアカウントへの不正なアクセス、他人の権利を侵害する行為に使用することはできません。</p>
   <h2 class="en">8. Other companies' services and costs</h2>
   <h2 class="fr">8. Services et coûts d'autres entreprises</h2>
   <h2 class="zh">8. 其他公司的服务和费用</h2>
+  <h2 class="ko">제8조(타사 서비스와 요금)</h2>
+  <h2 class="ja">第8条（他社のサービスと料金）</h2>
   <p class="en">AI services are run by the companies you choose, under their own terms and prices. SacShark itself is free, and when you first set it up, it suggests services you can start using for free. Services that need prepaid credit or charge by usage are marked in the app. A few start charging once their free quota runs out; we suggest turning on the setting that stops them, as the guide shows. Prices and quotas can change, so check those companies' own pages. Each AI provider also sets its own age requirement, and some require you to be 18 or older. Please make sure you meet the rules of the provider you choose.</p>
   <p class="en">These services sometimes change or shut down suddenly, and we may not know beforehand. When that happens, we will try to let you know soon and help you switch to another option through an update.</p>
   <p class="fr">Les services d'IA sont fournis par les entreprises que vous choisissez, selon leurs propres conditions et tarifs. SacShark est gratuit et, à la première configuration, il propose des services que vous pouvez commencer à utiliser gratuitement. Les services qui exigent un crédit prépayé ou facturent à l'usage sont indiqués dans l'application. Quelques-uns commencent à facturer une fois leur quota gratuit épuisé; nous vous suggérons d'activer l'option qui les arrête, comme le montre le guide. Les prix et les quotas peuvent changer : consultez les pages de ces entreprises. Chaque fournisseur d'IA fixe aussi son propre âge minimal, et certains exigent que vous ayez 18 ans ou plus. Assurez-vous de respecter les règles du fournisseur que vous choisissez.</p>
   <p class="fr">Ces services changent ou ferment parfois soudainement, et nous pouvons ne pas le savoir d'avance. Dans ce cas, nous nous efforcerons de vous en informer rapidement et de vous aider, au moyen d'une mise à jour, à passer à une autre option.</p>
   <p class="zh">AI 服务由你选择的公司提供，适用对方的条款和收费。SacShark 本身免费，首次设置时推荐的也是可以免费开始使用的服务；需要充值或按用量付费的服务，软件里会标明。个别服务在免费额度用完后会开始扣费，建议按引导打开「用完即停」。价格和额度可能变化，以对方页面为准。各家 AI 平台也有自己的年龄要求，有的需年满 18 岁，使用前请确认你符合所选平台的规定。</p>
   <p class="zh">这些服务有时会突然调整或停用，我们也未必能提前知道。遇到这种情况，我们会尽量及时告诉你，并通过更新帮你换用其他选择。</p>
+  <p class="ko">AI 서비스는 이용자가 선택한 회사가 해당 회사의 약관과 요금에 따라 제공합니다. SacShark 자체는 무료이며, 처음 설정할 때도 무료로 시작할 수 있는 서비스를 추천합니다. 요금을 미리 충전해야 하거나 사용량에 따라 요금이 부과되는 서비스는 앱에 그 사실을 표시합니다. 일부 서비스는 무료 사용량을 모두 쓰면 요금이 청구되기 시작하므로, 설정 안내에 따라 무료 사용량이 소진되면 사용이 중지되도록 하는 옵션을 켤 것을 권장합니다. 요금과 무료 사용량은 변경될 수 있으므로 해당 회사의 페이지에서 확인하시기 바랍니다. AI 제공업체마다 별도의 연령 요건이 있으며, 일부는 18세 이상만 이용할 수 있습니다. 이용하기 전에 선택한 제공업체의 요건을 충족하는지 확인하시기 바랍니다.</p>
+  <p class="ko">이러한 서비스는 갑자기 변경되거나 중단될 수 있으며, 운영자도 이를 미리 알지 못할 수 있습니다. 이 경우 운영자는 가능한 한 빨리 이용자에게 알리고, 업데이트를 통해 다른 서비스로 전환할 수 있도록 돕기 위해 노력합니다.</p>
+  <p class="ja">AIサービスは、お客様が選んだ会社が、その会社の規約と料金に基づいて提供します。SacShark自体は無料で、初回の設定でおすすめするのも、無料で使い始められるサービスです。事前のチャージが必要なサービスや従量課金のサービスは、アプリ内にその旨を表示します。一部のサービスでは、無料枠を使い切ると課金が始まります。設定ガイドの案内に沿って、無料枠を使い切った時点で停止する設定をオンにすることをおすすめします。料金や無料枠は変更されることがありますので、各社のページで確認してください。また、AIサービスにはそれぞれ年齢の条件があり、18歳以上を対象とするものもあります。選んだサービスの条件を満たしていることを確認のうえ、ご利用ください。</p>
+  <p class="ja">これらのサービスは突然変更または終了することがあり、当方が事前に把握できるとは限りません。その場合は、できるだけ早くお知らせし、アップデートを通じてほかの選択肢へ切り替えられるよう努めます。</p>
   <h2 class="en">9. Updates and changes</h2>
   <h2 class="fr">9. Mises à jour et changements</h2>
   <h2 class="zh">9. 更新与变动</h2>
+  <h2 class="ko">제9조(업데이트와 변경)</h2>
+  <h2 class="ja">第9条（アップデートと変更）</h2>
   <p class="en">We want SacShark to keep getting better. Updates usually download and install on their own, so you get new features and fixes (see section 5 for how the phone and tablet apps are updated). If we plan to remove or significantly change a feature, or to stop offering SacShark, we will try to tell you early so you have time to prepare. Urgent security fixes may be installed first and explained afterwards.</p>
   <p class="fr">Nous voulons que SacShark continue de s'améliorer. Les mises à jour se téléchargent et s'installent habituellement d'elles-mêmes, pour vous offrir les nouveautés et les correctifs (pour les applications pour téléphone et tablette, voir la section 5). Si nous prévoyons de retirer ou de modifier considérablement une fonction, ou de cesser d'offrir SacShark, nous nous efforcerons de vous prévenir tôt pour que vous ayez le temps de vous préparer. Les correctifs de sécurité urgents peuvent être installés d'abord et expliqués ensuite.</p>
   <p class="zh">我们希望把 SacShark 越做越好。更新通常会自动下载并安装，让你用上新功能和修复（手机版的更新方式见第 5 条）。如果打算取消或大幅改动某个功能，或者不再提供 SacShark，我们会尽量早点告诉你，让你有时间准备。遇到紧急的安全修复，可能会先更新，再向你说明。</p>
+  <p class="ko">운영자는 SacShark를 계속 개선하고자 합니다. 업데이트는 일반적으로 자동으로 다운로드되고 설치되어 새로운 기능과 수정 사항을 제공합니다(모바일 앱의 업데이트 방식은 제5조를 참고하시기 바랍니다). 기능을 없애거나 크게 변경하려는 경우 또는 SacShark의 제공을 중단하려는 경우, 운영자는 이용자가 준비할 시간을 가질 수 있도록 미리 알리기 위해 노력합니다. 긴급한 보안 수정은 먼저 적용한 후 알릴 수 있습니다.</p>
+  <p class="ja">SacSharkをよりよくするため、継続して改善に取り組みます。アップデートは通常、自動でダウンロード・インストールされ、新機能や修正をご利用いただけます（スマートフォン・タブレット版については第5条をご覧ください）。機能の廃止や大幅な変更、またはSacSharkの提供終了を予定する場合は、準備の時間を取れるよう、できるだけ早くお知らせします。緊急のセキュリティ修正は、先に適用し、後からお知らせすることがあります。</p>
   <div class="imp">
   <h2 class="en">10. Liability</h2>
   <h2 class="fr">10. Responsabilité</h2>
   <h2 class="zh">10. 责任范围</h2>
+  <h2 class="ko">제10조(책임의 범위)</h2>
+  <h2 class="ja">第10条（責任の範囲）</h2>
   <p class="en">We offer SacShark for free and hope it serves you well. But what an AI does can't be fully predicted, and we are not able to cover the losses it may cause, so we want to be clear about responsibility here.</p>
   <p class="en">Liability that the law doesn't allow us to exclude is not affected by this section, such as liability for intentional or gross fault, or for bodily or moral injury. If you are a consumer, the mandatory rights you have under the law where you live are not affected either:</p>
   <ul class="en">
@@ -190,10 +248,34 @@
     <li>加拿大魁北克：在《消费者保护法》适用于你并禁止本条的范围内，本条在魁北克不适用。</li>
   </ul>
   <p class="zh">SacShark 免费提供，只能按现状给你使用：我们没办法保证它不出错、随时可用，或满足每一种需要，也不作其他任何保证。<b>在法律允许的最大范围内，因使用软件或 AI 出错造成的损失，我们不承担责任。</b>这包括文件误删或损坏、数据丢失、工作中断、AI 服务产生的费用和账号受限。</p>
+  <p class="ko">운영자는 SacShark가 이용자에게 도움이 되기를 바라며 이를 무료로 제공합니다. 그러나 AI의 동작을 완전히 예측할 수는 없으며, 운영자는 AI로 인해 발생할 수 있는 손해를 부담할 능력이 없습니다. 이에 따라 이 조에서 책임의 범위를 명확히 정합니다.</p>
+  <p class="ko">고의 또는 중대한 과실에 따른 책임, 생명·신체상의 손해 또는 정신적 손해에 대한 책임 등 법령에 따라 배제할 수 없는 책임은 이 조의 영향을 받지 않습니다. 이용자가 소비자인 경우 거주지의 법령이 강행규정으로 보장하는 권리도 영향을 받지 않습니다. 지역별 예시는 다음과 같습니다.</p>
+  <ul class="ko">
+    <li>대한민국: 「약관의 규제에 관한 법률」, 「소비자기본법」, 「제조물 책임법」 등에 따른 권리는 영향을 받지 않습니다.</li>
+    <li>호주: 호주 소비자법에 따른 소비자 보증은 영향을 받지 않습니다.</li>
+    <li>유럽 연합(EU) 및 영국: 제조물 책임에 관한 법령에 따른 권리는 영향을 받지 않습니다.</li>
+    <li>중국 본토: 민법전과 소비자권익보호법에 따른 권리는 영향을 받지 않습니다.</li>
+    <li>캐나다 퀘벡주: 소비자보호법이 이용자에게 적용되고 이 조를 금지하는 범위에서, 이 조는 퀘벡주에서 적용되지 않습니다.</li>
+  </ul>
+  <p class="ko">SacShark는 무료이며 있는 그대로 제공됩니다. 운영자는 SacShark에 오류가 없다는 점, 항상 이용할 수 있다는 점, 모든 필요에 적합하다는 점을 약속할 수 없으며, 그 밖의 어떠한 보증도 하지 않습니다. <b>법령이 허용하는 최대한의 범위에서, 운영자는 소프트웨어의 이용 또는 AI의 오류로 발생한 손해에 대하여 책임을 지지 않습니다.</b> 이러한 손해에는 파일의 삭제 또는 손상, 데이터 손실, 작업 중단, AI 서비스 요금, 계정 이용 제한이 포함됩니다.</p>
+  <p class="ko">대한민국의 「약관의 규제에 관한 법률」이 적용되는 경우, 이 조의 내용 중 같은 법 제7조(면책조항의 금지)에 따라 무효가 되는 부분은 적용되지 않습니다. 특히 이 조는 운영자의 고의 또는 중대한 과실로 인한 법률상의 책임을 배제하지 않습니다. 「소비자기본법」 등 관련 법령의 강행규정에 따른 이용자의 권리도 제한되지 않습니다.</p>
+  <p class="ja">SacSharkは、皆様のお役に立つことを願い、無料で提供しています。一方で、AIの動作を完全に予測することはできず、AIによって生じうる損害を当方が補償することも困難です。そのため、責任の範囲をここに明記します。</p>
+  <p class="ja">当方の故意または重大な過失による損害、生命・身体・精神に生じた損害など、法令により免責が認められない責任は、本条による影響を受けません。お客様が消費者である場合は、お住まいの地域の法令が定める強行規定上の権利も影響を受けません。</p>
+  <ul class="ja">
+    <li>日本：消費者契約法、製造物責任法などに基づく権利は影響を受けません。</li>
+    <li>オーストラリア：オーストラリア消費者法に基づく消費者保証は影響を受けません。</li>
+    <li>EU・英国：製造物責任に関する法令に基づく権利は影響を受けません。</li>
+    <li>中国本土：民法典および消費者権益保護法に基づく権利は影響を受けません。</li>
+    <li>カナダ・ケベック州：消費者保護法がお客様に適用され、本条が同法により禁止される範囲では、本条は同州では適用されません。</li>
+  </ul>
+  <p class="ja">SacSharkは無料のソフトウェアであり、現状のまま提供します。誤りがないこと、常に利用できること、すべての目的に適合することは約束できず、その他のいかなる保証もしません。<b>当方の故意または重大な過失による場合を除き、本ソフトウェアの利用またはAIの誤りによって生じた損害について、当方は責任を負いません。</b>これには、ファイルの削除や破損、データの消失、作業の中断、AIサービスの利用料金、アカウントの利用制限が含まれます。</p>
+  <p class="ja">日本の消費者契約法が適用される場合は、前項のうち当方の責任をすべて免除する部分は適用されません。その場合、当方の過失（重大な過失を除きます）による債務不履行または不法行為によってお客様に生じた損害については、通常生ずべき損害の範囲に限り、責任を負います。</p>
   </div>
   <h2 class="en">11. Your data, and stopping</h2>
   <h2 class="fr">11. Vos données et l'arrêt de l'utilisation</h2>
   <h2 class="zh">11. 你的数据与停用</h2>
+  <h2 class="ko">제11조(데이터의 보관과 이용 종료)</h2>
+  <h2 class="ja">第11条（データの保管と利用の終了）</h2>
   <p class="en">We have no server that stores your chats, files or keys. They stay on your own device, and in its backups if you have turned on iCloud or computer backups for your iPhone or iPad. Content in the Android app isn't included in cloud backups. Your messages, and anything the AI reads for a task, go directly to the AI service you choose.</p>
   <p class="en">You can stop using SacShark or uninstall it at any time. Subscriptions, automatic renewals and pay-as-you-go billing you have with other companies won't be cancelled along with it. If you no longer need them, remember to turn them off on those companies' websites and delete any API keys you no longer use.</p>
   <p class="en">To remove the desktop app's records after uninstalling, delete the .agent-desk folder in your user folder; this can't be undone. The folder has the same name on Windows and Mac. On a Mac it is hidden: press Command+Shift+Period in Finder to see it. If you used SacShark through Claude Code or Codex, those programs also keep their own chat records on your computer, in the .claude and .codex folders.</p>
@@ -203,22 +285,31 @@
   <p class="zh">我们没有存放你的聊天记录、文件或 Key 的服务器，它们都留在你自己的设备上；iPhone 或 iPad 开启了 iCloud 或电脑备份的，备份里可能也有一份。安卓版的内容不进入云备份。你的消息和 AI 做事时读取的内容，会直接发给你选的 AI 服务。</p>
   <p class="zh">你可以随时停用或卸载 SacShark。你在其他公司开通的订阅、自动续费或按用量付费不会跟着取消，不再需要的话，记得到对方网站关闭，并删除不再使用的 API Key。</p>
   <p class="zh">卸载桌面版后如果想清除它的记录，可以删除用户文件夹里的 .agent-desk 文件夹，删除后无法恢复。Windows 和 Mac 上的文件夹名字相同；Mac 上它默认隐藏，在访达里按 Command+Shift+句点就能看到。如果是通过 Claude Code 或 Codex 使用的，这两个程序也会在电脑上保存自己的对话记录，分别在 .claude 和 .codex 文件夹里。</p>
+  <p class="ko">운영자는 이용자의 채팅, 파일, API 키를 저장하는 서버를 두고 있지 않습니다. 이러한 데이터는 이용자의 기기에 보관되며, iPhone 또는 iPad에서 iCloud 백업이나 컴퓨터 백업을 켠 경우에는 백업에도 포함될 수 있습니다. Android 앱의 내용은 클라우드 백업에 포함되지 않습니다. 이용자의 메시지와 AI가 작업을 위해 읽은 내용은 이용자가 선택한 AI 서비스로 직접 전송됩니다.</p>
+  <p class="ko">이용자는 언제든지 SacShark의 이용을 중단하거나 SacShark를 제거할 수 있습니다. 다만 다른 회사에서 이용 중인 구독, 자동 갱신, 종량제 결제는 함께 해지되지 않습니다. 더 이상 필요하지 않은 경우 해당 회사의 웹사이트에서 직접 해지하고, 사용하지 않는 API 키를 삭제하시기 바랍니다.</p>
+  <p class="ko">데스크톱 앱을 제거한 후 앱의 기록까지 지우려면 사용자 폴더에 있는 '.agent-desk' 폴더를 삭제하시기 바랍니다. 삭제한 폴더는 복구할 수 없습니다. 폴더 이름은 Windows와 Mac에서 같습니다. Mac에서는 이 폴더가 숨겨져 있으며, Finder에서 Command+Shift+마침표(.)를 누르면 표시됩니다. Claude Code 또는 Codex를 통해 SacShark를 이용한 경우, 이 프로그램들도 각각 '.claude' 폴더와 '.codex' 폴더에 자체 대화 기록을 보관합니다.</p>
+  <p class="ja">当方は、チャット、ファイル、APIキーを保管するサーバーを持っていません。これらはお客様の端末に保存されます。iPhoneやiPadでiCloudまたはパソコンへのバックアップをオンにしている場合は、バックアップにも含まれることがあります。Android版の内容は、クラウドバックアップには含まれません。お客様のメッセージと、AIがタスクのために読み取った内容は、お客様が選んだAIサービスへ直接送信されます。</p>
+  <p class="ja">SacSharkの利用は、いつでも終了またはアンインストールできます。ただし、他社で契約しているサブスクリプション、自動更新、従量課金は、これによって解約されません。不要になった場合は、各社のサイトで解約し、使わなくなったAPIキーを削除してください。</p>
+  <p class="ja">アンインストール後にパソコン版の記録を消去するには、ユーザーフォルダー内の「.agent-desk」フォルダーを削除してください。削除すると元に戻せません。フォルダー名はWindowsとMacで共通です。Macでは通常表示されないため、FinderでCommand＋Shift＋ピリオドキーを押すと表示されます。Claude CodeまたはCodexを通じて利用していた場合は、これらのプログラムのチャット履歴も、それぞれ「.claude」「.codex」フォルダーに残ります。</p>
   <h2 class="en">12. General</h2>
   <h2 class="fr">12. Dispositions générales</h2>
   <h2 class="zh">12. 其他</h2>
+  <h2 class="ko">제12조(기타)</h2>
+  <h2 class="ja">第12条（その他）</h2>
   <p class="en">If you are under the age of majority where you live, use SacShark only with the consent of a parent or guardian. If these terms change in an important way, the app will ask you to agree again; until you do, the version you agreed to applies. If part of these terms turns out to be invalid, the rest still applies.</p>
   <p class="en">If something goes wrong or you have a suggestion, email <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>. We will try to help. See also the <a href="/privacy">privacy policy</a>.</p>
   <p class="fr">Si vous n'avez pas l'âge de la majorité là où vous vivez, n'utilisez SacShark qu'avec le consentement d'un parent ou tuteur. Si ces conditions changent de façon importante, l'application vous demandera de les accepter de nouveau; d'ici là, la version que vous avez acceptée s'applique. Si une partie des présentes conditions est invalide, le reste demeure applicable.</p>
   <p class="fr">En cas de problème ou pour toute suggestion, écrivez à <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>. Nous essaierons de vous aider. Voir aussi la <a href="/privacy">politique de confidentialité</a> (en anglais et en chinois).</p>
   <p class="zh">如果你还没到所在地的成年年龄，请在父母或监护人同意后使用。条款有重要变动时，软件会再次请你确认；在你确认之前，适用你同意过的那一版。条款中某一部分无效时，其余部分仍然有效。</p>
   <p class="zh">遇到问题或有建议，欢迎写信到 <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>，我们会尽量帮忙。另见<a href="/privacy">《隐私政策》</a>。</p>
+  <p class="ko">거주지의 법령상 성년에 이르지 않은 이용자는 부모 또는 법정대리인의 동의를 받은 경우에만 SacShark를 이용할 수 있습니다. 이 약관에 중요한 변경이 있는 경우 앱에서 다시 동의를 요청하며, 이용자가 동의하기 전까지는 이전에 동의한 버전이 적용됩니다. 이 약관의 일부가 무효로 판단되더라도 나머지 부분은 계속 유효합니다.</p>
+  <p class="ko">문제가 있거나 제안할 내용이 있으면 <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>으로 문의하시기 바랍니다. 도움을 드리기 위해 노력하겠습니다. <a href="/privacy?lang=ko">개인정보 처리방침</a>도 함께 확인하시기 바랍니다.</p>
+  <p class="ja">お住まいの地域の成年年齢に達していない方は、保護者の同意を得たうえでご利用ください。この規約に重要な変更がある場合は、アプリで改めて同意をお願いします。同意いただくまでは、以前に同意いただいた版が適用されます。この規約の一部が無効と判断された場合も、残りの部分は引き続き有効です。</p>
+  <p class="ja">お困りのことやご提案がありましたら、<a href="mailto:hi@sacshark.com">hi@sacshark.com</a>までご連絡ください。できる限り対応します。<a href="/privacy?lang=ja">プライバシーポリシー</a>もあわせてご覧ください。</p>
   </div>
 </main>
+<script src="langsw.js"></script>
 <script>
-  document.querySelectorAll('.langsw button').forEach(function(b){
-    if (document.documentElement.className === b.dataset.l) b.classList.add('on');
-    b.onclick = function(){ if (b.dataset.l !== 'fr') localStorage.setItem('lang', b.dataset.l); location.href = '/terms?lang=' + b.dataset.l; };
-  });
   // 深色/浅色切换：按钮显示要切到的那个；选过就记住
   (function(){
     var b = document.getElementById('themeBtn'), zh = document.documentElement.className === 'zh';

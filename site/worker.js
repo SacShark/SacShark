@@ -43,7 +43,7 @@ export default {
     const p = new URL(req.url).pathname;
     if (p === '/api/feedback') return feedback(req, env);
     if (p === '/api/fb/open' || p === '/api/fb/type') return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
-    if (/^\/api\/hear\/(iris|sacshark)-(zh|en)$/.test(p)) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+    if (/^\/api\/hear\/(iris|sacshark)-(zh|en|ja|ko)$/.test(p)) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
     if (p === '/voices' || p === '/voices/') return page(req, env, 'voices');
     return env.ASSETS.fetch(req);
   },

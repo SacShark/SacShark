@@ -1,7 +1,7 @@
 // 官网的「问题和建议」窗口（首页和更新记录页共用）。点任何带 data-feedback 的链接就打开；脚本没加载时，这些链接仍然是邮箱地址。
 // 内容发到 /api/feedback（worker.js），转成邮件给开发者。和软件里的窗口同一个样子。
 (function () {
-  var zh = document.documentElement.className === 'zh', L = function (z, e) { return zh ? z : e; }, dlg = null, told = {};
+  var zh = document.documentElement.classList.contains('zh'), T = window.SITE_T || {}, L = function (z, e) { return zh ? z : T[e] || e; }, dlg = null, told = {};
   // 只数「打开过窗口」「开始写了」各有多少人，好知道是不是有人想说却没发出来。信号是空的：不带写的内容、联系方式，也不用 cookie
   function count(k) { if (told[k]) return; told[k] = 1; try { fetch('/api/fb/' + k, { method: 'POST', keepalive: true }).catch(function () {}); } catch (e) { /* 数不到就算了 */ } }
   function info() {

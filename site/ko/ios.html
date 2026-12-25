@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone 및 iPad용 SacShark</title>
+<link rel="canonical" href="https://sacshark.com/ko/ios">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/ios"><link rel="alternate" hreflang="en" href="https://sacshark.com/ios"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/ios"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/ios"><!-- /langs -->
+<script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
+<meta name="description" content="iPhone과 iPad에서 SacShark를 사용해 보세요. 무료이며 컴퓨터가 필요 없습니다.">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+  /* 深色、浅色两套，跟随系统主题；颜色取自 logo：鲨鱼蓝 + 感叹号橙 */
+  :root { color-scheme:dark; --bg:#07111f; --glow:#0f2a4d; --card:#0e1b2e; --line:rgba(255,255,255,.08); --pill:rgba(255,255,255,.10);
+    --fg:#eaf1fb; --dim:#97a9c2; --acc:#2b74d6; --acc-fg:#ffffff; --acc-soft:rgba(64,150,240,.18); --acc-text:#6aaef5; --eye:#ff8a4c;
+    --shadow:0 10px 40px rgba(43,116,214,.35); --cta:linear-gradient(135deg, rgba(43,116,214,.24), rgba(43,116,214,.06)); --cta-line:rgba(64,150,240,.35); }
+  /* 手动选过主题就用手动的；没选过就跟随系统 */
+  :root[data-theme=light] { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme=dark]) { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 640px at 50% -10%, var(--glow) 0%, var(--bg) 60%); color:var(--fg);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; min-height:100vh; }
+  html.en .zh, html.zh .en { display:none !important; }
+  a { color:inherit; }
+  .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
+  .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
+  .langsw .theme { padding:3px 9px; margin-right:6px; }
+  main { max-width:760px; margin:0 auto; padding:28px 22px 60px; }
+  .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
+  .home img { width:34px; height:34px; }
+  h1 { font-size:34px; line-height:1.25; margin:36px 0 8px; }
+  .lead { color:var(--dim); margin:0; }
+  .lead b { color:var(--fg); font-weight:600; }
+  article { padding:28px 0; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
+  .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+  h2 { font-size:22px; line-height:1.3; margin:0; }
+  .top time { color:var(--dim); font-size:14px; }
+  .new { color:var(--acc-text); font-size:14px; font-weight:600; }
+  .label { margin:8px 0 0; width:fit-content; background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
+  .sum { margin:8px 0 0; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; color:var(--acc-text); width:fit-content; padding:4px 0; }
+  ul { margin:8px 0 0; padding-left:20px; }
+  li { margin:7px 0; color:var(--dim); font-size:15px; }
+  .get { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .get a { text-decoration:none; border:1px solid var(--pill); border-radius:10px; padding:8px 16px; font-size:15px; font-weight:600; }
+  .get a:hover { border-color:var(--acc); }
+  .get small { color:var(--dim); font-weight:400; margin-left:6px; }
+  .latest .get a { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); }
+  .latest .get small { color:inherit; }
+  .gone { color:var(--dim); font-size:14px; margin:12px 0 0; }
+  h2 { margin-top:34px; } .body p { margin:8px 0 0; } .body a { color:var(--acc-text); } .body li { font-size:16px; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
+  .get a.dl { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); } .get a.dl small { color:inherit; }
+  ol { margin:8px 0 0; padding-left:22px; } ol li { color:var(--fg); }
+  .sum256 { font-size:14px; color:var(--dim); } .sum256 code { word-break:break-all; font-size:13px; }
+  /* 加入测试：深浅两套主题都用同一块品牌蓝 */
+  .join { display:flex; align-items:center; gap:28px; margin-top:28px; padding:26px 28px; border-radius:20px; color:#fff; background:radial-gradient(420px 300px at 92% 0%, #58b4ff 0%, rgba(88,180,255,0) 70%), linear-gradient(135deg, #1550ad 0%, #1f6fdc 100%); box-shadow:0 14px 36px rgba(20,80,173,.28); }
+  .join .steps { flex:1; min-width:0; } .join h2 { margin:0; font-size:26px; } .join p { color:#eaf4ff; }
+  .join .get { flex-direction:column; margin-top:18px; } .join .get a { display:flex; align-items:center; gap:10px; padding:12px 16px; font-size:16px; background:#fff; border-color:#fff; color:#124a9f; } .join .get a:hover { background:#eaf4ff; border-color:#eaf4ff; }
+  .join .get i { flex:none; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#124a9f; color:#fff; font-style:normal; font-size:14px; }
+  /* 两种装法：TestFlight 排第二时用描边按钮，主次分明 */
+  .join .steps { display:flex; flex-direction:column; } .join .way + .way { margin-top:24px; padding-top:22px; border-top:1px solid rgba(255,255,255,.28); }
+  .tfirst .join .flight { order:-1; margin-top:0; padding-top:0; border-top:0; } .tfirst .join .store { margin-top:24px; padding-top:22px; border-top:1px solid rgba(255,255,255,.28); }
+  html:not(.tfirst) .join .flight h2, .tfirst .join .store h2 { font-size:20px; } html:not(.tfirst) .join .flight .get a { background:transparent; border-color:rgba(255,255,255,.6); color:#fff; }
+  html:not(.tfirst) .join .flight .get a:hover { background:rgba(255,255,255,.14); border-color:#fff; } .join .note { font-size:14px; margin-top:12px; }
+  .body .tm { margin-top:44px; color:var(--dim); font-size:12px; line-height:1.5; }
+  .join .badge { margin-top:18px; } .join .badge a { display:inline-block; border-radius:9px; } .join .badge img { display:block; height:54px; width:auto; }   /* 苹果官方徽章：原图不改色、不加效果，四周留白 */
+  .join .miss { margin-top:12px; font-size:15px; } .join .miss a { color:#fff; }
+  .join .scan { flex:none; width:168px; text-align:center; } .join .qr { display:block; width:168px; height:168px; border-radius:12px; } .join .scan p { margin:8px 0 0; font-size:14px; } .join :focus-visible { outline-color:#fff; }
+  @media (max-width:640px) { .join { padding:22px 18px; } .join h2 { font-size:23px; } .join .scan { display:none; } }
+  html.ios .join .scan { display:none; } .join + p, .join + p + p { margin-top:20px; }
+  html.ko body { font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", "Malgun Gothic", sans-serif; }
+  html.ko { word-break:keep-all; overflow-wrap:break-word; } html.ko .w { display:inline-block; } html.ko :is(p, li) { text-wrap:pretty; } html.ko :is(.lead, .sub, .note) { text-wrap:balance; }
+</style>
+<script>
+  // 这页由 scripts/site-lang.mjs 生成，别直接改
+  (function(){ document.documentElement.className = 'en ko'; var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
+  // 单独放：日韩等生成的页面也要用
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios');
+  // 中国大陆和法国的 App Store 没有上架，按时区猜，把 TestFlight 排前面。只换先后，两个入口都一直在
+  try { if (/^(Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar)|PRC|Europe\/Paris)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) document.documentElement.classList.add('tfirst'); } catch (_) {}
+</script>
+<script>window.SITE_LANG='ko';window.SITE_T={"Close":"닫기","Feedback":"의견 보내기","Trouble installing, something broken, or a feature you want? Just say it.":"설치가 안 되거나, 문제가 생겼거나, 필요한 기능이 있다면 편하게 알려 주세요.","Your feedback":"의견 내용","Write here. If you saw an error, please include what it said":"여기에 적어 주세요. 오류가 나타났다면 메시지 내용도 함께 적어 주세요","Contact":"연락처","Email or other contact (optional)":"이메일 또는 기타 연락처(선택)","Send":"보내기","Include your system and browser to help track down problems: ":"문제 확인에 도움이 되도록 시스템과 브라우저 정보 포함: ",", ":", ","English":"한국어","Please write something first":"먼저 내용을 입력하세요","Sending…":"보내는 중…","✓ Sent. Thank you!":"✓ 보냈습니다. 감사합니다!","Too many messages. Try again in a minute":"메시지를 너무 많이 보냈습니다. 1분 후 다시 시도하세요","Couldn't send. ":"보내지 못했습니다. ","SacShark feedback":"SacShark 의견","Email it instead":"이메일로 보내기","Fireworks":"불꽃놀이","Turn off":"장식 끄기","Holiday look":"연말연시 장식","Windows":"Windows용","Mac":"Mac용","Latest":"최신","The installer for this version is no longer available.":"이 버전의 설치 파일은 더 이상 제공하지 않습니다.","What's new ({0})":"변경 사항({0}개)","The release notes didn't load. Please refresh and try again.":"업데이트 내역을 불러오지 못했습니다. 페이지를 새로 고친 후 다시 시도하세요."}</script>
+</head>
+<body>
+<div class="langsw"><button class="theme" id="themeBtn"></button></div>
+<script src="/langsw.js"></script>
+<main>
+  <a class="home" href="/ko"><img src="/logo.png" alt="">SacShark</a>
+  <div class="body">
+  <h1 class="en">iPhone 및 iPad용 SacShark</h1>
+    <p class="note">앱은 현재 영어와 중국어만 지원합니다. 한국어는 준비 중입니다.</p>
+  
+  <p class="en lead">컴퓨터 없이 단독으로 사용할 수 있습니다. 무료이며, iOS 16 이상의 iPhone과 iPad를 지원합니다.</p>
+  
+  <section class="join">
+    <div class="steps">
+      <div class="way store">
+        <h2 class="en">App Store에서 받기</h2>
+        <p class="en">중국 본토와 프랑스에서는 아직 제공되지 않습니다. 해당 지역의 Apple 계정을 사용하는 경우 TestFlight로 설치하세요.</p>
+        <p class="badge"><a href="https://apps.apple.com/app/id6849971076" target="_blank" rel="noopener"><img class="en" src="/appstore-en.svg" width="162" height="54" alt="App Store에서 다운로드 하기"></a></p>
+      </div>
+      <div class="way flight">
+        <h2 class="en">TestFlight로 설치</h2>
+        <p class="en">중국 본토나 프랑스 Apple 계정을 사용하거나 새 버전을 먼저 사용해 보고 싶은 분을 위한 방법입니다. TestFlight는 Apple의 무료 앱입니다.</p>
+        <p class="get"><a href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener"><i>1</i><span class="en">TestFlight 설치</span></a><a id="tf" href="https://testflight.apple.com/join/adYQma2k" target="_blank" rel="noopener"><i>2</i><span class="en">TestFlight에서 SacShark 설치</span></a></p>
+        <p class="miss" id="miss" role="status" hidden><span class="en">열리지 않나요? 먼저 TestFlight를 설치한 다음 다시 탭하세요. <a href="https://testflight.apple.com/join/adYQma2k">웹페이지에서 열기</a>를 이용해도 됩니다.</span></p>
+        <p class="note en">각 버전은 90일 동안 사용할 수 있습니다. TestFlight에서 자동 업데이트를 켜 두는 것이 좋습니다.</p>
+      </div>
+    </div>
+    <div class="scan"><svg class="qr" viewBox="0 0 31 31" role="img" aria-label="sacshark.com/ios"><rect width="100%" height="100%" rx="2" fill="#fff"/><path d="M3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM3 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM27 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM27 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM3 8h1v1h-1zM9 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM21 8h1v1h-1zM27 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM18 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM26 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM4 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM3 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM27 18h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM19 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM3 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM3 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM3 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM3 26h1v1h-1zM9 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM23 26h1v1h-1zM25 26h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1z" fill="#0b2c66"/></svg><p class="en">iPhone으로 스캔하세요</p></div>
+  </section>
+  <p class="en"><b>AI가 엉뚱한 파일을 변경하거나 삭제할 수 있습니다. 중요한 파일은 먼저 백업하세요.</b> 설치하면 <a href="/terms?lang=ko">이용약관</a>에 동의하는 것으로 간주됩니다. <a href="/privacy?lang=ko">개인정보 처리방침</a>도 확인하세요.</p>
+  
+  <h2 class="en">시작하기</h2>
+  
+  <p class="en">SacShark는 원하는 AI 서비스에 연결해 사용합니다. 설정 방법은 앱에서 안내하며, 무료로 사용할 수 있는 서비스도 있습니다. 컴퓨터의 SacShark에 저장해 둔 API 키가 있다면 QR 코드를 스캔해 암호화된 상태로 휴대폰에 복사할 수 있습니다.</p>
+  
+  <h2 class="en">주요 기능</h2>
+  
+  <p class="en">채팅, 회의 기록, 미리 알림, Word·Excel·PowerPoint 파일 작성.</p>
+  
+  <p class="en">컴퓨터의 SacShark에 연결하면 휴대폰에서 작업을 맡기고 채팅, 메모, 미리 알림을 동기화할 수 있습니다. 컴퓨터에는 0.6.0 이상 버전이 필요하며, 두 기기가 같은 Wi-Fi에 연결되어 있거나 Tailscale을 사용해야 합니다.</p>
+  
+  <p class="en">휴대폰 앱 자체에서는 명령을 실행하거나 다른 앱을 조작할 수 없습니다. 다른 앱으로 전환하면 iOS가 오래 걸리는 작업을 일시 중지할 수 있으며, 앱으로 돌아오면 다시 이어집니다.</p>
+  
+  <h2 class="en">의견 보내기</h2>
+  
+  <p class="en">'설정 > 일반 > 의견 보내기'에서 알려 주세요. TestFlight로 설치한 경우 스크린샷으로도 피드백을 보낼 수 있습니다.</p>
+  
+  <p class="tm">Apple, the Apple logo, iPhone, iPad and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+</main>
+<script>
+  // 深色/浅色切换：按钮显示要切到的那个；选过就记住
+  (function(){
+    var b = document.getElementById('themeBtn'), zh = document.documentElement.classList.contains('zh');
+    function cur(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+    function paint(){ var d = cur() === 'dark'; b.textContent = d ? '☀' : '☾';
+      b.title = d ? (zh ? '切换到浅色' : '라이트 모드로 전환') : (zh ? '切换到深色' : '다크 모드로 전환'); b.setAttribute('aria-label', b.title); }
+    b.onclick = function(){ var n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); paint(); };
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', paint); paint();
+  })();
+  // iPhone、iPad 上直接打开 TestFlight，不经过苹果那张又讲一遍步骤的网页；电脑、安卓照旧开网页
+  if (document.documentElement.classList.contains('ios')) (function(){
+    var a = document.getElementById('tf'), miss = document.getElementById('miss'), t = 0; a.removeAttribute('target');
+    a.addEventListener('click', function(e){ e.preventDefault(); miss.hidden = true; clearTimeout(t); t = setTimeout(function(){ miss.hidden = false; }, 2500); location.href = a.href.replace('https:', 'itms-beta:'); });
+    function left(){ clearTimeout(t); miss.hidden = true; }   // 已经切到 TestFlight：切回来时不该再说没打开
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) left(); }); addEventListener('pagehide', left);
+  })();
+</script>
+</body>
+</html>

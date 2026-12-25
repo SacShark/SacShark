@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release notes and downloads · SacShark</title>
 <link rel="canonical" href="https://sacshark.com/changelog">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="en" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/changelog"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/changelog"><!-- /langs -->
 <script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
 <meta name="description" content="What changed in each version of SacShark, with installers for recent versions.">
 <link rel="icon" href="favicon.png">
@@ -32,7 +33,6 @@
   a { color:inherit; }
   .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
   .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
-  .langsw button.on { color:var(--fg); border-color:var(--acc); }
   .langsw .theme { padding:3px 9px; margin-right:6px; }
   main { max-width:760px; margin:0 auto; padding:28px 22px 60px; }
   .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
@@ -63,13 +63,15 @@
 </style>
 <script>
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+    var o = /^(ja|ko)/.exec(s || (navigator.language || '').toLowerCase()); if (o) { l = 'en'; location.replace('/' + o[1] + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash); }   // 有独立网址的语言
     document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     if (l === 'zh') document.title = '更新记录与历史版本 · SacShark 口袋鲨鱼';
     var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
 </script>
 </head>
 <body>
-<div class="langsw"><button class="theme" id="themeBtn"></button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
+<div class="langsw"><button class="theme" id="themeBtn"></button></div>
+<script src="langsw.js"></script>
 <main>
   <a class="home" href="/"><img src="logo.png" alt="">SacShark<span class="zh">口袋鲨鱼</span></a>
   <h1 class="en">Release notes and downloads</h1>
@@ -81,13 +83,9 @@
 </main>
 <script src="feedback.js" defer></script>
 <script>
-  document.querySelectorAll('.langsw button').forEach(function(b){
-    if (document.documentElement.className === b.dataset.l) b.classList.add('on');
-    b.onclick = function(){ localStorage.setItem('lang', b.dataset.l); location.reload(); };
-  });
   // 深色/浅色切换：按钮显示要切到的那个；选过就记住
   (function(){
-    var b = document.getElementById('themeBtn'), zh = document.documentElement.className === 'zh';
+    var b = document.getElementById('themeBtn'), zh = document.documentElement.classList.contains('zh');
     function cur(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
     function paint(){ var d = cur() === 'dark'; b.textContent = d ? '☀' : '☾';
       b.title = d ? (zh ? '切换到浅色' : 'Switch to light') : (zh ? '切换到深色' : 'Switch to dark'); b.setAttribute('aria-label', b.title); }
@@ -96,21 +94,22 @@
   })();
   // 内容来自 changelog.json（发版时由 scripts/release-notes.mjs 生成）
   (function(){
-    var zh = document.documentElement.className === 'zh', box = document.getElementById('list');
+    var zh = document.documentElement.classList.contains('zh'), box = document.getElementById('list');
     function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-    function L(z, e){ return zh ? z : e; }
+    var T = window.SITE_T || {}, own = window.SITE_LANG;   // 其它语言的页面（scripts/site-lang.mjs 生成）会带上这两个
+    function L(z, e){ return zh ? z : T[e] || e; }
     function link(v, name, file, size){ var a = el('a', '', L('下载 ' + name, name)); a.href = 'https://dl.sacshark.com/releases/v' + v + '/' + file; a.appendChild(el('small', '', Math.round(size / 1e6) + ' MB')); return a; }
     fetch('changelog.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
       j.versions.forEach(function(x, i){
-        var t = zh ? x.zh : x.en, a = el('article', i ? '' : 'latest'), top = el('div', 'top'), day = zh && x.zhDate || x.date, d = new Date(day + 'T12:00:00'); a.id = 'v' + x.v;
-        top.appendChild(el('h2', '', 'v' + x.v)); var time = el('time', '', d.toLocaleDateString(zh ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })); time.dateTime = day; top.appendChild(time);
+        var t = zh ? x.zh : (own && x[own]) || x.en, a = el('article', i ? '' : 'latest'), top = el('div', 'top'), day = zh && x.zhDate || x.date, d = new Date(day + 'T12:00:00'); a.id = 'v' + x.v;
+        top.appendChild(el('h2', '', 'v' + x.v)); var time = el('time', '', d.toLocaleDateString(zh ? 'zh-CN' : own || 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })); time.dateTime = day; top.appendChild(time);
         if (!i) top.appendChild(el('span', 'new', L('最新版', 'Latest')));
-        a.appendChild(top); if (x.label) a.appendChild(el('p', 'label', zh ? x.label.zh : x.label.en)); a.appendChild(el('p', 'sum', t.summary));
+        a.appendChild(top); if (x.label) a.appendChild(el('p', 'label', zh ? x.label.zh : (own && x.label[own]) || x.label.en)); a.appendChild(el('p', 'sum', t.summary));
         var s = x.size || {}, g = el('div', 'get');
         if (s.win) g.appendChild(link(x.v, L('Windows 版', 'Windows'), 'SacShark-Setup-' + x.v + '.exe', s.win));
         if (s.mac) g.appendChild(link(x.v, L('Mac 版', 'Mac'), (s.macDir || '') + 'SacShark-' + x.v + '-arm64.dmg', s.mac));
         a.appendChild(g.children.length ? g : el('p', 'gone', L('这个版本已不提供安装包。', 'The installer for this version is no longer available.')));
-        var de = el('details'), ul = el('ul'); de.appendChild(el('summary', '', L('更新内容（' + t.items.length + ' 项）', "What's new (" + t.items.length + ')')));
+        var de = el('details'), ul = el('ul'); de.appendChild(el('summary', '', L('更新内容（{0} 项）', "What's new ({0})").replace('{0}', t.items.length)));
         t.items.forEach(function(s){ ul.appendChild(el('li', '', s)); }); de.appendChild(ul); if (!i || location.hash === '#v' + x.v) de.open = true; a.appendChild(de);
         box.appendChild(a);
       });

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SacShark for iPhone and iPad</title>
 <link rel="canonical" href="https://sacshark.com/ios">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/ios"><link rel="alternate" hreflang="en" href="https://sacshark.com/ios"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/ios"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/ios"><!-- /langs -->
 <script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
 <meta name="description" content="Get SacShark for iPhone and iPad. Free, no computer needed.">
 <link rel="icon" href="favicon.png">
@@ -32,7 +33,6 @@
   a { color:inherit; }
   .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
   .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
-  .langsw button.on { color:var(--fg); border-color:var(--acc); }
   .langsw .theme { padding:3px 9px; margin-right:6px; }
   main { max-width:760px; margin:0 auto; padding:28px 22px 60px; }
   .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
@@ -83,15 +83,19 @@
 </style>
 <script>
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-    document.documentElement.className = l + (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? ' ios' : '');
-    // 中国大陆和法国的 App Store 没有上架，按时区猜，把 TestFlight 排前面。只换先后，两个入口都一直在
-    try { if (/^(Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar)|PRC|Europe\/Paris)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) document.documentElement.classList.add('tfirst'); } catch (_) {} document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+    var o = /^(ja|ko)/.exec(s || (navigator.language || '').toLowerCase()); if (o) { l = 'en'; location.replace('/' + o[1] + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash); }   // 有独立网址的语言
+    document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     if (l === 'zh') document.title = 'SacShark 口袋鲨鱼 iPhone 版';
     var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
+  // 单独放：日韩等生成的页面也要用
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios');
+  // 中国大陆和法国的 App Store 没有上架，按时区猜，把 TestFlight 排前面。只换先后，两个入口都一直在
+  try { if (/^(Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar)|PRC|Europe\/Paris)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) document.documentElement.classList.add('tfirst'); } catch (_) {}
 </script>
 </head>
 <body>
-<div class="langsw"><button class="theme" id="themeBtn"></button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
+<div class="langsw"><button class="theme" id="themeBtn"></button></div>
+<script src="langsw.js"></script>
 <main>
   <a class="home" href="/"><img src="logo.png" alt="">SacShark<span class="zh">口袋鲨鱼</span></a>
   <div class="body">
@@ -138,10 +142,6 @@
   </div>
 </main>
 <script>
-  document.querySelectorAll('.langsw button').forEach(function(b){
-    if (document.documentElement.classList.contains(b.dataset.l)) b.classList.add('on');
-    b.onclick = function(){ localStorage.setItem('lang', b.dataset.l); location.reload(); };
-  });
   // 深色/浅色切换：按钮显示要切到的那个；选过就记住
   (function(){
     var b = document.getElementById('themeBtn'), zh = document.documentElement.classList.contains('zh');
