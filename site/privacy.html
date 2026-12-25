@@ -296,7 +296,8 @@
   // 返回首页、去隐私政策时带着当前语言（从别人发的链接进来的，浏览器语言和页面不一定一样）
   (function(){ var l = document.documentElement.className.split(' ')[0]; if (l === 'fr') return;
     if (l !== 'en') document.querySelector('a.home').setAttribute('href', '/' + l);
-    document.querySelectorAll('a[href="/privacy"],a[href="/safety"]').forEach(function(a){ a.setAttribute('href', a.getAttribute('href') + '?lang=' + l); }); })();
+    document.querySelectorAll('a[href="/privacy"]').forEach(function(a){ a.setAttribute('href', '/privacy?lang=' + l); });
+    document.querySelectorAll('a[href="/safety"]').forEach(function(a){ a.setAttribute('href', l === 'en' ? '/safety?lang=en' : '/' + l + '/safety'); }); })();
 </script>
 <script src="langsw.js"></script>
 <script>

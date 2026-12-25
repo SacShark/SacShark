@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN" class="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安全与常见问题 · SacShark 口袋鲨鱼</title>
+<!-- 由 scripts/site-safety.mjs 生成，别直接改 -->
+<link rel="canonical" href="https://sacshark.com/zh/safety">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/safety"><link rel="alternate" hreflang="en" href="https://sacshark.com/safety"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/safety"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/safety"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/safety"><!-- /langs -->
+<script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
+<meta name="description" content="SacShark 口袋鲨鱼的下载渠道、系统权限、数据处理方式与账号安全说明。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://sacshark.com/zh/safety#faq","url":"https://sacshark.com/zh/safety","name":"安全与常见问题","inLanguage":"zh-CN","isPartOf":{"@id":"https://sacshark.com/#website"},"publisher":{"@id":"https://sacshark.com/#org"},"mainEntity":[{"@type":"Question","name":"官方下载渠道有哪些？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>SacShark 仅通过以下渠道发布：\u003c/p>\u003cul>\u003cli>\u003cb>官网\u003c/b>：\u003ca href=\"https://sacshark.com/\">sacshark.com\u003c/a>\u003c/li>\u003cli>\u003cb>Windows\u003c/b>：Microsoft Store\u003c/li>\u003cli>\u003cb>iPhone 与 iPad\u003c/b>：App Store、TestFlight\u003c/li>\u003cli>\u003cb>安卓\u003c/b>：官网，Google Play（封闭测试）\u003c/li>\u003cli>\u003cb>Linux\u003c/b>：官网（测试版）\u003c/li>\u003cli>\u003cb>GitHub\u003c/b>：\u003ca href=\"https://github.com/SacShark/SacShark\">SacShark/SacShark\u003c/a>\u003c/li>\u003c/ul>\u003cp>其他网站提供的安装包均非官方发布，请勿安装。\u003c/p>"}},{"@type":"Question","name":"安装包是否经过签名？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Windows 安装包经过代码签名；Mac 版已签名并通过 Apple 公证；iPhone 与 iPad 版由 Apple 审核后发布。\u003c/p>\u003cp>桌面版的自动更新同样会验证数字签名，验证未通过的更新不会安装。\u003c/p>"}},{"@type":"Question","name":"Windows 为什么会显示蓝色提示？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>SacShark 发布时间较短，下载量尚未达到 Windows 建立信誉所需的水平，因此首次安装时可能出现提示。确认文件来自 sacshark.com 后，可按下载页的说明继续安装，也可以改从 Microsoft Store 安装。\u003c/p>"}},{"@type":"Question","name":"SacShark 由谁开发？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>SacShark 是独立开发的项目，与 Anthropic、OpenAI 及其他 AI 服务商无关联。GitHub 上公开了桌面版较早版本（0.2.8）的源代码。联系邮箱：\u003ca href=\"mailto:hi@sacshark.com\">hi@sacshark.com\u003c/a>。\u003c/p>"}},{"@type":"Question","name":"是否经过第三方安全审计？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>目前尚未进行第三方安全审计。\u003ca href=\"https://github.com/SacShark/SacShark/blob/main/ENCRYPTION.md\">加密说明\u003c/a>与桌面版较早版本（0.2.8）的源代码已在 GitHub 公开，可自行查阅。如发现安全问题，请发送邮件至 \u003ca href=\"mailto:hi@sacshark.com\">hi@sacshark.com\u003c/a>。\u003c/p>"}},{"@type":"Question","name":"电脑端使用哪些权限？","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>\u003cb>麦克风\u003c/b>: 语音输入，会议与课堂记录. 未授权时: 无法使用语音输入和记录，文字输入不受影响\u003c/li>\u003cli>\u003cb>系统音频 (Mac)\u003c/b>: 记录线上会议中其他参会者的声音，不录制屏幕. 未授权时: 线上会议仅能记录你一方的声音\u003c/li>\u003cli>\u003cb>辅助功能 (Mac)\u003c/b>: 按你的指令操作其他软件、滚动与缩放页面、保存窗口中的文字. 未授权时: 上述功能不可用\u003c/li>\u003cli>\u003cb>屏幕录制 (Mac)\u003c/b>: 开启「操作其他软件」后，识别目标软件的窗口画面. 未授权时: 仅能识别按钮与菜单\u003c/li>\u003cli>\u003cb>控制其他 App (Mac)\u003c/b>: 完成你指定的任务，例如在访达中整理文件. 未授权时: 无法执行涉及该 App 的任务\u003c/li>\u003c/ul>\u003cp>「操作电脑上的软件」与「语音唤醒」默认关闭，由你决定是否开启。\u003c/p>"}},{"@type":"Question","name":"手机端使用哪些权限？","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>\u003cb>麦克风\u003c/b>: 语音输入，会议记录. 未授权时: 无法使用语音输入和记录，文字输入不受影响\u003c/li>\u003cli>\u003cb>相机 (iPhone、iPad)\u003c/b>: 拍摄照片发送给助手. 未授权时: 无法在 App 内拍照\u003c/li>\u003cli>\u003cb>位置\u003c/b>: 查询所在地天气. 未授权时: 查询天气时需说明城市\u003c/li>\u003cli>\u003cb>通知\u003c/b>: 发送提醒与任务完成通知. 未授权时: 无法收到通知\u003c/li>\u003cli>\u003cb>闹钟和提醒 (安卓)\u003c/b>: 让提醒准时送达. 未授权时: 提醒仍会发送，但可能延迟\u003c/li>\u003c/ul>"}},{"@type":"Question","name":"哪些数据保存在设备上？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>聊天记录、记忆、备忘录、设置、Key 与会议文字均保存在你的设备上。SacShark 无需注册账号，我们也不设存放这些内容的服务器。语音识别在设备上完成，录音不会上传。\u003c/p>"}},{"@type":"Question","name":"哪些内容会发送给 AI 服务商？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>你发送的消息，以及 AI 为完成任务而读取的文件、网页或窗口内容，会直接发送至你选择的 AI 服务商，不经过我们。会议记录期间，转写的文字也会发送至该服务商，用于修正错字、生成纪要和回答提问。\u003c/p>\u003cp>内容的保存期限及是否用于模型训练，以服务商的政策为准。额度用完时，对话内容可能转交给你已添加的其他服务商继续处理；在设置中开启「只用当前的 AI」即可避免。选择 AI 服务时，SacShark 会显示相关说明。\u003c/p>\u003cp>联网搜索、在线语音、天气等功能会连接其他服务，完整说明请参阅\u003ca href=\"https://sacshark.com/privacy?lang=zh\">《隐私政策》\u003c/a>。\u003c/p>"}},{"@type":"Question","name":"如何处理机密文件？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>AI 读取的内容会发送至你选择的服务商。对于文件名或首页疑似涉密的文件，SacShark 会在 AI 读取前先征得你的同意，但识别可能存在遗漏。选择「全部允许」时不会询问；使用 ChatGPT 时，AI 自行打开的文件可能无法提前提示。\u003c/p>\u003cp>处理表格时，可选择「只给列名和类型」：AI 仅能看到列名、数据类型和一行打乱过的样例。\u003c/p>\u003cp>处理工作文件前，请先确认符合所在单位的规定。\u003c/p>"}},{"@type":"Question","name":"SacShark 会收集哪些信息？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>仅限三类：你主动提交的反馈与举报、检查更新的请求，以及官网访问统计。SacShark 不含广告，也不出售数据。详情请参阅\u003ca href=\"https://sacshark.com/privacy?lang=zh\">《隐私政策》\u003c/a>。\u003c/p>"}},{"@type":"Question","name":"如何连接 AI 服务？","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>\u003cb>ChatGPT\u003c/b>：在 OpenAI 官方页面登录，免费账号同样适用。登录凭证仅保存在你的电脑上。\u003c/li>\u003cli>\u003cb>Claude 订阅\u003c/b>：使用你自行安装并登录的 Claude Code，SacShark 不读取其登录信息。\u003c/li>\u003cli>\u003cb>API Key\u003c/b>：填入服务商提供的 Key。\u003c/li>\u003c/ul>\u003cp>SacShark 不会要求你提供 ChatGPT 或 Claude 的密码。\u003c/p>"}},{"@type":"Question","name":"Key 如何保存？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Key 在你的设备上加密保存，并由系统安全机制保护：Windows 数据保护、Apple 钥匙串或 Android Keystore；Linux 版使用 GNOME 密钥环或 KDE 钱包。使用时直接发送至对应的服务商，不经过我们。\u003c/p>\u003cp>如果系统安全机制不可用，新填写的 Key 仅保留在内存中，重新打开 SacShark 后需再次填写；只有在你选择后，才会不加密保存。\u003c/p>"}},{"@type":"Question","name":"如何停用已连接的服务？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Key 与登录信息仅保存在你的设备上，不会发送给我们，我们也没有副本，因此无需向我们注销或申请删除。\u003c/p>\u003cp>如需更换 AI 服务，在设置中切换即可。不再使用 SacShark 时，直接卸载即可；如需一并清除设备上保存的内容，请参阅\u003ca href=\"https://sacshark.com/zh/safety#wipe\">如何删除全部数据\u003c/a>。不再使用的 Key，建议同时在服务商网站上删除。\u003c/p>"}},{"@type":"Question","name":"AI 执行操作前是否会征求同意？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>取决于你选择的执行方式，首次设置时即可选择：\u003c/p>\u003cul>\u003cli>\u003cb>自动模式（默认）\u003c/b>：常规步骤自动执行；识别到删除或移动文件、涉及密码等操作时，会先征求你的同意。识别可能存在遗漏。\u003c/li>\u003cli>\u003cb>逐步确认\u003c/b>：执行操作前逐一征求你的同意。\u003c/li>\u003cli>\u003cb>全部允许\u003c/b>：可在单个会话中选择，不再逐项确认，风险相应提高。\u003c/li>\u003c/ul>"}},{"@type":"Question","name":"误改或误删的文件能否恢复？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>SacShark 在任务开始前会自动备份工作文件夹，任务完成后可撤销对文件的修改。以下情况不在此范围内：\u003c/p>\u003cul>\u003cli>工作文件夹过大，或文件位于工作文件夹以外；\u003c/li>\u003cli>SacShark 重新打开之前的修改。\u003c/li>\u003c/ul>\u003cp>AI 可能出错，重要文件请另行备份。\u003c/p>"}},{"@type":"Question","name":"如何删除全部数据？","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>\u003cb>电脑\u003c/b>：卸载 SacShark 后，删除用户文件夹中的 \u003ccode>.agent-desk\u003c/code> 文件夹。如使用过 Claude Code 或 Codex，它们的对话记录和登录信息保存在 \u003ccode>.claude\u003c/code> 和 \u003ccode>.codex\u003c/code> 文件夹中，由这两个程序各自管理。AI 为你制作的文件会保留在原位置。\u003c/li>\u003cli>\u003cb>手机\u003c/b>：删除 App 即可。如已开启 iCloud 或电脑备份，备份中可能仍保留一份。\u003c/li>\u003c/ul>"}}]}</script>
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+  /* 深色、浅色两套，跟随系统主题；颜色取自 logo：鲨鱼蓝 + 感叹号橙 */
+  :root { color-scheme:dark; --bg:#07111f; --glow:#0f2a4d; --card:#0e1b2e; --line:rgba(255,255,255,.08); --pill:rgba(255,255,255,.10);
+    --fg:#eaf1fb; --dim:#97a9c2; --acc:#2b74d6; --acc-fg:#ffffff; --acc-soft:rgba(64,150,240,.18); --acc-text:#6aaef5; --eye:#ff8a4c;
+    --shadow:0 10px 40px rgba(43,116,214,.35); --cta:linear-gradient(135deg, rgba(43,116,214,.24), rgba(43,116,214,.06)); --cta-line:rgba(64,150,240,.35); }
+  /* 手动选过主题就用手动的；没选过就跟随系统 */
+  :root[data-theme=light] { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme=dark]) { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 640px at 50% -10%, var(--glow) 0%, var(--bg) 60%); color:var(--fg);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; min-height:100vh; }
+  html.ja body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic Medium", "Meiryo", sans-serif; }
+  html.ko body { font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", "Malgun Gothic", sans-serif; } html.ko { word-break:keep-all; overflow-wrap:break-word; }
+  html:not(.en) .en, html:not(.zh) .zh, html:not(.ja) .ja, html:not(.ko) .ko { display:none !important; }
+  a { color:inherit; }
+  .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
+  .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
+  .langsw button.on { color:var(--fg); border-color:var(--acc); }
+  .langsw .theme { padding:3px 9px; margin-right:6px; }
+  main { max-width:760px; margin:0 auto; padding:28px 22px 60px; }
+  .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
+  .home img { width:34px; height:34px; }
+  h1 { font-size:34px; line-height:1.25; margin:36px 0 8px; }
+  .lead { color:var(--dim); margin:0; }
+  .lead b { color:var(--fg); font-weight:600; }
+  article { padding:28px 0; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
+  .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+  h2 { font-size:22px; line-height:1.3; margin:0; }
+  .top time { color:var(--dim); font-size:14px; }
+  .new { color:var(--acc-text); font-size:14px; font-weight:600; }
+  .label { margin:8px 0 0; width:fit-content; background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
+  .sum { margin:8px 0 0; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; color:var(--acc-text); width:fit-content; padding:4px 0; }
+  ul { margin:8px 0 0; padding-left:20px; }
+  li { margin:7px 0; color:var(--dim); font-size:15px; }
+  .get { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .get a { text-decoration:none; border:1px solid var(--pill); border-radius:10px; padding:8px 16px; font-size:15px; font-weight:600; }
+  .get a:hover { border-color:var(--acc); }
+  .get small { color:var(--dim); font-weight:400; margin-left:6px; }
+  .latest .get a { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); }
+  .latest .get small { color:inherit; }
+  .gone { color:var(--dim); font-size:14px; margin:12px 0 0; }
+  h2 { margin-top:34px; } .body p { margin:8px 0 0; } .body a { color:var(--acc-text); } .body li { font-size:16px; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
+
+  main { max-width:980px; padding-bottom:80px; }
+  .doc .upd { margin:40px 0 0; color:var(--dim); font-size:14px; } .doc h1 { font-size:40px; margin:6px 0 10px; letter-spacing:-.01em; } .doc .lead { font-size:18px; max-width:640px; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:32px; }
+  .cd { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; } .cd b { display:block; font-size:16px; line-height:1.4; } .cd span { display:block; margin-top:6px; color:var(--dim); font-size:14px; line-height:1.6; }
+  .doc nav { display:flex; flex-wrap:wrap; gap:8px; margin-top:28px; } .doc nav a { text-decoration:none; font-size:14px; color:var(--fg); border:1px solid var(--pill); border-radius:999px; padding:6px 14px; } .doc nav a:hover { border-color:var(--acc); }
+  .doc section { margin-top:56px; scroll-margin-top:20px; } .doc section h2 { font-size:26px; margin:0 0 6px; }
+  .qa { display:grid; grid-template-columns:300px 1fr; gap:8px 36px; padding:22px 0; border-top:1px solid var(--line); } .doc section h2 + .qa { margin-top:14px; } .qa.wide { grid-template-columns:1fr; }
+  .doc h3 { font-size:17px; line-height:1.5; margin:0; font-weight:600; } .a > :first-child { margin-top:0 !important; } .a p { margin:10px 0 0; } .a p, .a li { color:var(--dim); font-size:16px; } .a b { color:var(--fg); font-weight:600; } .a a, .ask a { color:var(--acc-text); } .a ul { margin:10px 0 0; } .a li { margin:5px 0; }
+  .doc code { font:14px ui-monospace, Menlo, Consolas, monospace; background:var(--acc-soft); border-radius:5px; padding:1px 6px; }
+  .doc table { width:100%; border-collapse:separate; border-spacing:0; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; font-size:15px; margin-top:8px !important; }
+  .doc th, .doc td { text-align:left; vertical-align:top; padding:13px 18px; line-height:1.55; } .doc thead th { color:var(--dim); font-size:13px; font-weight:600; background:var(--acc-soft); } .doc tbody th { font-weight:600; width:25%; } .doc tbody td { color:var(--dim); width:37.5%; } .doc tbody tr > * { border-top:1px solid var(--line); } .doc th i { display:block; font-style:normal; font-weight:400; font-size:13px; color:var(--dim); }
+  .a .note { font-size:14px; } .ask { margin-top:56px; padding:22px 24px; border-radius:14px; background:var(--cta); border:1px solid var(--cta-line); }
+  .ko .doc { word-break:keep-all; overflow-wrap:break-word; }
+  @media (max-width:860px) { .cards { grid-template-columns:repeat(2,1fr); } .qa { grid-template-columns:1fr; } }
+  @media (max-width:600px) { .doc .upd { margin-top:22px; } .doc h1 { font-size:30px; margin-top:4px; } .doc .lead { font-size:16px; } .cards { grid-template-columns:1fr; gap:10px; } .cd { padding:14px 16px; } .doc section { margin-top:42px; } .doc section h2 { font-size:23px; }
+    .doc thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .doc table, .doc tbody, .doc tr, .doc tbody th, .doc tbody td { display:block; width:auto; } .doc tbody tr { padding:14px 16px; border-top:1px solid var(--line); } .doc tbody tr:first-child { border-top:0; } .doc tbody tr > * { border:0; padding:0; } .doc th i { display:inline; margin-left:6px; } .doc tbody td { margin-top:6px; } .doc tbody td::before { content:attr(data-h); display:block; font-size:12.5px; color:var(--acc-text); } }
+</style>
+<script>
+  window.SITE_LANG = 'zh';
+  (function(){ var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
+</script>
+</head>
+<body>
+<div class="langsw"><button class="theme" id="themeBtn"></button></div>
+<main>
+  <a class="home" href="/zh"><img src="/logo.png" alt="">SacShark<span class="zh">口袋鲨鱼</span></a>
+    <div class="doc">
+    <p class="upd">更新于 2026 年 12 月 25 日</p><h1>安全与常见问题</h1><p class="lead">SacShark 口袋鲨鱼的下载渠道、系统权限、数据处理方式与账号安全说明。</p>
+    <div class="cards"><div class="cd"><b>官方渠道分发</b><span>Windows 安装包经代码签名，Mac 版通过 Apple 公证，iPhone 版由 App Store 审核发布。</span></div><div class="cd"><b>数据留在设备上</b><span>聊天、记忆、设置与 Key 保存在你的设备上，我们不设存放这些内容的服务器。</span></div><div class="cd"><b>权限按需授予</b><span>每项权限均可拒绝或随时关闭，仅影响对应功能。</span></div><div class="cd"><b>使用自有账号</b><span>通过你自己的 AI 账号或 Key 使用，请求直接发送至你选择的服务商。</span></div></div>
+    <nav aria-label="本页内容"><a href="#download">下载与安装</a><a href="#permissions">系统权限</a><a href="#data">数据与隐私</a><a href="#accounts">账号与 Key</a><a href="#control">操作与恢复</a></nav>
+    <section id="download"><h2>下载与安装</h2>
+      <div class="qa"><h3>官方下载渠道有哪些？</h3><div class="a"><p>SacShark 仅通过以下渠道发布：</p><ul><li><b>官网</b>：<a href="https://sacshark.com/">sacshark.com</a></li><li><b>Windows</b>：Microsoft Store</li><li><b>iPhone 与 iPad</b>：App Store、TestFlight</li><li><b>安卓</b>：官网，Google Play（封闭测试）</li><li><b>Linux</b>：官网（测试版）</li><li><b>GitHub</b>：<a href="https://github.com/SacShark/SacShark">SacShark/SacShark</a></li></ul><p>其他网站提供的安装包均非官方发布，请勿安装。</p></div></div>
+      <div class="qa"><h3>安装包是否经过签名？</h3><div class="a"><p>Windows 安装包经过代码签名；Mac 版已签名并通过 Apple 公证；iPhone 与 iPad 版由 Apple 审核后发布。</p><p>桌面版的自动更新同样会验证数字签名，验证未通过的更新不会安装。</p></div></div>
+      <div class="qa"><h3>Windows 为什么会显示蓝色提示？</h3><div class="a"><p>SacShark 发布时间较短，下载量尚未达到 Windows 建立信誉所需的水平，因此首次安装时可能出现提示。确认文件来自 sacshark.com 后，可按下载页的说明继续安装，也可以改从 Microsoft Store 安装。</p></div></div>
+      <div class="qa"><h3>SacShark 由谁开发？</h3><div class="a"><p>SacShark 是独立开发的项目，与 Anthropic、OpenAI 及其他 AI 服务商无关联。GitHub 上公开了桌面版较早版本（0.2.8）的源代码。联系邮箱：<a href="mailto:hi@sacshark.com">hi@sacshark.com</a>。</p></div></div>
+      <div class="qa"><h3>是否经过第三方安全审计？</h3><div class="a"><p>目前尚未进行第三方安全审计。<a href="https://github.com/SacShark/SacShark/blob/main/ENCRYPTION.md">加密说明</a>与桌面版较早版本（0.2.8）的源代码已在 GitHub 公开，可自行查阅。如发现安全问题，请发送邮件至 <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>。</p></div></div>
+    </section>
+    <section id="permissions"><h2>系统权限</h2>
+      <div class="qa wide"><h3>电脑端使用哪些权限？</h3><div class="a"><table><thead><tr><th scope="col">权限</th><th scope="col">用途</th><th scope="col">未授权时</th></tr></thead><tbody><tr><th scope="row">麦克风</th><td data-h="用途">语音输入，会议与课堂记录</td><td data-h="未授权时">无法使用语音输入和记录，文字输入不受影响</td></tr><tr><th scope="row">系统音频 <i>Mac</i></th><td data-h="用途">记录线上会议中其他参会者的声音，不录制屏幕</td><td data-h="未授权时">线上会议仅能记录你一方的声音</td></tr><tr><th scope="row">辅助功能 <i>Mac</i></th><td data-h="用途">按你的指令操作其他软件、滚动与缩放页面、保存窗口中的文字</td><td data-h="未授权时">上述功能不可用</td></tr><tr><th scope="row">屏幕录制 <i>Mac</i></th><td data-h="用途">开启「操作其他软件」后，识别目标软件的窗口画面</td><td data-h="未授权时">仅能识别按钮与菜单</td></tr><tr><th scope="row">控制其他 App <i>Mac</i></th><td data-h="用途">完成你指定的任务，例如在访达中整理文件</td><td data-h="未授权时">无法执行涉及该 App 的任务</td></tr></tbody></table><p class="note">「操作电脑上的软件」与「语音唤醒」默认关闭，由你决定是否开启。</p></div></div>
+      <div class="qa wide"><h3>手机端使用哪些权限？</h3><div class="a"><table><thead><tr><th scope="col">权限</th><th scope="col">用途</th><th scope="col">未授权时</th></tr></thead><tbody><tr><th scope="row">麦克风</th><td data-h="用途">语音输入，会议记录</td><td data-h="未授权时">无法使用语音输入和记录，文字输入不受影响</td></tr><tr><th scope="row">相机 <i>iPhone、iPad</i></th><td data-h="用途">拍摄照片发送给助手</td><td data-h="未授权时">无法在 App 内拍照</td></tr><tr><th scope="row">位置</th><td data-h="用途">查询所在地天气</td><td data-h="未授权时">查询天气时需说明城市</td></tr><tr><th scope="row">通知</th><td data-h="用途">发送提醒与任务完成通知</td><td data-h="未授权时">无法收到通知</td></tr><tr><th scope="row">闹钟和提醒 <i>安卓</i></th><td data-h="用途">让提醒准时送达</td><td data-h="未授权时">提醒仍会发送，但可能延迟</td></tr></tbody></table></div></div>
+    </section>
+    <section id="data"><h2>数据与隐私</h2>
+      <div class="qa"><h3>哪些数据保存在设备上？</h3><div class="a"><p>聊天记录、记忆、备忘录、设置、Key 与会议文字均保存在你的设备上。SacShark 无需注册账号，我们也不设存放这些内容的服务器。语音识别在设备上完成，录音不会上传。</p></div></div>
+      <div class="qa"><h3>哪些内容会发送给 AI 服务商？</h3><div class="a"><p>你发送的消息，以及 AI 为完成任务而读取的文件、网页或窗口内容，会直接发送至你选择的 AI 服务商，不经过我们。会议记录期间，转写的文字也会发送至该服务商，用于修正错字、生成纪要和回答提问。</p><p>内容的保存期限及是否用于模型训练，以服务商的政策为准。额度用完时，对话内容可能转交给你已添加的其他服务商继续处理；在设置中开启「只用当前的 AI」即可避免。选择 AI 服务时，SacShark 会显示相关说明。</p><p>联网搜索、在线语音、天气等功能会连接其他服务，完整说明请参阅<a href="/privacy?lang=zh">《隐私政策》</a>。</p></div></div>
+      <div class="qa"><h3>如何处理机密文件？</h3><div class="a"><p>AI 读取的内容会发送至你选择的服务商。对于文件名或首页疑似涉密的文件，SacShark 会在 AI 读取前先征得你的同意，但识别可能存在遗漏。选择「全部允许」时不会询问；使用 ChatGPT 时，AI 自行打开的文件可能无法提前提示。</p><p>处理表格时，可选择「只给列名和类型」：AI 仅能看到列名、数据类型和一行打乱过的样例。</p><p>处理工作文件前，请先确认符合所在单位的规定。</p></div></div>
+      <div class="qa"><h3>SacShark 会收集哪些信息？</h3><div class="a"><p>仅限三类：你主动提交的反馈与举报、检查更新的请求，以及官网访问统计。SacShark 不含广告，也不出售数据。详情请参阅<a href="/privacy?lang=zh">《隐私政策》</a>。</p></div></div>
+    </section>
+    <section id="accounts"><h2>账号与 Key</h2>
+      <div class="qa"><h3>如何连接 AI 服务？</h3><div class="a"><ul><li><b>ChatGPT</b>：在 OpenAI 官方页面登录，免费账号同样适用。登录凭证仅保存在你的电脑上。</li><li><b>Claude 订阅</b>：使用你自行安装并登录的 Claude Code，SacShark 不读取其登录信息。</li><li><b>API Key</b>：填入服务商提供的 Key。</li></ul><p>SacShark 不会要求你提供 ChatGPT 或 Claude 的密码。</p></div></div>
+      <div class="qa"><h3>Key 如何保存？</h3><div class="a"><p>Key 在你的设备上加密保存，并由系统安全机制保护：Windows 数据保护、Apple 钥匙串或 Android Keystore；Linux 版使用 GNOME 密钥环或 KDE 钱包。使用时直接发送至对应的服务商，不经过我们。</p><p>如果系统安全机制不可用，新填写的 Key 仅保留在内存中，重新打开 SacShark 后需再次填写；只有在你选择后，才会不加密保存。</p></div></div>
+      <div class="qa"><h3>如何停用已连接的服务？</h3><div class="a"><p>Key 与登录信息仅保存在你的设备上，不会发送给我们，我们也没有副本，因此无需向我们注销或申请删除。</p><p>如需更换 AI 服务，在设置中切换即可。不再使用 SacShark 时，直接卸载即可；如需一并清除设备上保存的内容，请参阅<a href="#wipe">如何删除全部数据</a>。不再使用的 Key，建议同时在服务商网站上删除。</p></div></div>
+    </section>
+    <section id="control"><h2>操作与恢复</h2>
+      <div class="qa"><h3>AI 执行操作前是否会征求同意？</h3><div class="a"><p>取决于你选择的执行方式，首次设置时即可选择：</p><ul><li><b>自动模式（默认）</b>：常规步骤自动执行；识别到删除或移动文件、涉及密码等操作时，会先征求你的同意。识别可能存在遗漏。</li><li><b>逐步确认</b>：执行操作前逐一征求你的同意。</li><li><b>全部允许</b>：可在单个会话中选择，不再逐项确认，风险相应提高。</li></ul></div></div>
+      <div class="qa"><h3>误改或误删的文件能否恢复？</h3><div class="a"><p>SacShark 在任务开始前会自动备份工作文件夹，任务完成后可撤销对文件的修改。以下情况不在此范围内：</p><ul><li>工作文件夹过大，或文件位于工作文件夹以外；</li><li>SacShark 重新打开之前的修改。</li></ul><p>AI 可能出错，重要文件请另行备份。</p></div></div>
+      <div id="wipe" class="qa"><h3>如何删除全部数据？</h3><div class="a"><ul><li><b>电脑</b>：卸载 SacShark 后，删除用户文件夹中的 <code>.agent-desk</code> 文件夹。如使用过 Claude Code 或 Codex，它们的对话记录和登录信息保存在 <code>.claude</code> 和 <code>.codex</code> 文件夹中，由这两个程序各自管理。AI 为你制作的文件会保留在原位置。</li><li><b>手机</b>：删除 App 即可。如已开启 iCloud 或电脑备份，备份中可能仍保留一份。</li></ul></div></div>
+    </section>
+    <div class="ask"><b>仍有疑问？</b> 请发送邮件至 <a href="mailto:hi@sacshark.com">hi@sacshark.com</a></div>
+  </div>
+</main>
+<script src="/langsw.js"></script>
+<script>
+  // 深色/浅色切换：按钮显示要切到的那个；选过就记住
+  (function(){
+    var b = document.getElementById('themeBtn'), zh = document.documentElement.className === 'zh';
+    function cur(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+    function paint(){ var d = cur() === 'dark'; b.textContent = d ? '☀' : '☾';
+      b.title = d ? (zh ? '切换到浅色' : 'Switch to light') : (zh ? '切换到深色' : 'Switch to dark'); b.setAttribute('aria-label', b.title); }
+    b.onclick = function(){ var n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); paint(); };
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', paint); paint();
+  })();
+  // 内容来自 changelog.json（发版时由 scripts/release-notes.mjs 生成）
+  (function(){
+    var zh = document.documentElement.className === 'zh', box = document.getElementById('list');
+    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  })();
+</script>
+</body>
+</html>
