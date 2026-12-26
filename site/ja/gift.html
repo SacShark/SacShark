@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja" data-lang="en">
+<!-- 由 scripts/site-gift.mjs 生成，别直接改 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>花火をどうぞ 🎆</title>
+<meta name="description" content="名前を入れてリンクを送るだけ。開くと、夜空に名前が浮かびます。">
+<meta name="theme-color" content="#040916">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="canonical" href="https://sacshark.com/ja/gift">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/gift"><link rel="alternate" hreflang="en" href="https://sacshark.com/gift"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/gift"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/gift"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/gift"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/gift"><link rel="alternate" hreflang="es" href="https://sacshark.com/es/gift"><link rel="alternate" hreflang="fr" href="https://sacshark.com/fr/gift"><!-- /langs -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sacshark.com/ja/gift">
+<meta property="og:title" content="花火をどうぞ 🎆">
+<meta property="og:description" content="名前を入れてリンクを送るだけ。開くと、夜空に名前が浮かびます。">
+<meta property="og:image" content="https://sacshark.com/share-gift.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:#eef3ff;background:#02040c radial-gradient(120% 80% at 50% 100%,#0a1a3c,#02040c 62%) no-repeat fixed;font:16px/1.6 "Segoe UI","PingFang SC","Hiragino Sans","Microsoft YaHei","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#st{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:520px;margin:0 auto;padding:40px 22px 28px;text-align:center}
+section{width:100%}[hidden]{display:none!important}h1{margin:0 0 12px;font-size:clamp(28px,7.4vw,40px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}p{margin:0;color:#aebbd8;text-wrap:pretty}
+label{display:block;margin:30px 0 8px;text-align:left;font-size:14px;color:#aebbd8}
+input{width:100%;height:56px;padding:0 18px;border-radius:16px;border:1px solid #ffffff2e;background:#0b173399;color:#fff;font:600 20px/1.2 inherit;font-family:inherit;outline:0}input:focus{border-color:#ffc96a}input::placeholder{color:#6f7fa3;font-weight:400}
+.lk{margin:10px 2px 0;font-size:14px;color:#8fa2cb;text-align:left;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;min-height:23px}
+.row{display:flex;gap:10px;margin-top:18px}.row>*{flex:1}
+button,.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 20px;border-radius:999px;border:1px solid #ffffff38;background:#0b173388;color:#eef3ff;font:600 16px/1.3 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .15s,border-color .15s}
+button:hover,.b:hover{border-color:#ffffff80}button:active{transform:scale(.98)}:focus-visible{outline:2px solid #ffc96a;outline-offset:3px}
+.go{border:0;color:#2b1700;background:linear-gradient(180deg,#ffdc93,#ffb845);box-shadow:0 6px 30px #ffb84a40}
+#r .go{min-height:64px;padding:8px 54px;margin-top:34px;font-size:20px}#r .hint{margin-top:14px;font-size:14px;color:#8fa2cb}
+.say{min-height:24px;margin-top:14px;font-size:15px;color:#ffd98a}.priv{margin-top:6px;font-size:13px;color:#8191b8}
+.by{display:flex;align-items:center;gap:14px;margin-top:44px;padding:16px 18px;border-radius:18px;border:1px solid #ffffff1f;background:#0b173366;text-align:left;font-size:14.5px;line-height:1.55;color:#c4d0e8}.by img{flex:none;width:52px;height:52px;border-radius:13px}.by a{color:#ffd98a;white-space:nowrap}
+footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center;font-size:13px;line-height:2.1}footer a{color:#8191b8;text-decoration:none;margin:0 7px;white-space:nowrap}footer a:hover{color:#fff}footer [aria-current]{color:#c4d0e8}
+</style>
+<script>window.SITE_T={"Click to skip the countdown":"クリックでカウントダウンをスキップ","Click to close":"クリックで閉じる","Sound on":"サウンド：オン","Sound off":"サウンド：オフ"}</script>
+</head>
+<body>
+<canvas id="st" aria-hidden="true"></canvas>
+<main>
+  <section id="s">
+    <h1>友だちに花火を贈る</h1>
+    <p>名前を入れてリンクを送るだけ。開くと、夜空に名前が浮かびます。</p>
+    <form id="f" autocomplete="off">
+      <label for="n">友だちの名前</label>
+      <input id="n" maxlength="40" enterkeyhint="done" spellcheck="false" autocomplete="off" data-1p-ignore placeholder="例：ゆき">
+      <div class="lk" id="lk"></div>
+      <div class="row"><button type="button" id="see">見てみる</button><button type="submit" class="go" id="cp">リンクをコピー</button></div>
+    </form>
+    <p class="say" id="say" role="status"></p>
+    <p class="priv">名前はリンクの中だけ。こちらには届きません。</p>
+  </section>
+  <section id="r" hidden>
+    <h1 id="rh"></h1>
+    <div id="r1"><button type="button" class="go" id="open">開く</button><p class="hint">音が出ます（約20秒）</p></div>
+    <div id="r2" hidden><div class="row"><button type="button" id="again">もう一度見る</button><button type="button" class="go" id="back" style="min-height:52px;padding:8px 20px;margin:0;font-size:16px">自分も贈る</button></div></div>
+  </section>
+  <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>SacSharkからの花火です。話しかけるだけでパソコンの作業を片づける、無料のAIアシスタント。 <a href="/ja">できることを見る</a></span></div>
+</main>
+<footer><a href="/gift" lang="en">English</a><a href="/zh/gift" lang="zh-CN">简体中文</a><a href="/tw/gift" lang="zh-Hant">繁體中文</a><a href="/ja/gift" lang="ja" aria-current="page">日本語</a><a href="/ko/gift" lang="ko">한국어</a><a href="/es/gift" lang="es">Español</a><a href="/fr/gift" lang="fr">Français</a></footer>
+<script>
+(function () {
+  var T = {"copy":"リンクをコピー","share":"送る","ok":"コピーしました。友だちに送ってください","no":"コピーできませんでした。上のリンクを長押ししてください","empty":"名前を入力してください","msg":"{n}さんへ、花火を贈ります 🎆","rh":"{n}さんに花火が届きました","ny":"よい\nお年を","ny2":"あけまして\nおめでとう","done":"{n}さん、よいお年を","done2":"{n}さん、あけましておめでとう","end":"{n}さん、花火はいかがでしたか"}, $ = function (i) { return document.getElementById(i); };
+  // 只留文字、数字和几种连接符：名字里塞不进网址和表情；太长就截断（一个汉字算 2，一个字母算 1，最多 16）
+  function clean(s) {
+    s = String(s || '').normalize('NFC').replace(/[^\p{L}\p{M}\p{N} '’·-]/gu, '').replace(/(\p{M}{2})\p{M}+/gu, '$1').replace(/\s+/g, ' ').trim();
+    var o = '', w = 0; for (var c of s) { w += /\p{M}/u.test(c) ? 0 : /[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]|[\u{20000}-\u{3ffff}]/u.test(c) ? 2 : 1; if (w > 16) break; o += c; } return o.trim();
+  }
+  function enc(s) { return btoa(String.fromCharCode.apply(null, new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function dec(h) { try { h = h.replace(/^#/, '').split(/[&?]/)[0].replace(/-/g, '+').replace(/_/g, '/'); return clean(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(h), function (c) { return c.charCodeAt(0); }))); } catch (e) { return ''; } }
+  var d = new Date(), m = d.getMonth(), n = d.getDate(), NY = m === 11 && n >= 26 || m === 0 && n <= 7, base = location.origin + location.pathname.replace(/\/$/, ''), to = '', busy = false;
+  function put(k, x) { return T[k].replace('{n}', function () { return x; }); }
+  function say(x) { $('say').textContent = x || ''; }
+  // ---- 放烟花：按钮里建声音，苹果浏览器才让出声 ----
+  var loading = null, load = function () { return loading = loading || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = '/fireworks.js'; s.onload = ok; s.onerror = function () { loading = null; s.remove(); no(new Error('load')); }; document.head.append(s); }); };
+  function fire(x, then) {
+    if (busy) return; busy = true; var A = window.AudioContext || window.webkitAudioContext, a = null; try { a = A && new A(); } catch (e) { /* 没声音也照放 */ }
+    load().then(function () { return window.fireworks({ sound: true, audio: a, name: x, wish: NY ? (m === 0 && T.ny2 || T.ny) : '' }); }).then(function () { busy = false; then && then(); }, function () { busy = false; a && a.close(); });
+  }
+  // ---- 收到的人 ----
+  function got() { to = dec(location.hash); var r = !!to; $('s').hidden = r; $('r').hidden = !r; $('r1').hidden = false; $('r2').hidden = true; if (r) { $('rh').textContent = put('rh', to); load().catch(function () {}); } }
+  function show() { fire(to, function () { $('rh').textContent = put(NY ? (T.done2 && m === 0 ? 'done2' : 'done') : 'end', to); $('r1').hidden = true; $('r2').hidden = false; }); }
+  $('open').onclick = $('again').onclick = show;
+  $('back').onclick = function () { history.pushState(null, '', base); got(); $('n').focus(); };
+  addEventListener('hashchange', got); addEventListener('popstate', got);
+  // ---- 送的人 ----
+  var inp = $('n'), can = !!navigator.share && matchMedia('(pointer:coarse)').matches; if (can) $('cp').textContent = T.share;
+  function name() { return clean(inp.value); }
+  function link() { return base + '#' + enc(name()); }
+  inp.oninput = function () { $('lk').textContent = name() ? link().replace(/^https?:\/\//, '') : ''; say(''); };
+  function need() { if (name()) return false; say(T.empty); inp.focus(); return true; }
+  $('see').onclick = function () { if (need()) return; inp.blur(); fire(name()); };
+  $('f').onsubmit = async function (e) {
+    e.preventDefault(); if (need()) return; var msg = put('msg', name()), all = msg + ' ' + link();
+    if (can) { try { await navigator.share({ text: msg, url: link() }); return; } catch (x) { if (x && x.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(all); say(T.ok); return; } catch (x) { /* 旧浏览器、有些 App 里的网页：换老办法 */ }
+    var t = document.createElement('textarea'), ok = false; t.value = all; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (x) { /* 下面提示手动复制 */ } t.remove(); say(ok ? T.ok : T.no);
+  };
+  // ---- 背景星星：画一次就不动，窗口变了重画 ----
+  function stars() { var c = $('st'), q = Math.min(devicePixelRatio || 1, 2), W = c.width = innerWidth * q, H = c.height = innerHeight * q, x = c.getContext('2d'), k = Math.round(innerWidth * innerHeight / 7000), v = 7; function r() { v = v * 16807 % 2147483647; return v / 2147483647; } for (var i = 0; i < k; i++) { x.globalAlpha = .15 + r() * .6; x.fillStyle = r() < .2 ? '#ffe2ab' : '#dfe8ff'; x.beginPath(); x.arc(r() * W, r() * H * .8, (.4 + r() * .8) * q, 0, 6.3); x.fill(); } }
+  stars(); var w = innerWidth; addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; stars(); } });
+  got();
+})();
+</script>
+</body>
+</html>

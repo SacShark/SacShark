@@ -14,14 +14,14 @@
 #xl svg{position:absolute;left:0;top:0;width:100%;height:13px}#xl path{fill:none;stroke:var(--dim);stroke-opacity:.55;vector-effect:non-scaling-stroke}
 #xl i{position:absolute;top:9px;width:8px;height:12px;margin-left:-4px;border-radius:45% 45% 50% 50%;background:var(--c);opacity:.35;transition:opacity .5s,box-shadow .5s}#xl i.lit{opacity:1;box-shadow:0 0 10px 2px var(--c)}
 #xs{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0}.fes main{position:relative;z-index:1}.fes .langsw,#xb{z-index:2}
-#xb{position:absolute;top:32px;left:22px;display:flex;gap:4px;font-size:13px}#xb button{background:transparent;color:var(--dim);border:1px solid var(--pill);border-radius:999px;padding:3px 12px;cursor:pointer;font:inherit}#xb button:hover{color:var(--fg);border-color:var(--acc)}#xb{align-items:center;gap:8px}
+#xb{position:absolute;top:32px;left:22px;display:flex;gap:4px;font-size:13px}#xb button{background:transparent;color:var(--dim);border:1px solid var(--pill);border-radius:999px;padding:3px 12px;cursor:pointer;font:inherit}#xb button:hover,#xb a:hover{color:var(--fg);border-color:var(--acc)}#xb a{color:var(--dim);border:1px solid var(--pill);border-radius:999px;padding:3px 12px;text-decoration:none;white-space:nowrap}#xb [hidden]{display:none}#xb{align-items:center;gap:8px}
 #xb [data-f]:not([hidden]){position:relative;isolation:isolate;overflow:hidden;border:0;padding:8px 28px;color:#fff;font-size:15px;font-weight:700;line-height:22px;letter-spacing:.5px;background:linear-gradient(180deg,#0b1a3c,#050a1a);box-shadow:0 0 0 1.5px #ffc96a,0 3px 18px #ffb84a40;transition:transform .15s,box-shadow .15s}#xb [data-f]:hover{color:#fff;transform:translateY(-1px);box-shadow:0 0 0 1.5px #ffd98f,0 4px 24px #ffb84a73}
 #xb [data-f] span{position:relative;z-index:1;pointer-events:none;text-shadow:0 0 3px #04081a,0 0 7px #04081a,0 1px 2px #04081a}#xb .spk{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-@media(max-width:480px){#xb{left:12px;gap:5px}#xb button{padding:3px 9px}#xb [data-f]:not([hidden]){padding:5px 18px;font-size:14px}.fes .langsw{right:12px}.fes main{padding-top:76px}}`;
+#xb .ix{display:none}@media(max-width:480px){#xb{left:12px;gap:5px;flex-wrap:wrap;max-width:calc(100vw - 98px)}#xb .tx:has(+.ix){display:none}#xb .ix{display:inline}#xb button,#xb a{padding:3px 9px}#xb [data-f]:not([hidden]){padding:5px 18px;font-size:14px}.fes .langsw{right:12px}.fes main{padding-top:76px}}`;
   document.head.append(st);
   const COL = ['#ff4a42', '#2fd47a', '#ffc53d'], bar = document.createElement('div'), cv = document.createElement('canvas'), ui = document.createElement('div'), x = cv.getContext('2d');
   bar.id = 'xl'; cv.id = 'xs'; ui.id = 'xb'; bar.setAttribute('aria-hidden', 'true'); cv.setAttribute('aria-hidden', 'true');
-  ui.innerHTML = `<button type="button" data-f><span>${L('放烟花', 'Fireworks')}</span></button><button type="button" data-t></button>`;
+  ui.innerHTML = `<button type="button" data-f><span>${L('放烟花', 'Fireworks')}</span></button><a data-g href="${zh ? '/zh/gift' : (window.SITE_LANG && window.SITE_LANG !== 'en' ? '/' + window.SITE_LANG : '') + '/gift'}">${L('送朋友', 'Send to a friend')}</a><button type="button" data-t></button>`;
   let on = get('festive') !== 'off', seen = true, bulbs = [], tick = 0, F = [], W = 0, H = 0, last = 0, raf = 0;
   // 灯串：小鲨鱼歇着时隔几颗亮着；干活时轮流亮，亮几颗就是几档（低 1 中 2 高 3，Fable 全亮）
   function hang() {
@@ -42,7 +42,7 @@
   const wake = () => { if (!raf) raf = requestAnimationFrame(fall); };
   const HAT = '<svg class="xhat" viewBox="462 -10 520 290" aria-hidden="true"><g stroke="#00195c" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"><path fill="#e5322d" d="M508 196C545 60 660 5 790 22C850 42 893 92 908 150C868 128 838 130 812 146C822 184 822 214 812 252Z"/><circle cx="912" cy="176" r="46" fill="#fff"/><rect x="478" y="172" width="366" height="84" rx="42" fill="#fff" transform="rotate(10 660 214)"/></g></svg>';
   function apply() {
-    root.classList.toggle('fes', on); ui.querySelector('[data-f]').hidden = !on; ui.querySelector('[data-t]').textContent = on ? L('关闭装扮', 'Turn off') : L('节日装扮', 'Holiday look');
+    root.classList.toggle('fes', on); ui.querySelector('[data-f]').hidden = ui.querySelector('[data-g]').hidden = !on; { const t = ui.querySelector('[data-t]'), x = on ? L('关闭装扮', 'Turn off') : L('节日装扮', 'Holiday look'); t.setAttribute('aria-label', x); t.innerHTML = `<span class="tx">${x}</span>${on ? '<span class="ix" aria-hidden="true">✕</span>' : ''}`; }
     box.querySelector('.xhat')?.remove(); if (!on) { bar.remove(); cv.remove(); return; }
     if (look === 'xmas') box.querySelector('.pal')?.insertAdjacentHTML('beforeend', HAT);
     document.body.prepend(cv, bar); fit(); hang(); wake();

@@ -35,7 +35,7 @@ function spr(k,c,x,y,rad,a){if(fw){if((nI+1)*8>I.length){const b=new Float32Arra
 function flush(){if(!fw)return;const {dev,ctx,pipe,ub,bg,hdr}=fw,z=nI*32;if(!fw.vb||fw.vb.size<z){fw.vb?.destroy();fw.vb=dev.createBuffer({size:Math.max(z*2,262144),usage:GPUBufferUsage.VERTEX|GPUBufferUsage.COPY_DST})}
   dev.queue.writeBuffer(ub,0,new Float32Array([W,H,hdr?4.5:1.15,hdr?1:0]));dev.queue.writeBuffer(fw.vb,0,I,0,nI*8);if(!fw.mid||fw.mid.width!==sky.width||fw.mid.height!==sky.height){fw.mid?.destroy();fw.mid=dev.createTexture({size:[sky.width,sky.height],format:'rgba16float',usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.TEXTURE_BINDING});fw.lb=dev.createBindGroup({layout:fw.lim.getBindGroupLayout(0),entries:[{binding:0,resource:fw.mid.createView()}]})}
   const e=dev.createCommandEncoder(),pass=v=>e.beginRenderPass({colorAttachments:[{view:v.createView(),loadOp:'clear',clearValue:{r:0,g:0,b:0,a:1},storeOp:'store'}]});let p=pass(fw.mid);p.setPipeline(pipe);p.setBindGroup(0,bg);p.setVertexBuffer(0,fw.vb);p.draw(4,nI);p.end();p=pass(ctx.getCurrentTexture());p.setPipeline(fw.lim);p.setBindGroup(0,fw.lb);p.draw(3);p.end();dev.queue.submit([e.finish()])}
-let show=null,P=[],Q=[],now=0;const glow={};
+let to='',note='',show=null,P=[],Q=[],now=0;const glow={};
 function dot(c){if(glow[c])return glow[c];const s=document.createElement('canvas');s.width=s.height=32;const x=s.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(.1,'#fff');g.addColorStop(.24,c);g.addColorStop(.42,c.replace('rgb','rgba').replace(')',',.22)'));g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return glow[c]=s}
 const soft={},flash=c=>{if(soft[c])return soft[c];const s=document.createElement('canvas');s.width=s.height=128;const x=s.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64),z=a=>c.replace('rgb','rgba').replace(')',`,${a})`);g.addColorStop(0,z(1));g.addColorStop(.25,z(.4));g.addColorStop(.6,z(.09));g.addColorStop(1,z(0));x.fillStyle=g;x.fillRect(0,0,128,128);return soft[c]=s};
 const RED='rgb(255,72,72)',GOLD='rgb(255,200,90)',BLUE='rgb(90,170,255)',TEAL='rgb(90,230,200)',PINK='rgb(255,130,200)',ORG='rgb(255,122,60)',WHT='rgb(235,242,255)';
@@ -53,7 +53,7 @@ let S=null,VOL=1;const kit=ac=>{
   const tone=(to,t,f0,f1,ft,a,v,d,type='sine')=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+ft);env(g,t,a,v,d);o.connect(g);g.connect(to);o.start(t);o.stop(t+a+d+.05)};
   const T=()=>ac.currentTime+.01;
   let sizz=-9;const fizz=buf(2.2,d=>{const n=d.length;for(let k=0;k<1400;k++){const u=(Math.random()+Math.random()*Math.random())/2,at=Math.floor(u*.98*n),q=at/n,a=(.05+Math.random()**3*.3)*Math.min(1,q*9)*(1-q)**1.6,m=sr*(.00015+Math.random()*.0005);for(let i=0;i<m*5&&at+i<n;i++)d[at+i]+=(Math.random()*2-1)*a*Math.exp(-i/m)}});   // 金色烟花散开的细沙声：一千多个极短的小火星，越来越疏、越来越轻
-  let tr=null,st=0;track(!!yr).then(b=>b?ac.decodeAudioData(b.slice(0)):null).catch(()=>null).then(b=>{tr=b;st=b?1:-1});   // st：0 还在准备，1 音轨好了，2 正在放，-1 没有音轨、改用合成的
+  let tr=null,st=0;track(!!(yr||to)).then(b=>b?ac.decodeAudioData(b.slice(0)):null).catch(()=>null).then(b=>{tr=b;st=b?1:-1});   // st：0 还在准备，1 音轨好了，2 正在放，-1 没有音轨、改用合成的
   return {ac,main,
     run(e){if(st!==1||ac.state!=='running'||e<0||e>=tr.duration)return;st=2;const s=ac.createBufferSource();s.buffer=tr;s.connect(G(1.55,main));s.start(0,e)},   // 从第 e 秒接着放：中途才打开声音、跳过倒数都对得上
     lift(x,dur){if(st>=0||ac.state!=='running')return;const t=T(),p=spot(x,.5);hiss(p,t,dur,'bandpass',500,2100,1.4,dur*.35,.19);tone(p,t,620+Math.random()*160,1500+Math.random()*300,dur,dur*.4,.024,dur*.55)},
@@ -71,12 +71,18 @@ function burst(p){
   for(let i=0;i<n;i++){const a=p.kind==='ring'?TAU*i/n:R(TAU),v=z*(p.kind==='ring'?1:Math.sqrt(R(1,.12))*(i%3?1:.55));
     P.push({k:'s',x:p.x,y:p.y,vx:Math.cos(a)*v*2.3,vy:Math.sin(a)*v*2.3*(p.kind==='ring'?.45:1),g:p.kind==='gold'?70:85,d:p.kind==='gold'?1.7:2.3,b:now,T:p.kind==='gold'?R(3,2.1):R(1.9,1.1),c:p.c2&&i%3===0?p.c2:p.c,s:R(1.2,.7),tw:p.kind==='gold'||i%4===0})}}
 // 拼字、拼图：从中心散开到位，停一会儿再落下
-function shape([step,pts],cx,cy,hold,flat){Q.push({x:cx,y:cy,b:now,c:GOLD,r:Math.min(W,H)*.6});for(const [x,y,c] of pts)P.push({k:'t',x0:cx,y0:cy,x1:cx+x,y1:cy+y,x:cx,y:cy,b:now,D:R(.75,.45),hold:hold+R(.5),T:hold+1.7,c,r:step*(flat?.46:.95),flat,tw:1,vy:0})}
+function shape([step,pts],cx,cy,hold,flat,big=.95){Q.push({x:cx,y:cy,b:now,c:GOLD,r:Math.min(W,H)*.6});for(const [x,y,c] of pts)P.push({k:'t',x0:cx,y0:cy,x1:cx+x,y1:cy+y,x:cx,y:cy,b:now,D:R(.75,.45),hold:hold+R(.5),T:hold+1.7,c,r:step*(flat?.46:big),flat,tw:1,vy:0})}
 function sample(draw,w,h,step,col){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});draw(x);const d=x.getImageData(0,0,w,h).data,o=[];
   for(let j=0;j<h;j+=step)for(let i=0;i<w;i+=step){const k=(Math.floor(j)*w+Math.floor(i))*4;if(d[k+3]>150){const c2=col(d[k],d[k+1],d[k+2]);if(c2)o.push([i-w/2,j-h/2,c2])}}return [step,o]}
 const year=()=>{const w=Math.round(Math.min(W*.86,H*1.25)),h=Math.round(w*.42);return sample(x=>{x.font=`800 ${h*.98}px "Segoe UI",Arial,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(String(yr),w/2,h/2)},w,h,Math.max(6,w/84),()=>R()<.85?GOLD:ORG)};
 const fish=()=>{const w=Math.round(Math.min(W*.74,H*.6));return sample(x=>x.drawImage(pic,0,0,w,w),w,w,Math.max(4.5,w/84),(r,g,b)=>r>200&&g>200?WHT:r>200?ORG:g>120?BLUE:b>120?'rgb(38,104,214)':'rgb(20,48,128)')};
 // 倒数的数字：也用光点拼，比拼年份快得多，一秒一个；读屏软件不念
+// 送朋友的那场（/gift）：在拼年份的位置先拼名字，散开后再拼祝福。文字里的换行是竖屏时的断行处，横屏接成一行；没写断行的长名字竖屏自动分两行。字越小点越密，笔画多的字也认得出
+const FONT='"Segoe UI","PingFang SC","Hiragino Sans","Microsoft YaHei","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif';
+const word=(t,col)=>{const wide=/[\u3040-\u9fff\uac00-\ud7af]/.test(t),tall=H>W*1.1;let l=tall?t.split('\n'):[t.replace('\n',/[\u3040-\u9fff]/.test(t)?'':' ')];
+  if(tall&&l.length<2&&[...t].length>5){const c=[...t],i=c.map((x,k)=>x===' '?k:-1).filter(k=>k>0).sort((a,b)=>Math.abs(a-c.length/2)-Math.abs(b-c.length/2))[0],m=Math.ceil(c.length/2);if(i)l=[c.slice(0,i).join(''),c.slice(i+1).join('')];else if(wide)l=[c.slice(0,m).join(''),c.slice(m).join('')]}
+  const m=document.createElement('canvas').getContext('2d');m.font=`700 100px ${FONT}`;const f=Math.min(W*.86/Math.max(...l.map(t=>m.measureText(t).width))*100,H*.4/l.length/1.15,W*.4),w=Math.round(W*.96),h=Math.round(f*1.2*l.length);
+  return sample(x=>{x.font=`700 ${f}px ${FONT}`;x.textAlign='center';x.textBaseline='middle';l.forEach((t,i)=>x.fillText(t,w/2,f*1.2*(i+.5)))},w,h,Math.max(2.4,f/30),()=>{const r=R();return r<.62?col[0]:r<.86?col[1]:col[2]})};
 const digit=n=>{const h=Math.round(Math.min(H*.42,W*.62)),w=Math.round(h*1.5),[step,pts]=sample(x=>{x.font=`800 ${h*.98}px "Segoe UI",Arial,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),w/2,h/2)},w,h,Math.max(6,h/34),()=>n<4?(R()<.7?WHT:GOLD):(R()<.85?GOLD:ORG));
   Q.push({x:W/2,y:H*.48,b:now,c:GOLD,r:Math.min(W,H)*.45});for(const [x,y,c] of pts)P.push({k:'t',x0:W/2+x*.35,y0:H*.48+y*.35,x1:W/2+x,y1:H*.48+y,x:W/2,y:H*.48,b:now,D:R(.3,.16),hold:.74+R(.1),T:1.3,c,r:step*.95,tw:1,vy:0})};
 // 编排：倒数 → 三轮烟花 → 拼出年份（只在新年前后）→ 拼出小鲨鱼 → 齐放
@@ -87,9 +93,11 @@ function plan(){
   // go 的第一个数是升空的秒数：每轮都是最初那版的节奏，故意不踩拍子；只有 2027（第 9 拍，第二小节唱完）和小鲨鱼（第 21 拍）踩在音乐上（BT 把拍子换算成秒，一共 32 拍、16.7 秒唱完）。改了时间要重做音轨
   go(0,.5,.3,'peony',BLUE,WHT);go(.55,.24,.36,'peony',RED,GOLD);go(.8,.77,.33,'peony',TEAL,WHT);go(1.5,.4,.24,'ring',PINK);go(1.6,.63,.4,'gold',GOLD);go(2.2,.16,.28,'peony',ORG,GOLD);go(2.45,.85,.26,'peony',BLUE,PINK);
   const w=6.7;
-  if(yr){L.push([z+BT(9),()=>{shape(year(),W/2,H*.4,1.7);S?.bells([523.25,659.25,783.99,1046.5,1318.5])}]);go(4.7,.12,.62,'ring',RED);go(4.7,.88,.62,'ring',TEAL)}
-  else{go(3.35,.36,.34,'peony',PINK,GOLD);go(3.9,.8,.28,'peony',GOLD,WHT);go(4.15,.18,.38,'peony',BLUE,WHT);go(4.85,.62,.26,'ring',TEAL);go(4.95,.4,.38,'gold',GOLD);go(5.55,.86,.36,'peony',RED,PINK)}
-  go(w,.3,.3,'peony',TEAL,GOLD);go(w+.55,.72,.26,'peony',PINK,WHT);go(w+.8,.5,.4,'peony',ORG,WHT);go(w+1.5,.18,.24,'ring',BLUE);go(w+1.6,.6,.36,'gold',GOLD);go(w+2.2,.85,.34,'peony',RED,GOLD);
+  if(yr||to){L.push([z+BT(9),()=>{if(to)shape(word(to,[GOLD,WHT,ORG]),W/2,H*.4,note?1.8:2.6,0,1.7);else shape(year(),W/2,H*.4,1.7);S?.bells([523.25,659.25,783.99,1046.5,1318.5])}]);go(4.7,.12,.62,'ring',RED);go(4.7,.88,.62,'ring',TEAL)}
+  if(to&&note)L.push([z+BT(15),()=>{shape(word(note,[PINK,GOLD,WHT]),W/2,H*.4,1.7,0,1.7);S?.bells([659.25,783.99,987.77,1318.5])}]);   // 名字（第 9 拍）、祝福（第 15 拍）、小鲨鱼（第 21 拍）隔得一样远
+  if(!yr&&!to){go(3.35,.36,.34,'peony',PINK,GOLD);go(3.9,.8,.28,'peony',GOLD,WHT);go(4.15,.18,.38,'peony',BLUE,WHT);go(4.85,.62,.26,'ring',TEAL);go(4.95,.4,.38,'gold',GOLD);go(5.55,.86,.36,'peony',RED,PINK)}
+  if(to&&note){go(w,.12,.74,'peony',TEAL,GOLD);go(w+.55,.88,.7,'peony',PINK,WHT);go(w+.8,.5,.8,'peony',ORG,WHT);go(w+1.5,.16,.68,'ring',BLUE);go(w+1.6,.7,.78,'gold',GOLD);go(w+2.2,.32,.76,'peony',RED,GOLD)}   // 升空时间和音轨对着的，不能改；只挪到字的下面，不挡字
+  else{go(w,.3,.3,'peony',TEAL,GOLD);go(w+.55,.72,.26,'peony',PINK,WHT);go(w+.8,.5,.4,'peony',ORG,WHT);go(w+1.5,.18,.24,'ring',BLUE);go(w+1.6,.6,.36,'gold',GOLD);go(w+2.2,.85,.34,'peony',RED,GOLD)}
   L.push([z+BT(21),()=>{shape(fish(),W/2,H*.42,1.9,1);S?.bells([783.99,987.77,1174.66,1568])}]);
   for(let i=0;i<9;i++)go(12.9+i*.13,.1+.1*i,R(.42,.18),i%3===1?'gold':'peony',i%3===1?GOLD:pick(),i%2?WHT:0);
   show={t0:now,L:L.sort((a,b)=>a[0]-b[0]),end:z+17.6}}
@@ -121,8 +129,8 @@ function over(){   // 放完、点了跳过、窗口被藏起来、来了要批�
   b.classList.remove('on');b.style.pointerEvents='none';setTimeout(()=>{b.remove();try{f?.vb?.destroy();f?.mid?.destroy();f?.ub.destroy()}catch{}},750);done&&done()}
 // 软件里和思考动画共用一个显卡设备；官网没有 ThinkOrb，自己要一个，几场共用；掉了就下次重新要
 let DEV=null;const gpu=async()=>{if(typeof ThinkOrb!=='undefined')return ThinkOrb.device();if(DEV)return DEV;const a=navigator.gpu&&await navigator.gpu.requestAdapter(),v=a&&await a.requestDevice();if(v){DEV=v;v.lost.then(()=>{DEV=null})}return v};
-window.fireworks=async({at=0,ready=null,seen=null,sound=false,audio=null,vol=1,hush=false}={})=>{
-  if(box){audio?.close();return}seenCb=seen;const d=new Date(at||Date.now()),m=d.getMonth();cnt=at&&at-Date.now()>11e3?10:3;yr=m===0&&d.getDate()<=7?d.getFullYear():0;   // 新年到了才拼年份：零点倒数那场（at 就是 1 月 1 日）和元旦头几天
+window.fireworks=async({at=0,ready=null,seen=null,sound=false,audio=null,vol=1,hush=false,name='',wish=''}={})=>{   // name：送给谁（只有 /gift 页会传），wish：名字散开后拼的祝福
+  if(box){audio?.close();return}seenCb=seen;const d=new Date(at||Date.now()),m=d.getMonth();to=name;note=wish;cnt=at&&at-Date.now()>11e3?10:3;yr=m===0&&d.getDate()<=7?d.getFullYear():0;   // 新年到了才拼年份：零点倒数那场（at 就是 1 月 1 日）和元旦头几天
 
   if(!document.getElementById('fwkcss')){const s=document.createElement('style');s.id='fwkcss';s.textContent=css;document.head.append(s)}
   const b=box=document.createElement('div');b.id='fwk';b.innerHTML='<canvas aria-hidden="true"></canvas><div class="n" aria-hidden="true"></div><div class="s"></div>';b.style.visibility='hidden';document.body.append(b);
