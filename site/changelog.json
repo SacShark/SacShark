@@ -1,30 +1,111 @@
 {
  "versions": [
   {
-   "v": "0.6.3",
-   "date": "2026-12-25",
+   "v": "0.6.4",
+   "date": "2026-12-26",
    "zh": {
-    "summary": "修复：等你确认时反问「可以？」，会被当成同意。",
+    "summary": "会议记录更可靠，助手做的改动先看再启用。",
     "items": [
-     "修复：助手等你确认时，你反问「可以？」「确认？」，会被当成同意，直接开始做。现在会再问你一次，说「可以」才会做，说「不要」就跳过。"
+     "新增：让助手改界面或程序后，会先列出改了什么，点「启用」才换上。之后可以在聊天卡片上随时切换新旧两版。",
+     "新增：额度用完换到免费 AI 时，每个窗口会先说明内容将发给哪家，同意后才发送，机密文件会重新询问。也可以选择等额度恢复。",
+     "新增：回复里来自外部网站的图片，点一下才加载。",
+     "优化：会议中语音识别意外中断时会自动恢复；磁盘写满时文字先留着，腾出空间后接着保存。",
+     "优化：正在识别语音时继续打字，打的内容会保留。",
+     "优化：更新和回到旧版更可靠。",
+     "新增：天蓝色的新图标。",
+     "优化：语音唤醒更容易听到你叫它，旁边有人说话或离得稍远时也一样。Mac 上连按两下 Esc 可以结束。",
+     "优化：助手做删除、发布这类改不回来的事之前，先问你的情况更全。",
+     "优化：天气提醒会说明雨雪会不会停了又下。",
+     "修复：撤销和手机的同步时，30 天前的聊天没有恢复。",
+     "修复：文件名很长的附件无法保存。",
+     "更新后需要做一次：用浏览器打开 SacShark 时点一次允许；以前让助手改过界面或程序的，点一次「启用」；快捷指令在「快捷指令」页点一次「保留」。"
     ]
    },
    "en": {
-    "summary": "Fixes a bug where replying with a question, such as \"Yes?\", counted as approval.",
+    "summary": "More dependable meeting notes, and a look at the assistant's changes before you use them.",
     "items": [
-     "Fixed: when SacShark was waiting for your OK, replying with a question such as \"Yes?\" or \"OK?\" counted as approval, and it went ahead. It now asks you again. Say \"go ahead\" to allow the step, or \"no\" to skip it."
+     "New: when the assistant changes the interface or the program, you see what changed first and choose Use it to switch. You can switch between the old and new versions from the card in chat at any time.",
+     "New: when your limit runs out and SacShark moves to a free AI, each window first says who its content will be sent to and sends it only if you agree. Confidential files are asked about again. You can also choose to wait for your limit to reset.",
+     "New: pictures from other websites in replies load when you click them.",
+     "Improved: if speech recognition stops during a meeting, it restarts by itself. If the disk is full, the text is kept and saved once there is space.",
+     "Improved: what you type while speech is being recognized is kept.",
+     "Improved: updating and going back to an earlier version are more reliable.",
+     "New: a sky-blue app icon.",
+     "Improved: voice wake-up hears its name better, even when others are talking or you are a little farther away. On Mac, press Esc twice to stop it.",
+     "Improved: the assistant asks first in more cases before things that can't be undone, such as deleting or publishing.",
+     "Improved: weather reminders say when rain or snow will come back after a break.",
+     "Fixed: undoing sync with a phone didn't bring back chats older than 30 days.",
+     "Fixed: attachments with very long file names couldn't be saved.",
+     "Once after updating: if you open SacShark in a browser, allow it once. If the assistant changed the interface or program before, choose Use it once. Choose Keep once for your shortcuts on the Shortcuts page."
     ]
    },
    "ja": {
-    "summary": "確認待ちのときに「OK？」のように聞き返すと、承認したと見なされる不具合を修正しました。",
+    "summary": "会議の記録がより確実になり、アシスタントによる変更は内容を確認してから適用できます。",
     "items": [
-     "確認待ちのときに「OK？」のように聞き返すと、承認したと見なされて実行される不具合を修正しました。聞き返した場合は、もう一度確認するようになりました。実行するときは「はい」、やめるときは「いいえ」と言ってください。"
+     "新機能：アシスタントが画面やプログラムを変更すると、まず変更内容を表示します。「適用」を選ぶと切り替わり、その後もチャットのカードからいつでも新旧を切り替えられます。",
+     "新機能：利用上限に達して無料のAIに切り替えるとき、ウィンドウごとに送信先をお知らせし、同意後に送信します。機密ファイルは改めて確認します。上限のリセットを待つこともできます。",
+     "新機能：返信に含まれる外部サイトの画像は、クリックしたときに読み込みます。",
+     "改善：会議中に音声認識が止まっても自動で再開します。ディスクがいっぱいのときは文字を保持し、空き容量ができ次第保存します。",
+     "改善：音声の認識中に入力した文字が残るようになりました。",
+     "改善：アップデートと以前のバージョンへの切り替えがより安定しました。",
+     "新機能：アプリのアイコンが空色になりました。",
+     "改善：「音声で呼び出し」が反応しやすくなりました。まわりで人が話しているときや、少し離れているときも同様です。MacではEscキーを2回押すと終了します。",
+     "改善：削除や公開など、元に戻せない操作の前に確認する範囲を広げました。",
+     "改善：天気のお知らせで、雨や雪がいったんやんだ後にまた降るかどうかもお伝えします。",
+     "修正：スマートフォンとの同期を取り消したとき、30日より前のチャットが戻らない不具合を修正しました。",
+     "修正：ファイル名がとても長い添付ファイルを保存できない不具合を修正しました。",
+     "アップデート後に一度だけ：ブラウザで開く場合は、許可を選んでください。以前アシスタントが画面やプログラムを変更している場合は「適用」を、ショートカットは「ショートカット」ページで「残す」を選んでください。"
     ]
    },
    "ko": {
-    "summary": "확인을 기다릴 때 \"OK?\"처럼 되물으면 승인한 것으로 처리되던 문제를 수정했습니다.",
+    "summary": "회의 기록이 더 안정적으로 저장되고, 어시스턴트가 바꾼 내용은 확인한 뒤 적용할 수 있습니다.",
     "items": [
-     "확인을 기다릴 때 \"OK?\"처럼 되물으면 승인한 것으로 처리되어 바로 실행되던 문제를 수정했습니다. 이제 되물으면 한 번 더 확인합니다. 진행하려면 \"네\", 건너뛰려면 \"아니요\"라고 말하세요."
+     "새 기능: 어시스턴트가 화면이나 프로그램을 바꾸면 먼저 변경 내용을 보여 줍니다. '적용'을 선택하면 바뀌고, 이후에도 채팅 카드에서 언제든지 이전 버전과 바꿀 수 있습니다.",
+     "새 기능: 사용 한도에 도달해 무료 AI로 바꿀 때, 창마다 내용이 전송될 곳을 먼저 알리고 동의한 뒤에만 보냅니다. 기밀 파일은 다시 확인합니다. 한도가 초기화될 때까지 기다릴 수도 있습니다.",
+     "새 기능: 답변에 포함된 외부 사이트 이미지는 클릭하면 불러옵니다.",
+     "개선: 회의 중 음성 인식이 멈춰도 자동으로 다시 시작합니다. 디스크가 가득 차면 텍스트를 보관했다가 공간이 생기면 저장합니다.",
+     "개선: 음성을 인식하는 동안 입력한 내용이 그대로 유지됩니다.",
+     "개선: 업데이트와 이전 버전으로 되돌리기가 더 안정적입니다.",
+     "새 기능: 앱 아이콘이 하늘색으로 바뀌었습니다.",
+     "개선: 음성 호출을 더 잘 알아듣습니다. 주변에서 다른 사람이 말하거나 조금 떨어져 있을 때도 마찬가지입니다. Mac에서는 Esc 키를 두 번 누르면 종료됩니다.",
+     "개선: 삭제나 게시처럼 되돌릴 수 없는 작업 전에 확인하는 범위를 넓혔습니다.",
+     "개선: 날씨 알림에서 비나 눈이 그쳤다가 다시 오는지도 알려 줍니다.",
+     "수정: 휴대폰과의 동기화를 취소할 때 30일이 지난 채팅이 복원되지 않던 문제를 수정했습니다.",
+     "수정: 파일 이름이 매우 긴 첨부 파일을 저장할 수 없던 문제를 수정했습니다.",
+     "업데이트 후 한 번만: 브라우저로 여는 경우 허용을 선택해 주세요. 이전에 어시스턴트가 화면이나 프로그램을 바꿨다면 '적용'을, 단축어는 '단축어' 페이지에서 '유지'를 선택해 주세요."
+    ]
+   },
+   "size": {
+    "win": 249426912,
+    "mac": 317850150
+   },
+   "zhDate": "2026-12-26"
+  },
+  {
+   "v": "0.6.3",
+   "date": "2026-12-25",
+   "zh": {
+    "summary": "优化助手等你确认时的判断。",
+    "items": [
+     "优化：助手等你确认时，如果你反问，会再问你一次。说「可以」才会做，说「不要」就跳过。"
+    ]
+   },
+   "en": {
+    "summary": "Better at telling whether you have approved something.",
+    "items": [
+     "Improved: when SacShark is waiting for your OK and you reply with a question, it asks again. Say \"go ahead\" to allow it, or \"no\" to skip it."
+    ]
+   },
+   "ja": {
+    "summary": "確認待ちのときの判断を改善しました。",
+    "items": [
+     "確認待ちのときに聞き返すと、もう一度確認するようになりました。実行するときは「はい」、やめるときは「いいえ」と言ってください。"
+    ]
+   },
+   "ko": {
+    "summary": "확인을 기다릴 때의 판단을 개선했습니다.",
+    "items": [
+     "확인을 기다릴 때 되물으면 한 번 더 확인합니다. 진행하려면 \"네\", 건너뛰려면 \"아니요\"라고 말하세요."
     ]
    },
    "size": {
@@ -378,45 +459,45 @@
    "v": "0.5.0",
    "date": "2026-12-23",
    "zh": {
-    "summary": "助手可以操作电脑上的软件；API Key 不再默认明文保存。",
+    "summary": "助手可以操作电脑上的软件；优化 API Key 的填写和保存。",
     "items": [
      "新增「操作电脑上的软件」：说一句话，助手就能用记事本、计算器、系统设置和浏览器。发送、付款、删除前会先问你，屏幕上方有停止按钮，连按两下 Esc 也能停。默认关闭，在「设置 → AI 与助手」里打开。",
      "支持 Claude 订阅、ChatGPT 账号（免费账号也可以）、DeepSeek、通义千问、腾讯云、魔搭、OpenRouter 和 Kimi 等。",
      "改动：Claude 账号里连接的邮件、日历、网盘等服务，以前会自动带上，现在默认关闭。需要时在「设置 → AI 与助手」里打开。",
-     "API Key 更安全：填写后马上加密保存。电脑的系统加密用不了时，Key 只留在内存里，并会告诉你；重新打开软件后要再填一次，也可以选择仍然保存。",
+     "优化 API Key 的保存。如果电脑的系统加密用不了，会提示你：重新打开软件后需要再填一次，也可以选择仍然保存。",
      "Mac 菜单栏换成单色的鲨鱼鳍图标，会跟随菜单栏深浅变色。",
      "修复：第一次打开软件时，自动选用的 AI 可能替换掉你刚选好的 AI。"
     ]
    },
    "en": {
-    "summary": "The assistant can use apps on your computer, and API keys are no longer saved unencrypted by default.",
+    "summary": "The assistant can use apps on your computer, and entering and saving API keys works better.",
     "items": [
      "New: use apps on this computer. Ask, and the assistant uses your text editor, calculator, system settings and browser. It asks before sending, paying or deleting. Press Stop at the top of the screen, or Esc twice, to stop it. Off by default; turn it on in Settings → AI & assistant.",
      "Works with a Claude subscription, ChatGPT accounts (free ones too), DeepSeek, OpenRouter, Kimi and more.",
      "Changed: email, calendar, cloud drive and other services linked to your Claude account used to be included automatically. They are now off by default. Turn them on in Settings → AI & assistant when you need them.",
-     "Safer API keys: they are encrypted as soon as you enter them. If system encryption isn't available, keys stay in memory only and you're told so. You'll need to enter them again after reopening the app, or you can choose to save them anyway.",
+     "Improved how API keys are saved. If system encryption isn't available, you'll be told: enter them again after reopening the app, or choose to save them anyway.",
      "On Mac, the menu bar icon is now a single-color shark fin that follows light and dark menu bars.",
      "Fixed: the first time you opened the app, the AI picked automatically could replace the one you had just chosen."
     ]
    },
    "ja": {
-    "summary": "アシスタントがパソコンのアプリを操作できるようになりました。また、APIキーを暗号化せずに保存する初期設定を廃止しました。",
+    "summary": "アシスタントがパソコンのアプリを操作できるようになりました。APIキーの入力と保存も改善しました。",
     "items": [
      "「パソコンのアプリを操作」を追加しました。話しかけるだけで、アシスタントがメモ帳、電卓、システム設定、ブラウザを操作します。送信、支払い、削除の前には確認します。画面上部の停止ボタン、またはEscキーを2回押すと停止します。初期設定ではオフです。「設定」→「AIとアシスタント」でオンにできます。",
      "Claudeのサブスクリプション、ChatGPTアカウント（無料アカウントを含む）、DeepSeek、OpenRouter、Kimiなどに対応しています。",
      "Claudeアカウントに連携したメール、カレンダー、クラウドストレージなどのサービスは、これまで自動で使用されていましたが、初期設定でオフになりました。必要な場合は、「設定」→「AIとアシスタント」でオンにしてください。",
-     "APIキーの安全性を高めました。入力するとすぐに暗号化して保存します。システムの暗号化機能を使用できない場合は、APIキーをメモリ上にのみ保持し、その旨をお知らせします。アプリを開き直した後は、もう一度入力が必要です。暗号化せずに保存することも選べます。",
+     "APIキーの保存方法を改善しました。システムの暗号化機能を使用できない場合はお知らせします。アプリを開き直した後にもう一度入力するか、そのまま保存するかを選べます。",
      "Macのメニューバーのアイコンを、単色のサメの背びれに変更しました。メニューバーの明るさに合わせて色が変わります。",
      "アプリを初めて開いたとき、自動で選ばれたAIが、選択したばかりのAIと置き換わることがある不具合を修正しました。"
     ]
    },
    "ko": {
-    "summary": "비서가 컴퓨터의 앱을 조작할 수 있습니다. API 키를 암호화하지 않고 저장하던 기본 설정은 없앴습니다.",
+    "summary": "비서가 컴퓨터의 앱을 조작할 수 있습니다. API 키 입력과 저장도 개선했습니다.",
     "items": [
      "'컴퓨터 앱 조작'을 추가했습니다. 말만 하면 비서가 메모장, 계산기, 시스템 설정, 브라우저를 사용합니다. 전송, 결제, 삭제 전에는 먼저 확인을 받습니다. 화면 상단의 '중지'를 누르거나 Esc 키를 두 번 누르면 멈춥니다. 기본적으로 꺼져 있으며 '설정 > AI 및 비서'에서 켤 수 있습니다.",
      "Claude 구독, ChatGPT 계정(무료 계정 포함), DeepSeek, OpenRouter, Kimi 등을 지원합니다.",
      "Claude 계정에 연결된 이메일, 캘린더, 클라우드 드라이브 등의 서비스는 지금까지 자동으로 포함되었지만, 이제 기본적으로 꺼져 있습니다. 필요하면 '설정 > AI 및 비서'에서 켜세요.",
-     "API 키를 더 안전하게 보관합니다. 입력하는 즉시 암호화하여 저장합니다. 시스템 암호화를 사용할 수 없으면 API 키를 메모리에만 보관하고 이를 알려 줍니다. 이 경우 앱을 다시 열면 API 키를 다시 입력해야 하며, 암호화하지 않고 저장하도록 선택할 수도 있습니다.",
+     "API 키 저장 방식을 개선했습니다. 시스템 암호화를 사용할 수 없으면 알려 드립니다. 앱을 다시 연 뒤 다시 입력하거나 그대로 저장하도록 선택할 수 있습니다.",
      "Mac 메뉴 막대 아이콘을 단색 상어 지느러미 모양으로 바꿨습니다. 메뉴 막대의 밝기에 따라 색이 달라집니다.",
      "앱을 처음 열었을 때 방금 직접 선택한 AI가 자동으로 선택된 AI로 바뀌는 경우가 있던 문제를 수정했습니다."
     ]
@@ -1152,7 +1233,7 @@
      "百炼的用量由软件自行统计，某个模型快用到 100 万 Token 时会提前更换。以后新增的模型，需要你确认开关已打开才会启用。额度用完后仍想继续使用的，可在设置里选择按量付费。",
      "同时保存了魔搭和其他平台的 Key 时，简单任务会优先使用魔搭当天赠送的额度，把一次性的额度留给较难的任务。",
      "更新更安全：新版本要核对作者的数字签名，签名不对就不会安装，正在用的版本不受影响。",
-     "保存的 API Key 改为加密存放，由 Windows 或 macOS 系统保管钥匙，升级备份里的也一样。数据文件夹被拷走也读不出 Key；换到新电脑后需要重新填一次。",
+     "优化 API Key 的保存。换到新电脑后需要重新填一次。",
      "自动模式下，碰到更多存放密码和登录信息的文件会先问你，包括本软件自己存 Key 的文件。"
     ]
    },
@@ -1167,7 +1248,7 @@
      "Alibaba Cloud Model Studio is safer to use on its free quota: usage is tracked per model and a model is swapped out before it reaches 1M tokens. Models added later stay off until you confirm the stop switch is on, or you can choose to keep going and pay.",
      "If you've saved keys for ModelScope and another provider, simple tasks use ModelScope's daily credits first.",
      "Safer updates: new versions must carry the author's digital signature. If it doesn't match, nothing is installed and your current version isn't affected.",
-     "Saved API keys are now encrypted, with the encryption key held by Windows or macOS, including in upgrade backups. Copying the data folder no longer exposes them. On a new computer you'll need to enter them again.",
+     "Improved how API keys are saved. On a new computer you'll need to enter them again.",
      "In auto mode, the app now asks before touching more files that hold passwords or sign-ins, including the ones where it stores your keys."
     ]
    },
