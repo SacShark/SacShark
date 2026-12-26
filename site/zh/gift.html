@@ -66,8 +66,10 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   var T = {"copy":"复制链接","share":"发给朋友","ok":"已复制，去粘贴给朋友吧","no":"没复制上，请长按上面的链接复制","empty":"先写上朋友的名字","long":"名字有点长，烟花里会显示「{n}」","msg":"{n}，送你一场烟花 🎆","rh":"{n}，有人送你一场烟花","ny":"新年\n快乐","done":"{n}，新年快乐","end":"{n}，烟花放完啦"}, $ = function (i) { return document.getElementById(i); };
   // 只留文字、数字和几种连接符：名字里塞不进网址和表情；太长就截断：一个汉字算 2，一个字母算 1；有汉字、假名、韩文的最多 16，其余最多 24（放烟花时在空格处分两行），单个词最多 16
   var cut = false;   // 上一次 clean 有没有因为太长截短
+  // 名字里的点：Dr. Lee、J.K.、J.-P. 照留；Dr.Lee 补个空格；别的点（evil.com 这种网址）去掉。不用后行断言，旧 iPhone 不认
+  function dot(m, i, a) { var pre = /[\p{L}\p{M}]+$/u.exec(a.slice(0, i)), next = a.slice(i + 1); return !pre ? '' : /^(?:[ '’-]|$|\p{L}\.)/u.test(next) ? '.' : pre[0].length <= 4 && /^\p{L}/u.test(next) ? '. ' : ''; }
   function clean(s) {
-    s = String(s || '').normalize('NFC').replace(/[^\p{L}\p{M}\p{N} '’·-]/gu, '').replace(/(\p{M}{2})\p{M}+/gu, '$1').replace(/\s+/g, ' ').trim();
+    s = String(s || '').normalize('NFC').replace(/．/g, '.').replace(/[^\p{L}\p{M}\p{N} '’·・&.-]/gu, '').replace(/\./g, dot).replace(/(\p{M}{2})\p{M}+/gu, '$1').replace(/\s+/g, ' ').trim();
     var wide = /[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]|[\u{20000}-\u{3ffff}]/u, max = wide.test(s) ? 16 : 24, o = '', w = 0, one = 0, k; cut = false;
     for (var c of s) { k = /\p{M}/u.test(c) ? 0 : wide.test(c) ? 2 : 1; w += k; one = c === ' ' ? 0 : one + k; if (w > max || one > 16) { cut = true; break; } o += c; }
     if (cut && c !== ' ' && o.trim().indexOf(' ') > 0) o = o.slice(0, o.lastIndexOf(' '));   // 有空格的名字不从一个词中间切断
