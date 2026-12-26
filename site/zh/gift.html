@@ -60,7 +60,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   </section>
   <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>来自 SacShark 口袋鲨鱼：免费的 AI 助理，说一声就帮你办好电脑上的事。 <a href="/zh">看看它能做什么</a></span></div>
 </main>
-<footer><a href="/gift" lang="en">English</a><a href="/zh/gift" lang="zh-CN" aria-current="page">简体中文</a><a href="/tw/gift" lang="zh-Hant">繁體中文</a><a href="/ja/gift" lang="ja">日本語</a><a href="/ko/gift" lang="ko">한국어</a><a href="/es/gift" lang="es">Español</a><a href="/fr/gift" lang="fr">Français</a></footer>
+<footer><a href="/gift" lang="en" data-l="en">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh" aria-current="page">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/ja/gift" lang="ja" data-l="ja">日本語</a><a href="/ko/gift" lang="ko" data-l="ko">한국어</a><a href="/es/gift" lang="es" data-l="es">Español</a><a href="/fr/gift" lang="fr" data-l="fr">Français</a></footer>
 <script>
 (function () {
   var T = {"copy":"复制链接","share":"发给朋友","ok":"已复制，去粘贴给朋友吧","no":"没复制上，请长按上面的链接复制","empty":"先写上朋友的名字","long":"名字有点长，烟花里会显示「{n}」","msg":"{n}，送你一场烟花 🎆","rh":"{n}，有人送你一场烟花","ny":"新年\n快乐","done":"{n}，新年快乐","end":"{n}，烟花放完啦"}, $ = function (i) { return document.getElementById(i); };
@@ -88,7 +88,8 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   function got() { to = dec(location.hash); var r = !!to; $('s').hidden = r; $('r').hidden = !r; $('r1').hidden = false; $('r2').hidden = true; if (r) { $('rh').textContent = put('rh', to); load().then(function () { window.fireworks.warm(); }, function () {}); } }
   function show() { fire(to, function () { $('rh').textContent = put(NY ? (T.done2 && m === 0 ? 'done2' : 'done') : 'end', to); $('r1').hidden = true; $('r2').hidden = false; }); }
   $('open').onclick = $('again').onclick = show;
-  $('back').onclick = function () { history.pushState(null, '', base); got(); $('n').focus(); };
+  $('back').onclick = function () { if (window.toMine && window.toMine()) return; history.pushState(null, '', base); got(); $('n').focus(); };
+  document.querySelector('footer').addEventListener('click', function (e) { var a = e.target.closest('[data-l]'); if (a) try { localStorage.setItem('giftlang', a.dataset.l); } catch (x) { /* 存不了就算了 */ } });   // 手动选过语言，以后就按选的来
   addEventListener('hashchange', got); addEventListener('popstate', got);
   // ---- 送的人 ----
   var inp = $('n'), can = !!navigator.share && matchMedia('(pointer:coarse)').matches; if (can) $('cp').textContent = T.share;

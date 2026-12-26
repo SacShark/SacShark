@@ -60,7 +60,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   </section>
   <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>De SacShark, un asistente de IA gratis: le hablas y te hace el trabajo en la computadora. <a href="/">Mira lo que hace</a></span></div>
 </main>
-<footer><a href="/gift" lang="en">English</a><a href="/zh/gift" lang="zh-CN">简体中文</a><a href="/tw/gift" lang="zh-Hant">繁體中文</a><a href="/ja/gift" lang="ja">日本語</a><a href="/ko/gift" lang="ko">한국어</a><a href="/es/gift" lang="es" aria-current="page">Español</a><a href="/fr/gift" lang="fr">Français</a></footer>
+<footer><a href="/gift" lang="en" data-l="en">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/ja/gift" lang="ja" data-l="ja">日本語</a><a href="/ko/gift" lang="ko" data-l="ko">한국어</a><a href="/es/gift" lang="es" data-l="es" aria-current="page">Español</a><a href="/fr/gift" lang="fr" data-l="fr">Français</a></footer>
 <script>
 (function () {
   var T = {"copy":"Copiar enlace","share":"Enviar","ok":"Copiado. Pégalo en el chat","no":"No se pudo copiar. Mantén presionado el enlace de arriba","empty":"Primero escribe un nombre","long":"Es un poco largo. En el cielo saldrá «{n}»","msg":"{n}, estos fuegos artificiales son para ti 🎆","rh":"{n}, te mandaron fuegos artificiales","ny":"Feliz\nAño Nuevo","done":"{n}, feliz Año Nuevo","end":"Ojalá te hayan gustado, {n}"}, $ = function (i) { return document.getElementById(i); };
@@ -88,7 +88,8 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   function got() { to = dec(location.hash); var r = !!to; $('s').hidden = r; $('r').hidden = !r; $('r1').hidden = false; $('r2').hidden = true; if (r) { $('rh').textContent = put('rh', to); load().then(function () { window.fireworks.warm(); }, function () {}); } }
   function show() { fire(to, function () { $('rh').textContent = put(NY ? (T.done2 && m === 0 ? 'done2' : 'done') : 'end', to); $('r1').hidden = true; $('r2').hidden = false; }); }
   $('open').onclick = $('again').onclick = show;
-  $('back').onclick = function () { history.pushState(null, '', base); got(); $('n').focus(); };
+  $('back').onclick = function () { if (window.toMine && window.toMine()) return; history.pushState(null, '', base); got(); $('n').focus(); };
+  document.querySelector('footer').addEventListener('click', function (e) { var a = e.target.closest('[data-l]'); if (a) try { localStorage.setItem('giftlang', a.dataset.l); } catch (x) { /* 存不了就算了 */ } });   // 手动选过语言，以后就按选的来
   addEventListener('hashchange', got); addEventListener('popstate', got);
   // ---- 送的人 ----
   var inp = $('n'), can = !!navigator.share && matchMedia('(pointer:coarse)').matches; if (can) $('cp').textContent = T.share;

@@ -37,6 +37,14 @@ button:hover,.b:hover{border-color:#ffffff80}button:active{transform:scale(.98)}
 footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center;font-size:13px;line-height:2.1}footer a{color:#8191b8;text-decoration:none;margin:0 7px;white-space:nowrap}footer a:hover{color:#fff}footer [aria-current]{color:#c4d0e8}
 </style>
 <script>window.SITE_T={}</script>
+<script>
+  // 不带语言的 /gift：先看上次手动选的，再按浏览器的语言偏好找第一个我们有的。收到的链接（带 #名字）不跳，用送的人那种语言
+  (window.toMine = function () {
+    var A = ["en","zh","tw","ja","ko","es","fr"], v = null, g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }; v = g('giftlang') || g('lang');
+    if (A.indexOf(v) < 0) { v = 'en'; (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).some(function (t) { var c = String(t).toLowerCase().replace(/^zh-(hant|tw|hk|mo).*/, 'tw').split('-')[0]; if (A.indexOf(c) < 0) return false; v = c; return true; }); }
+    if (v === 'en') return false; location.replace('/' + v + '/gift' + location.search); return true;
+  }); if (!location.hash) window.toMine();
+</script>
 </head>
 <body>
 <canvas id="st" aria-hidden="true"></canvas>
@@ -60,7 +68,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   </section>
   <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>From SacShark, a free AI assistant. Just ask, and it gets things done on your computer. <a href="/">See what it does</a></span></div>
 </main>
-<footer><a href="/gift" lang="en" aria-current="page">English</a><a href="/zh/gift" lang="zh-CN">简体中文</a><a href="/tw/gift" lang="zh-Hant">繁體中文</a><a href="/ja/gift" lang="ja">日本語</a><a href="/ko/gift" lang="ko">한국어</a><a href="/es/gift" lang="es">Español</a><a href="/fr/gift" lang="fr">Français</a></footer>
+<footer><a href="/gift" lang="en" data-l="en" aria-current="page">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/ja/gift" lang="ja" data-l="ja">日本語</a><a href="/ko/gift" lang="ko" data-l="ko">한국어</a><a href="/es/gift" lang="es" data-l="es">Español</a><a href="/fr/gift" lang="fr" data-l="fr">Français</a></footer>
 <script>
 (function () {
   var T = {"copy":"Copy link","share":"Send","ok":"Copied. Paste it to your friend","no":"Couldn’t copy. Select the link above","empty":"Type a name first","long":"That’s a bit long. The fireworks will show “{n}”","msg":"{n}, these fireworks are for you 🎆","rh":"{n}, someone sent you fireworks","ny":"Happy\nNew Year","done":"{n}, happy New Year","end":"Hope you liked it, {n}"}, $ = function (i) { return document.getElementById(i); };
@@ -88,7 +96,8 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   function got() { to = dec(location.hash); var r = !!to; $('s').hidden = r; $('r').hidden = !r; $('r1').hidden = false; $('r2').hidden = true; if (r) { $('rh').textContent = put('rh', to); load().then(function () { window.fireworks.warm(); }, function () {}); } }
   function show() { fire(to, function () { $('rh').textContent = put(NY ? (T.done2 && m === 0 ? 'done2' : 'done') : 'end', to); $('r1').hidden = true; $('r2').hidden = false; }); }
   $('open').onclick = $('again').onclick = show;
-  $('back').onclick = function () { history.pushState(null, '', base); got(); $('n').focus(); };
+  $('back').onclick = function () { if (window.toMine && window.toMine()) return; history.pushState(null, '', base); got(); $('n').focus(); };
+  document.querySelector('footer').addEventListener('click', function (e) { var a = e.target.closest('[data-l]'); if (a) try { localStorage.setItem('giftlang', a.dataset.l); } catch (x) { /* 存不了就算了 */ } });   // 手动选过语言，以后就按选的来
   addEventListener('hashchange', got); addEventListener('popstate', got);
   // ---- 送的人 ----
   var inp = $('n'), can = !!navigator.share && matchMedia('(pointer:coarse)').matches; if (can) $('cp').textContent = T.share;
