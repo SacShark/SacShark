@@ -84,6 +84,13 @@ async function card(req, env) {
   const { no, nth } = await r.json(), day = Math.floor((now - DAY0) / 864e5);
   return json({ ok: true, card: await signed(key, pack(no, want || !old ? day : old.day, [...(old?.badges || []), ...add.map((e, i) => [e, day, nth[i]]), ...(first(no) && !have ? [[FIRST, old?.no === no ? old.day : day, KEPT.includes(no) ? 0xffffff : 0]] : [])])) });
 }
+// GET /api/card/stat：开发者自己看两枚徽章发了多少，只有两个总数。钥匙只在开发者电脑上，这里只有它的 SHA-256；不对就当没有这个网址
+const STAT = 'fcad31cc6d32b8daa194ec249172ffa7d51a5c8c82b1c5bb0d67404ff8f2ec27';
+async function cardStat(req, env) {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(req.headers.get('x-card-stat') || '')));
+  if (req.method !== 'GET' || [...h].map(x => x.toString(16).padStart(2, '0')).join('') !== STAT) return json({ ok: false, error: 'not found' }, 404);
+  return env.CARDS.get(env.CARDS.idFromName('main')).fetch('https://cards/stat');
+}
 // 计数器：全世界只有这一个，号码不会重复。同一个 IP 一天最多 30 张，只记在内存里、不落盘
 export class Cards {
   constructor(ctx, env) { this.sql = ctx.storage.sql; this.hold = new Set(String(env?.CARD_HOLD || '').split(/\D+/).filter(Boolean).map(Number));   // 后台里设的、暂不发放的号
@@ -91,7 +98,13 @@ export class Cards {
     if (!this.sql.exec("SELECT v FROM n WHERE k='fix1'").toArray().length) { this.sql.exec("UPDATE n SET v=100 WHERE k='no' AND v=101"); this.sql.exec("INSERT INTO n(k,v) VALUES('fix1',1)"); } }   // 只跑一次：上线前测试领掉的 101 号退回来；已经有人领过后面的号就不动。名字别用 r 开头，r+号码是「这个预留号领过了」
   // 跨年徽章第 1 枚归小鲨鱼、第 2 枚归 Iris（不用领），大家从第 3 枚起
   add(k) { return this.sql.exec('INSERT INTO n(k,v) VALUES(?,1) ON CONFLICT(k) DO UPDATE SET v=v+1 RETURNING v', k).toArray()[0].v; }
+  stat() {   // 只读，不动计数。首批鲨鱼：数已经发出去的公开号里有几个在那 100 个之内（跳过的号不算）；跨年：减掉小鲨鱼和 Iris 那两枚
+    const v = k => this.sql.exec('SELECT v FROM n WHERE k=?', k).toArray()[0]?.v || 0; let n = 0;
+    for (let i = 101; i <= Math.min(v('no'), 300); i++) n += first(i) && !reserved(i) && !CN(i) && !this.hold.has(i);
+    return json({ ok: true, first: n, ny: Math.max(0, v('b1') - 2) });
+  }
   async fetch(req) {
+    if (new URL(req.url).pathname === '/stat') return this.stat();
     const { ip, ev, want, keep } = await req.json(), d = Math.floor(Date.now() / 864e5); if (d !== this.day) { this.day = d; this.seen.clear(); }
     const c = (this.seen.get(ip) || 0) + 1; if (c > 30) return new Response(null, { status: 429 }); this.seen.set(ip, c);
     let no = keep; if (want) {   // 预留号：记下这个号用到第几次补发的码，同一个码和更早的码都不再认
@@ -107,6 +120,7 @@ export default {
     const p = new URL(req.url).pathname;
     if (p === '/api/feedback') return feedback(req, env);
     if (p === '/api/card') return card(req, env);
+    if (p === '/api/card/stat') return cardStat(req, env);
     if (p === '/api/fb/open' || p === '/api/fb/type') return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
     if (/^\/api\/hear\/(iris|sacshark)-(zh|en|ja|ko)$/.test(p)) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
     const c = /^\/(ko|ja)(?=\/|$)/i.exec(p); if (c) return new Response(null, { status: 301, headers: { location: `/${c[1].toLowerCase() === 'ko' ? 'kr' : 'jp'}${p.slice(3)}${new URL(req.url).search}`, 'cache-control': 'public, max-age=3600' } });   // 韩文、日文页以前的网址
