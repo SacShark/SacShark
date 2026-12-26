@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>リリースノートとダウンロード｜SacShark</title>
 <link rel="canonical" href="https://sacshark.com/ja/changelog">
-<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="en" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/changelog"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/changelog"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/changelog"><!-- /langs -->
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="en" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/changelog"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/changelog"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/changelog"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/changelog"><!-- /langs -->
 <script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
 <meta name="description" content="SacSharkの各バージョンの変更点と、最近のバージョンのインストーラー。">
 <link rel="icon" href="/favicon.png">
@@ -102,7 +102,7 @@
     fetch('/changelog.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
       j.versions.forEach(function(x, i){
         var t = zh ? x.zh : (own && x[own]) || x.en, a = el('article', i ? '' : 'latest'), top = el('div', 'top'), day = zh && x.zhDate || x.date, d = new Date(day + 'T12:00:00'); a.id = 'v' + x.v;
-        top.appendChild(el('h2', '', 'v' + x.v)); var time = el('time', '', d.toLocaleDateString(zh ? 'zh-CN' : own || 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })); time.dateTime = day; top.appendChild(time);
+        top.appendChild(el('h2', '', 'v' + x.v)); var time = el('time', '', d.toLocaleDateString(zh ? 'zh-CN' : own ? document.documentElement.lang : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })); time.dateTime = day; top.appendChild(time);
         if (!i) top.appendChild(el('span', 'new', L('最新版', 'Latest')));
         a.appendChild(top); if (x.label) a.appendChild(el('p', 'label', zh ? x.label.zh : (own && x.label[own]) || x.label.en)); a.appendChild(el('p', 'sum', t.summary));
         var s = x.size || {}, g = el('div', 'get');

@@ -2,10 +2,10 @@
 // 条款和隐私政策（window.SITE_LANGS 列出有哪些语言）所有语言在同一个网址，用 ?lang= 切换；法文只有条款有，不当成全站的语言。
 // 按钮上用地球：看不懂当前语言的人也认得出这是换语言的；字标只放在展开的列表里。
 (function () {
-  var L = [['en', 'English', 'A'], ['fr', 'Français', 'F'], ['zh', '中文', '中'], ['ja', '日本語', 'あ'], ['ko', '한국어', '한']], here = window.SITE_LANGS, box = document.querySelector('.langsw'), own = window.SITE_LANG;
+  var L = [['en', 'English', 'A'], ['fr', 'Français', 'F'], ['zh', '简体中文', '简'], ['tw', '繁體中文', '繁'], ['ja', '日本語', 'あ'], ['ko', '한국어', '한']], here = window.SITE_LANGS, box = document.querySelector('.langsw'), own = window.SITE_LANG;
   L = L.filter(function (x) { return here ? here.indexOf(x[0]) >= 0 : x[0] !== 'fr'; });
   // 用户自己的语言排第一：按浏览器的语言偏好（默认跟随系统）找第一个我们有的，其余顺序不变
-  (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).some(function (t) { var c = String(t).toLowerCase().split('-')[0], i = L.findIndex(function (x) { return x[0] === c; }); if (i > 0) L.unshift(L.splice(i, 1)[0]); return i >= 0; });
+  (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).some(function (t) { var c = String(t).toLowerCase().replace(/^zh-(hant|tw|hk|mo).*/, 'tw').split('-')[0], i = L.findIndex(function (x) { return x[0] === c; }); if (i > 0) L.unshift(L.splice(i, 1)[0]); return i >= 0; });
   var now = own || (here ? document.documentElement.className.split(' ').filter(function (c) { return here.indexOf(c) >= 0; })[0] : document.documentElement.classList.contains('zh') ? 'zh' : 'en') || 'en';
   var st = document.createElement('style'), w = document.createElement('div'), b = document.createElement('button'), m = document.createElement('div'), rows = [];
   st.textContent = '.langsw{align-items:center;z-index:20}.langsw .theme.theme{display:grid;place-items:center;width:34px;height:34px;padding:0;margin-right:4px}.lgs{position:relative}.lgs svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}'
@@ -19,7 +19,7 @@
   b.setAttribute('aria-label', 'Language'); b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false'); m.setAttribute('role', 'menu'); m.setAttribute('aria-label', 'Language');
   b.innerHTML = '<span class="lgs-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg></span><span class="lgs-n"></span><svg class="lgs-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   L.forEach(function (x) {
-    var o = document.createElement('button'), on = x[0] === now; o.type = 'button'; o.lang = x[0] === 'zh' ? 'zh-CN' : x[0]; o.tabIndex = -1; o.setAttribute('role', 'menuitemradio'); o.setAttribute('aria-checked', String(on));
+    var o = document.createElement('button'), on = x[0] === now; o.type = 'button'; o.lang = x[0] === 'zh' ? 'zh-CN' : x[0] === 'tw' ? 'zh-Hant' : x[0]; o.tabIndex = -1; o.setAttribute('role', 'menuitemradio'); o.setAttribute('aria-checked', String(on));
     o.innerHTML = '<span class="lgs-i" aria-hidden="true">' + x[2] + '</span><span>' + x[1] + '</span><svg class="lgs-k" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     if (on) { var n = b.querySelector('.lgs-n'); n.textContent = x[1]; n.lang = o.lang; }
     o.onclick = function () { open(false); b.focus(); if (!on) go(x[0]); }; rows.push(o); m.appendChild(o);

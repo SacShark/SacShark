@@ -66,7 +66,7 @@
 </style>
 <script>
   // 看哪种语言：网址里的 ?lang=，其次是在官网选过的，再其次看浏览器；这页没有的语言用英文
-  (function(){ var A = ['en', 'zh', 'ja', 'ko'], ok = function(x){ return A.indexOf(x) >= 0 && x; };
+  (function(){ var A = ['en', 'zh', 'ja', 'ko'], ok = function(x){ if (x === 'tw') x = 'zh'; return A.indexOf(x) >= 0 && x; };   // 繁体还没有，先看简体
     var l = ok((/[?&]lang=([a-z]{2})\b/.exec(location.search) || [])[1]) || ok(localStorage.getItem('lang')) || ok((navigator.language || '').toLowerCase().slice(0, 2)) || 'en';
     document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : l; window.SITE_LANGS = A;
     var title = {zh:'隐私政策 · SacShark 口袋鲨鱼', ja:'プライバシーポリシー · SacShark', ko:'개인정보 처리방침 · SacShark'}[l]; if (title) document.title = title;
