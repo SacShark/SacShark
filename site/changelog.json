@@ -1,6 +1,75 @@
 {
  "versions": [
   {
+   "v": "0.6.5",
+   "date": "2026-12-26",
+   "zh": {
+    "summary": "内容保存更可靠，重启后接着做。",
+    "items": [
+     "优化：文件暂时被其他程序占用时，附件、快捷指令和手机同步的记录都会保留。",
+     "优化：软件重启后，项目窗口里排队的消息还在，点「立即发送」继续。",
+     "优化：会议中有一段没能识别时，会在原文里注明。",
+     "修复：附件失效时会提示重新添加，文字和其他附件留在输入框里。",
+     "修复：录音时按回车，会把还没识别完的话发出去。",
+     "修复：部分 Windows 电脑第一次打开时，显示的语言和系统不一致。",
+     "优化：Mac 上滚动、放大和操作其他软件需要的权限，会按你的 macOS 版本显示对应的名称和步骤。"
+    ]
+   },
+   "en": {
+    "summary": "Your content is saved more reliably, and you can pick up where you left off after a restart.",
+    "items": [
+     "Improved: attachments, shortcuts, and phone sync records are kept when another program is briefly using their files.",
+     "Improved: messages queued in a project window are still there after the app restarts. Choose Send now to continue.",
+     "Improved: if part of a meeting can't be transcribed, the transcript says so.",
+     "Fixed: when an attachment is no longer available, you're asked to add it again, and your text and other attachments stay in the message box.",
+     "Fixed: pressing Enter while recording sent words that were still being recognized.",
+     "Fixed: on some Windows computers, the first launch used a different language from the system.",
+     "Improved: on Mac, the permissions needed for scrolling, zooming, and controlling other apps are shown with the names and steps for your macOS version."
+    ]
+   },
+   "ja": {
+    "summary": "内容の保存がより確実になり、再起動後も続きから作業できます。",
+    "items": [
+     "改善：ほかのアプリがファイルを一時的に使用していても、添付ファイル、ショートカット、スマートフォンとの同期の記録が保持されます。",
+     "改善：アプリの再起動後も、プロジェクトのウィンドウで送信待ちのメッセージが残ります。「今すぐ送信」を選ぶと続けられます。",
+     "改善：会議中に文字起こしできなかった部分がある場合、文字起こしにその旨を表示します。",
+     "修正：添付ファイルが無効になった場合、もう一度追加するようお知らせします。入力した文字とほかの添付ファイルは入力欄に残ります。",
+     "修正：録音中にEnterキーを押すと、認識が終わっていない言葉が送信される不具合を修正しました。",
+     "修正：一部のWindowsパソコンで、初回起動時の表示言語がシステムと異なる不具合を修正しました。",
+     "改善：Macでのスクロール、拡大、ほかのアプリの操作に必要な権限を、お使いのmacOSのバージョンに合った名称と手順で案内します。"
+    ]
+   },
+   "ko": {
+    "summary": "내용이 더 안정적으로 저장되고, 다시 시작한 뒤에도 이어서 작업할 수 있습니다.",
+    "items": [
+     "개선: 다른 프로그램이 파일을 잠시 사용 중이어도 첨부 파일, 단축어, 휴대폰 동기화 기록이 유지됩니다.",
+     "개선: 앱을 다시 시작해도 프로젝트 창에서 대기 중인 메시지가 남아 있습니다. '지금 보내기'를 선택하면 이어집니다.",
+     "개선: 회의 중 텍스트로 변환하지 못한 부분이 있으면 원문에 표시합니다.",
+     "수정: 첨부 파일을 더 이상 사용할 수 없으면 다시 추가하도록 안내하고, 입력한 내용과 다른 첨부 파일은 입력창에 그대로 둡니다.",
+     "수정: 녹음 중에 Enter 키를 누르면 아직 인식이 끝나지 않은 말이 전송되던 문제를 수정했습니다.",
+     "수정: 일부 Windows 컴퓨터에서 처음 실행할 때 시스템과 다른 언어로 표시되던 문제를 수정했습니다.",
+     "개선: Mac에서 스크롤, 확대, 다른 앱 조작에 필요한 권한을 사용 중인 macOS 버전에 맞는 이름과 단계로 안내합니다."
+    ]
+   },
+   "tw": {
+    "summary": "內容儲存更可靠，重新啟動後接著做。",
+    "items": [
+     "改善：檔案暫時被其他程式占用時，附件、捷徑和手機同步的記錄都會保留。",
+     "改善：軟體重新啟動後，專案視窗裡排隊的訊息還在，點「立即傳送」繼續。",
+     "改善：會議中有一段沒能辨識時，會在原文裡註明。",
+     "修正：附件失效時會提示重新加入，文字和其他附件留在輸入框裡。",
+     "修正：錄音時按 Enter，會把還沒辨識完的話傳送出去。",
+     "修正：部分 Windows 電腦第一次開啟時，顯示的語言和系統不一致。",
+     "改善：Mac 上捲動、放大和操作其他軟體需要的權限，會依你的 macOS 版本顯示對應的名稱和步驟。"
+    ]
+   },
+   "size": {
+    "win": 249436512,
+    "mac": 317478771
+   },
+   "zhDate": "2026-12-26"
+  },
+  {
    "v": "0.6.4",
    "date": "2026-12-26",
    "zh": {

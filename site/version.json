@@ -1,145 +1,121 @@
 {
-  "version": "0.6.4",
+  "version": "0.6.5",
   "date": "2026-12-26",
   "page": "https://sacshark.com/",
-  "notes_url": "https://sacshark.com/changelog#v0.6.4",
+  "notes_url": "https://sacshark.com/changelog#v0.6.5",
   "downloads": {
-    "win-x64": "https://dl.sacshark.com/releases/v0.6.4/SacShark-Setup-0.6.4.exe",
-    "mac-arm64": "https://dl.sacshark.com/releases/v0.6.4/SacShark-0.6.4-arm64.dmg",
-    "linux-x64": "https://dl.sacshark.com/releases/v0.6.4/SacShark-0.6.4-x86_64.AppImage"
+    "win-x64": "https://dl.sacshark.com/releases/v0.6.5/SacShark-Setup-0.6.5.exe",
+    "mac-arm64": "https://dl.sacshark.com/releases/v0.6.5/SacShark-0.6.5-arm64.dmg",
+    "linux-x64": "https://dl.sacshark.com/releases/v0.6.5/SacShark-0.6.5-x86_64.AppImage"
   },
   "notes": {
-    "zh": "会议记录更可靠，助手做的改动先看再启用。",
-    "en": "More dependable meeting notes, and a look at the assistant's changes before you use them."
+    "zh": "内容保存更可靠，重启后接着做。",
+    "en": "Your content is saved more reliably, and you can pick up where you left off after a restart."
   },
   "app": {
     "win-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.6.4-win-x64.json",
-      "manifestSha": "10a7c8cc3d6105e7e5568a4a472f7f53dba6857aa29c37b391df1e4b001c2efc",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.6.5-win-x64.json",
+      "manifestSha": "5ec5e3781c63b995660d5fe53847b6878845c966f84318e0edb16a4cb37c69f2",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.6.4/SacShark-Setup-0.6.4.exe",
-        "sha256": "d8efa2709b048c025e68f530e4ca59c0b1745fc710eef3152b9e5c6703bc157a",
-        "size": 249426912
+        "url": "https://dl.sacshark.com/releases/v0.6.5/SacShark-Setup-0.6.5.exe",
+        "sha256": "b8d4a70a06e25a3bc9f6a1fed096d1728580424cda96d140fe49a9141727dd4b",
+        "size": 249436512
       }
     },
     "mac-arm64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.6.4-mac-arm64.json",
-      "manifestSha": "5379144ce94d65dd378cbb11fa04ab36f6867cce8399293357fb1bb9f4dd116d",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.6.5-mac-arm64.json",
+      "manifestSha": "3d342051134698320857c522cd635b2cd3f077456fe230469635024652bde23f",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.6.4/SacShark-0.6.4-arm64.dmg",
-        "sha256": "6dbbd648316c71403b039306e0c605c2fdb50c0bd20ca28e2eec163fa6ea749c",
-        "size": 317850150
+        "url": "https://dl.sacshark.com/releases/v0.6.5/SacShark-0.6.5-arm64.dmg",
+        "sha256": "c61b7698e09c546b338e0fff2003fc880524c59843ac64cbbebd4b46142b3762",
+        "size": 317478771
       }
     },
     "linux-x64": {
-      "manifest": "https://dl.sacshark.com/app/manifests/0.6.4-linux-x64.json",
-      "manifestSha": "52d52f815f8fe3620502689f505becce550536c79d555ab22f49d2fb500f5440",
+      "manifest": "https://dl.sacshark.com/app/manifests/0.6.5-linux-x64.json",
+      "manifestSha": "63fad57ed114e8f3b252be90c608003aa3faa47f6e8ec21d341ac95a2a37f957",
       "compat": "7a70179dbcc3cf95",
       "electron": "38.8.6",
       "installer": {
-        "url": "https://dl.sacshark.com/releases/v0.6.4/SacShark-0.6.4-x86_64.AppImage",
-        "sha256": "92f1f8e241741c31b91da89dac3a43021daa7f817e29cce1d6c436cddebd1d0b",
-        "size": 314874951
+        "url": "https://dl.sacshark.com/releases/v0.6.5/SacShark-0.6.5-x86_64.AppImage",
+        "sha256": "282a49f25d8f16f527ee93e44d391ea89ce5fb05f58027889a559661c875929a",
+        "size": 314887377
       }
     }
   },
   "patch": {
     "zh": {
-      "summary": "会议记录更可靠，助手做的改动先看再启用。",
+      "summary": "内容保存更可靠，重启后接着做。",
       "groups": [
         {
-          "v": "0.6.4",
+          "v": "0.6.5",
           "items": [
-            "新增：让助手改界面或程序后，会先列出改了什么，点「启用」才换上。之后可以在聊天卡片上随时切换新旧两版。",
-            "新增：额度用完换到免费 AI 时，每个窗口会先说明内容将发给哪家，同意后才发送，机密文件会重新询问。也可以选择等额度恢复。",
-            "新增：回复里来自外部网站的图片，点一下才加载。",
-            "优化：会议中语音识别意外中断时会自动恢复；磁盘写满时文字先留着，腾出空间后接着保存。",
-            "优化：正在识别语音时继续打字，打的内容会保留。",
-            "优化：更新和回到旧版更可靠。",
-            "新增：天蓝色的新图标。",
-            "优化：语音唤醒更容易听到你叫它，旁边有人说话或离得稍远时也一样。Mac 上连按两下 Esc 可以结束。",
-            "优化：助手做删除、发布这类改不回来的事之前，先问你的情况更全。",
-            "优化：天气提醒会说明雨雪会不会停了又下。",
-            "修复：撤销和手机的同步时，30 天前的聊天没有恢复。",
-            "修复：文件名很长的附件无法保存。",
-            "更新后需要做一次：用浏览器打开 SacShark 时点一次允许；以前让助手改过界面或程序的，点一次「启用」；快捷指令在「快捷指令」页点一次「保留」。"
+            "优化：文件暂时被其他程序占用时，附件、快捷指令和手机同步的记录都会保留。",
+            "优化：软件重启后，项目窗口里排队的消息还在，点「立即发送」继续。",
+            "优化：会议中有一段没能识别时，会在原文里注明。",
+            "修复：附件失效时会提示重新添加，文字和其他附件留在输入框里。",
+            "修复：录音时按回车，会把还没识别完的话发出去。",
+            "修复：部分 Windows 电脑第一次打开时，显示的语言和系统不一致。",
+            "优化：Mac 上滚动、放大和操作其他软件需要的权限，会按你的 macOS 版本显示对应的名称和步骤。"
           ]
         }
       ]
     },
     "en": {
-      "summary": "More dependable meeting notes, and a look at the assistant's changes before you use them.",
+      "summary": "Your content is saved more reliably, and you can pick up where you left off after a restart.",
       "groups": [
         {
-          "v": "0.6.4",
+          "v": "0.6.5",
           "items": [
-            "New: when the assistant changes the interface or the program, you see what changed first and choose Use it to switch. You can switch between the old and new versions from the card in chat at any time.",
-            "New: when your limit runs out and SacShark moves to a free AI, each window first says who its content will be sent to and sends it only if you agree. Confidential files are asked about again. You can also choose to wait for your limit to reset.",
-            "New: pictures from other websites in replies load when you click them.",
-            "Improved: if speech recognition stops during a meeting, it restarts by itself. If the disk is full, the text is kept and saved once there is space.",
-            "Improved: what you type while speech is being recognized is kept.",
-            "Improved: updating and going back to an earlier version are more reliable.",
-            "New: a sky-blue app icon.",
-            "Improved: voice wake-up hears its name better, even when others are talking or you are a little farther away. On Mac, press Esc twice to stop it.",
-            "Improved: the assistant asks first in more cases before things that can't be undone, such as deleting or publishing.",
-            "Improved: weather reminders say when rain or snow will come back after a break.",
-            "Fixed: undoing sync with a phone didn't bring back chats older than 30 days.",
-            "Fixed: attachments with very long file names couldn't be saved.",
-            "Once after updating: if you open SacShark in a browser, allow it once. If the assistant changed the interface or program before, choose Use it once. Choose Keep once for your shortcuts on the Shortcuts page."
+            "Improved: attachments, shortcuts, and phone sync records are kept when another program is briefly using their files.",
+            "Improved: messages queued in a project window are still there after the app restarts. Choose Send now to continue.",
+            "Improved: if part of a meeting can't be transcribed, the transcript says so.",
+            "Fixed: when an attachment is no longer available, you're asked to add it again, and your text and other attachments stay in the message box.",
+            "Fixed: pressing Enter while recording sent words that were still being recognized.",
+            "Fixed: on some Windows computers, the first launch used a different language from the system.",
+            "Improved: on Mac, the permissions needed for scrolling, zooming, and controlling other apps are shown with the names and steps for your macOS version."
           ]
         }
       ]
     },
     "ja": {
-      "summary": "会議の記録がより確実になり、アシスタントによる変更は内容を確認してから適用できます。",
+      "summary": "内容の保存がより確実になり、再起動後も続きから作業できます。",
       "groups": [
         {
-          "v": "0.6.4",
+          "v": "0.6.5",
           "items": [
-            "新機能：アシスタントが画面やプログラムを変更すると、まず変更内容を表示します。「適用」を選ぶと切り替わり、その後もチャットのカードからいつでも新旧を切り替えられます。",
-            "新機能：利用上限に達して無料のAIに切り替えるとき、ウィンドウごとに送信先をお知らせし、同意後に送信します。機密ファイルは改めて確認します。上限のリセットを待つこともできます。",
-            "新機能：返信に含まれる外部サイトの画像は、クリックしたときに読み込みます。",
-            "改善：会議中に音声認識が止まっても自動で再開します。ディスクがいっぱいのときは文字を保持し、空き容量ができ次第保存します。",
-            "改善：音声の認識中に入力した文字が残るようになりました。",
-            "改善：アップデートと以前のバージョンへの切り替えがより安定しました。",
-            "新機能：アプリのアイコンが空色になりました。",
-            "改善：「音声で呼び出し」が反応しやすくなりました。まわりで人が話しているときや、少し離れているときも同様です。MacではEscキーを2回押すと終了します。",
-            "改善：削除や公開など、元に戻せない操作の前に確認する範囲を広げました。",
-            "改善：天気のお知らせで、雨や雪がいったんやんだ後にまた降るかどうかもお伝えします。",
-            "修正：スマートフォンとの同期を取り消したとき、30日より前のチャットが戻らない不具合を修正しました。",
-            "修正：ファイル名がとても長い添付ファイルを保存できない不具合を修正しました。",
-            "アップデート後に一度だけ：ブラウザで開く場合は、許可を選んでください。以前アシスタントが画面やプログラムを変更している場合は「適用」を、ショートカットは「ショートカット」ページで「残す」を選んでください。"
+            "改善：ほかのアプリがファイルを一時的に使用していても、添付ファイル、ショートカット、スマートフォンとの同期の記録が保持されます。",
+            "改善：アプリの再起動後も、プロジェクトのウィンドウで送信待ちのメッセージが残ります。「今すぐ送信」を選ぶと続けられます。",
+            "改善：会議中に文字起こしできなかった部分がある場合、文字起こしにその旨を表示します。",
+            "修正：添付ファイルが無効になった場合、もう一度追加するようお知らせします。入力した文字とほかの添付ファイルは入力欄に残ります。",
+            "修正：録音中にEnterキーを押すと、認識が終わっていない言葉が送信される不具合を修正しました。",
+            "修正：一部のWindowsパソコンで、初回起動時の表示言語がシステムと異なる不具合を修正しました。",
+            "改善：Macでのスクロール、拡大、ほかのアプリの操作に必要な権限を、お使いのmacOSのバージョンに合った名称と手順で案内します。"
           ]
         }
       ]
     },
     "ko": {
-      "summary": "회의 기록이 더 안정적으로 저장되고, 어시스턴트가 바꾼 내용은 확인한 뒤 적용할 수 있습니다.",
+      "summary": "내용이 더 안정적으로 저장되고, 다시 시작한 뒤에도 이어서 작업할 수 있습니다.",
       "groups": [
         {
-          "v": "0.6.4",
+          "v": "0.6.5",
           "items": [
-            "새 기능: 어시스턴트가 화면이나 프로그램을 바꾸면 먼저 변경 내용을 보여 줍니다. '적용'을 선택하면 바뀌고, 이후에도 채팅 카드에서 언제든지 이전 버전과 바꿀 수 있습니다.",
-            "새 기능: 사용 한도에 도달해 무료 AI로 바꿀 때, 창마다 내용이 전송될 곳을 먼저 알리고 동의한 뒤에만 보냅니다. 기밀 파일은 다시 확인합니다. 한도가 초기화될 때까지 기다릴 수도 있습니다.",
-            "새 기능: 답변에 포함된 외부 사이트 이미지는 클릭하면 불러옵니다.",
-            "개선: 회의 중 음성 인식이 멈춰도 자동으로 다시 시작합니다. 디스크가 가득 차면 텍스트를 보관했다가 공간이 생기면 저장합니다.",
-            "개선: 음성을 인식하는 동안 입력한 내용이 그대로 유지됩니다.",
-            "개선: 업데이트와 이전 버전으로 되돌리기가 더 안정적입니다.",
-            "새 기능: 앱 아이콘이 하늘색으로 바뀌었습니다.",
-            "개선: 음성 호출을 더 잘 알아듣습니다. 주변에서 다른 사람이 말하거나 조금 떨어져 있을 때도 마찬가지입니다. Mac에서는 Esc 키를 두 번 누르면 종료됩니다.",
-            "개선: 삭제나 게시처럼 되돌릴 수 없는 작업 전에 확인하는 범위를 넓혔습니다.",
-            "개선: 날씨 알림에서 비나 눈이 그쳤다가 다시 오는지도 알려 줍니다.",
-            "수정: 휴대폰과의 동기화를 취소할 때 30일이 지난 채팅이 복원되지 않던 문제를 수정했습니다.",
-            "수정: 파일 이름이 매우 긴 첨부 파일을 저장할 수 없던 문제를 수정했습니다.",
-            "업데이트 후 한 번만: 브라우저로 여는 경우 허용을 선택해 주세요. 이전에 어시스턴트가 화면이나 프로그램을 바꿨다면 '적용'을, 단축어는 '단축어' 페이지에서 '유지'를 선택해 주세요."
+            "개선: 다른 프로그램이 파일을 잠시 사용 중이어도 첨부 파일, 단축어, 휴대폰 동기화 기록이 유지됩니다.",
+            "개선: 앱을 다시 시작해도 프로젝트 창에서 대기 중인 메시지가 남아 있습니다. '지금 보내기'를 선택하면 이어집니다.",
+            "개선: 회의 중 텍스트로 변환하지 못한 부분이 있으면 원문에 표시합니다.",
+            "수정: 첨부 파일을 더 이상 사용할 수 없으면 다시 추가하도록 안내하고, 입력한 내용과 다른 첨부 파일은 입력창에 그대로 둡니다.",
+            "수정: 녹음 중에 Enter 키를 누르면 아직 인식이 끝나지 않은 말이 전송되던 문제를 수정했습니다.",
+            "수정: 일부 Windows 컴퓨터에서 처음 실행할 때 시스템과 다른 언어로 표시되던 문제를 수정했습니다.",
+            "개선: Mac에서 스크롤, 확대, 다른 앱 조작에 필요한 권한을 사용 중인 macOS 버전에 맞는 이름과 단계로 안내합니다."
           ]
         }
       ]
     }
   },
-  "sig": "NnZhSSmYfmBWygYL0ZcxDNbbgkUhluOuPY9dmc2xS+MiYPi4a6T7Zlo8WiOEgShmxfFpqeZRoL+8IlhmIoO+DQ=="
+  "sig": "+4t8+Awhb+kSM5cynMnsX0uewpHKLIcI/qeEVmyhAxEa/3PhZAN6778QKvvncn9Ups/6q0A3/QEekpQ7cuUCBQ=="
 }
