@@ -1,6 +1,75 @@
 {
  "versions": [
   {
+   "v": "0.7.0",
+   "date": "2026-12-26",
+   "zh": {
+    "summary": "2027 新年纪念：领取你的鲨鱼号和跨年金币。",
+    "items": [
+     "新增：鲨鱼号。在「设置 → 鲨鱼号」领取专属编号，可分享和备份，更换电脑时用备份图恢复。",
+     "新增：收藏品。2027 年 1 月 7 日前使用过 SacShark，即可获得 2027 跨年金币；国际版前 100 位领取鲨鱼号的用户，另获「首批鲨鱼」徽章。",
+     "新增：卡包，四款鲨鱼号卡面可随时更换。",
+     "新增：2027 新年限定外观，包括烟花外圈和烟花思考动画，在「设置 → 鲨鱼号」中开启。",
+     "优化：深色模式改为深蓝配色，设置页更简洁。",
+     "优化：按周几、月底设置的提醒，日期更准确。",
+     "修复：闲置整理对话期间发来的消息，整理完成后会自动处理。"
+    ]
+   },
+   "en": {
+    "summary": "Celebrate 2027: get your Shark ID and a New Year coin.",
+    "items": [
+     "New: Shark ID. Get your own number in Settings → Shark ID. Share it, back it up, and restore it from the backup image when you change computers.",
+     "New: Collection. Use SacShark by January 7, 2027 to receive the New Year 2027 coin. The first 100 people to get a Shark ID in the international edition also receive the First 100 badge.",
+     "New: four card designs for your Shark ID. Change them anytime.",
+     "New: New Year 2027 looks, with a firework ring and a firework thinking animation. Turn them on in Settings → Shark ID.",
+     "Improved: dark mode now uses deep blue, and Settings has a cleaner layout.",
+     "Improved: reminders set for a weekday or the end of a month use more accurate dates.",
+     "Fixed: messages sent while an idle conversation is being summarized are now handled automatically once it finishes."
+    ]
+   },
+   "ja": {
+    "summary": "2027年の新年を記念して、Shark IDと新年コインを受け取れます。",
+    "items": [
+     "新機能：Shark ID。「設定 → Shark ID」で自分だけの番号を取得できます。共有やバックアップができ、パソコンを買い替えるときはバックアップ画像から復元できます。",
+     "新機能：コレクション。2027年1月7日までにSacSharkを使用した方は「2027 新年」コインを獲得できます。国際版で最初にShark IDを取得した100名には「ファースト100」バッジも贈られます。",
+     "新機能：カードデザイン。Shark IDのカードを4種類からいつでも変更できます。",
+     "新機能：2027 新年限定デザイン。花火リングと花火の思考アニメーションを「設定 → Shark ID」でオンにできます。",
+     "改善：ダークモードが濃い青の配色になり、設定画面がすっきりしました。",
+     "改善：曜日や月末で設定したリマインダーの日付がより正確になりました。",
+     "修正：待機中の会話を要約している間に送信したメッセージが、要約の完了後に自動で処理されるようになりました。"
+    ]
+   },
+   "ko": {
+    "summary": "2027년 새해 기념: Shark ID와 새해 코인을 받아 보세요.",
+    "items": [
+     "신규: Shark ID. ‘설정 → Shark ID’에서 나만의 번호를 받을 수 있습니다. 공유하고 백업할 수 있으며, 컴퓨터를 바꿀 때 백업 이미지로 복원할 수 있습니다.",
+     "신규: 컬렉션. 2027년 1월 7일까지 SacShark를 사용하면 ‘2027 새해’ 코인을 받습니다. 국제판에서 Shark ID를 가장 먼저 받은 100명에게는 ‘퍼스트 100’ 배지도 제공됩니다.",
+     "신규: 카드 디자인. Shark ID 카드를 네 가지 디자인 중에서 언제든지 바꿀 수 있습니다.",
+     "신규: 2027 새해 한정 디자인. 불꽃 링과 불꽃 생각 애니메이션을 ‘설정 → Shark ID’에서 켤 수 있습니다.",
+     "개선: 다크 모드가 짙은 파란색으로 바뀌고 설정 화면이 더 깔끔해졌습니다.",
+     "개선: 요일이나 월말로 설정한 알림의 날짜가 더 정확해졌습니다.",
+     "수정: 유휴 상태의 대화를 요약하는 동안 보낸 메시지가 요약이 끝난 뒤 자동으로 처리됩니다."
+    ]
+   },
+   "tw": {
+    "summary": "2027 新年紀念：領取你的鯊魚號和跨年金幣。",
+    "items": [
+     "新增：鯊魚號。在「設定 → 鯊魚號」領取專屬編號，可分享和備份，更換電腦時用備份圖還原。",
+     "新增：收藏品。2027 年 1 月 7 日前使用過 SacShark，即可獲得 2027 跨年金幣；國際版前 100 位領取鯊魚號的使用者，另獲「首批鯊魚」徽章。",
+     "新增：卡包，四款鯊魚號卡面可隨時更換。",
+     "新增：2027 新年限定外觀，包括煙火外圈和煙火思考動畫，在「設定 → 鯊魚號」中開啟。",
+     "改善：深色模式改為深藍配色，設定頁更簡潔。",
+     "改善：依星期幾、月底設定的提醒，日期更準確。",
+     "修正：閒置整理對話期間傳來的訊息，整理完成後會自動處理。"
+    ]
+   },
+   "size": {
+    "win": 249814016,
+    "mac": 317911674
+   },
+   "zhDate": "2026-12-27"
+  },
+  {
    "v": "0.6.5",
    "date": "2026-12-26",
    "zh": {
