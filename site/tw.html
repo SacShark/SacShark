@@ -618,7 +618,8 @@ const SND = (() => {
     var text = zh ? 'SacShark 口袋鲨鱼：免费的桌面 AI 助手，说一句话，事情就在后台办好。' : 'SacShark：免費的桌面 AI 助理，說一聲，事情就在背景幫你搞定。';
     function say(s){ b.textContent = s; clearTimeout(t); t = setTimeout(function(){ b.innerHTML = old; }, 2500); }
     b.onclick = function(){
-      if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: zh ? 'SacShark 口袋鲨鱼' : 'SacShark 口袋鯊魚', text: text, url: url }).catch(function(){}); return; }
+      if (navigator.share && !/MicroMessenger|\bQQ\//i.test(navigator.userAgent) && matchMedia('(pointer:coarse)').matches) {   // 微信、QQ 里面用系统分享再选它自己会直接退出，走下面的复制
+        navigator.share({ title: zh ? 'SacShark 口袋鲨鱼' : 'SacShark 口袋鯊魚', text: text, url: url }).catch(function(){}); return; }
       (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.reject()).then(function(){ say(zh ? '✓ 已复制' : '✓ 已複製'); }, function(){ say('sacshark.com'); });
     };
   })();
@@ -658,7 +659,7 @@ const SND = (() => {
     function sys(l){ d.dataset.sys = l; d.querySelectorAll('button[data-sys]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.sys === l); }); }   // 图里的按钮名跟着系统语言，不一定和网页语言一样
     sys('zh'); d.querySelectorAll('button[data-sys]').forEach(function(b){ b.onclick = function(){ sys(b.dataset.sys); }; });
     d.querySelector('.x').onclick = function(){ d.close(); }; d.addEventListener('click', function(e){ if (e.target === d) d.close(); });
-    var send = document.getElementById('sendMe'), copy = document.getElementById('copyMe'), old = copy.innerHTML, t = 0; if (!navigator.share) send.hidden = true;
+    var send = document.getElementById('sendMe'), copy = document.getElementById('copyMe'), old = copy.innerHTML, t = 0; if (!navigator.share || /MicroMessenger|\bQQ\//i.test(navigator.userAgent)) send.hidden = true;
     send.onclick = function(){ navigator.share({ title: zh ? 'SacShark 口袋鲨鱼' : 'SacShark 口袋鯊魚', url: url }).catch(function(){}); };
     copy.onclick = function(){ function say(s){ copy.textContent = s; clearTimeout(t); t = setTimeout(function(){ copy.innerHTML = old; }, 2500); }
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ say(zh ? '✓ 已复制' : '✓ 已複製'); }, function(){ say('sacshark.com'); }); };

@@ -100,7 +100,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   document.querySelector('footer').addEventListener('click', function (e) { var a = e.target.closest('[data-l]'); if (a) try { localStorage.setItem('giftlang', a.dataset.l); } catch (x) { /* 存不了就算了 */ } });   // 手动选过语言，以后就按选的来
   addEventListener('hashchange', got); addEventListener('popstate', got);
   // ---- 送的人 ----
-  var inp = $('n'), can = !!navigator.share && matchMedia('(pointer:coarse)').matches; if (can) $('cp').textContent = T.share;
+  var inp = $('n'), can = !!navigator.share && matchMedia('(pointer:coarse)').matches && !/MicroMessenger|\bQQ\//i.test(navigator.userAgent);   /* 在微信、QQ 里面用系统分享再选它自己会直接退出，改成复制 */ if (can) $('cp').textContent = T.share;
   function name() { return clean(inp.value); }
   function link() { return base + '#' + enc(name()); }
   function typed(e) { var x = name(), long = cut; $('lk').textContent = x ? link().replace(/^https?:\/\//, '') : ''; say(long && !e.isComposing ? put('long', x) : ''); }   // 拼音还没选字时先不提醒
