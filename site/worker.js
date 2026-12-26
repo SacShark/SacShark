@@ -40,10 +40,10 @@ async function page(req, env, name) {
   return env.ASSETS.fetch(req);
 }
 
-// 编号卡：版本 1 字节 | 编号 3 字节 | 领取日期 2 字节（2026-01-01 起第几天）| 徽章数 1 | 留空 1 | 每枚徽章：活动 2 字节 + 日期 2 字节 | 签名 64 字节
+// 编号卡：版本 1 字节（现在是 2）| 编号 3 字节 | 领取日期 2 字节（2026-01-01 起第几天）| 徽章数 1 | 留空 1 | 每枚徽章：活动 2 + 日期 2 + 序号 3（这个活动的第几枚，各活动都从 1 起）| 签名 64 字节
 const DAY0 = Date.UTC(2026, 0, 1), EVENTS = { 1: [Date.UTC(2026, 11, 20), Date.UTC(2027, 5, 1)] };   // 活动编号 → 什么时候能领。1=2027 跨年：元旦前就装了、晚几个月才更新的人也能领
 const b64 = u => btoa(String.fromCharCode(...u)), CARD_TAG = new TextEncoder().encode('sacshark-card-v1\n');
-const LUCKY = [520, 666, 888, 1314, 2027, 8888], reserved = n => n < 100 || LUCKY.includes(n);   // 只能在公开发到之前往里加
+const LUCKY = [100, 520, 666, 888, 1314, 2027, 8888], reserved = n => n < 100 || LUCKY.includes(n), CN = n => n >= 200 && n < 300;   // 已经写在软件的鲨鱼号页里对外公布，要改两边一起改，而且只能在公开发到之前往里加。CN：留给国内版首发的一包，这里跳过；以后两边每次领 100 个一包，谁用完谁领下一包
 // 领取码：号码[.第几次补发]-12 位。12 位是用签名钥匙算出来的，官网不用存码
 const ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 async function codeOf(key, s) {
@@ -55,39 +55,46 @@ async function readCode(key, s) {
   if (!m) return null; const no = +m[1], rev = +(m[2] || 1); if (no < 1 || rev < 1 || !reserved(no)) return null;
   const want = await codeOf(key, no + '.' + rev); let d = 0; for (let i = 0; i < 12; i++) d |= want.charCodeAt(i) ^ m[3].charCodeAt(i); return d ? null : { no, rev };
 }
+const signed = async (key, u) => { const m = new Uint8Array(CARD_TAG.length + u.length); m.set(CARD_TAG); m.set(u, CARD_TAG.length); const s = new Uint8Array(await crypto.subtle.sign('Ed25519', key, m)), out = new Uint8Array(u.length + 64); out.set(u); out.set(s, u.length); return b64(out); };
+const pack = (no, day, badges) => { const u = new Uint8Array(8 + badges.length * 7), v = new DataView(u.buffer); v.setUint32(0, no); u[0] = 2; v.setUint16(4, day); u[6] = badges.length; badges.forEach(([e, d, n], i) => { const p = 8 + i * 7; v.setUint32(p + 3, n); v.setUint16(p, e); v.setUint16(p + 2, d); }); return u; };
+// 手里那张旧卡：重新签一遍，和原来的一样才算数（Ed25519 同样内容签出来总是一样）。对就返回 { no, day, badges }
+async function oldCard(key, s) {
+  let b; try { b = Uint8Array.from(atob(s), c => c.charCodeAt(0)); } catch { return null; } if (b[0] !== 2 || b.length !== 8 + b[6] * 7 + 64 || await signed(key, b.slice(0, -64)) !== b64(b)) return null;
+  const v = new DataView(b.buffer); return { no: v.getUint32(0) & 0xffffff, day: v.getUint16(4), badges: Array.from({ length: b[6] }, (_, i) => [v.getUint16(8 + i * 7), v.getUint16(10 + i * 7), v.getUint32(11 + i * 7) & 0xffffff]) };
+}
 async function card(req, env) {
   if (req.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
   if (req.headers.get('x-sacshark') !== '1' || !/^application\/json\b/i.test(req.headers.get('content-type') || '')) return json({ ok: false, error: 'bad request' }, 400);
   const ip = req.headers.get('cf-connecting-ip') || '?';
   if (!(await env.CARD_IP.limit({ key: ip })).success || !(await env.CARD_ALL.limit({ key: 'all' })).success) return json({ ok: false, error: 'rate' }, 429);
-  const raw = await req.text(); if (raw.length > 500) return json({ ok: false, error: 'too large' }, 413);
+  const raw = await req.text(); if (raw.length > 2000) return json({ ok: false, error: 'too large' }, 413);
   let b; try { b = JSON.parse(raw); } catch { return json({ ok: false, error: 'bad json' }, 400); }
   const now = Date.now(), ev = [...new Set(Array.isArray(b?.events) ? b.events.slice(0, 8) : [])].filter(e => Number.isInteger(e) && Object.hasOwn(EVENTS, e) && now >= EVENTS[e][0] && now < EVENTS[e][1]);
   // 先确认能签名再发号：钥匙没配好时不浪费号码
   let key, raw8; try { raw8 = Uint8Array.from(atob(env.CARD_KEY || ''), c => c.charCodeAt(0)); key = await crypto.subtle.importKey('pkcs8', raw8, { name: 'Ed25519' }, false, ['sign']); } catch { console.error('card key missing or bad'); return json({ ok: false, error: 'not ready' }, 503); }
   let want = null; if (b?.code) { want = await readCode(raw8, String(b.code).slice(0, 60)); if (!want) return json({ ok: false, error: 'code' }, 403); }
-  const r = await env.CARDS.get(env.CARDS.idFromName('main')).fetch('https://cards/next', { method: 'POST', body: JSON.stringify({ ip, ev: b?.had ? [] : ev, want }) });   // had：手里已经有号、换成预留号的，活动枚数不重复算
+  // 带着旧卡来：填了码就换号，没填就给原来的号补上新徽章；已有的徽章和序号都留着
+  let old = null; if (b?.card) { old = await oldCard(key, String(b.card)); if (!old) return json({ ok: false, error: 'card' }, 403); }
+  const add = ev.filter(e => !old?.badges.some(x => x[0] === e)).slice(0, 100 - (old?.badges.length || 0)); if (old && !want && !add.length) return json({ ok: true, card: b.card });
+  const r = await env.CARDS.get(env.CARDS.idFromName('main')).fetch('https://cards/next', { method: 'POST', body: JSON.stringify({ ip, ev: add, want, keep: want ? 0 : old?.no || 0 }) });
   if (r.status === 409) return json({ ok: false, error: 'used' }, 409);
   if (!r.ok) return json({ ok: false, error: r.status === 429 ? 'rate' : 'busy' }, r.status === 429 ? 429 : 503);
-  const { no } = await r.json(), day = Math.floor((now - DAY0) / 864e5), u = new Uint8Array(8 + ev.length * 4), v = new DataView(u.buffer);
-  v.setUint32(0, no); u[0] = 1; v.setUint16(4, day); u[6] = ev.length; ev.forEach((e, i) => { v.setUint16(8 + i * 4, e); v.setUint16(10 + i * 4, day); });
-  const msg = new Uint8Array(CARD_TAG.length + u.length); msg.set(CARD_TAG); msg.set(u, CARD_TAG.length);
-  const sig = new Uint8Array(await crypto.subtle.sign('Ed25519', key, msg)), out = new Uint8Array(u.length + 64); out.set(u); out.set(sig, u.length);
-  return json({ ok: true, card: b64(out) });
+  const { no, nth } = await r.json(), day = Math.floor((now - DAY0) / 864e5);
+  return json({ ok: true, card: await signed(key, pack(no, want || !old ? day : old.day, [...(old?.badges || []), ...add.map((e, i) => [e, day, nth[i]])])) });
 }
 // 计数器：全世界只有这一个，号码不会重复。同一个 IP 一天最多 30 张，只记在内存里、不落盘
 export class Cards {
-  constructor(ctx) { this.sql = ctx.storage.sql; this.seen = new Map(); this.day = 0; this.sql.exec('CREATE TABLE IF NOT EXISTS n(k TEXT PRIMARY KEY, v INTEGER NOT NULL)'); this.sql.exec("INSERT OR IGNORE INTO n(k,v) VALUES('no',99)"); }
+  constructor(ctx, env) { this.sql = ctx.storage.sql; this.hold = new Set(String(env?.CARD_HOLD || '').split(/\D+/).filter(Boolean).map(Number));   // 后台里设的、暂不发放的号
+    this.seen = new Map(); this.day = 0; this.sql.exec('CREATE TABLE IF NOT EXISTS n(k TEXT PRIMARY KEY, v INTEGER NOT NULL)'); this.sql.exec("INSERT OR IGNORE INTO n(k,v) VALUES('no',99),('b1',2)"); }   // 跨年徽章第 1 枚归小鲨鱼、第 2 枚归 Iris（不用领），大家从第 3 枚起
   add(k) { return this.sql.exec('INSERT INTO n(k,v) VALUES(?,1) ON CONFLICT(k) DO UPDATE SET v=v+1 RETURNING v', k).toArray()[0].v; }
   async fetch(req) {
-    const { ip, ev, want } = await req.json(), d = Math.floor(Date.now() / 864e5); if (d !== this.day) { this.day = d; this.seen.clear(); }
+    const { ip, ev, want, keep } = await req.json(), d = Math.floor(Date.now() / 864e5); if (d !== this.day) { this.day = d; this.seen.clear(); }
     const c = (this.seen.get(ip) || 0) + 1; if (c > 30) return new Response(null, { status: 429 }); this.seen.set(ip, c);
-    let no; if (want) {   // 预留号：记下这个号用到第几次补发的码，同一个码和更早的码都不再认
+    let no = keep; if (want) {   // 预留号：记下这个号用到第几次补发的码，同一个码和更早的码都不再认
       const k = 'r' + want.no, x = this.sql.exec('SELECT v FROM n WHERE k=?', k).toArray()[0]; if (x && x.v >= want.rev) return new Response(null, { status: 409 });
       this.sql.exec('INSERT INTO n(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v', k, want.rev); no = want.no;
-    } else do no = this.add('no'); while (reserved(no));
-    for (const e of ev) this.add('e' + e);
-    return new Response(JSON.stringify({ no }));
+    } else if (!no) do no = this.add('no'); while (reserved(no) || CN(no) || this.hold.has(no));
+    return new Response(JSON.stringify({ no, nth: ev.map(e => this.add('b' + e)) }));   // 徽章序号：每个活动从 1 起，谁先领谁在前（早先内测用过的 e1 计数作废）
   }
 }
 
