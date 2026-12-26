@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#000;color:#8f8f9a;font:14px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:100dvh;padding:16px;overflow:hidden;-webkit-user-select:none;user-select:none}
-#c,#v{display:block;width:min(94vw,72vh,600px);aspect-ratio:1}[hidden]{display:none!important}p{margin:0;min-height:21px}
+#c,#v{display:block;--w:min(94vw,72vh,600px);width:var(--w);aspect-ratio:1;flex:none}#c{width:calc(var(--w)*1.24);margin:calc(var(--w)*-.12)}p{position:relative;pointer-events:none}[hidden]{display:none!important}p{margin:0;min-height:21px}
 </style>
 </head>
 <body>
@@ -101,6 +101,7 @@ const b = back(o, logo), f = front(), u = new Uint8Array(N * N * 4); if (!SIGN &
 for (let i = 0; i < N * N; i++) { u[i * 4] = b[i] + .5; u[i * 4 + 1] = f[i] + .5; u[i * 4 + 2] = SIGN ? SIGN[i] : 0; } return u; };
 const BN = 7, WGSL = () => GOLD_LIB + NYLook.BURST + `struct U{res:vec2f,t:f32,peak:f32,a:vec4f,b:vec4f,c:vec4f,P:array<vec4f,${BN}>,C:array<vec4f,${BN}>,K:array<vec4f,${BN}>,S:array<vec4f,3>};
 @group(0) @binding(0) var<uniform> u:U;@group(0) @binding(1) var smp:sampler;@group(0) @binding(2) var tb:texture_2d<f32>;@group(0) @binding(3) var tf:texture_2d<f32>;@group(0) @binding(4) var tm:texture_2d<f32>;
+const V=3.;
 const H=.07;const RI=.945;
 fn ht(uv:vec2f)->f32{return textureSampleLevel(tb,smp,uv,0.).r;}
 fn hf(uv:vec2f)->f32{return textureSampleLevel(tb,smp,uv,0.).g;}
@@ -150,17 +151,17 @@ if(o.m.x==-2.){let r=dot(o.p,o.p);let fl=o.m.y;let core=exp(-r/(.0016+.004*fl))*
 let w=o.m.y;let d=sd(o.p,o.ab.xy,o.ab.zw);let l=1.-(o.m.x+d.y)*.25;let v=exp(-d.x/(w*w))*1.6+max(0.,exp(-d.x/(w*w*9.))-.105)*.33;
 return vec4f((mix(o.tc,o.hc,smoothstep(.55,.95,l))*v*mix(.12+.88*l,.5+.5*l,o.m.w)*hi+wh*exp(-d.x/(w*w*.5))*smoothstep(.7,1.,l)*.6)*o.m.z,1.);}
 @fragment fn fs(@builtin(position) fc:vec4f)->@location(0) vec4f{
-let M=mat3x3f(u.a.xyz,u.b.xyz,u.c.xyz);let k=2.42/u.res.y;let s0=(fc.xy-.5*u.res)*k*vec2f(1.,-1.);
+let M=mat3x3f(u.a.xyz,u.b.xyz,u.c.xyz);let k=V/u.res.y;let s0=(fc.xy-.5*u.res)*k*vec2f(1.,-1.);
 var c=vec4f(0.);if(length(s0)<1.13){let P=min(u.peak,2.1);let big=u.b.w>.5||u.res.y>700.;var h=shade(s0,M);
 if(big&&h.f>.5){c=finish(squash(vec4f(h.c,1.)),P);}
 else{let A=select(3,2,big);let F=f32(A);for(var i=0;i<A;i++){for(var j=0;j<A;j++){h=shade(s0+((vec2f(f32(i),f32(j))+.5)/F-.5)*k,M);c+=squash(vec4f(h.c*h.a,h.a));}}c=finish(c/(F*F),P);}}
 let ro=vec3f(0.,0.,5.)*M;let rd=normalize(vec3f(s0,-5.))*M;
 if(ro.z>0.){let f=ro+rd*((H-ro.z)/rd.z);let win=smoothstep(RI,RI-.012,length(f.xy));
-if(win>0.){let l=textureSampleLevel(tf,smp,fc.xy/u.res,0.).rgb;c=vec4f(c.rgb+l*win*smoothstep(.05,.6,ro.z/5.),max(c.a,win));}}
-var g=0.;for(var i=0;i<3;i++){g+=star(vec2f(s0.x,-s0.y),u.S[i]);}
+if(win>0.){let l=textureSampleLevel(tf,smp,s0*vec2f(1.,-1.)/2.42+.5,0.).rgb;c=vec4f(c.rgb+l*win*smoothstep(.05,.6,ro.z/5.),max(c.a,win));}}
+var g=0.;for(var i=0;i<3;i++){g+=star(vec2f(s0.x,-s0.y),u.S[i]);}g*=smoothstep(V*.495,V*.37,max(abs(s0.x),abs(s0.y)));
 return vec4f(c.rgb+vec3f(1.,.90,.66)*g*(.5+.4*min(u.peak,2.1)),clamp(c.a+g*.6,0.,1.));}
 @fragment fn comp(@builtin(position) fc:vec4f)->@location(0) vec4f{
-let M=mat3x3f(u.a.xyz,u.b.xyz,u.c.xyz);let v0=fc.xy/u.c.w;let c=textureSampleLevel(tm,smp,v0,0.);let s0=(v0-.5)*2.42*vec2f(1.,-1.);
+let M=mat3x3f(u.a.xyz,u.b.xyz,u.c.xyz);let v0=fc.xy/u.c.w;let c=textureSampleLevel(tm,smp,v0,0.);let s0=(v0-.5)*V*vec2f(1.,-1.);
 let ro=vec3f(0.,0.,5.)*M;let rd=normalize(vec3f(s0,-5.))*M;let p=ro+rd*((H-ro.z)/rd.z);let uv=vec2f(p.x,-p.y)*.5+.5;let ux=dpdx(uv);let uy=dpdy(uv);
 if(ro.z<=0.||abs(uv.x-.5)>.34||abs(uv.y-.735)>.15){return c;}
 let h=hf(uv);if(h<.02){return c;}
@@ -208,7 +209,7 @@ for (const [view, p, b] of [[gpu.main, pipe, bg], [ctx.getCurrentTexture(), gpu.
 }
 cv.style.touchAction = 'pan-y'; cv.style.cursor = 'grab';
 cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = 0; vy = vp = 0; try { cv.setPointerCapture(e.pointerId); } catch {  } });
-cv.addEventListener('pointermove', e => { if (!drag) return; const k = 3.4 / cv.clientWidth, dx = (e.clientX - drag.x) * k, dy = (e.clientY - drag.y) * k, w = performance.now(), dt = Math.max(.008, (w - drag.t) / 1000); moved += Math.abs(dx) + Math.abs(dy); yaw += dx; pitch = Math.max(-.9, Math.min(.9, pitch + dy)); vy = dx / dt; vp = dy / dt; drag = { x: e.clientX, y: e.clientY, t: w }; });
+cv.addEventListener('pointermove', e => { if (!drag) return; const k = 4.2 / cv.clientWidth, dx = (e.clientX - drag.x) * k, dy = (e.clientY - drag.y) * k, w = performance.now(), dt = Math.max(.008, (w - drag.t) / 1000); moved += Math.abs(dx) + Math.abs(dy); yaw += dx; pitch = Math.max(-.9, Math.min(.9, pitch + dy)); vy = dx / dt; vp = dy / dt; drag = { x: e.clientX, y: e.clientY, t: w }; });
 const up = () => { if (!drag) return; drag = null; idle = 0; if (moved < .04) { side = Math.round(yaw / Math.PI) + 1; vy = 5; } else { vy = Math.max(-14, Math.min(14, vy)); side = Math.round((yaw + vy * .16) / Math.PI); } };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 return { ready: init().catch(e => { console.error('[coin] ' + e.message); return false; }), flip(to) { side = to === undefined ? Math.round(yaw / Math.PI) + 1 : Math.abs(side % 2) === to ? side : side + 1; idle = 0; vy = 5; }, set(p) { Object.assign(o, p); redo(); }, pose(y, p) { drag = {}; yaw = y; pitch = p; }, stop() { dead = true; cancelAnimationFrame(raf); gpu?.b?.destroy(); gpu?.fire.destroy(); gpu?.main?.destroy(); gpu?.buf.destroy(); } };
