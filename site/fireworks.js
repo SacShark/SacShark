@@ -70,8 +70,8 @@ function burst(p){
   Q.push({x:p.x,y:p.y,b:now,c:p.c,r:U*.5});S?.boom(p.x,p.kind==='ring'?.42:p.kind==='gold'?.75:.62,p.kind==='gold');
   for(let i=0;i<n;i++){const a=p.kind==='ring'?TAU*i/n:R(TAU),v=z*(p.kind==='ring'?1:Math.sqrt(R(1,.12))*(i%3?1:.55));
     P.push({k:'s',x:p.x,y:p.y,vx:Math.cos(a)*v*2.3,vy:Math.sin(a)*v*2.3*(p.kind==='ring'?.45:1),g:p.kind==='gold'?70:85,d:p.kind==='gold'?1.7:2.3,b:now,T:p.kind==='gold'?R(3,2.1):R(1.9,1.1),c:p.c2&&i%3===0?p.c2:p.c,s:R(1.2,.7),tw:p.kind==='gold'||i%4===0})}}
-// 拼字、拼图：从中心散开到位，停一会儿再落下
-function shape([step,pts],cx,cy,hold,flat,big=.95,air=0){Q.push({x:cx,y:cy,b:now,c:GOLD,r:Math.min(W,H)*.6});for(const [x,y,c] of pts)P.push({k:'t',x0:cx,y0:cy,x1:cx+x,y1:cy+y,x:cx,y:cy,b:now,D:R(.75,.45),hold:hold+R(.5),T:hold+1.7,c,r:step*(flat?.46:big),flat,tw:1,vx:x*air+R(30,-30)*air,vy:y*air-R(70)*air,g:air?26:160})}
+// 拼字、拼图：从中心散开到位，停一会儿再落下；still=不落下、不散开，整个一起用这么多秒慢慢变暗（散成一片小点有人看着不舒服）
+function shape([step,pts],cx,cy,hold,flat,big=.95,still=0){Q.push({x:cx,y:cy,b:now,c:GOLD,r:Math.min(W,H)*.6});for(const [x,y,c] of pts)P.push({k:'t',x0:cx,y0:cy,x1:cx+x,y1:cy+y,x:cx,y:cy,b:now,D:R(.75,.45),hold:still?hold:hold+R(.5),T:hold+(still||1.7),c,r:step*(flat?.46:big),flat,still,tw:1,vy:0})}
 function sample(draw,w,h,step,col){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});draw(x);const d=x.getImageData(0,0,w,h).data,o=[];
   for(let j=0;j<h;j+=step)for(let i=0;i<w;i+=step){const k=(Math.floor(j)*w+Math.floor(i))*4;if(d[k+3]>150){const c2=col(d[k],d[k+1],d[k+2]);if(c2)o.push([i-w/2,j-h/2,c2])}}return [step,o]}
 const year=()=>{const w=Math.round(Math.min(W*.86,H*1.25)),h=Math.round(w*.42);return sample(x=>{x.font=`800 ${h*.98}px "Segoe UI",Arial,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(String(yr),w/2,h/2)},w,h,Math.max(6,w/84),()=>R()<.85?GOLD:ORG)};
@@ -98,10 +98,10 @@ function plan(){
   if(!yr&&!to){go(3.35,.36,.34,'peony',PINK,GOLD);go(3.9,.8,.28,'peony',GOLD,WHT);go(4.15,.18,.38,'peony',BLUE,WHT);go(4.85,.62,.26,'ring',TEAL);go(4.95,.4,.38,'gold',GOLD);go(5.55,.86,.36,'peony',RED,PINK)}
   if(to&&note){go(w,.12,.74,'peony',TEAL,GOLD);go(w+.55,.88,.7,'peony',PINK,WHT);go(w+.8,.5,.8,'peony',ORG,WHT);go(w+1.5,.16,.68,'ring',BLUE);go(w+1.6,.7,.78,'gold',GOLD);go(w+2.2,.32,.76,'peony',RED,GOLD)}   // 升空时间和音轨对着的，不能改；只挪到字的下面，不挡字
   else{go(w,.3,.3,'peony',TEAL,GOLD);go(w+.55,.72,.26,'peony',PINK,WHT);go(w+.8,.5,.4,'peony',ORG,WHT);go(w+1.5,.18,.24,'ring',BLUE);go(w+1.6,.6,.36,'gold',GOLD);go(w+2.2,.85,.34,'peony',RED,GOLD)}
-  // 平时：小鲨鱼（第 21 拍）→ 齐放。送朋友那场反过来：齐放 → 小鲨鱼压轴（第 25 拍），它往四周飘散的同时画面淡出，音乐也正好唱完
-  const e=to?9.9:12.9;L.push([z+BT(to?25:21),()=>{to?shape(fish(),W/2,H*.42,1.75,1,.95,.5):shape(fish(),W/2,H*.42,1.9,1);S?.bells([783.99,987.77,1174.66,1568])}]);
+  // 平时：小鲨鱼（第 21 拍）→ 齐放。送朋友那场反过来：齐放 → 小鲨鱼压轴（第 25 拍），整只慢慢变暗的同时画面淡出，音乐也正好唱完
+  const e=to?9.9:12.9;L.push([z+BT(to?25:21),()=>{to?shape(fish(),W/2,H*.42,2,1,.95,1.6):shape(fish(),W/2,H*.42,1.9,1);S?.bells([783.99,987.77,1174.66,1568])}]);
   for(let i=0;i<9;i++)go(e+i*.13,.1+.1*i,R(.42,.18),i%3===1?'gold':'peony',i%3===1?GOLD:pick(),i%2?WHT:0);
-  show={t0:now,L:L.sort((a,b)=>a[0]-b[0]),end:z+(to?16.4:17.6)}}
+  show={t0:now,L:L.sort((a,b)=>a[0]-b[0]),end:z+(to?16.5:17.6)}}
 function fire(dt){
   if(!show)return;const e=now-show.t0;S?.run(e-LEAD());while(show.L.length&&show.L[0][0]<=e)show.L.shift()[1]();if(e>show.end)return over();
   nI=0;if(fw)spr(3,WHT,W/2,H/2,Math.max(W,H)/2,1);else{sk.globalAlpha=1;sk.clearRect(0,0,W,H);sk.globalCompositeOperation='lighter'}
@@ -112,7 +112,7 @@ function fire(dt){
     if(a>p.T)continue;N.push(p);const f=1-a/p.T,tw=p.tw?.55+.45*Math.sin(now*26+p.b*9+p.x):1;
     if(p.k==='s'){const m=Math.exp(-p.d*dt);p.vx*=m;p.vy=p.vy*m+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const h=p.h||(p.h=[]);if(now-(p.ht||0)>.016){p.ht=now;h.unshift(p.x,p.y);if(h.length>22)h.length=22}const al=Math.min(1,f*1.8)*(f<.5?tw:1),z=.5+.4*f;
       for(let i=2;i<h.length;i+=2){const r=B*p.s*z*(1-i/34);spr(0,p.c,h[i],h[i+1],r,al*.42*(1-i/24))}put(p,al,z)}
-    else{if(a<p.hold){const q=out(a/p.D);p.x=p.x0+(p.x1-p.x0)*q;p.y=p.y0+(p.y1-p.y0)*q}else{p.vy+=(p.g??160)*dt;p.y+=p.vy*dt;p.x+=(p.vx||0)*dt}const al=cl(a<p.hold?.72+.28*tw:f*2.2*tw);spr(p.flat?2:0,p.c,p.x,p.y,p.r,p.flat||sk?al:al*(fw.hdr?.75:1.5))}}
+    else{if(a<p.hold){const q=out(a/p.D);p.x=p.x0+(p.x1-p.x0)*q;p.y=p.y0+(p.y1-p.y0)*q}else if(!p.still){p.vy+=160*dt;p.y+=p.vy*dt}const al=cl(p.still?(.72+.28*tw)*Math.min(1,(p.T-a)/p.still):a<p.hold?.72+.28*tw:f*2.2*tw);spr(p.flat?2:0,p.c,p.x,p.y,p.r,p.flat||sk?al:al*(fw.hdr?.75:1.5))}}
   P=[];for(const p of N)Array.isArray(p)?burst(p[1]):P.push(p);flush()}
 const css=`#fwk{position:fixed;inset:0;z-index:1500;background:radial-gradient(120% 80% at 50% 100%,#0a1a3c,#02040c 62%);opacity:0;transition:opacity .7s;cursor:pointer;overflow:hidden}#fwk.on{opacity:1}
 #fwk canvas{position:absolute;inset:0;width:100%;height:100%}#fwk .n{position:absolute;left:0;right:0;top:max(11%,64px);text-align:center;font:700 clamp(24px,4.6vmin,46px)/1.3 "Segoe UI","Microsoft YaHei",Arial,sans-serif;color:#ffd98a;transition:opacity .9s}#fwk .n.off{opacity:0}
