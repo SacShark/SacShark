@@ -69,7 +69,7 @@ let fade=pow(max(0.,1.-t/life),.85);let fl=exp(-t*11.);let r=dot(p,p);let core=e
 return vec4f(c*fade*smoothstep(0.,.06,t)+col*(exp(-r/.02)*.5*fl+core),hot*fade+core*.9);}
 `};
 (() => {
-const N = 2048, FW = 448, CALM = matchMedia('(prefers-reduced-motion:reduce)');
+const PHONE = matchMedia('(pointer:coarse)').matches, N = PHONE ? 1024 : 2048, FW = PHONE ? 384 : 448, SEG = 73, CALM = matchMedia('(prefers-reduced-motion:reduce)');
 function blur(src, R, P) {
 let x0 = N, x1 = -1, y0 = N, y1 = -1; for (let y = 0, i = 0; y < N; y++) for (let x = 0; x < N; x++, i++) if (src[i]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; y1 = y; } if (x1 < 0) return src.slice();
 const g = R * P + 1; x0 = Math.max(0, x0 - g); y0 = Math.max(0, y0 - g); x1 = Math.min(N - 1, x1 + g); y1 = Math.min(N - 1, y1 + g); let w = x1 - x0 + 1, h = y1 - y0 + 1, a = new Float32Array(w * h); const W = 2 * R + 1; for (let y = 0; y < h; y++) a.set(src.subarray((y + y0) * N + x0, (y + y0) * N + x0 + w), y * w);
@@ -84,7 +84,7 @@ g.fillStyle = '#000'; g.fillRect(0, 0, N, N); g.fillStyle = '#fff'; g.textAlign 
 const put = (t, y, px, max, w) => { const f = n => { g.font = `${w} ${Math.round(n)}px ${family()}`; }; f(px * N); const m = g.measureText(t).width; if (m > max * N) f(px * N * max * N / m); g.fillText(t, N / 2, N * y); };
 paint(g, put);
 const d = g.getImageData(0, 0, N, N).data, a = new Float32Array(N * N); for (let i = 0; i < a.length; i++) a[i] = d[i * 4];
-return blur(a, 2, 2);
+return blur(a, N > 1500 ? 2 : 1, 2);
 }
 const back = (o, logo) => relief((g, put) => {
 const no = o.no ? String(o.no) : '', nm = (o.name || '').trim();
@@ -133,17 +133,27 @@ let w=normalize(M*n);var soft=0.;if(!side&&sz<0.&&r<RI){soft=1.-.75*ht(vec2f(-p.
 if(!side&&sz<0.&&r<RI){let h=ht(vec2f(-p.x,-p.y)*.5+.5);o.c=mix(o.c,max(o.c,vec3f(1.,.66,.15)*.8),h);}
 if(!side&&sz>0.){var l=vec3f(0.);for(var i=0;i<${BN};i++){let P=u.P[i];if(P.z<0.||P.z>1.){continue;}let v=vec2f(p.x,-p.y)-P.xy;l+=u.C[i].rgb*exp(-P.z*4.)*exp(-dot(v,v)/.45);}o.c+=o.c*l*1.2;}
 return o;}
-@fragment fn fire(@builtin(position) fc:vec4f)->@location(0) vec4f{
-let M=mat3x3f(u.a.xyz,u.b.xyz,u.c.xyz);let s0=(fc.xy/u.a.w-.5)*2.42*vec2f(1.,-1.);let ro=vec3f(0.,0.,5.)*M;let rd=normalize(vec3f(s0,-5.))*M;
-let f=ro+rd*((H-ro.z)/rd.z);var l=vec3f(0.);if(length(f.xy)>1.){return vec4f(0.);}
-for(var i=0;i<${BN};i++){let P=u.P[i];let K=u.K[i];if(P.z<-.6||K.x<0.){continue;}let q=ro+rd*((K.y-ro.z)/rd.z);let o=vec2f(q.x,-q.y)-P.xy;let sc=u.C[i].w;
-if(P.z<0.){let e=-P.z/.6;let v=o-vec2f(.04*sin(P.w*40.)*e,.95*e*e);if(dot(v,v)>.06){continue;}l+=u.C[i].rgb*(exp(-dot(v,v)/.0007)*1.4+.5*exp(-v.x*v.x/.00012)*smoothstep(.22,0.,v.y)*step(0.,v.y))*(1.-.5*e);continue;}
-if(length(o)>sc*(.2+.42*(1.-exp(-P.z*3.))+select(.05,.15,K.x==2.)*P.z*P.z)){continue;}
-let b=burst(o,P.z,P.w,sc,u.C[i].rgb,i32(K.x));l+=b.rgb*(1.+.35*(u.peak-1.))+vec3f(1.,.95,.85)*b.w*.5*u.peak;}
-return vec4f(l,1.);}
+struct F{@builtin(position) pos:vec4f,@location(0) p:vec2f,@location(1) @interpolate(flat) ab:vec4f,@location(2) @interpolate(flat) tc:vec3f,@location(3) @interpolate(flat) hc:vec3f,@location(4) @interpolate(flat) m:vec4f};
+@vertex fn vf(@builtin(vertex_index) vi:u32,@builtin(instance_index) ii:u32)->F{
+var o:F;o.pos=vec4f(2.,2.,2.,1.);let g=ii/${SEG}u;let e=i32(ii%${SEG}u);let P=u.P[g];let C=u.C[g];let K=u.K[g];let k=i32(K.x);var t=P.z;if(t<-.6||k<0){return o;}
+var cs=array(vec2f(-1.,-1.),vec2f(1.,-1.),vec2f(-1.,1.),vec2f(-1.,1.),vec2f(1.,-1.),vec2f(1.,1.));let c=cs[vi];let gold=vec3f(1.,.74,.3);o.tc=C.rgb;o.hc=C.rgb;var sc=C.w;
+if(e==${SEG-1}){
+if(t<0.){let h=-t/.6;sc=1.;o.p=c*vec2f(.07,.16)+vec2f(0.,.09);o.ab=vec4f(.04*sin(P.w*40.)*h,.95*h*h,0.,0.);o.m=vec4f(-1.,1.-.5*h,0.,0.);}
+else{let fl=exp(-t*11.);if(fl<.01){return o;}o.p=c*.3;o.m=vec4f(-2.,fl,0.,0.);}}
+else{let i=e/4;let j=e%4;var ns=array(12,14,11,16,18);let n=ns[k];if(t<0.||i>=n){return o;}
+let life=select(1.4,1.75,k==2);if(t>=life){return o;}let del=select(.13+.56*t,.3+.45*t,k==2);let w=.0155*(1.-.3*t);
+if(k==2||(k==0&&(i&1)==1)||(k==3&&i>=10)||(k==4&&t<.42)){o.tc=gold;if(k!=2){o.hc=gold;}}
+let b=at(k,i,max(0.,t-del*f32(j)*.25),P.w);let a=at(k,i,max(0.,t-del*f32(j+1)*.25),P.w);let v=b-a;let len=length(v);let x=select(vec2f(1.,0.),v/max(len,1e-5),len>1e-5);let R=w*4.5;
+o.p=(a+b)*.5+x*c.x*(len*.5+R)+vec2f(-x.y,x.x)*c.y*R;o.ab=vec4f(b,a);o.m=vec4f(f32(j),w,pow(max(0.,1.-t/life),.85)*smoothstep(0.,.06,t),min(1.,t*1.1));}
+let q=P.xy+o.p*sc+select(vec2f(0.),o.ab.xy,o.m.x==-1.);let W=mat3x3f(u.a.xyz,u.b.xyz,u.c.xyz)*vec3f(q.x,-q.y,K.y);let z=1.-W.z/5.;o.pos=vec4f(W.xy/1.21,.5*z,z);return o;}
+@fragment fn fire(o:F)->@location(0) vec4f{let hi=1.+.35*(u.peak-1.);let wh=vec3f(1.,.95,.85)*.5*u.peak;
+if(o.m.x==-1.){let v=o.p;return vec4f(o.tc*(exp(-dot(v,v)/.0007)*1.4+.5*exp(-v.x*v.x/.00012)*smoothstep(.22,0.,v.y)*step(0.,v.y))*o.m.y,1.);}
+if(o.m.x==-2.){let r=dot(o.p,o.p);let fl=o.m.y;let core=exp(-r/(.0016+.004*fl))*fl;return vec4f(o.tc*(max(0.,exp(-r/.02)-.011)*.5*fl+core)*hi+wh*core*.9,1.);}
+let w=o.m.y;let d=sd(o.p,o.ab.xy,o.ab.zw);let l=1.-(o.m.x+d.y)*.25;let v=exp(-d.x/(w*w))*1.6+max(0.,exp(-d.x/(w*w*9.))-.105)*.33;
+return vec4f((mix(o.tc,o.hc,smoothstep(.55,.95,l))*v*mix(.12+.88*l,.5+.5*l,o.m.w)*hi+wh*exp(-d.x/(w*w*.5))*smoothstep(.7,1.,l)*.6)*o.m.z,1.);}
 @fragment fn fs(@builtin(position) fc:vec4f)->@location(0) vec4f{
 let M=mat3x3f(u.a.xyz,u.b.xyz,u.c.xyz);let k=2.42/u.res.y;let s0=(fc.xy-.5*u.res)*k*vec2f(1.,-1.);
-var c=vec4f(0.);if(length(s0)<1.13){let P=min(u.peak,2.1);let big=u.res.y>700.;var h=shade(s0,M);
+var c=vec4f(0.);if(length(s0)<1.13){let P=min(u.peak,2.1);let big=u.b.w>.5||u.res.y>700.;var h=shade(s0,M);
 if(big&&h.f>.5){c=finish(squash(vec4f(h.c,1.)),P);}
 else{let A=select(3,2,big);let F=f32(A);for(var i=0;i<A;i++){for(var j=0;j<A;j++){h=shade(s0+((vec2f(f32(i),f32(j))+.5)/F-.5)*k,M);c+=squash(vec4f(h.c*h.a,h.a));}}c=finish(c/(F*F),P);}}
 let ro=vec3f(0.,0.,5.)*M;let rd=normalize(vec3f(s0,-5.))*M;
@@ -151,10 +161,11 @@ if(ro.z>0.){let f=ro+rd*((H-ro.z)/rd.z);let win=smoothstep(RI,RI-.012,length(f.x
 if(win>0.){let tx=smoothstep(.2,.55,hf(vec2f(f.x,-f.y)*.5+.5));let l=textureSampleLevel(tf,smp,fc.xy/u.res,0.).rgb*(1.-.94*tx);c=vec4f(c.rgb+l*win*smoothstep(.05,.6,ro.z/5.),max(c.a,win));}}
 var g=0.;for(var i=0;i<3;i++){g+=star(vec2f(s0.x,-s0.y),u.S[i]);}
 return vec4f(c.rgb+vec3f(1.,.90,.66)*g*(.5+.4*min(u.peak,2.1)),clamp(c.a+g*.6,0.,1.));}`;
+const LEVELS = [[3, 14, 21], [2, 14, 21], [1.5, 14, 38], [1.25, 30, 48]];
 const GOLD = [1, .66, .18], COLORS = [[1, .14, .2], [.16, .66, 1], [1, .3, .66], GOLD, [.7, .28, 1]];
 window.Coin3D = (cv, opt = {}) => {
 const o = { no: 0, name: '', label: '2027', logo: '/coin-logo.png', sign: '/coin-sign.png', ...opt }; let gpu = null, raf = 0, dead = false, img = null, sign = null, t = 0, last = 0;
-let q = 3, slow = 16, calmAt = performance.now() + 2500, yaw = -.5, pitch = .1, vy = 0, vp = 0, side = 0, drag = null, moved = 0, idle = 0, seq = 0, n = 0, kind = 0, at = [0, 0]; let B = [];
+let lv = (o.lite ?? PHONE) ? 1 : 0, slow = 16, calmAt = performance.now() + 2500, yaw = -.5, pitch = .1, vy = 0, vp = 0, side = 0, drag = null, moved = 0, idle = 0, seq = 0, n = 0, kind = 0, at = [0, 0]; let B = [];
 const redo = () => { if (!gpu) return; const { dev, pipe, buf, smp } = gpu; gpu.b?.destroy(); const x = gpu.b = dev.createTexture({ size: [N, N], format: 'rgba8unorm', usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST }); dev.queue.writeTexture({ texture: x }, both(o, img, sign), { bytesPerRow: N * 4 }, [N, N]);
 gpu.bg = dev.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: buf } }, { binding: 1, resource: smp }, { binding: 2, resource: x.createView() }, { binding: 3, resource: gpu.fire.createView() }] }); };
 async function init() {
@@ -162,17 +173,17 @@ if (!window.NYLook || typeof GOLD_LIB === 'undefined') return false;
 const dev = await (window.ThinkOrb ? ThinkOrb.device() : (async () => { const a = await navigator.gpu?.requestAdapter(); return a ? a.requestDevice() : null; })()); if (!dev || dead) return false;
 const ctx = cv.getContext('webgpu'); if (!ctx) return false; let ok = false;
 for (const colorSpace of ['display-p3', 'srgb']) try { ctx.configure({ device: dev, format: 'rgba16float', alphaMode: 'premultiplied', toneMapping: { mode: 'extended' }, colorSpace }); ok = true; break; } catch {  } if (!ok) return false;
-const m = dev.createShaderModule({ code: WGSL() }), [pipe, firePipe] = await Promise.all(['fs', 'fire'].map(e => dev.createRenderPipelineAsync({ layout: 'auto', vertex: { module: m, entryPoint: 'vs' }, fragment: { module: m, entryPoint: e, targets: [{ format: 'rgba16float' }] }, primitive: { topology: 'triangle-list' } })));
+const m = dev.createShaderModule({ code: WGSL() }), [pipe, firePipe] = await Promise.all([['vs', 'fs'], ['vf', 'fire', { color: { operation: 'max', srcFactor: 'one', dstFactor: 'one' }, alpha: { operation: 'max', srcFactor: 'one', dstFactor: 'one' } }]].map(([v, f, blend]) => dev.createRenderPipelineAsync({ layout: 'auto', vertex: { module: m, entryPoint: v }, fragment: { module: m, entryPoint: f, targets: [{ format: 'rgba16float', ...(blend && { blend }) }] }, primitive: { topology: 'triangle-list' } })));
 const pic = async u => { try { const i = new Image(); i.src = u; await i.decode(); return i; } catch { return null; } }; [img, sign] = await Promise.all([o.logo && pic(o.logo), o.sign && pic(o.sign)]);
 if (dead) return false; dev.lost.then(() => { dead = true; cancelAnimationFrame(raf); });
 gpu = { dev, ctx, pipe, firePipe, fire: dev.createTexture({ size: [FW, FW], format: 'rgba16float', usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.RENDER_ATTACHMENT }), buf: dev.createBuffer({ size: 64 + BN * 48 + 48, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }), smp: dev.createSampler({ magFilter: 'linear', minFilter: 'linear' }), peak: matchMedia('(dynamic-range: high)').matches ? 3.6 : 1.2 };
 gpu.fg = dev.createBindGroup({ layout: firePipe.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: gpu.buf } }] }); redo(); last = performance.now(); raf = requestAnimationFrame(frame); return true;
 }
 function frame(ts) {
-raf = requestAnimationFrame(frame); if (document.hidden || !cv.offsetParent) { last = ts; return; } if (ts - last < (idle > 30 ? 30 : 14)) return;
-if (ts - last < 100 && idle < 30) { slow += ((ts - last) - slow) * .04; if (slow > 24 && ts > calmAt) { q = Math.max(2, q - .5); slow = 16; calmAt = ts + 1500; } }
+raf = requestAnimationFrame(frame); if (document.hidden || !cv.offsetParent) { last = ts; return; } if (ts - last < (idle > 30 ? 30 : LEVELS[lv][1])) return;
+if (ts - last < 400 && idle < 30) { slow += (ts - last - slow) * .05; if (slow > LEVELS[lv][2] && ts > calmAt) { if (lv < LEVELS.length - 1) lv++; else if (o.onslow) { o.onslow(); return; } slow = LEVELS[lv][1] + 3; calmAt = ts + 1500; } }
 const dt = Math.min(.05, (ts - last) / 1000), calm = CALM.matches; last = ts; if (!calm || !t) t += dt;
-const S = Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, q)); if (S && cv.width !== S) cv.width = cv.height = S;
+const S = Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, LEVELS[lv][0])); if (S && cv.width !== S) cv.width = cv.height = S;
 if (!drag) { idle += dt; const sway = calm ? 0 : Math.min(1, idle / 1.5), ty = side * Math.PI + .38 * Math.sin(t * .7) * sway, tp = .2 * Math.sin(t * .53 + 1) * sway; vy += ((ty - yaw) * 26 - vy * 7.5) * dt; vp += ((tp - pitch) * 26 - vp * 7.5) * dt; yaw += vy * dt; pitch += vp * dt; }
 if (calm && !B.length) B = [{ x: 0, y: -.05, s: 1.7, q: .3, t: t - .5, k: 0, z: 0, c: GOLD }];
 if (!calm) {
@@ -180,10 +191,10 @@ if (t >= seq) { let k; do k = Math.floor(Math.random() * 5); while (k === kind |
 const big = n % 4 === 0; B.push({ x: p[0] * (big ? .4 : 1), y: big ? p[1] * .4 - .14 : p[1], s: big ? 1.7 : .8 + .45 * Math.random(), q: Math.random(), t: t + (n ? .6 : 0), k, z: big ? -.05 : -.12 - .3 * Math.random(), c: COLORS[n % COLORS.length] }); n++; seq = t + (big ? .5 : .34); }
 B = B.filter(b => t - b.t < 1.75).slice(-BN);
 }
-const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), M = [cy, sp * sy, -cp * sy, FW, 0, cp, sp, 0, sy, -sp * cy, cp * cy, 0], P = [], C = [], K = []; for (let i = 0; i < BN; i++) { const b = B[i]; P.push(...(b ? [b.x, b.y, t - b.t, b.q] : [0, 0, -9, 0])); C.push(...(b ? b.c : [0, 0, 0]), b ? b.s : 1); K.push(b ? b.k : -1, b ? b.z : 0, 0, 0); }
+const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), M = [cy, sp * sy, -cp * sy, FW, 0, cp, sp, lv ? 1 : 0, sy, -sp * cy, cp * cy, 0], P = [], C = [], K = []; for (let i = 0; i < BN; i++) { const b = B[i]; P.push(...(b ? [b.x, b.y, t - b.t, b.q] : [0, 0, -9, 0])); C.push(...(b ? b.c : [0, 0, 0]), b ? b.s : 1); K.push(b ? b.k : -1, b ? b.z : 0, 0, 0); }
 const zf = (cp * cy > 0 ? 1 : -1) * .07, star = (a, v, w) => { const x = .972 * Math.cos(a), y = .972 * Math.sin(a); return [M[0] * x + M[8] * zf, -(M[1] * x + M[5] * y + M[9] * zf), v * Math.min(1, Math.abs(cp * cy) * 1.6), w]; }, tw = (f, q) => .5 + .5 * Math.sin(t * f + q), SUN = 2.16;
 const { dev, ctx, pipe, buf, bg, peak } = gpu; dev.queue.writeBuffer(buf, 0, new Float32Array([cv.width, cv.height, t, peak, ...M, ...P, ...C, ...K, ...star(SUN + .1 * Math.sin(t * .7), .75 + .6 * tw(1.9, 0), .2), ...star(SUN - 1.1 + .1 * Math.sin(t * .9), .6 * tw(1.3, 2) ** 2, .14), ...star(SUN + Math.PI - .3, .7 * tw(1.7, 4) ** 3, .13)]));
-const enc = dev.createCommandEncoder(); if (cp * cy > 0) { const f = enc.beginRenderPass({ colorAttachments: [{ view: gpu.fire.createView(), loadOp: 'clear', clearValue: { r: 0, g: 0, b: 0, a: 0 }, storeOp: 'store' }] }); f.setPipeline(gpu.firePipe); f.setBindGroup(0, gpu.fg); f.draw(3); f.end(); }
+const enc = dev.createCommandEncoder(); if (cp * cy > 0) { const f = enc.beginRenderPass({ colorAttachments: [{ view: gpu.fire.createView(), loadOp: 'clear', clearValue: { r: 0, g: 0, b: 0, a: 0 }, storeOp: 'store' }] }); f.setPipeline(gpu.firePipe); f.setBindGroup(0, gpu.fg); f.draw(6, BN * SEG); f.end(); }
 const ps = enc.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(), loadOp: 'clear', clearValue: { r: 0, g: 0, b: 0, a: 0 }, storeOp: 'store' }] }); ps.setPipeline(pipe); ps.setBindGroup(0, bg); ps.draw(3); ps.end(); dev.queue.submit([enc.finish()]);
 }
 cv.style.touchAction = 'pan-y'; cv.style.cursor = 'grab';
@@ -196,9 +207,9 @@ return { ready: init().catch(e => { console.error('[coin] ' + e.message); return
 })();
 (()=>{const P=new URLSearchParams(location.search),l=(P.get('lang')||navigator.language||'en').toLowerCase(),k=/^zh-(tw|hk|mo|hant)/.test(l)?'tw':l.slice(0,2),q=s=>document.getElementById(s),v=q('v');
 const T={zh:['2027 跨年','按住转一转，点一下翻面'],tw:['2027 跨年','按住轉一轉，點一下翻面'],ja:['2027 新年','ドラッグで回転、タップで裏返し'],ko:['2027 새해','드래그해서 돌리고, 탭해서 뒤집기'],es:['Año Nuevo 2027','Arrastra para girarla, toca para voltearla'],fr:['Nouvel An 2027','Glissez pour la faire tourner, touchez pour la retourner']}[k]||['New Year 2027','Drag to spin, tap to flip'];document.documentElement.lang=k==='tw'?'zh-Hant':T[0]==='New Year 2027'?'en':k;
-const C=window.COIN=Coin3D(q('c'),{no:37,label:T[0],logo:'/coin/logo.png',sign:'/coin/sign.png'});
-C.ready.then(ok=>{window.OK=ok;if(ok){q('h').textContent=T[1];return}
-q('c').hidden=true;v.hidden=false;v.src='/coin/coin.mp4';const go=()=>v.play().catch(()=>{});go();addEventListener('touchend',go);addEventListener('click',go)})})();
+const C=window.COIN=Coin3D(q('c'),{no:37,label:T[0],lite:P.has('lite')||undefined,onslow:()=>{C.stop();film()},logo:'/coin/logo.png',sign:'/coin/sign.png'});
+const film=()=>{q('h').textContent='';q('c').hidden=true;v.hidden=false;v.src='/coin/coin.mp4';const go=()=>v.play().catch(()=>{});go();addEventListener('touchend',go);addEventListener('click',go)};
+C.ready.then(ok=>{window.OK=ok;ok?q('h').textContent=T[1]:film()})})();
 </script>
 </body>
 </html>
