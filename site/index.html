@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SacShark · Ask once. It gets done.</title>
 <link rel="canonical" href="https://sacshark.com/">
-<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/"><link rel="alternate" hreflang="en" href="https://sacshark.com/"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh"><!-- /langs -->
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/"><link rel="alternate" hreflang="en" href="https://sacshark.com/"><link rel="alternate" hreflang="ja" href="https://sacshark.com/jp"><link rel="alternate" hreflang="ko" href="https://sacshark.com/kr"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh"><!-- /langs -->
 <script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
 <meta name="description" content="SacShark is a voice-first desktop AI assistant. It replies in a second or two, then puts Claude Code or Codex to work in the background. Free for Windows and macOS.">
 <meta property="og:title" content="SacShark · Ask once. It gets done.">
@@ -229,7 +229,7 @@
 <script>
   // 语言：先看上次手动选的，再看浏览器语言
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-    var o = /^(ja|ko|tw|zh)/.exec(s || (navigator.language || '').toLowerCase().replace(/^zh-(hant|tw|hk|mo).*/, 'tw')); if (o) { l = o[1] === 'zh' ? 'zh' : 'en'; location.replace('/' + o[1] + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash); }   // 有独立网址的语言
+    var o = /^(ja|ko|tw|zh)/.exec(s || (navigator.language || '').toLowerCase().replace(/^zh-(hant|tw|hk|mo).*/, 'tw')); if (o) { l = o[1] === 'zh' ? 'zh' : 'en'; location.replace('/' + ({ ja: 'jp', ko: 'kr' }[o[1]] || o[1]) + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash); }   // 有独立网址的语言
     document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     if (l === 'zh') document.title = 'SacShark 口袋鲨鱼 · 说一句，事情就办好';
     document.documentElement.classList.add('js'); var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();

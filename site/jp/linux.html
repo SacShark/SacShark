@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>リリースノートとダウンロード｜SacShark</title>
-<link rel="canonical" href="https://sacshark.com/ja/changelog">
-<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="en" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/changelog"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/changelog"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/changelog"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/changelog"><!-- /langs -->
+<title>SacShark Linux版（ベータ）</title>
+<link rel="canonical" href="https://sacshark.com/jp/linux">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/linux"><link rel="alternate" hreflang="en" href="https://sacshark.com/linux"><link rel="alternate" hreflang="ja" href="https://sacshark.com/jp/linux"><link rel="alternate" hreflang="ko" href="https://sacshark.com/kr/linux"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/linux"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/linux"><!-- /langs -->
 <script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
-<meta name="description" content="SacSharkの各バージョンの変更点と、最近のバージョンのインストーラー。">
+<meta name="description" content="SacShark Linux版（ベータ）を無料でダウンロードできます。UbuntuとDebianには.debを、Arch、CachyOS、FedoraなどにはAppImageをご用意しています。">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <style>
@@ -58,8 +58,14 @@
   .latest .get a { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); }
   .latest .get small { color:inherit; }
   .gone { color:var(--dim); font-size:14px; margin:12px 0 0; }
+  h2 { margin-top:34px; } .body p { margin:8px 0 0; } .body a { color:var(--acc-text); } .body li { font-size:16px; }
   :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px; }
   @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
+  .get a.dl { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); } .get a.dl small { color:inherit; }
+  ol { margin:8px 0 0; padding-left:22px; } ol li { color:var(--fg); }
+  .sum256 { font-size:14px; color:var(--dim); } .sum256 code { word-break:break-all; font-size:13px; }
+  pre { margin:8px 0 0; padding:12px 14px; overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; font:14px/1.6 ui-monospace, Consolas, monospace; }
+  .get a { display:flex; flex-direction:column; } .get small { margin-left:0; }
   html.ja body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic Medium", "Meiryo", sans-serif; }
   html.ja { line-break:strict; } html.ja :is(h1, h2, h3, button, .btn, .sub, #dlg .lead, .note) { word-break:auto-phrase; } html.ja .w { display:inline-block; } html.ja :is(main, dialog, p, li, figcaption) { word-break:auto-phrase; text-wrap:pretty; } html.ja :is(.lead, .sub, .note, figcaption) { text-wrap:balance; }
 </style>
@@ -73,15 +79,39 @@
 <div class="langsw"><button class="theme" id="themeBtn"></button></div>
 <script src="/langsw.js"></script>
 <main>
-  <a class="home" href="/ja"><img src="/logo.png" alt="">SacShark</a>
-  <h1 class="en">リリースノートとダウンロード</h1>
+  <a class="home" href="/jp"><img src="/logo.png" alt="">SacShark</a>
+  <div class="body">
+  <h1 class="en">SacShark Linux版 <span class="new">ベータ</span></h1>
   
-  <p class="lead en">最近リリースされたバージョンのインストーラーを配布しています。バージョン0.2.3以降は、旧バージョンをインストールしても自動的に最新版に更新されます。<b>元のバージョンに戻すには、アプリの「設定」→「バージョン」を選択してください。</b></p>
+  <p class="en lead">無料。IntelまたはAMDの64ビットプロセッサーを搭載したパソコンに対応しています。バージョン0.6.5。</p>
   
-  <div id="list" aria-live="polite"></div>
-  <p class="gone"><a href="mailto:feedback@sacshark.com" data-feedback><span class="en">バージョンに問題があったら、お知らせください</span></a></p>
+  <p class="get"><a class="dl" href="https://dl.sacshark.com/releases/v0.6.5/SacShark-0.6.5-amd64.deb"><span class="en">.debをダウンロード</span><small class="en">Ubuntu、Debian、Linux Mint · 269MB</small></a><a class="dl" href="https://dl.sacshark.com/releases/v0.6.5/SacShark-0.6.5-x86_64.AppImage"><span class="en">AppImageをダウンロード</span><small class="en">CachyOS、Arch、Fedoraなど · 315MB</small></a></p>
+  <p class="en"><b>AIが誤って別のファイルを変更または削除することがあります。大切なファイルは事前にバックアップしてください。</b>ダウンロードすると、<a href="/terms?lang=ja">利用規約</a>に同意したものとみなされます。<a href="/privacy?lang=ja">プライバシーポリシー</a>もご覧ください。</p>
+  
+  <h2 class="en">インストール</h2>
+  
+  <p class="en">ダウンロードフォルダーで端末を開きます。</p>
+  
+  <p>.deb</p>
+  <pre>sudo apt install ./SacShark-0.6.5-amd64.deb</pre>
+  <p>AppImage</p>
+  <pre>chmod +x SacShark-0.6.5-x86_64.AppImage
+./SacShark-0.6.5-x86_64.AppImage</pre>
+  <h2 class="en">はじめる前に</h2>
+  
+  <ul class="en"><li>初期のベータ版です。動作を確認したのは仮想環境のUbuntuデスクトップだけなので、お使いのパソコンでは問題が起きることがあります。</li><li>新しいバージョンはバックグラウンドでダウンロードされます。SacSharkで更新を選ぶか、一度終了して開き直すと切り替わります。</li><li>AIサービスのAPIキーは、GNOMEキーリングまたはKDEウォレットで暗号化します。どちらもない場合は、暗号化せずに保存するかどうかを選べます。</li><li>ウィンドウを閉じても、SacSharkは動作を続けます。終了するには、「設定」→「一般」→「SacSharkを終了」を選びます。</li></ul>
+  
+  <h2 class="en">Linux版でまだ使えない機能</h2>
+  
+  <ul class="en"><li>ほかのアプリの操作、音声によるスクロールや拡大・縮小</li><li>どのアプリを使用中でも使える音声入力キー</li><li>オンライン会議での相手の声の記録。会議の記録に使われるのは、マイクで拾った音声だけです。</li><li>録音ファイルの読み込み</li></ul>
+  
+  <h2 class="en">お困りのときは</h2>
+  
+  <p class="en">SacSharkの「設定」→「一般」→「フィードバック」からお知らせください。お使いのディストリビューションとデスクトップ環境（例：CachyOSとKDE）もお書き添えください。</p>
+  
+  <p class="sum256">SHA-256<br>.deb <code>9c939946928cfa5f08acaa2bda291b65575b49ed04a66f7ec2996d58237f44a0</code><br>AppImage <code>218e5756c92f9e58a8359252cf9e999dde8ade46211ba45f4dd6ea8bba99d87f</code></p>
+  </div>
 </main>
-<script src="/feedback.js" defer></script>
 <script>
   // 深色/浅色切换：按钮显示要切到的那个；选过就记住
   (function(){
@@ -91,30 +121,6 @@
       b.title = d ? (zh ? '切换到浅色' : 'ライトモードに切り替え') : (zh ? '切换到深色' : 'ダークモードに切り替え'); b.setAttribute('aria-label', b.title); }
     b.onclick = function(){ var n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); paint(); };
     matchMedia('(prefers-color-scheme: light)').addEventListener('change', paint); paint();
-  })();
-  // 内容来自 changelog.json（发版时由 scripts/release-notes.mjs 生成）
-  (function(){
-    var zh = document.documentElement.classList.contains('zh'), box = document.getElementById('list');
-    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-    var T = window.SITE_T || {}, own = window.SITE_LANG;   // 其它语言的页面（scripts/site-lang.mjs 生成）会带上这两个
-    function L(z, e){ return zh ? z : T[e] || e; }
-    function link(v, name, file, size){ var a = el('a', '', L('下载 ' + name, name)); a.href = 'https://dl.sacshark.com/releases/v' + v + '/' + file; a.appendChild(el('small', '', Math.round(size / 1e6) + ' MB')); return a; }
-    fetch('/changelog.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
-      j.versions.forEach(function(x, i){
-        var t = zh ? x.zh : (own && x[own]) || x.en, a = el('article', i ? '' : 'latest'), top = el('div', 'top'), day = zh && x.zhDate || x.date, d = new Date(day + 'T12:00:00'); a.id = 'v' + x.v;
-        top.appendChild(el('h2', '', 'v' + x.v)); var time = el('time', '', d.toLocaleDateString(zh ? 'zh-CN' : own ? document.documentElement.lang : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })); time.dateTime = day; top.appendChild(time);
-        if (!i) top.appendChild(el('span', 'new', L('最新版', 'Latest')));
-        a.appendChild(top); if (x.label) a.appendChild(el('p', 'label', zh ? x.label.zh : (own && x.label[own]) || x.label.en)); a.appendChild(el('p', 'sum', t.summary));
-        var s = x.size || {}, g = el('div', 'get');
-        if (s.win) g.appendChild(link(x.v, L('Windows 版', 'Windows'), 'SacShark-Setup-' + x.v + '.exe', s.win));
-        if (s.mac) g.appendChild(link(x.v, L('Mac 版', 'Mac'), (s.macDir || '') + 'SacShark-' + x.v + '-arm64.dmg', s.mac));
-        a.appendChild(g.children.length ? g : el('p', 'gone', L('这个版本已不提供安装包。', 'The installer for this version is no longer available.')));
-        var de = el('details'), ul = el('ul'); de.appendChild(el('summary', '', L('更新内容（{0} 项）', "What's new ({0})").replace('{0}', t.items.length)));
-        t.items.forEach(function(s){ ul.appendChild(el('li', '', s)); }); de.appendChild(ul); if (!i || location.hash === '#v' + x.v) de.open = true; a.appendChild(de);
-        box.appendChild(a);
-      });
-      var at = /^#v[\d.]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView();
-    }).catch(function(){ box.appendChild(el('p', 'gone', L('更新记录没有加载出来，请刷新重试。', "The release notes didn't load. Please refresh and try again."))); });
   })();
 </script>
 </body>

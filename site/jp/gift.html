@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="ko" data-lang="en">
+<html lang="ja" data-lang="en">
 <!-- 由 scripts/site-gift.mjs 生成，别直接改 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>불꽃놀이 선물이에요 🎆</title>
-<meta name="description" content="이름을 적고 링크를 보내세요. 친구가 열면 밤하늘에 이름이 떠올라요.">
+<title>花火をどうぞ 🎆</title>
+<meta name="description" content="名前を入れてリンクを送るだけ。開くと、夜空に名前が浮かびます。">
 <meta name="theme-color" content="#040916">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icon.png">
-<link rel="canonical" href="https://sacshark.com/ko/gift">
-<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/gift"><link rel="alternate" hreflang="en" href="https://sacshark.com/gift"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/gift"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/gift"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/gift"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/gift"><link rel="alternate" hreflang="es" href="https://sacshark.com/es/gift"><link rel="alternate" hreflang="fr" href="https://sacshark.com/fr/gift"><!-- /langs -->
+<link rel="canonical" href="https://sacshark.com/jp/gift">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/gift"><link rel="alternate" hreflang="en" href="https://sacshark.com/gift"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/gift"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/gift"><link rel="alternate" hreflang="ja" href="https://sacshark.com/jp/gift"><link rel="alternate" hreflang="ko" href="https://sacshark.com/kr/gift"><link rel="alternate" hreflang="es" href="https://sacshark.com/es/gift"><link rel="alternate" hreflang="fr" href="https://sacshark.com/fr/gift"><!-- /langs -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://sacshark.com/ko/gift">
-<meta property="og:title" content="불꽃놀이 선물이에요 🎆">
-<meta property="og:description" content="이름을 적고 링크를 보내세요. 친구가 열면 밤하늘에 이름이 떠올라요.">
+<meta property="og:url" content="https://sacshark.com/jp/gift">
+<meta property="og:title" content="花火をどうぞ 🎆">
+<meta property="og:description" content="名前を入れてリンクを送るだけ。開くと、夜空に名前が浮かびます。">
 <meta property="og:image" content="https://sacshark.com/share-gift.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,34 +36,34 @@ button:hover,.b:hover{border-color:#ffffff80}button:active{transform:scale(.98)}
 .by{display:flex;align-items:center;gap:14px;margin-top:44px;padding:16px 18px;border-radius:18px;border:1px solid #ffffff1f;background:#0b173366;text-align:left;font-size:14.5px;line-height:1.55;color:#c4d0e8}.by img{flex:none;width:52px;height:52px;border-radius:13px}.by a{color:#ffd98a;white-space:nowrap}
 footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center;font-size:13px;line-height:2.1}footer a{color:#8191b8;text-decoration:none;margin:0 7px;white-space:nowrap}footer a:hover{color:#fff}footer [aria-current]{color:#c4d0e8}
 </style>
-<script>window.SITE_T={"Click to skip the countdown":"클릭하면 카운트다운을 건너뛰어요","Click to close":"클릭하면 닫혀요","Sound on":"소리: 켬","Sound off":"소리: 끔"}</script>
+<script>window.SITE_T={"Click to skip the countdown":"クリックでカウントダウンをスキップ","Click to close":"クリックで閉じる","Sound on":"サウンド：オン","Sound off":"サウンド：オフ"}</script>
 </head>
 <body>
 <canvas id="st" aria-hidden="true"></canvas>
 <main>
   <section id="s">
-    <h1>친구에게 불꽃놀이 보내기</h1>
-    <p>이름을 적고 링크를 보내세요. 친구가 열면 밤하늘에 이름이 떠올라요.</p>
+    <h1>友だちに花火を贈る</h1>
+    <p>名前を入れてリンクを送るだけ。開くと、夜空に名前が浮かびます。</p>
     <form id="f" autocomplete="off">
-      <label for="n">친구 이름</label>
-      <input id="n" maxlength="40" enterkeyhint="done" spellcheck="false" autocomplete="off" data-1p-ignore placeholder="예: 지수">
+      <label for="n">友だちの名前</label>
+      <input id="n" maxlength="40" enterkeyhint="done" spellcheck="false" autocomplete="off" data-1p-ignore placeholder="例：ゆき">
       <div class="lk" id="lk"></div>
-      <div class="row"><button type="button" id="see">미리 보기</button><button type="submit" class="go" id="cp">링크 복사</button></div>
+      <div class="row"><button type="button" id="see">見てみる</button><button type="submit" class="go" id="cp">リンクをコピー</button></div>
     </form>
     <p class="say" id="say" role="status"></p>
-    <p class="priv">이름은 링크 안에만 있어요. 저희는 볼 수 없어요.</p>
+    <p class="priv">名前はリンクの中だけ。こちらには届きません。</p>
   </section>
   <section id="r" hidden>
     <h1 id="rh"></h1>
-    <div id="r1"><button type="button" class="go" id="open">열어 보기</button><p class="hint">소리가 나요 (약 20초)</p></div>
-    <div id="r2" hidden><div class="row"><button type="button" id="again">다시 보기</button><button type="button" class="go" id="back" style="min-height:52px;padding:8px 20px;margin:0;font-size:16px">나도 보내기</button></div></div>
+    <div id="r1"><button type="button" class="go" id="open">開く</button><p class="hint">音が出ます（約20秒）</p></div>
+    <div id="r2" hidden><div class="row"><button type="button" id="again">もう一度見る</button><button type="button" class="go" id="back" style="min-height:52px;padding:8px 20px;margin:0;font-size:16px">自分も贈る</button></div></div>
   </section>
-  <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>SacShark가 보내 드렸어요. 말만 하면 컴퓨터 일을 대신 해주는 무료 AI 비서예요. <a href="/ko">무엇을 할 수 있는지 보기</a></span></div>
+  <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>SacSharkからの花火です。話しかけるだけでパソコンの作業を片づける、無料のAIアシスタント。 <a href="/jp">できることを見る</a></span></div>
 </main>
-<footer><a href="/gift" lang="en" data-l="en">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/ja/gift" lang="ja" data-l="ja">日本語</a><a href="/ko/gift" lang="ko" data-l="ko" aria-current="page">한국어</a><a href="/es/gift" lang="es" data-l="es">Español</a><a href="/fr/gift" lang="fr" data-l="fr">Français</a></footer>
+<footer><a href="/gift" lang="en" data-l="en">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/jp/gift" lang="ja" data-l="ja" aria-current="page">日本語</a><a href="/kr/gift" lang="ko" data-l="ko">한국어</a><a href="/es/gift" lang="es" data-l="es">Español</a><a href="/fr/gift" lang="fr" data-l="fr">Français</a></footer>
 <script>
 (function () {
-  var T = {"copy":"링크 복사","share":"보내기","ok":"복사했어요. 친구에게 붙여넣어 보내세요","no":"복사하지 못했어요. 위 링크를 길게 눌러 주세요","empty":"이름을 먼저 적어 주세요","long":"이름이 길어서 불꽃놀이에는 ‘{n}’까지만 나와요","msg":"{n}님, 불꽃놀이 선물이에요 🎆","rh":"{n}님에게 불꽃놀이가 도착했어요","ny":"새해 복\n많이 받으세요","done":"{n}님, 새해 복 많이 받으세요","end":"{n}님, 불꽃놀이 어떠셨어요?"}, $ = function (i) { return document.getElementById(i); };
+  var T = {"copy":"リンクをコピー","share":"送る","ok":"コピーしました。友だちに送ってください","no":"コピーできませんでした。上のリンクを長押ししてください","empty":"名前を入力してください","long":"少し長いので、花火では「{n}」と表示されます","msg":"{n}さんへ、花火を贈ります 🎆","rh":"{n}さんに花火が届きました","ny":"よい\nお年を","ny2":"あけまして\nおめでとう","done":"{n}さん、よいお年を","done2":"{n}さん、あけましておめでとう","end":"{n}さん、花火はいかがでしたか"}, $ = function (i) { return document.getElementById(i); };
   // 只留文字、数字和几种连接符：名字里塞不进网址和表情；太长就截断：一个汉字算 2，一个字母算 1；有汉字、假名、韩文的最多 16，其余最多 24（放烟花时在空格处分两行），单个词最多 16
   var cut = false;   // 上一次 clean 有没有因为太长截短
   function clean(s) {

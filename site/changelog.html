@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release notes and downloads · SacShark</title>
 <link rel="canonical" href="https://sacshark.com/changelog">
-<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="en" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/changelog"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/changelog"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/changelog"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/changelog"><!-- /langs -->
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="en" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="ja" href="https://sacshark.com/jp/changelog"><link rel="alternate" hreflang="ko" href="https://sacshark.com/kr/changelog"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/changelog"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/changelog"><!-- /langs -->
 <script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
 <meta name="description" content="What changed in each version of SacShark, with installers for recent versions.">
 <link rel="icon" href="favicon.png">
@@ -63,7 +63,7 @@
 </style>
 <script>
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-    var o = /^(ja|ko|tw|zh)/.exec(s || (navigator.language || '').toLowerCase().replace(/^zh-(hant|tw|hk|mo).*/, 'tw')); if (o) { l = o[1] === 'zh' ? 'zh' : 'en'; location.replace('/' + o[1] + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash); }   // 有独立网址的语言
+    var o = /^(ja|ko|tw|zh)/.exec(s || (navigator.language || '').toLowerCase().replace(/^zh-(hant|tw|hk|mo).*/, 'tw')); if (o) { l = o[1] === 'zh' ? 'zh' : 'en'; location.replace('/' + ({ ja: 'jp', ko: 'kr' }[o[1]] || o[1]) + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash); }   // 有独立网址的语言
     document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     if (l === 'zh') document.title = '更新记录与历史版本 · SacShark 口袋鲨鱼';
     var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();

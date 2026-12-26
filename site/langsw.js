@@ -42,8 +42,8 @@
   addEventListener('resize', fit); addEventListener('load', fit); fit();
   function go(v) {
     if (here) { if (v !== 'fr') localStorage.setItem('lang', v); location.href = location.pathname + '?lang=' + v; return; }
-    var p = location.pathname; if (own) p = p.replace(new RegExp('^/' + own + '(?=/|$)'), '') || '/';
-    localStorage.setItem('lang', v); var to = v === 'en' ? p : '/' + v + (p === '/' ? '' : p);
+    var p = location.pathname; var P = { ja: 'jp', ko: 'kr' }; if (own) p = p.replace(new RegExp('^/' + (P[own] || own) + '(?=/|$)'), '') || '/';   // 日文、韩文的网址用国家代码
+    localStorage.setItem('lang', v); var to = v === 'en' ? p : '/' + (P[v] || v) + (p === '/' ? '' : p);
     if (to === location.pathname) location.reload(); else location.href = to + location.hash;
   }
 })();

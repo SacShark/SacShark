@@ -21,7 +21,7 @@
   document.head.append(st);
   const COL = ['#ff4a42', '#2fd47a', '#ffc53d'], bar = document.createElement('div'), cv = document.createElement('canvas'), ui = document.createElement('div'), x = cv.getContext('2d');
   bar.id = 'xl'; cv.id = 'xs'; ui.id = 'xb'; bar.setAttribute('aria-hidden', 'true'); cv.setAttribute('aria-hidden', 'true');
-  ui.innerHTML = `<button type="button" data-f><span>${L('放烟花', 'Fireworks')}</span></button><a data-g href="${zh ? '/zh/gift' : (window.SITE_LANG && window.SITE_LANG !== 'en' ? '/' + window.SITE_LANG : '') + '/gift'}">${L('送朋友', 'Send to a friend')}</a><button type="button" data-t></button>`;
+  ui.innerHTML = `<button type="button" data-f><span>${L('放烟花', 'Fireworks')}</span></button><a data-g href="${zh ? '/zh/gift' : (window.SITE_LANG && window.SITE_LANG !== 'en' ? '/' + ({ ja: 'jp', ko: 'kr' }[window.SITE_LANG] || window.SITE_LANG) : '') + '/gift'}">${L('送朋友', 'Send to a friend')}</a><button type="button" data-t></button>`;
   let on = get('festive') !== 'off', seen = true, bulbs = [], tick = 0, F = [], W = 0, H = 0, last = 0, raf = 0;
   // 灯串：小鲨鱼歇着时隔几颗亮着；干活时轮流亮，亮几颗就是几档（低 1 中 2 高 3，Fable 全亮）
   function hang() {

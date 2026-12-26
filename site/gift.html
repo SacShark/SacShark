@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="canonical" href="https://sacshark.com/gift">
-<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/gift"><link rel="alternate" hreflang="en" href="https://sacshark.com/gift"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/gift"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/gift"><link rel="alternate" hreflang="ja" href="https://sacshark.com/ja/gift"><link rel="alternate" hreflang="ko" href="https://sacshark.com/ko/gift"><link rel="alternate" hreflang="es" href="https://sacshark.com/es/gift"><link rel="alternate" hreflang="fr" href="https://sacshark.com/fr/gift"><!-- /langs -->
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/gift"><link rel="alternate" hreflang="en" href="https://sacshark.com/gift"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/gift"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/gift"><link rel="alternate" hreflang="ja" href="https://sacshark.com/jp/gift"><link rel="alternate" hreflang="ko" href="https://sacshark.com/kr/gift"><link rel="alternate" hreflang="es" href="https://sacshark.com/es/gift"><link rel="alternate" hreflang="fr" href="https://sacshark.com/fr/gift"><!-- /langs -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sacshark.com/gift">
 <meta property="og:title" content="Fireworks for you 🎆">
@@ -42,7 +42,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   (window.toMine = function () {
     var A = ["en","zh","tw","ja","ko","es","fr"], v = null, g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }; v = g('giftlang') || g('lang');
     if (A.indexOf(v) < 0) { v = 'en'; (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).some(function (t) { var c = String(t).toLowerCase().replace(/^zh-(hant|tw|hk|mo).*/, 'tw').split('-')[0]; if (A.indexOf(c) < 0) return false; v = c; return true; }); }
-    if (v === 'en') return false; location.replace('/' + v + '/gift' + location.search); return true;
+    if (v === 'en') return false; location.replace('/' + ({ ja: 'jp', ko: 'kr' }[v] || v) + '/gift' + location.search); return true;
   }); if (!location.hash) window.toMine();
 </script>
 </head>
@@ -68,7 +68,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   </section>
   <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>From SacShark, a free AI assistant. Just ask, and it gets things done on your computer. <a href="/">See what it does</a></span></div>
 </main>
-<footer><a href="/gift" lang="en" data-l="en" aria-current="page">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/ja/gift" lang="ja" data-l="ja">日本語</a><a href="/ko/gift" lang="ko" data-l="ko">한국어</a><a href="/es/gift" lang="es" data-l="es">Español</a><a href="/fr/gift" lang="fr" data-l="fr">Français</a></footer>
+<footer><a href="/gift" lang="en" data-l="en" aria-current="page">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/jp/gift" lang="ja" data-l="ja">日本語</a><a href="/kr/gift" lang="ko" data-l="ko">한국어</a><a href="/es/gift" lang="es" data-l="es">Español</a><a href="/fr/gift" lang="fr" data-l="fr">Français</a></footer>
 <script>
 (function () {
   var T = {"copy":"Copy link","share":"Send","ok":"Copied. Paste it to your friend","no":"Couldn’t copy. Select the link above","empty":"Type a name first","long":"That’s a bit long. The fireworks will show “{n}”","msg":"{n}, these fireworks are for you 🎆","rh":"{n}, someone sent you fireworks","ny":"Happy\nNew Year","done":"{n}, happy New Year","end":"Hope you liked it, {n}"}, $ = function (i) { return document.getElementById(i); };

@@ -44,7 +44,7 @@ export default {
     if (p === '/api/feedback') return feedback(req, env);
     if (p === '/api/fb/open' || p === '/api/fb/type') return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
     if (/^\/api\/hear\/(iris|sacshark)-(zh|en|ja|ko)$/.test(p)) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
-    const c = /^\/(kr|jp)(?=\/|$)/i.exec(p); if (c) { const u = new URL(req.url); return Response.redirect(`${u.origin}/${c[1].toLowerCase() === 'kr' ? 'ko' : 'ja'}${p.slice(3)}${u.search}`, 302); }   // 韩国、日本常见的写法是国家代码，输成 /kr、/jp 也能进来
+    const c = /^\/(ko|ja)(?=\/|$)/i.exec(p); if (c) return new Response(null, { status: 301, headers: { location: `/${c[1].toLowerCase() === 'ko' ? 'kr' : 'jp'}${p.slice(3)}${new URL(req.url).search}`, 'cache-control': 'public, max-age=3600' } });   // 韩文、日文页以前的网址
     if (p === '/voices' || p === '/voices/') return page(req, env, 'voices');
     return env.ASSETS.fetch(req);
   },
