@@ -81,7 +81,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
     load().then(function () { return window.fireworks({ sound: true, audio: a, name: x, wish: NY ? (m === 0 && T.ny2 || T.ny) : '' }); }).then(function () { busy = false; then && then(); }, function () { busy = false; a && a.close(); });
   }
   // ---- 收到的人 ----
-  function got() { to = dec(location.hash); var r = !!to; $('s').hidden = r; $('r').hidden = !r; $('r1').hidden = false; $('r2').hidden = true; if (r) { $('rh').textContent = put('rh', to); load().catch(function () {}); } }
+  function got() { to = dec(location.hash); var r = !!to; $('s').hidden = r; $('r').hidden = !r; $('r1').hidden = false; $('r2').hidden = true; if (r) { $('rh').textContent = put('rh', to); load().then(function () { window.fireworks.warm(); }, function () {}); } }
   function show() { fire(to, function () { $('rh').textContent = put(NY ? (T.done2 && m === 0 ? 'done2' : 'done') : 'end', to); $('r1').hidden = true; $('r2').hidden = false; }); }
   $('open').onclick = $('again').onclick = show;
   $('back').onclick = function () { history.pushState(null, '', base); got(); $('n').focus(); };

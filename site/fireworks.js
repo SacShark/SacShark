@@ -148,5 +148,6 @@ window.fireworks=async({at=0,ready=null,seen=null,sound=false,audio=null,vol=1,h
   if(ready&&!await ready()){if(box===b)over();return ended}
   if(at)await new Promise(r=>setTimeout(r,Math.max(0,at-Date.now()-LEAD()*1000)));
   if(box!==b)return ended;addEventListener('keydown',key,true);b.style.visibility='';b.getBoundingClientRect();b.classList.add('on');now=last=performance.now()/1000;real=!!at;if(real)count.textContent=EN?TA('New Year countdown'):'新年倒计时';plan();hint();raf=requestAnimationFrame(frame);return ended};
+window.fireworks.warm=()=>{track(true)};   // 先把音轨下载好：收到烟花的页面一打开就叫，网慢时点开也马上有声音
 window.fireworks.stop=over;window.fireworks.on=()=>!!box;
 })();
