@@ -65,7 +65,7 @@
   html.phone .note .pc { display:none; }   /* 版本号和安装提示只和电脑版有关 */
   .dl .store { display:block; border-radius:9px; } .dl .store img { display:block; height:56px; width:auto; }   /* 苹果官方徽章，原图不改 */
   .dl .tfl { flex-basis:100%; margin:6px 0 0; font-size:14px; color:var(--dim); text-align:center; } .dl .tfl a { color:inherit; white-space:nowrap; } header > .dl { max-width:740px; margin-left:auto; margin-right:auto; }
-  .btn.dlMs { flex-direction:row; gap:12px; padding:11px 20px; background:#202020; color:#fff; } .btn.dlMs[hidden] { display:none; } .btn.dlMs > span { display:flex; flex-direction:column; align-items:center; }   .btn.dlWin:has(+ .dlMs:not([hidden])) { padding:11px 41px; }   /* 微软商店版，只给 Windows 电脑看；两个按钮一样宽 */
+  .btn.dlMs { flex-direction:row; gap:12px; padding:11px 20px; background:#202020; color:#fff; } .btn.dlMs[hidden] { display:none; } .btn.dlMs > span { display:flex; flex-direction:column; align-items:center; }   .btn.dlWin:has(+ .dlMs:not([hidden])), .btn.dlMs { box-sizing:border-box; width:320px; max-width:100%; } .dlWin:has(+ .dlMs:not([hidden])) .os, .dlWin:not(:has(+ .dlMs:not([hidden]))) .tip { display:none; }   /* 微软商店版，只给 Windows 电脑看；两个按钮一样宽 */
   .btn small { font-weight:400; font-size:12px; opacity:.85; }
   .btn.ghost { background:transparent; border:1px solid var(--acc); color:var(--fg); }
   button.btn { font:inherit; font-weight:600; cursor:pointer; min-width:120px; }
@@ -255,8 +255,8 @@
     <p class="sub en">話しても、入力しても。1～2秒で返事をして、作業はバックグラウンドで。終わったらお知らせします。</p>
     
     <div class="dl">
-      <a class="btn dlWin" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Windows版をダウンロード</span><small>Windows 10 / 11</small></a>
-      <a class="btn dlMs" href="https://apps.microsoft.com/detail/9PBL2SDB7BWZ" hidden><img src="/ms-store.svg" width="30" height="30" alt=""><span><span class="en">Windows版をダウンロード</span><small class="en">Microsoft Storeからインストール</small></span></a>
+      <a class="btn dlWin" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Windows版をダウンロード</span><small class="os">Windows 10 / 11</small><small class="tip en">インストーラー · 確認画面が出る場合あり</small></a>
+      <a class="btn dlMs" href="https://apps.microsoft.com/detail/9PBL2SDB7BWZ" hidden><img src="/ms-store.svg" width="30" height="30" alt=""><span><span class="en">Windows版をダウンロード</span><small class="en">Microsoft Store · Microsoftの審査済み</small></span></a>
       <a class="btn dlMac" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Mac版をダウンロード</span><small class="en">Appleシリコン · Apple公証済み</small></a>
       <a class="btn ghost dlIos" href="/ja/ios"><span class="en">iPhone版をダウンロード</span><small class="en">無料 · iOS 16以降</small></a>
       <a class="btn ghost dlAnd" href="/ja/android"><span class="en">Android版をダウンロード</span><small class="en">パソコン不要 · Android 10以降</small></a>

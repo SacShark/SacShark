@@ -65,7 +65,7 @@
   html.phone .note .pc { display:none; }   /* 版本号和安装提示只和电脑版有关 */
   .dl .store { display:block; border-radius:9px; } .dl .store img { display:block; height:56px; width:auto; }   /* 苹果官方徽章，原图不改 */
   .dl .tfl { flex-basis:100%; margin:6px 0 0; font-size:14px; color:var(--dim); text-align:center; } .dl .tfl a { color:inherit; white-space:nowrap; } header > .dl { max-width:740px; margin-left:auto; margin-right:auto; }
-  .btn.dlMs { flex-direction:row; gap:12px; padding:11px 20px; background:#202020; color:#fff; } .btn.dlMs[hidden] { display:none; } .btn.dlMs > span { display:flex; flex-direction:column; align-items:center; }   .btn.dlWin:has(+ .dlMs:not([hidden])) { padding:11px 41px; }   /* 微软商店版，只给 Windows 电脑看；两个按钮一样宽 */
+  .btn.dlMs { flex-direction:row; gap:12px; padding:11px 20px; background:#202020; color:#fff; } .btn.dlMs[hidden] { display:none; } .btn.dlMs > span { display:flex; flex-direction:column; align-items:center; }   .btn.dlWin:has(+ .dlMs:not([hidden])), .btn.dlMs { box-sizing:border-box; width:320px; max-width:100%; } .dlWin:has(+ .dlMs:not([hidden])) .os, .dlWin:not(:has(+ .dlMs:not([hidden]))) .tip { display:none; }   /* 微软商店版，只给 Windows 电脑看；两个按钮一样宽 */
   .btn small { font-weight:400; font-size:12px; opacity:.85; }
   .btn.ghost { background:transparent; border:1px solid var(--acc); color:var(--fg); }
   button.btn { font:inherit; font-weight:600; cursor:pointer; min-width:120px; }
@@ -255,8 +255,8 @@
     <p class="sub en">Talk or type. SacShark answers in a second or two, does the work in the background, and tells you when it's finished.</p>
     <p class="sub zh">按住说话，或者直接打字。一两秒内回应，随后在后台处理，完成后通知你。</p>
     <div class="dl">
-      <a class="btn dlWin" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Download for Windows</span><span class="zh">下载 Windows 版</span><small>Windows 10 / 11</small></a>
-      <a class="btn dlMs" href="https://apps.microsoft.com/detail/9PBL2SDB7BWZ" hidden><img src="ms-store.svg" width="30" height="30" alt=""><span><span class="en">Download for Windows</span><span class="zh">下载 Windows 版</span><small class="en">From Microsoft Store</small><small class="zh">从 Microsoft Store 安装</small></span></a>
+      <a class="btn dlWin" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Download for Windows</span><span class="zh">下载 Windows 版</span><small class="os">Windows 10 / 11</small><small class="tip en">Installer · Windows may ask you to confirm</small><small class="tip zh">官网安装包 · 安装时可能需要确认</small></a>
+      <a class="btn dlMs" href="https://apps.microsoft.com/detail/9PBL2SDB7BWZ" hidden><img src="ms-store.svg" width="30" height="30" alt=""><span><span class="en">Download for Windows</span><span class="zh">下载 Windows 版</span><small class="en">Microsoft Store · Reviewed by Microsoft</small><small class="zh">Microsoft Store · 已通过微软审核</small></span></a>
       <a class="btn dlMac" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Download for Mac</span><span class="zh">下载 Mac 版</span><small class="en">Apple silicon · Notarized by Apple</small><small class="zh">Apple 芯片 · 已通过苹果公证</small></a>
       <a class="btn ghost dlIos" href="/ios"><span class="en">Download for iPhone</span><span class="zh">下载 iPhone 版</span><small class="en">Free · iOS 16+</small><small class="zh">免费 · iOS 16 以上</small></a>
       <a class="btn ghost dlAnd" href="/android"><span class="en">Download for Android</span><span class="zh">下载安卓版</span><small class="en">Works without a computer · Android 10+</small><small class="zh">不需要电脑 · 安卓 10 以上</small></a>
