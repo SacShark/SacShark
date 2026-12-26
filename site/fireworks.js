@@ -41,7 +41,7 @@ const soft={},flash=c=>{if(soft[c])return soft[c];const s=document.createElement
 const RED='rgb(255,72,72)',GOLD='rgb(255,200,90)',BLUE='rgb(90,170,255)',TEAL='rgb(90,230,200)',PINK='rgb(255,130,200)',ORG='rgb(255,122,60)',WHT='rgb(235,242,255)';
 // 声音：整场是一条混好的音轨（真烟花录音，Freesound 的 CC0 公有领域 789562、193700、193701，按现场录音的音色配平，加余响；垫一点八音盒，旋律是公有领域的 Auld Lang Syne，合成的），和下面 plan() 的发射时间对好的，改了时间要重做音轨。倒数现场合成；音轨没下载到，就连爆炸也用合成的。
 // 只有调用时给了 sound 才有；vol=软件里的音量，hush=软件静音了，先不出声；audio=点按钮那一下建好的 AudioContext（苹果浏览器要求在点击里建）
-const TR={};const track=y=>TR[y]=TR[y]||(async()=>{if(window.FWTRACK)return Uint8Array.from(atob(window.FWTRACK),c=>c.charCodeAt(0)).buffer;const r=await fetch(y?'/sfx/fireworks-year.m4a':'/sfx/fireworks.m4a');if(!r.ok)throw 0;return r.arrayBuffer()})().catch(()=>{delete TR[y];return null});
+const TR={};const track=y=>TR[y]=TR[y]||(async()=>{if(window.FWTRACK)return Uint8Array.from(atob(window.FWTRACK),c=>c.charCodeAt(0)).buffer;const r=await fetch(`/sfx/fireworks${y&&'-'+y}.m4a`);if(!r.ok)throw 0;return r.arrayBuffer()})().catch(()=>{delete TR[y];return null});
 let S=null,VOL=1;const kit=ac=>{
   const sr=ac.sampleRate,buf=(s,f)=>{const b=ac.createBuffer(1,Math.round(sr*s),sr),d=b.getChannelData(0);f(d);return b},G=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g};
   const lim=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=8;lim.attack.value=.012;lim.release.value=.22;lim.connect(ac.destination);const main=G(.4*VOL,lim);
@@ -53,7 +53,7 @@ let S=null,VOL=1;const kit=ac=>{
   const tone=(to,t,f0,f1,ft,a,v,d,type='sine')=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+ft);env(g,t,a,v,d);o.connect(g);g.connect(to);o.start(t);o.stop(t+a+d+.05)};
   const T=()=>ac.currentTime+.01;
   let sizz=-9;const fizz=buf(2.2,d=>{const n=d.length;for(let k=0;k<1400;k++){const u=(Math.random()+Math.random()*Math.random())/2,at=Math.floor(u*.98*n),q=at/n,a=(.05+Math.random()**3*.3)*Math.min(1,q*9)*(1-q)**1.6,m=sr*(.00015+Math.random()*.0005);for(let i=0;i<m*5&&at+i<n;i++)d[at+i]+=(Math.random()*2-1)*a*Math.exp(-i/m)}});   // 金色烟花散开的细沙声：一千多个极短的小火星，越来越疏、越来越轻
-  let tr=null,st=0;track(!!(yr||to)).then(b=>b?ac.decodeAudioData(b.slice(0)):null).catch(()=>null).then(b=>{tr=b;st=b?1:-1});   // st：0 还在准备，1 音轨好了，2 正在放，-1 没有音轨、改用合成的
+  let tr=null,st=0;track(to?'gift':yr?'year':'').then(b=>b?ac.decodeAudioData(b.slice(0)):null).catch(()=>null).then(b=>{tr=b;st=b?1:-1});   // st：0 还在准备，1 音轨好了，2 正在放，-1 没有音轨、改用合成的
   return {ac,main,
     run(e){if(st!==1||ac.state!=='running'||e<0||e>=tr.duration)return;st=2;const s=ac.createBufferSource();s.buffer=tr;s.connect(G(1.55,main));s.start(0,e)},   // 从第 e 秒接着放：中途才打开声音、跳过倒数都对得上
     lift(x,dur){if(st>=0||ac.state!=='running')return;const t=T(),p=spot(x,.5);hiss(p,t,dur,'bandpass',500,2100,1.4,dur*.35,.19);tone(p,t,620+Math.random()*160,1500+Math.random()*300,dur,dur*.4,.024,dur*.55)},
@@ -71,7 +71,7 @@ function burst(p){
   for(let i=0;i<n;i++){const a=p.kind==='ring'?TAU*i/n:R(TAU),v=z*(p.kind==='ring'?1:Math.sqrt(R(1,.12))*(i%3?1:.55));
     P.push({k:'s',x:p.x,y:p.y,vx:Math.cos(a)*v*2.3,vy:Math.sin(a)*v*2.3*(p.kind==='ring'?.45:1),g:p.kind==='gold'?70:85,d:p.kind==='gold'?1.7:2.3,b:now,T:p.kind==='gold'?R(3,2.1):R(1.9,1.1),c:p.c2&&i%3===0?p.c2:p.c,s:R(1.2,.7),tw:p.kind==='gold'||i%4===0})}}
 // 拼字、拼图：从中心散开到位，停一会儿再落下
-function shape([step,pts],cx,cy,hold,flat,big=.95){Q.push({x:cx,y:cy,b:now,c:GOLD,r:Math.min(W,H)*.6});for(const [x,y,c] of pts)P.push({k:'t',x0:cx,y0:cy,x1:cx+x,y1:cy+y,x:cx,y:cy,b:now,D:R(.75,.45),hold:hold+R(.5),T:hold+1.7,c,r:step*(flat?.46:big),flat,tw:1,vy:0})}
+function shape([step,pts],cx,cy,hold,flat,big=.95,air=0){Q.push({x:cx,y:cy,b:now,c:GOLD,r:Math.min(W,H)*.6});for(const [x,y,c] of pts)P.push({k:'t',x0:cx,y0:cy,x1:cx+x,y1:cy+y,x:cx,y:cy,b:now,D:R(.75,.45),hold:hold+R(.5),T:hold+1.7,c,r:step*(flat?.46:big),flat,tw:1,vx:x*air+R(30,-30)*air,vy:y*air-R(70)*air,g:air?26:160})}
 function sample(draw,w,h,step,col){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});draw(x);const d=x.getImageData(0,0,w,h).data,o=[];
   for(let j=0;j<h;j+=step)for(let i=0;i<w;i+=step){const k=(Math.floor(j)*w+Math.floor(i))*4;if(d[k+3]>150){const c2=col(d[k],d[k+1],d[k+2]);if(c2)o.push([i-w/2,j-h/2,c2])}}return [step,o]}
 const year=()=>{const w=Math.round(Math.min(W*.86,H*1.25)),h=Math.round(w*.42);return sample(x=>{x.font=`800 ${h*.98}px "Segoe UI",Arial,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(String(yr),w/2,h/2)},w,h,Math.max(6,w/84),()=>R()<.85?GOLD:ORG)};
@@ -94,13 +94,14 @@ function plan(){
   go(0,.5,.3,'peony',BLUE,WHT);go(.55,.24,.36,'peony',RED,GOLD);go(.8,.77,.33,'peony',TEAL,WHT);go(1.5,.4,.24,'ring',PINK);go(1.6,.63,.4,'gold',GOLD);go(2.2,.16,.28,'peony',ORG,GOLD);go(2.45,.85,.26,'peony',BLUE,PINK);
   const w=6.7;
   if(yr||to){L.push([z+BT(9),()=>{if(to)shape(word(to,[GOLD,WHT,ORG]),W/2,H*.4,note?1.8:2.6,0,1.7);else shape(year(),W/2,H*.4,1.7);S?.bells([523.25,659.25,783.99,1046.5,1318.5])}]);go(4.7,.12,.62,'ring',RED);go(4.7,.88,.62,'ring',TEAL)}
-  if(to&&note)L.push([z+BT(15),()=>{shape(word(note,[PINK,GOLD,WHT]),W/2,H*.4,1.7,0,1.7);S?.bells([659.25,783.99,987.77,1318.5])}]);   // 名字（第 9 拍）、祝福（第 15 拍）、小鲨鱼（第 21 拍）隔得一样远
+  if(to&&note)L.push([z+BT(15),()=>{shape(word(note,[PINK,GOLD,WHT]),W/2,H*.4,1.7,0,1.7);S?.bells([659.25,783.99,987.77,1318.5])}]);   // 名字在第 9 拍，祝福在第 15 拍
   if(!yr&&!to){go(3.35,.36,.34,'peony',PINK,GOLD);go(3.9,.8,.28,'peony',GOLD,WHT);go(4.15,.18,.38,'peony',BLUE,WHT);go(4.85,.62,.26,'ring',TEAL);go(4.95,.4,.38,'gold',GOLD);go(5.55,.86,.36,'peony',RED,PINK)}
   if(to&&note){go(w,.12,.74,'peony',TEAL,GOLD);go(w+.55,.88,.7,'peony',PINK,WHT);go(w+.8,.5,.8,'peony',ORG,WHT);go(w+1.5,.16,.68,'ring',BLUE);go(w+1.6,.7,.78,'gold',GOLD);go(w+2.2,.32,.76,'peony',RED,GOLD)}   // 升空时间和音轨对着的，不能改；只挪到字的下面，不挡字
   else{go(w,.3,.3,'peony',TEAL,GOLD);go(w+.55,.72,.26,'peony',PINK,WHT);go(w+.8,.5,.4,'peony',ORG,WHT);go(w+1.5,.18,.24,'ring',BLUE);go(w+1.6,.6,.36,'gold',GOLD);go(w+2.2,.85,.34,'peony',RED,GOLD)}
-  L.push([z+BT(21),()=>{shape(fish(),W/2,H*.42,1.9,1);S?.bells([783.99,987.77,1174.66,1568])}]);
-  for(let i=0;i<9;i++)go(12.9+i*.13,.1+.1*i,R(.42,.18),i%3===1?'gold':'peony',i%3===1?GOLD:pick(),i%2?WHT:0);
-  show={t0:now,L:L.sort((a,b)=>a[0]-b[0]),end:z+17.6}}
+  // 平时：小鲨鱼（第 21 拍）→ 齐放。送朋友那场反过来：齐放 → 小鲨鱼压轴（第 25 拍），它往四周飘散的同时画面淡出，音乐也正好唱完
+  const e=to?9.9:12.9;L.push([z+BT(to?25:21),()=>{to?shape(fish(),W/2,H*.42,1.75,1,.95,.5):shape(fish(),W/2,H*.42,1.9,1);S?.bells([783.99,987.77,1174.66,1568])}]);
+  for(let i=0;i<9;i++)go(e+i*.13,.1+.1*i,R(.42,.18),i%3===1?'gold':'peony',i%3===1?GOLD:pick(),i%2?WHT:0);
+  show={t0:now,L:L.sort((a,b)=>a[0]-b[0]),end:z+(to?16.4:17.6)}}
 function fire(dt){
   if(!show)return;const e=now-show.t0;S?.run(e-LEAD());while(show.L.length&&show.L[0][0]<=e)show.L.shift()[1]();if(e>show.end)return over();
   nI=0;if(fw)spr(3,WHT,W/2,H/2,Math.max(W,H)/2,1);else{sk.globalAlpha=1;sk.clearRect(0,0,W,H);sk.globalCompositeOperation='lighter'}
@@ -111,7 +112,7 @@ function fire(dt){
     if(a>p.T)continue;N.push(p);const f=1-a/p.T,tw=p.tw?.55+.45*Math.sin(now*26+p.b*9+p.x):1;
     if(p.k==='s'){const m=Math.exp(-p.d*dt);p.vx*=m;p.vy=p.vy*m+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const h=p.h||(p.h=[]);if(now-(p.ht||0)>.016){p.ht=now;h.unshift(p.x,p.y);if(h.length>22)h.length=22}const al=Math.min(1,f*1.8)*(f<.5?tw:1),z=.5+.4*f;
       for(let i=2;i<h.length;i+=2){const r=B*p.s*z*(1-i/34);spr(0,p.c,h[i],h[i+1],r,al*.42*(1-i/24))}put(p,al,z)}
-    else{if(a<p.hold){const q=out(a/p.D);p.x=p.x0+(p.x1-p.x0)*q;p.y=p.y0+(p.y1-p.y0)*q}else{p.vy+=160*dt;p.y+=p.vy*dt}const al=cl(a<p.hold?.72+.28*tw:f*2.2*tw);spr(p.flat?2:0,p.c,p.x,p.y,p.r,p.flat||sk?al:al*(fw.hdr?.75:1.5))}}
+    else{if(a<p.hold){const q=out(a/p.D);p.x=p.x0+(p.x1-p.x0)*q;p.y=p.y0+(p.y1-p.y0)*q}else{p.vy+=(p.g??160)*dt;p.y+=p.vy*dt;p.x+=(p.vx||0)*dt}const al=cl(a<p.hold?.72+.28*tw:f*2.2*tw);spr(p.flat?2:0,p.c,p.x,p.y,p.r,p.flat||sk?al:al*(fw.hdr?.75:1.5))}}
   P=[];for(const p of N)Array.isArray(p)?burst(p[1]):P.push(p);flush()}
 const css=`#fwk{position:fixed;inset:0;z-index:1500;background:radial-gradient(120% 80% at 50% 100%,#0a1a3c,#02040c 62%);opacity:0;transition:opacity .7s;cursor:pointer;overflow:hidden}#fwk.on{opacity:1}
 #fwk canvas{position:absolute;inset:0;width:100%;height:100%}#fwk .n{position:absolute;left:0;right:0;top:max(11%,64px);text-align:center;font:700 clamp(24px,4.6vmin,46px)/1.3 "Segoe UI","Microsoft YaHei",Arial,sans-serif;color:#ffd98a;transition:opacity .9s}#fwk .n.off{opacity:0}
@@ -148,6 +149,6 @@ window.fireworks=async({at=0,ready=null,seen=null,sound=false,audio=null,vol=1,h
   if(ready&&!await ready()){if(box===b)over();return ended}
   if(at)await new Promise(r=>setTimeout(r,Math.max(0,at-Date.now()-LEAD()*1000)));
   if(box!==b)return ended;addEventListener('keydown',key,true);b.style.visibility='';b.getBoundingClientRect();b.classList.add('on');now=last=performance.now()/1000;real=!!at;if(real)count.textContent=EN?TA('New Year countdown'):'新年倒计时';plan();hint();raf=requestAnimationFrame(frame);return ended};
-window.fireworks.warm=()=>{track(true)};   // 先把音轨下载好：收到烟花的页面一打开就叫，网慢时点开也马上有声音
+window.fireworks.warm=()=>{track('gift')};   // 先把音轨下载好：收到烟花的页面一打开就叫，网慢时点开也马上有声音
 window.fireworks.stop=over;window.fireworks.on=()=>!!box;
 })();
