@@ -233,7 +233,7 @@
   // 这页由 scripts/site-lang.mjs 生成，别直接改
   (function(){ document.documentElement.className = 'en ja'; document.documentElement.classList.add('js'); var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
 </script>
-<script>window.SITE_LANG='ja';window.SITE_T={"Close":"閉じる","Feedback":"フィードバック","Trouble installing, something broken, or a feature you want? Just say it.":"インストールできない、動きがおかしい、こんな機能がほしいなど、何でもお寄せください。","Your feedback":"フィードバックの内容","Write here. If you saw an error, please include what it said":"こちらにご記入ください。エラーが出た場合は、その文面もお願いします","Contact":"連絡先","Email or other contact (optional)":"メールアドレスなど（任意）","Send":"送信","Include your system and browser to help track down problems: ":"原因を調べるため、OSとブラウザーの情報を添える：",", ":"、","English":"日本語","Please write something first":"先に内容をご記入ください","Sending…":"送信中…","✓ Sent. Thank you!":"✓ 送信しました。ありがとうございます","Too many messages. Try again in a minute":"送信回数が多すぎます。1分ほどたってからお試しください","Couldn't send. ":"送信できませんでした。","SacShark feedback":"SacSharkのフィードバック","Email it instead":"メールで送る","Click to skip the countdown":"クリックでカウントダウンをスキップ","Click to close":"クリックで閉じる","Sound on":"音声オン","Sound off":"音声オフ","New Year countdown":"新年カウントダウン","Happy New Year":"あけましておめでとう","Fireworks":"花火を上げる","Turn off":"飾りをオフ","Holiday look":"ホリデーの飾り","Windows":"Windows版","Mac":"Mac版","Latest":"最新版","The installer for this version is no longer available.":"このバージョンのインストーラーは配布を終了しました。","What's new ({0})":"変更点（{0}件）","The release notes didn't load. Please refresh and try again.":"リリースノートを読み込めませんでした。ページを再読み込みしてください。"}</script>
+<script>window.SITE_LANG='ja';window.SITE_T={"Close":"閉じる","Feedback":"フィードバック","Trouble installing, something broken, or a feature you want? Just say it.":"インストールできない、動きがおかしい、こんな機能がほしいなど、何でもお寄せください。","Your feedback":"フィードバックの内容","Write here. If you saw an error, please include what it said":"こちらにご記入ください。エラーが表示された場合は、エラーメッセージもご記入ください。","Contact":"連絡先","Email or other contact (optional)":"メールアドレスなど（任意）","Send":"送信","Include your system and browser to help track down problems: ":"原因を調べるため、OSとブラウザーの情報を添える：",", ":"、","English":"日本語","Please write something first":"フィードバックを入力してください","Sending…":"送信中…","✓ Sent. Thank you!":"✓ 送信しました。ありがとうございます","Too many messages. Try again in a minute":"送信回数が多すぎます。1分ほどたってからお試しください","Couldn't send. ":"送信できませんでした。","SacShark feedback":"SacSharkのフィードバック","Email it instead":"メールで送る","Click to skip the countdown":"クリックでカウントダウンをスキップ","Click to close":"クリックで閉じる","Sound on":"サウンド：オン","Sound off":"サウンド：オフ","New Year countdown":"年越しカウントダウン","Happy New Year":"あけましておめでとう","Fireworks":"花火を上げる","Turn off":"飾りをオフ","Holiday look":"ホリデーの飾り","Windows":"Windows版","Mac":"Mac版","Latest":"最新版","The installer for this version is no longer available.":"このバージョンのインストーラーは配布を終了しました。","What's new ({0})":"変更点（{0}件）","The release notes didn't load. Please refresh and try again.":"リリースノートを読み込めませんでした。ページを再読み込みしてください。"}</script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -252,10 +252,10 @@
     <p class="name">SacShark</p>
     <h1 class="en"><span class="w">ひとこと頼めば、</span><span class="w">あとはおまかせ。</span></h1>
     
-    <p class="sub en">話しても、入力しても。1～2秒で返事をして、作業はバックグラウンドで。終わったらお知らせします。</p>
+    <p class="sub en">声でも、文字でも。SacSharkは1～2秒で返事をし、バックグラウンドで作業を進めます。完了したらお知らせします。</p>
     
     <div class="dl">
-      <a class="btn dlWin" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Windows版をダウンロード</span><small class="os">Windows 10 / 11</small><small class="tip en">インストーラー · 確認画面が出る場合あり</small></a>
+      <a class="btn dlWin" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Windows版をダウンロード</span><small class="os">Windows 10 / 11</small><small class="tip en">インストーラー · Windowsで確認を求められる場合があります</small></a>
       <a class="btn dlMs" href="https://apps.microsoft.com/detail/9PBL2SDB7BWZ" hidden><img src="/ms-store.svg" width="30" height="30" alt=""><span><span class="en">Windows版をダウンロード</span><small class="en">Microsoft Store · Microsoftの審査済み</small></span></a>
       <a class="btn dlMac" href="https://github.com/SacShark/SacShark/releases/latest"><span class="en">Mac版をダウンロード</span><small class="en">Appleシリコン · Apple公証済み</small></a>
       <a class="btn ghost dlIos" href="/ja/ios"><span class="en">iPhone版をダウンロード</span><small class="en">無料 · iOS 16以降</small></a>
@@ -263,9 +263,9 @@
       <a class="btn ghost dlLin" href="/ja/linux"><span class="en">Linux版（ベータ）</span><small class="en">.deb · AppImage</small></a>
     </div>
     <p class="note">日本語表示はベータ版です。不自然な表現や不具合は、アプリの「設定」→「一般」→「フィードバック」からお知らせください。スマートフォンアプリは、まだ日本語に対応していません。</p>
-    <p class="note en">個人でも仕事でも無料<span class="pc"><span class="ver"></span>。インストール時の警告への対処法もご案内します</span>。</p>
+    <p class="note en">個人利用も業務利用も無料<span class="pc"><span class="ver"></span>。インストール時に警告が表示された場合の対処法もご案内します</span>。</p>
     
-    <p class="note en"><b>AIが誤ってファイルを変更・削除することがあります。大切なファイルは事前にバックアップしてください。</b>ダウンロードすると、<a href="/terms?lang=ja">利用規約</a>に同意したものとみなされます。</p>
+    <p class="note en"><b>AIが誤って別のファイルを変更・削除することがあります。大切なファイルは事前にバックアップしてください。</b>ダウンロードすると、<a href="/terms?lang=ja">利用規約</a>に同意したものとみなされます。</p>
     
     <p class="note"><a href="/ja/changelog"><span class="en">リリースノートと過去のバージョン</span></a></p>
   </header>
@@ -277,16 +277,16 @@
     <div class="line" aria-hidden="true"><i></i></div>
     <div class="swim auto" aria-hidden="true"><svg viewBox="0 0 68 68"><circle cx="34" cy="34" r="30.4"/></svg><img src="/logo.png" alt=""></div>
     <article class="sc" data-t="low" data-sky="255,178,102,.20">
-      <div class="tx"><time>08:55</time><h3 class="en"><span class="w">授業の前に、</span><span class="w">お知らせ</span></h3><p class="en">時間割のスクリーンショットを送って、確認するだけ。隔週の授業や一度きりの変更にも対応。授業の前に知らせて、記録を始めるか確認します。</p></div>
+      <div class="tx"><time>08:55</time><h3 class="en"><span class="w">授業の前に、</span><span class="w">お知らせ</span></h3><p class="en">時間割のスクリーンショットを送って、確認するだけ。奇数週と偶数週で異なる時間割や、一度きりの変更にも対応。授業の前にお知らせし、記録を始めるか確認します。</p></div>
       <div class="ui" aria-hidden="true"><div class="hd"><b class="en">今日</b><em><span class="en">予定</span></em></div><div class="a ev" style="--n:0"><span>09:00–10:35</span><span><span class="en">微分積分</span><small><span class="en">A203 · 佐藤先生</span></small></span></div><div class="a ev" style="--n:1"><span>14:00–15:00</span><span><span class="en">プロジェクト定例</span><small><span class="en">オンライン</span></small></span></div><div class="a pop" style="--n:2.4"><p class="en">5分後に「微分積分」（A203）が始まります。記録を始めますか？</p><div class="bs"><span class="go"><span class="en">記録を開始</span></span><span><span class="en">今回はしない</span></span></div></div></div>
     </article>
     <article class="sc" data-t="medium" data-sky="86,190,255,.20">
       <div class="tx"><time>09:40</time><h3 class="en"><span class="w">先生が話せば、</span><span class="w">ノートができる</span></h3><p class="en">話した内容をその場で文字起こし。授業のあとに、要約と試験のポイントをまとめます。資料を追加すると、聞き間違えた用語を直し、該当ページも示します。</p></div>
-      <div class="ui" aria-hidden="true"><div class="hd"><i class="rec"></i><b class="en">微分積分 · 記録中</b><em>23:10</em></div><div class="a ln" style="--n:0"><span>22:51</span><span><span class="en">合成関数を微分するときは、</span> <span class="fix"><span class="en"><s>連作率</s>連鎖律</span></span><span class="en">。</span></span></div><div class="a ln" style="--n:1"><span>23:10</span><span><span class="en">ここは期末に出します。まず外側を微分します。</span></span></div><div class="a nt" style="--n:2.4"><b class="en">試験のポイント</b><span class="en">連鎖律は期末に出題。まず外側を微分する。</span> <span class="src"><span class="en">第3章 微分 p.12</span></span></div><div class="a nt" style="--n:3.4"><b class="en">授業情報</b><span class="en">平常点40％、期末試験60％。</span></div></div>
+      <div class="ui" aria-hidden="true"><div class="hd"><i class="rec"></i><b class="en">微分積分 · 記録中</b><em>23:10</em></div><div class="a ln" style="--n:0"><span>22:51</span><span><span class="en">合成関数を微分するときは、</span> <span class="fix"><span class="en"><s>連鎖率</s>連鎖律を使います。</span></span><span class="en">。</span></span></div><div class="a ln" style="--n:1"><span>23:10</span><span><span class="en">ここは期末に出します。まず外側を微分します。</span></span></div><div class="a nt" style="--n:2.4"><b class="en">試験のポイント</b><span class="en">連鎖律は期末に出題。まず外側を微分する。</span> <span class="src"><span class="en">第3章 微分 p.12</span></span></div><div class="a nt" style="--n:3.4"><b class="en">授業情報</b><span class="en">平常点40％、期末試験60％。</span></div></div>
     </article>
     <article class="sc" data-t="low" data-sky="64,140,255,.20">
       <div class="tx"><time>14:20</time><h3 class="en"><span class="w">ぼんやりしていても、</span><span class="w">名前が出たらお知らせ</span></h3><p class="en">会議で名前を呼ばれると、話の流れと質問の内容をすぐに表示。引き受けたことはToDoに残ります。</p><p class="en fine">保存するのは文字だけ。音声は残しません。Macでのオンライン会議の記録には、macOS 14.4以降が必要です。</p></div>
-      <div class="ui" aria-hidden="true"><div class="hd"><i class="rec"></i><b class="en">プロジェクト定例 · 記録中</b><em>20:34</em></div><div class="a ln" style="--n:0"><span>20:21</span><span class="dim"><span class="en">では、この版は金曜公開で進めましょう。</span></span></div><div class="a pop warn" style="--n:1.4"><p><b class="en">「高橋さん」と呼ばれました</b><br><span class="en">予算表を明日の正午までに送れるか、という質問です。直前は金曜の公開予定の話でした。</span></p></div><div class="a tk nt" style="--n:3.2"><i></i><span><span class="en">予算表を田中さんに送る</span><small><span class="en">自分のToDo · 明日12:00まで</span></small></span></div></div>
+      <div class="ui" aria-hidden="true"><div class="hd"><i class="rec"></i><b class="en">プロジェクト定例 · 記録中</b><em>20:34</em></div><div class="a ln" style="--n:0"><span>20:21</span><span class="dim"><span class="en">では、今回は金曜日にリリースする予定で進めましょう。</span></span></div><div class="a pop warn" style="--n:1.4"><p><b class="en">「高橋さん」と呼ばれました</b><br><span class="en">明日の正午までに予算表を送れるかどうかを聞かれています。その前は、金曜日のリリースについて話していました。</span></p></div><div class="a tk nt" style="--n:3.2"><i></i><span><span class="en">予算表を田中さんに送る</span><small><span class="en">自分のToDo · 明日12:00まで</span></small></span></div></div>
     </article>
     <article class="sc" data-t="medium" data-sky="70,190,180,.18">
       <div class="tx"><time>16:05</time><h3 class="en"><span class="w">できあがった表を、</span><span class="w">別のAIがチェック</span></h3><p class="en">「チェックする」を押すと、別のモデルが依頼内容と照らし合わせて確認。この段階では何も書き換えません。直す項目は自分で選べます。</p></div>
@@ -294,28 +294,28 @@
     </article>
     <article class="sc" data-t="low" data-sky="255,118,84,.20">
       <div class="tx"><time>18:30</time><h3 class="en"><span class="w">帰り道でも、</span><span class="w">パソコンは仕事中</span></h3><p class="en">QRコードを一度読み取るだけで接続。パソコンの電源が入っていれば、どこからでも作業の依頼や承認、ファイルの受け取りができます。iPhone・Androidアプリは、パソコンなしでも使えます。</p></div>
-      <figure class="shot"><img class="en" src="/demo-ja.webp" width="660" height="1353" loading="lazy" alt="スマートフォンのSacSharkの画面：PowerPointの日付を変えるよう頼むと、ファイルを直して送り返す"><figcaption><span class="en"><span class="w">実際の画面です。</span><span class="w">20秒かからずに完了。</span></span></figcaption></figure>
+      <figure class="shot"><img class="en" src="/demo-ja.webp" width="660" height="1353" loading="lazy" alt="スマートフォン版SacSharkの画面。PowerPointのスライドの日付を変更するよう依頼すると、SacSharkがファイルを編集して送り返します。"><figcaption><span class="en"><span class="w">実際の画面です。</span><span class="w">20秒かからずに完了。</span></span></figcaption></figure>
     </article>
     <article class="sc" data-t="high" data-sky="120,92,240,.22">
-      <div class="tx"><time>22:40</time><h3 class="en"><span class="w">上限に達しても、</span><span class="w">作業は続く</span></h3><p class="en">使っているAIが上限に達しても、不具合が起きても、別のAIで途中から続けられます。説明し直す必要はありません。</p><p class="en fine">切り替えると、このウィンドウの会話は新しいプロバイダーに送信されます。ChatGPTやClaudeからの切り替えは、標準設定では事前に確認。無料プロバイダー間は自動です。</p></div>
+      <div class="tx"><time>22:40</time><h3 class="en"><span class="w">上限に達しても、</span><span class="w">作業は続く</span></h3><p class="en">使っているAIが上限に達しても、不具合が起きても、別のAIで途中から続けられます。説明し直す必要はありません。</p><p class="en fine">切り替えると、このウィンドウでの会話が切り替え先のプロバイダーに送信されます。初期設定では、ChatGPTやClaudeから切り替える前に確認します。無料プロバイダー間では自動的に切り替わります。</p></div>
       <div class="ui" aria-hidden="true"><div class="hd"><b class="en">週報スライド</b><em><span class="en">6枚目を作成中</span></em></div><div class="a pop" style="--n:0.4"><p class="en">ChatGPTの上限に達しました。1:20ごろにリセットされる見込みです。OpenRouterの無料枠で続けられます。リセット後は自動で元に戻します。</p><div class="bs"><span class="go"><span class="en">OpenRouterで続ける</span></span></div></div><div class="a " style="--n:2.4"><p><span class="ok">✓</span> <span class="en">OpenRouterで完成しました：週報.pptx</span></p></div><div class="a " style="--n:3.4"><p class="dim"><span class="en">1:20 上限がリセットされ、ChatGPTに戻りました。</span></p></div></div>
     </article>
     <article class="sc" data-t="rest" data-sky="40,60,130,.20">
       <div class="tx"><time>23:50</time><h3 class="en"><span class="w">ちょっとしたことにも、</span><span class="w">気を配ります</span></h3><p class="en">用のないときは、ポーチの中で静かに待っています。</p></div>
-      <div class="ui bare small"><span class="a " style="--n:0.0"><span class="en">もうすぐ雨。傘をお忘れなく</span></span><span class="a " style="--n:0.3"><span class="en">リマインダーは時間どおりに</span></span><span class="a " style="--n:0.6"><span class="en">画像が必要なら、その場で作成</span></span><span class="a " style="--n:0.8999999999999999"><span class="en">ディスクの整理は、一覧を見てから</span></span><span class="a " style="--n:1.2"><span class="en">AirPodsケースの充電切れを予告（Mac）</span></span><span class="a " style="--n:1.5"><span class="en">トークンの使い道を1ページで</span></span></div>
+      <div class="ui bare small"><span class="a " style="--n:0.0"><span class="en">もうすぐ雨。傘をお忘れなく</span></span><span class="a " style="--n:0.3"><span class="en">リマインダーは時間どおりに</span></span><span class="a " style="--n:0.6"><span class="en">画像が必要なら、その場で作成</span></span><span class="a " style="--n:0.8999999999999999"><span class="en">ディスクの整理は、一覧を見てから</span></span><span class="a " style="--n:1.2"><span class="en">AirPodsの充電ケースの残量低下を通知（Mac）</span></span><span class="a " style="--n:1.5"><span class="en">トークンの使い道を1ページで</span></span></div>
     </article>
     </div>
-    <p class="note" style="text-align:center"><span class="en">画面はイメージ、内容は見本です。スマートフォンの画像は実際の画面です。</span></p>
+    <p class="note" style="text-align:center"><span class="en">画面は実際のアプリをもとに、サンプルデータを使って再現しています。スマートフォンの画像は、実際に操作したときのものです。</span></p>
   </section>
 
   <section>
     <h2 class="en"><span class="w">作業はおまかせ。</span><span class="w">決めるのは、あなた</span></h2>
     <div class="grid">
-<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.9-7.5 9.5-4.4-1.6-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg><h3 class="en">大事な操作は、先に確認</h3><p class="en">いつもの作業は自動で進行。ファイルの削除や、パスワード・キーに関わる操作を検知すると、先に確認します。</p></div>
-<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h10a5.5 5.5 0 010 11H9"/><path d="M8 6l-4 4 4 4"/></svg><h3 class="en">気に入らなければ、元に戻せる</h3><p class="en">変更前に自動でバックアップ。Office文書は、開いている間、保存するたびに版を残します。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.9-7.5 9.5-4.4-1.6-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg><h3 class="en">リスクのある操作は事前に確認</h3><p class="en">いつもの作業は自動で進行。ファイルの削除や、パスワード・キーに関わる操作を検知すると、先に確認します。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h10a5.5 5.5 0 010 11H9"/><path d="M8 6l-4 4 4 4"/></svg><h3 class="en">気に入らなければ、元に戻せる</h3><p class="en">ファイルは変更前にバックアップされます。Office文書を開いている間は、保存するたびにその時点のバージョンが残ります。</p></div>
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg><h3 class="en">音声は、パソコンの中で文字に</h3><p class="en">文字への変換は、お使いのパソコンで行います。内容を確かめ、直してから送信できます。</p></div>
-<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><h3 class="en">登録不要、広告なし</h3><p class="en">設定、APIキー、チャット履歴はパソコンに保存。あなたが誰か、何を話し、何をしたかを、アプリが収集することはありません。</p></div>
-<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><h3 class="en">選んだAIへ、直接送信</h3><p class="en">作業に必要な内容は、選んだプロバイダーに直接送信。当方のサーバーは経由しません。SacSharkがサインイン情報を読み取ることもありません。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><h3 class="en">登録不要、広告なし</h3><p class="en">設定、APIキー、チャット履歴はお使いのパソコンに保存されます。アプリがユーザーを特定できる情報や、発言・操作の内容を収集することはありません。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><h3 class="en">選んだAIへ、直接送信</h3><p class="en">作業に必要な内容は、SacSharkの開発元を経由せず、選んだプロバイダーに直接送信されます。SacSharkがサインイン情報を読み取ることはありません。</p></div>
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h3 class="en">スマートフォンとの通信は暗号化</h3><p class="en">接続できるのは、ペアリング済みのデバイスだけ。チャット、音声、ファイルは、エンドツーエンドで暗号化して送受信します。</p></div>
     </div>
   </section>
@@ -326,7 +326,7 @@
         <img src="/sacshark.jpg" alt="SacShark">
         <div>
         <h3 class="en">SacSharkについて</h3>
-        <p class="en">小さなポーチに住む、サメのマスコット。すばやく手短で、ちょっと得意げ。気に入ったら、いつでもアシスタントに切り替えられます。</p>
+        <p class="en">ポーチに住む小さなサメのマスコットです。反応が速く、歯切れのいい話し方で、ちょっと生意気。気に入ったら、いつでもアシスタントをこのサメに切り替えられます。</p>
         
         <div class="hear"><span class="en">声を聞く</span>
           <button type="button" data-v="ja" data-a="/sacshark-ja.mp3" aria-pressed="false"><i></i><span>日本語</span></button>
@@ -338,7 +338,7 @@
         <img src="/iris.jpg" alt="Iris" loading="lazy">
         <div>
         <h3 class="en">Irisについて</h3>
-        <p class="en">標準のアシスタント。頼りになって、率直で、ときどきユーモアも。そのままでも、自分だけのアシスタントに作り変えても。</p>
+        <p class="en">Irisは頼りになる標準のアシスタント。率直な受け答えに、ちょっとしたユーモアを交えます。そのまま使うことも、自分好みのアシスタントにカスタマイズすることもできます。</p>
         
         <div class="hear"><span class="en">声を聞く</span>
           <button type="button" data-v="ja" data-a="/iris-ja.mp3" aria-pressed="false"><i></i><span>日本語</span></button>
@@ -355,7 +355,7 @@
   <section>
     <h2 class="en"><span class="w">お持ちのAIアカウントで、</span><span class="w">すぐ使える</span></h2>
     
-    <p class="lead en">ChatGPTでサインイン（無料アカウントも可）、Claudeのサブスクリプション、APIキーから選べます。無料で使えるAPIキーも、画面の案内に沿って約2分で取得できます。</p>
+    <p class="lead en">ChatGPTなら、無料アカウントでもサインインできます。Claudeのサブスクリプションを使うことも、APIキーを追加することもできます。無料のAPIキーも、画面の案内に沿って約2分で取得できます。</p>
     
     
     <script>
@@ -396,7 +396,7 @@
       <a href="https://github.com/SacShark/SacShark">GitHub</a></p>
     <p class="en">ソースコードはPolyForm Perimeter Licenseのもとで公開しています。</p>
     
-    <p class="en" style="font-size:12px">SacSharkは独立したプロジェクトであり、AnthropicおよびOpenAIとは関係ありません。ClaudeおよびClaude CodeはAnthropicの商標、ChatGPTおよびCodexはOpenAIの商標です。Apple、iPhone、iPadはApple Inc.の商標、App StoreはApple Inc.のサービスマークです。</p>
+    <p class="en" style="font-size:12px">SacSharkは独立したプロジェクトであり、AnthropicおよびOpenAIとは提携関係にありません。ClaudeおよびClaude CodeはAnthropicの商標、ChatGPTおよびCodexはOpenAIの商標です。Apple、iPhone、iPadはApple Inc.の商標、App StoreはApple Inc.のサービスマークです。</p>
     
     <p style="font-size:12px">© 2026 SacShark</p>
   </footer>
@@ -404,34 +404,34 @@
 <dialog id="dlg" tabindex="-1" aria-label="SacShark">
   <button type="button" class="x" aria-label="閉じる">×</button>
   <div data-k="win">
-    <h2><span class="en"><span class="w">ダウンロード中です。</span><span class="w">あと少しだけ</span></span></h2>
-    <p class="lead"><span class="en">インストーラーを開くと、Windowsの青い警告画面が出ることがあります。次の2か所を順にクリックしてください：</span></p>
-    <div class="sys"><span><span class="en">見本の表示言語：</span></span><button type="button" data-sys="zh">日本語</button><button type="button" data-sys="en">English</button></div>
+    <h2><span class="en"><span class="w">ダウンロード中です。</span><span class="w">あと1点だけ</span></span></h2>
+    <p class="lead"><span class="en">インストーラーを開くと、Windowsで青い警告画面が表示されることがあります。その場合は、次の2か所を順にクリックしてください。</span></p>
+    <div class="sys"><span><span class="en">Windowsの表示言語：</span></span><button type="button" data-sys="zh">日本語</button><button type="button" data-sys="en">English</button></div>
     <div class="two">
       <div><p><b>1.</b> <span class="en">クリック：</span> <b><span class="se">More info</span><span class="sz">詳細情報</span></b></p>
         <div class="pic" aria-hidden="true"><img class="se" data-src="/dl/win-en-1.webp" width="535" height="499" alt=""><span class="hit se" style="left:3.93%;top:24.45%;width:11.03%;height:3.21%"></span><img class="sz" data-src="/dl/win-ja-1.webp" width="535" height="499" alt=""><span class="hit sz" style="left:3.93%;top:23.85%;width:10.47%;height:3.61%"></span></div></div>
       <div><p><b>2.</b> <span class="en">次にクリック：</span> <b><span class="se">Run anyway</span><span class="sz">実行</span></b></p>
         <div class="pic" aria-hidden="true"><img class="se" data-src="/dl/win-en-2.webp" width="535" height="499" alt=""><span class="hit se" style="left:60.56%;top:87.78%;width:16.26%;height:6.81%"></span><img class="sz" data-src="/dl/win-ja-2.webp" width="535" height="499" alt=""><span class="hit sz" style="left:60.56%;top:87.78%;width:16.26%;height:6.81%"></span></div></div>
     </div>
-    <p class="why"><span class="en">ブラウザーがダウンロードを止めたら、ダウンロードの一覧を開いて<b>「保存」</b>を選んでください。</span></p>
-    <p class="why"><span class="en">警告が出る理由：インストーラーは署名済みですが、SacSharkは公開から間もなく、ダウンロード数がまだ少ないためです。この操作は、sacshark.comから入手したファイルに限って行ってください。</span></p>
+    <p class="why"><span class="en">ブラウザーでダウンロードがブロックされた場合は、ダウンロード一覧を開き、<b>「保存」</b>を選択してください。</span></p>
+    <p class="why"><span class="en">警告が出る理由：インストーラーは署名済みですが、SacSharkは公開されたばかりで、Windowsが把握しているダウンロード数がまだ少ないためです。この操作は、sacshark.comから入手したファイルに限って行ってください。</span></p>
     <p class="why ask"><span class="en">うまくいかないときは、<a href="mailto:feedback@sacshark.com" data-feedback>画面の表示をお知らせください</a></span></p>
   </div>
   <div data-k="mac">
     <h2><span class="en"><span class="w">ダウンロード中です。</span><span class="w">このあとの手順は2つ</span></span></h2>
-    <p class="lead"><span class="en">インストール後は自動で最新版に更新。Appleシリコン搭載Mac専用です。</span></p>
+    <p class="lead"><span class="en">インストール後、自動的に最新版にアップデートされます。Appleシリコンを搭載したMac専用です。</span></p>
     <div class="two">
-      <div><p><b>1.</b> <span class="en"><b>「アプリケーション」</b>（Applications）フォルダーにドラッグ</span></p>
+      <div><p><b>1.</b> <span class="en"><b>「アプリケーション」</b>フォルダにドラッグ</span></p>
         <div class="pic" aria-hidden="true"><img data-src="/dl/mac-1.webp" width="600" height="421" alt=""></div></div>
-      <div><p><b>2.</b> <span class="en">「アプリケーション」から開き、確認が出たら<b>「開く」</b>をクリック</span></p>
+      <div><p><b>2.</b> <span class="en">「アプリケーション」フォルダから開き、確認メッセージが表示されたら<b>「開く」</b>をクリック</span></p>
         <p class="why"><span class="en">インターネットから入手したアプリを初めて開くときに、一度だけ表示されます。SacSharkは署名済みで、Appleの確認を受けています。</span></p></div>
     </div>
     <p class="why ask"><span class="en">うまくいかないときは、<a href="mailto:feedback@sacshark.com" data-feedback>画面の表示をお知らせください</a></span></p>
   </div>
   <div data-k="phone">
     <h2><span class="en">こちらはパソコン用です</span></h2>
-    <p class="lead"><span class="en">WindowsパソコンかMacにインストールしてQRコードを読み取ると、このスマートフォンからも使えます。あとで開けるように、リンクを送っておきましょう：</span></p>
-    <div class="acts"><button type="button" class="btn" id="sendMe"><span class="en">リンクを送る</span></button><button type="button" class="btn ghost" id="copyMe"><span class="en">リンクをコピー</span></button></div>
+    <p class="lead"><span class="en">WindowsパソコンまたはMacにインストールし、QRコードを読み取ると、このスマートフォンからも使えます。あとで開けるように、リンクを自分宛てに送っておきましょう。</span></p>
+    <div class="acts"><button type="button" class="btn" id="sendMe"><span class="en">自分にリンクを送る</span></button><button type="button" class="btn ghost" id="copyMe"><span class="en">リンクをコピー</span></button></div>
     <p class="why">sacshark.com</p>
   </div>
 </dialog>
