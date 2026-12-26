@@ -100,7 +100,7 @@ let SIGN = null; const both = (o, logo, sign) => {
 const b = back(o, logo), f = front(), u = new Uint8Array(N * N * 4); if (!SIGN && sign) { const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(sign, 8, 8, N - 16, N - 16); const e = g.getImageData(0, 0, N, N).data; SIGN = new Uint8Array(N * N); for (let i = 0; i < N * N; i++) SIGN[i] = e[i * 4 + 3]; }
 for (let i = 0; i < N * N; i++) { u[i * 4] = b[i] + .5; u[i * 4 + 1] = f[i] + .5; u[i * 4 + 2] = SIGN ? SIGN[i] : 0; } return u; };
 const BN = 7, WGSL = () => GOLD_LIB + NYLook.BURST + `struct U{res:vec2f,t:f32,peak:f32,a:vec4f,b:vec4f,c:vec4f,P:array<vec4f,${BN}>,C:array<vec4f,${BN}>,K:array<vec4f,${BN}>,S:array<vec4f,3>};
-@group(0) @binding(0) var<uniform> u:U;@group(0) @binding(1) var smp:sampler;@group(0) @binding(2) var tb:texture_2d<f32>;@group(0) @binding(3) var tf:texture_2d<f32>;
+@group(0) @binding(0) var<uniform> u:U;@group(0) @binding(1) var smp:sampler;@group(0) @binding(2) var tb:texture_2d<f32>;@group(0) @binding(3) var tf:texture_2d<f32>;@group(0) @binding(4) var tm:texture_2d<f32>;
 const H=.07;const RI=.945;
 fn ht(uv:vec2f)->f32{return textureSampleLevel(tb,smp,uv,0.).r;}
 fn hf(uv:vec2f)->f32{return textureSampleLevel(tb,smp,uv,0.).g;}
@@ -120,9 +120,7 @@ let q=vec2f(.5+(a+1.5707963)/.5,.5-p.z/(H*1.5));if(all(q>vec2f(0.))&&all(q<vec2f
 else if(r>RI){let k=clamp((r-(1.+RI)*.5)/((1.-RI)*.5),-1.,1.);n=vec3f(e*sign(k)*pow(abs(k),2.2)*.62,sz*sqrt(max(1.-pow(abs(k),4.4)*.38,.02)));}
 else if(sz>0.){
 let m=M*vec3f(0.,0.,1.);let g=studio(vec2f(m.x,-m.y)*1.05+sp*.55);o.c=vec3f(.0002,.0002,.0005)+vec3f(.0022,.0021,.0026)*smoothstep(1.,4.,g);
-o.c*=1.-.6*smoothstep(RI-.05,RI,r);let uv=vec2f(p.x,-p.y)*.5+.5;let h=hf(uv);
-if(h>.02){let x=1.25/${N}.;let d=vec2f(hf(uv+vec2f(x,0.))-hf(uv-vec2f(x,0.)),hf(uv-vec2f(0.,x))-hf(uv+vec2f(0.,x)));let w=normalize(M*normalize(vec3f(-d*2.4+p.xy*.2,1.)));
-let c=gold(vec3f(w.x,-w.y,abs(w.z)),sp,1.15,.45);o.c=mix(o.c,max(c,vec3f(1.,.66,.15)*.75),smoothstep(.25,.6,h));}
+o.c*=1.-.6*smoothstep(RI-.05,RI,r);
 o.f=step(r,RI-.02);return o;}
 else{let uv=vec2f(-p.x,-p.y)*.5+.5;let x=1.25/${N}.;let h=ht(uv);let g=vec2f(ht(uv+vec2f(x,0.))-ht(uv-vec2f(x,0.)),ht(uv-vec2f(0.,x))-ht(uv+vec2f(0.,x)));
 let q2=vec2f(-p.x,p.y);let br=sin(atan2(q2.y,q2.x)*240.)*.016*(1.-h);var m=normalize(vec3f(-g*2.6+q2*(.05+.16*h)+vec2f(-q2.y,q2.x)*br,1.));n=vec3f(-m.x,m.y,-m.z);
@@ -158,32 +156,43 @@ if(big&&h.f>.5){c=finish(squash(vec4f(h.c,1.)),P);}
 else{let A=select(3,2,big);let F=f32(A);for(var i=0;i<A;i++){for(var j=0;j<A;j++){h=shade(s0+((vec2f(f32(i),f32(j))+.5)/F-.5)*k,M);c+=squash(vec4f(h.c*h.a,h.a));}}c=finish(c/(F*F),P);}}
 let ro=vec3f(0.,0.,5.)*M;let rd=normalize(vec3f(s0,-5.))*M;
 if(ro.z>0.){let f=ro+rd*((H-ro.z)/rd.z);let win=smoothstep(RI,RI-.012,length(f.xy));
-if(win>0.){let tx=smoothstep(.2,.55,hf(vec2f(f.x,-f.y)*.5+.5));let l=textureSampleLevel(tf,smp,fc.xy/u.res,0.).rgb*(1.-.94*tx);c=vec4f(c.rgb+l*win*smoothstep(.05,.6,ro.z/5.),max(c.a,win));}}
+if(win>0.){let l=textureSampleLevel(tf,smp,fc.xy/u.res,0.).rgb;c=vec4f(c.rgb+l*win*smoothstep(.05,.6,ro.z/5.),max(c.a,win));}}
 var g=0.;for(var i=0;i<3;i++){g+=star(vec2f(s0.x,-s0.y),u.S[i]);}
-return vec4f(c.rgb+vec3f(1.,.90,.66)*g*(.5+.4*min(u.peak,2.1)),clamp(c.a+g*.6,0.,1.));}`;
+return vec4f(c.rgb+vec3f(1.,.90,.66)*g*(.5+.4*min(u.peak,2.1)),clamp(c.a+g*.6,0.,1.));}
+@fragment fn comp(@builtin(position) fc:vec4f)->@location(0) vec4f{
+let M=mat3x3f(u.a.xyz,u.b.xyz,u.c.xyz);let v0=fc.xy/u.c.w;let c=textureSampleLevel(tm,smp,v0,0.);let s0=(v0-.5)*2.42*vec2f(1.,-1.);
+let ro=vec3f(0.,0.,5.)*M;let rd=normalize(vec3f(s0,-5.))*M;let p=ro+rd*((H-ro.z)/rd.z);let uv=vec2f(p.x,-p.y)*.5+.5;let ux=dpdx(uv);let uy=dpdy(uv);
+if(ro.z<=0.||abs(uv.x-.5)>.34||abs(uv.y-.735)>.15){return c;}
+let h=hf(uv);if(h<.02){return c;}
+let x=1.25/${N}.;let d=vec2f(hf(uv+vec2f(x,0.))-hf(uv-vec2f(x,0.)),hf(uv-vec2f(0.,x))-hf(uv+vec2f(0.,x)));let g=vec2f(d.x,-d.y)/(2.*x);
+let a=clamp((h-.45)/max(length(vec2f(dot(g,ux),dot(g,uy))),.004)+.5,0.,1.);
+let w=normalize(M*normalize(vec3f(-d*2.4+p.xy*.2,1.)));let y=gold(vec3f(w.x,-w.y,abs(w.z)),vec2f(s0.x,-s0.y),1.15,.45);
+return mix(c,vec4f(finish(squash(vec4f(max(y,vec3f(1.,.66,.15)*.75),1.)),min(u.peak,2.1)).rgb,1.),a);}`;
 const LEVELS = [[3, 14, 21], [2, 14, 21], [1.5, 14, 38], [1.25, 30, 48]];
 const GOLD = [1, .66, .18], COLORS = [[1, .14, .2], [.16, .66, 1], [1, .3, .66], GOLD, [.7, .28, 1]];
 window.Coin3D = (cv, opt = {}) => {
 const o = { no: 0, name: '', label: '2027', logo: '/coin-logo.png', sign: '/coin-sign.png', ...opt }; let gpu = null, raf = 0, dead = false, img = null, sign = null, t = 0, last = 0;
 let lv = (o.lite ?? PHONE) ? 1 : 0, slow = 16, calmAt = performance.now() + 2500, yaw = -.5, pitch = .1, vy = 0, vp = 0, side = 0, drag = null, moved = 0, idle = 0, seq = 0, n = 0, kind = 0, at = [0, 0]; let B = [];
 const redo = () => { if (!gpu) return; const { dev, pipe, buf, smp } = gpu; gpu.b?.destroy(); const x = gpu.b = dev.createTexture({ size: [N, N], format: 'rgba8unorm', usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST }); dev.queue.writeTexture({ texture: x }, both(o, img, sign), { bytesPerRow: N * 4 }, [N, N]);
-gpu.bg = dev.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: buf } }, { binding: 1, resource: smp }, { binding: 2, resource: x.createView() }, { binding: 3, resource: gpu.fire.createView() }] }); };
+gpu.bg = dev.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: buf } }, { binding: 1, resource: smp }, { binding: 2, resource: x.createView() }, { binding: 3, resource: gpu.fire.createView() }] }); gpu.cg = null; };
+const base = S => { if (gpu.main?.width === S && gpu.cg) return; const { dev, comp, buf, smp } = gpu; if (gpu.main?.width !== S) { gpu.main?.destroy(); gpu.main = dev.createTexture({ size: [S, S], format: 'rgba16float', usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.RENDER_ATTACHMENT }); }
+gpu.cg = dev.createBindGroup({ layout: comp.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: buf } }, { binding: 1, resource: smp }, { binding: 2, resource: gpu.b.createView() }, { binding: 4, resource: gpu.main.createView() }] }); };
 async function init() {
 if (!window.NYLook || typeof GOLD_LIB === 'undefined') return false;
 const dev = await (window.ThinkOrb ? ThinkOrb.device() : (async () => { const a = await navigator.gpu?.requestAdapter(); return a ? a.requestDevice() : null; })()); if (!dev || dead) return false;
 const ctx = cv.getContext('webgpu'); if (!ctx) return false; let ok = false;
 for (const colorSpace of ['display-p3', 'srgb']) try { ctx.configure({ device: dev, format: 'rgba16float', alphaMode: 'premultiplied', toneMapping: { mode: 'extended' }, colorSpace }); ok = true; break; } catch {  } if (!ok) return false;
-const m = dev.createShaderModule({ code: WGSL() }), [pipe, firePipe] = await Promise.all([['vs', 'fs'], ['vf', 'fire', { color: { operation: 'max', srcFactor: 'one', dstFactor: 'one' }, alpha: { operation: 'max', srcFactor: 'one', dstFactor: 'one' } }]].map(([v, f, blend]) => dev.createRenderPipelineAsync({ layout: 'auto', vertex: { module: m, entryPoint: v }, fragment: { module: m, entryPoint: f, targets: [{ format: 'rgba16float', ...(blend && { blend }) }] }, primitive: { topology: 'triangle-list' } })));
+const m = dev.createShaderModule({ code: WGSL() }), [pipe, comp, firePipe] = await Promise.all([['vs', 'fs'], ['vs', 'comp'], ['vf', 'fire', { color: { operation: 'max', srcFactor: 'one', dstFactor: 'one' }, alpha: { operation: 'max', srcFactor: 'one', dstFactor: 'one' } }]].map(([v, f, blend]) => dev.createRenderPipelineAsync({ layout: 'auto', vertex: { module: m, entryPoint: v }, fragment: { module: m, entryPoint: f, targets: [{ format: 'rgba16float', ...(blend && { blend }) }] }, primitive: { topology: 'triangle-list' } })));
 const pic = async u => { try { const i = new Image(); i.src = u; await i.decode(); return i; } catch { return null; } }; [img, sign] = await Promise.all([o.logo && pic(o.logo), o.sign && pic(o.sign)]);
 if (dead) return false; dev.lost.then(() => { dead = true; cancelAnimationFrame(raf); });
-gpu = { dev, ctx, pipe, firePipe, fire: dev.createTexture({ size: [FW, FW], format: 'rgba16float', usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.RENDER_ATTACHMENT }), buf: dev.createBuffer({ size: 64 + BN * 48 + 48, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }), smp: dev.createSampler({ magFilter: 'linear', minFilter: 'linear' }), peak: matchMedia('(dynamic-range: high)').matches ? 3.6 : 1.2 };
+gpu = { dev, ctx, pipe, comp, firePipe, fire: dev.createTexture({ size: [FW, FW], format: 'rgba16float', usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.RENDER_ATTACHMENT }), buf: dev.createBuffer({ size: 64 + BN * 48 + 48, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }), smp: dev.createSampler({ magFilter: 'linear', minFilter: 'linear' }), peak: matchMedia('(dynamic-range: high)').matches ? 3.6 : 1.2 };
 gpu.fg = dev.createBindGroup({ layout: firePipe.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: gpu.buf } }] }); redo(); last = performance.now(); raf = requestAnimationFrame(frame); return true;
 }
 function frame(ts) {
 raf = requestAnimationFrame(frame); if (document.hidden || !cv.offsetParent) { last = ts; return; } if (ts - last < (idle > 30 ? 30 : LEVELS[lv][1])) return;
 if (ts - last < 400 && idle < 30) { slow += (ts - last - slow) * .05; if (slow > LEVELS[lv][2] && ts > calmAt) { if (lv < LEVELS.length - 1) lv++; else if (o.onslow) { o.onslow(); return; } slow = LEVELS[lv][1] + 3; calmAt = ts + 1500; } }
 const dt = Math.min(.05, (ts - last) / 1000), calm = CALM.matches; last = ts; if (!calm || !t) t += dt;
-const S = Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, LEVELS[lv][0])); if (S && cv.width !== S) cv.width = cv.height = S;
+const px = k => Math.max(1, Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, k))), full = px(3), S = px(LEVELS[lv][0]); if (cv.width !== full) cv.width = cv.height = full; base(S); cv.dataset.scale = LEVELS[lv][0];
 if (!drag) { idle += dt; const sway = calm ? 0 : Math.min(1, idle / 1.5), ty = side * Math.PI + .38 * Math.sin(t * .7) * sway, tp = .2 * Math.sin(t * .53 + 1) * sway; vy += ((ty - yaw) * 26 - vy * 7.5) * dt; vp += ((tp - pitch) * 26 - vp * 7.5) * dt; yaw += vy * dt; pitch += vp * dt; }
 if (calm && !B.length) B = [{ x: 0, y: -.05, s: 1.7, q: .3, t: t - .5, k: 0, z: 0, c: GOLD }];
 if (!calm) {
@@ -191,18 +200,18 @@ if (t >= seq) { let k; do k = Math.floor(Math.random() * 5); while (k === kind |
 const big = n % 4 === 0; B.push({ x: p[0] * (big ? .4 : 1), y: big ? p[1] * .4 - .14 : p[1], s: big ? 1.7 : .8 + .45 * Math.random(), q: Math.random(), t: t + (n ? .6 : 0), k, z: big ? -.05 : -.12 - .3 * Math.random(), c: COLORS[n % COLORS.length] }); n++; seq = t + (big ? .5 : .34); }
 B = B.filter(b => t - b.t < 1.75).slice(-BN);
 }
-const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), M = [cy, sp * sy, -cp * sy, FW, 0, cp, sp, lv ? 1 : 0, sy, -sp * cy, cp * cy, 0], P = [], C = [], K = []; for (let i = 0; i < BN; i++) { const b = B[i]; P.push(...(b ? [b.x, b.y, t - b.t, b.q] : [0, 0, -9, 0])); C.push(...(b ? b.c : [0, 0, 0]), b ? b.s : 1); K.push(b ? b.k : -1, b ? b.z : 0, 0, 0); }
+const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), M = [cy, sp * sy, -cp * sy, FW, 0, cp, sp, lv ? 1 : 0, sy, -sp * cy, cp * cy, full], P = [], C = [], K = []; for (let i = 0; i < BN; i++) { const b = B[i]; P.push(...(b ? [b.x, b.y, t - b.t, b.q] : [0, 0, -9, 0])); C.push(...(b ? b.c : [0, 0, 0]), b ? b.s : 1); K.push(b ? b.k : -1, b ? b.z : 0, 0, 0); }
 const zf = (cp * cy > 0 ? 1 : -1) * .07, star = (a, v, w) => { const x = .972 * Math.cos(a), y = .972 * Math.sin(a); return [M[0] * x + M[8] * zf, -(M[1] * x + M[5] * y + M[9] * zf), v * Math.min(1, Math.abs(cp * cy) * 1.6), w]; }, tw = (f, q) => .5 + .5 * Math.sin(t * f + q), SUN = 2.16;
-const { dev, ctx, pipe, buf, bg, peak } = gpu; dev.queue.writeBuffer(buf, 0, new Float32Array([cv.width, cv.height, t, peak, ...M, ...P, ...C, ...K, ...star(SUN + .1 * Math.sin(t * .7), .75 + .6 * tw(1.9, 0), .2), ...star(SUN - 1.1 + .1 * Math.sin(t * .9), .6 * tw(1.3, 2) ** 2, .14), ...star(SUN + Math.PI - .3, .7 * tw(1.7, 4) ** 3, .13)]));
+const { dev, ctx, pipe, buf, bg, peak } = gpu; dev.queue.writeBuffer(buf, 0, new Float32Array([S, S, t, peak, ...M, ...P, ...C, ...K, ...star(SUN + .1 * Math.sin(t * .7), .75 + .6 * tw(1.9, 0), .2), ...star(SUN - 1.1 + .1 * Math.sin(t * .9), .6 * tw(1.3, 2) ** 2, .14), ...star(SUN + Math.PI - .3, .7 * tw(1.7, 4) ** 3, .13)]));
 const enc = dev.createCommandEncoder(); if (cp * cy > 0) { const f = enc.beginRenderPass({ colorAttachments: [{ view: gpu.fire.createView(), loadOp: 'clear', clearValue: { r: 0, g: 0, b: 0, a: 0 }, storeOp: 'store' }] }); f.setPipeline(gpu.firePipe); f.setBindGroup(0, gpu.fg); f.draw(6, BN * SEG); f.end(); }
-const ps = enc.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(), loadOp: 'clear', clearValue: { r: 0, g: 0, b: 0, a: 0 }, storeOp: 'store' }] }); ps.setPipeline(pipe); ps.setBindGroup(0, bg); ps.draw(3); ps.end(); dev.queue.submit([enc.finish()]);
+for (const [view, p, b] of [[gpu.main, pipe, bg], [ctx.getCurrentTexture(), gpu.comp, gpu.cg]]) { const ps = enc.beginRenderPass({ colorAttachments: [{ view: view.createView(), loadOp: 'clear', clearValue: { r: 0, g: 0, b: 0, a: 0 }, storeOp: 'store' }] }); ps.setPipeline(p); ps.setBindGroup(0, b); ps.draw(3); ps.end(); } dev.queue.submit([enc.finish()]);
 }
 cv.style.touchAction = 'pan-y'; cv.style.cursor = 'grab';
 cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = 0; vy = vp = 0; try { cv.setPointerCapture(e.pointerId); } catch {  } });
 cv.addEventListener('pointermove', e => { if (!drag) return; const k = 3.4 / cv.clientWidth, dx = (e.clientX - drag.x) * k, dy = (e.clientY - drag.y) * k, w = performance.now(), dt = Math.max(.008, (w - drag.t) / 1000); moved += Math.abs(dx) + Math.abs(dy); yaw += dx; pitch = Math.max(-.9, Math.min(.9, pitch + dy)); vy = dx / dt; vp = dy / dt; drag = { x: e.clientX, y: e.clientY, t: w }; });
 const up = () => { if (!drag) return; drag = null; idle = 0; if (moved < .04) { side = Math.round(yaw / Math.PI) + 1; vy = 5; } else { vy = Math.max(-14, Math.min(14, vy)); side = Math.round((yaw + vy * .16) / Math.PI); } };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-return { ready: init().catch(e => { console.error('[coin] ' + e.message); return false; }), flip(to) { side = to === undefined ? Math.round(yaw / Math.PI) + 1 : Math.abs(side % 2) === to ? side : side + 1; idle = 0; vy = 5; }, set(p) { Object.assign(o, p); redo(); }, pose(y, p) { drag = {}; yaw = y; pitch = p; }, stop() { dead = true; cancelAnimationFrame(raf); gpu?.b?.destroy(); gpu?.fire.destroy(); gpu?.buf.destroy(); } };
+return { ready: init().catch(e => { console.error('[coin] ' + e.message); return false; }), flip(to) { side = to === undefined ? Math.round(yaw / Math.PI) + 1 : Math.abs(side % 2) === to ? side : side + 1; idle = 0; vy = 5; }, set(p) { Object.assign(o, p); redo(); }, pose(y, p) { drag = {}; yaw = y; pitch = p; }, stop() { dead = true; cancelAnimationFrame(raf); gpu?.b?.destroy(); gpu?.fire.destroy(); gpu?.main?.destroy(); gpu?.buf.destroy(); } };
 };
 })();
 (()=>{const P=new URLSearchParams(location.search),l=(P.get('lang')||navigator.language||'en').toLowerCase(),k=/^zh-(tw|hk|mo|hant)/.test(l)?'tw':l.slice(0,2),q=s=>document.getElementById(s),v=q('v');
