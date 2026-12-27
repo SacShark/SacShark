@@ -119,115 +119,145 @@
   },
   "next": {
     "page": "https://sacshark.com/",
-    "version": "0.7.1",
-    "date": "2026-12-26",
-    "notes_url": "https://sacshark.com/changelog#v0.7.1",
+    "version": "0.7.2",
+    "date": "2026-12-27",
+    "notes_url": "https://sacshark.com/changelog#v0.7.2",
     "downloads": {
-      "win-x64": "https://dl.sacshark.com/releases/v0.7.1/SacShark-Setup-0.7.1.exe",
-      "mac-arm64": "https://dl.sacshark.com/releases/v0.7.1/SacShark-0.7.1-arm64.dmg",
+      "win-x64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-Setup-0.7.2.exe",
+      "mac-arm64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-0.7.2-arm64.dmg",
       "linux-x64": "https://sacshark.com/linux"
     },
     "app": {
       "win-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.7.1-win-x64.json",
-        "manifestSha": "f4dc9a54fc9e0b1f84854655d874e52006bb6649c2c98b0df6e0beb3b6a5776e",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.7.2-win-x64.json",
+        "manifestSha": "a3db72d3f889425aeb6115d6be74c9e521d14628fe32c3b045b5498a406e3a3b",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.7.1/SacShark-Setup-0.7.1.exe",
-          "sha256": "41e70ad2e6392c195c502d24e569fab9c731816b559cb6dbcb175f76fd88b111",
-          "size": 269364768
+          "url": "https://dl.sacshark.com/releases/v0.7.2/SacShark-Setup-0.7.2.exe",
+          "sha256": "37eb025940517ff092587ba493403981b5240f80c3cb0a6c4ae181984a88edc4",
+          "size": 269630784
         }
       },
       "mac-arm64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.7.1-mac-arm64.json",
-        "manifestSha": "8a2f071aeccdd441ffcef10d093d6470123cc9b647330ddab7a693a936a56773",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.7.2-mac-arm64.json",
+        "manifestSha": "8f101c960f862396ad9675109e2a47e62c3ec268d1640ed6b82581171b4aa1c9",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.7.1/SacShark-0.7.1-arm64.dmg",
-          "sha256": "d684a4697e66be229cf9dc40e9ebebeb9efbead5840ad4441db864e4c12f5322",
-          "size": 327740773
+          "url": "https://dl.sacshark.com/releases/v0.7.2/SacShark-0.7.2-arm64.dmg",
+          "sha256": "37410e823ae7e2922e9a52b9648a4060689b2f6609cbabc13f707b78ddb54366",
+          "size": 328027059
         }
       },
       "linux-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.7.1-linux-x64.json",
-        "manifestSha": "ead0937a482bfa4d483a662ee429a59b5555659aefa92bf688fa82f263078886",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.7.2-linux-x64.json",
+        "manifestSha": "7974bd11f725f7571d31e8e5810fb514eb69ad09a1772798d8228e8f1a4cf410",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "appimage": {
-          "url": "https://dl.sacshark.com/releases/v0.7.1/SacShark-0.7.1-x86_64.AppImage",
-          "sha256": "f52e980c40df090596256e18156908e298cdca89c55af40e3353e086b6b30506",
-          "size": 324784349
+          "url": "https://dl.sacshark.com/releases/v0.7.2/SacShark-0.7.2-x86_64.AppImage",
+          "sha256": "3cd86a9036615d0817af602194e2793f3630c5fb702a8147b9ca3f8b84266547",
+          "size": 325071569
         }
       }
     },
     "notes": {
-      "zh": "升级了底层组件，并修复了几处显示问题。Mac 需要 macOS 13 或更高版本，macOS 12 请继续使用 0.7.0。需要 macOS 12 版本？请在「设置 → 通用 → 意见反馈」告诉我们，或发邮件至 feedback@sacshark.com。",
-      "en": "Updated core components and fixed a few display issues. On Mac, macOS 13 or later is required. If you use macOS 12, please stay on 0.7.0. Need a macOS 12 version? Tell us in Settings → General → Feedback, or email feedback@sacshark.com."
+      "zh": "新增西班牙语界面，SacShark 的英文声音可以选新版或原版，第一次使用更简单，还有不用配置 AI 就能用的快捷指令。",
+      "en": "Spanish is here, SacShark's English voice comes in a new and an original version, setup is shorter, and some shortcuts now work without an AI service."
     },
     "patch": {
       "zh": {
-        "summary": "升级了底层组件，并修复了几处显示问题。Mac 需要 macOS 13 或更高版本，macOS 12 请继续使用 0.7.0。需要 macOS 12 版本？请在「设置 → 通用 → 意见反馈」告诉我们，或发邮件至 feedback@sacshark.com。",
+        "summary": "新增西班牙语界面，SacShark 的英文声音可以选新版或原版，第一次使用更简单，还有不用配置 AI 就能用的快捷指令。",
         "groups": [
           {
-            "v": "0.7.1",
+            "v": "0.7.2",
             "items": [
-              "优化：升级了底层组件。这次更新需要下载完整安装包，设置和记录都会保留。",
-              "优化：从下一个版本起，Linux 的 AppImage 版也能自动安装较大的更新。",
-              "修复：断线重连后，「思考中…」有时不消失。",
-              "修复：部分 Linux 电脑上，分享图和备份图里的中文、日文、韩文显示成方块。",
-              "如重新安装 0.7.0 或更早版本，Mac 上的系统通知可能无法显示。"
+              "新增：西班牙语界面（测试版），支持西班牙语语音输入、语音口令和会议记录。识别西班牙语需要先下载约 130 MB 的模型，配置较高的电脑会用更准的模型，共约 800 MB，都在本机运行。在「设置 → 显示与语言」切换。",
+              "新增：SacShark 的英文声音有新版和原版，默认新版。在「设置 → 语音 → 本机语音」的「详情」里选择。",
+              "新增：还没有配置 AI 时，也能使用一组现成的快捷指令，例如看看电脑状态、查找重复下载、找出最占空间的文件夹。",
+              "新增：所有免费额度都用完后，如果填写过智谱的 Key，会用智谱的免费模型继续，速度较慢，对话内容会发送给智谱。不会使用收费模型，可在智谱的设置里关闭。",
+              "优化：第一次使用的步骤从五步减到两步。",
+              "优化：下载语音模型时，进度会实时更新。",
+              "优化：设置、配置引导和空白页面加入了小鲨鱼插图。",
+              "修复：按住说话时间较长时，识别可能中断、内容丢失。"
             ]
           }
         ]
       },
       "en": {
-        "summary": "Updated core components and fixed a few display issues. On Mac, macOS 13 or later is required. If you use macOS 12, please stay on 0.7.0. Need a macOS 12 version? Tell us in Settings → General → Feedback, or email feedback@sacshark.com.",
+        "summary": "Spanish is here, SacShark's English voice comes in a new and an original version, setup is shorter, and some shortcuts now work without an AI service.",
         "groups": [
           {
-            "v": "0.7.1",
+            "v": "0.7.2",
             "items": [
-              "Improved: updated core components. This update downloads the full installer. Your settings and history are kept.",
-              "Improved: from the next version on, the Linux AppImage can install larger updates automatically.",
-              "Fixed: after reconnecting, \"Thinking…\" sometimes stayed on screen.",
-              "Fixed: on some Linux computers, Chinese, Japanese and Korean text in shared and backup images showed as boxes.",
-              "If you reinstall 0.7.0 or earlier, system notifications may not appear on Mac."
+              "New: Spanish interface (beta), with Spanish voice typing, voice commands and meeting notes. Spanish speech recognition needs a model of about 130 MB. More powerful computers use a more accurate one, about 800 MB in total. Both run on your computer. Switch in Settings → Display and language.",
+              "New: SacShark's English voice has a new version and the original one. The new one is on by default. Choose in Settings → Voice → On-device voice → Details.",
+              "New: a set of ready-made shortcuts works before you connect an AI service, such as checking your computer, finding duplicate downloads and seeing what takes up space.",
+              "New: once every free quota is used up, SacShark continues with Zhipu's free model if you have added a Zhipu key. It is slower, and your conversation is sent to Zhipu. Paid models are never used, and you can turn this off in the Zhipu settings.",
+              "Improved: first-time setup now takes two steps instead of five.",
+              "Improved: progress updates live while speech models download.",
+              "Improved: shark illustrations in Settings, the setup guide and empty pages.",
+              "Fixed: holding to talk for a long time could stop recognition and lose what you said."
+            ]
+          }
+        ]
+      },
+      "es": {
+        "summary": "SacShark ya está en español. Además, su voz en inglés tiene una versión nueva y la original, la configuración inicial es más corta y hay atajos que funcionan sin un servicio de IA.",
+        "groups": [
+          {
+            "v": "0.7.2",
+            "items": [
+              "Nuevo: interfaz en español (beta), con dictado, comandos de voz y notas de reunión en español. El reconocimiento de voz en español requiere descargar un modelo de unos 130 MB. Las computadoras más potentes usan uno más preciso, unos 800 MB en total. Ambos funcionan en tu computadora. Cambia el idioma en Configuración → Pantalla e idioma.",
+              "Nuevo: la voz en inglés de SacShark tiene una versión nueva y la original. La nueva está activada de forma predeterminada. Elígela en Configuración → Voz → Voz local → Detalles.",
+              "Nuevo: antes de conectar un servicio de IA ya puedes usar varios atajos, como revisar la computadora, buscar descargas duplicadas y ver qué ocupa más espacio.",
+              "Nuevo: cuando se agotan todas las cuotas gratuitas, SacShark sigue con el modelo gratuito de Zhipu si agregaste una clave de Zhipu. Es más lento y tu conversación se envía a Zhipu. Nunca usa modelos de pago y puedes desactivarlo en la configuración de Zhipu.",
+              "Mejora: la configuración inicial pasó de cinco pasos a dos.",
+              "Mejora: el progreso se actualiza en tiempo real mientras se descargan los modelos de voz.",
+              "Mejora: ilustraciones del tiburón en Configuración, en la guía de conexión y en las páginas vacías.",
+              "Corregido: al hablar durante mucho tiempo con el botón presionado, el reconocimiento podía detenerse y perder lo dicho."
             ]
           }
         ]
       },
       "ja": {
-        "summary": "基盤コンポーネントを更新し、表示の不具合をいくつか修正しました。MacではmacOS 13以降が必要です。macOS 12をお使いの方は0.7.0を引き続きご利用ください。macOS 12対応版をご希望の場合は、「設定 → 一般 → フィードバック」または feedback@sacshark.com までお知らせください。",
+        "summary": "スペイン語に対応しました。SacSharkの英語の声は新旧から選べます。初回の設定が短くなり、AIを接続しなくても使えるショートカットを追加しました。",
         "groups": [
           {
-            "v": "0.7.1",
+            "v": "0.7.2",
             "items": [
-              "改善：基盤コンポーネントを更新しました。今回はインストーラー全体をダウンロードします。設定と履歴はそのまま残ります。",
-              "改善：LinuxのAppImage版でも、次のバージョンから大きな更新が自動でインストールされます。",
-              "修正：再接続後に「思考中…」が消えないことがある問題を修正しました。",
-              "修正：一部のLinuxパソコンで、共有画像とバックアップ画像の日本語・中国語・韓国語が四角（□）で表示される問題を修正しました。",
-              "0.7.0以前のバージョンを再インストールすると、Macでシステム通知が表示されないことがあります。"
+              "新機能：スペイン語の表示（ベータ版）を追加しました。音声入力、音声コマンド、会議の記録もスペイン語で使えます。スペイン語の音声認識には約130MBのモデルのダウンロードが必要です。性能の高いパソコンではより正確なモデルを使い、合計で約800MBになります。どちらもパソコン上で動作します。「設定 → 表示と言語」で切り替えられます。",
+              "新機能：SacSharkの英語の声を「新しい声」と「元の声」から選べます。初期設定は新しい声です。「設定 → 音声 → ローカル音声」の「詳細」で選べます。",
+              "新機能：AIサービスを接続する前でも、パソコンの点検、重複したダウンロードの検索、容量を使っているものの確認などのショートカットを使えます。",
+              "新機能：無料枠をすべて使い切ったとき、ZhipuのAPIキーを入力済みの場合は、Zhipuの無料モデルで続けます。速度は遅く、会話の内容はZhipuに送信されます。有料モデルは使いません。Zhipuの設定でオフにできます。",
+              "改善：初回の設定が5ステップから2ステップになりました。",
+              "改善：音声モデルのダウンロード中、進み具合がリアルタイムで表示されます。",
+              "改善：設定、接続ガイド、まだ何もないページにサメのイラストを追加しました。",
+              "修正：長く話し続けると、音声認識が途中で止まり、話した内容が失われることがある問題を修正しました。"
             ]
           }
         ]
       },
       "ko": {
-        "summary": "기반 구성 요소를 업데이트하고 몇 가지 표시 문제를 수정했습니다. Mac은 macOS 13 이상이 필요합니다. macOS 12 사용자는 0.7.0을 계속 사용해 주세요. macOS 12용 버전이 필요하면 ‘설정 → 일반 → 의견 보내기’ 또는 feedback@sacshark.com으로 알려 주세요.",
+        "summary": "스페인어를 지원합니다. SacShark의 영어 음성은 새 음성과 기존 음성 중에서 고를 수 있고, 처음 설정이 짧아졌으며, AI를 연결하지 않아도 쓸 수 있는 단축어가 생겼습니다.",
         "groups": [
           {
-            "v": "0.7.1",
+            "v": "0.7.2",
             "items": [
-              "개선: 기반 구성 요소를 업데이트했습니다. 이번에는 전체 설치 파일을 다운로드합니다. 설정과 기록은 그대로 유지됩니다.",
-              "개선: 다음 버전부터 Linux AppImage 버전도 큰 업데이트를 자동으로 설치합니다.",
-              "수정: 다시 연결한 뒤 ‘생각 중…’이 가끔 사라지지 않던 문제를 수정했습니다.",
-              "수정: 일부 Linux 컴퓨터에서 공유 이미지와 백업 이미지의 한국어, 중국어, 일본어가 네모(□)로 표시되던 문제를 수정했습니다.",
-              "0.7.0 이하 버전을 다시 설치하면 Mac에서 시스템 알림이 표시되지 않을 수 있습니다."
+              "새 기능: 스페인어 화면(베타)을 추가했습니다. 음성 입력, 음성 명령, 회의 기록도 스페인어로 쓸 수 있습니다. 스페인어 음성 인식에는 약 130MB 모델을 내려받아야 합니다. 성능이 높은 컴퓨터에서는 더 정확한 모델을 사용하며, 모두 합해 약 800MB입니다. 두 모델 모두 컴퓨터에서 실행됩니다. ‘설정 → 화면 및 언어’에서 바꿀 수 있습니다.",
+              "새 기능: SacShark의 영어 음성을 새 음성과 기존 음성 중에서 고를 수 있습니다. 기본은 새 음성입니다. ‘설정 → 음성 → 온디바이스 음성’의 ‘자세히’에서 선택하세요.",
+              "새 기능: AI 서비스를 연결하기 전에도 컴퓨터 점검, 중복 다운로드 찾기, 용량을 많이 차지하는 항목 보기 같은 단축어를 쓸 수 있습니다.",
+              "새 기능: 무료 사용량을 모두 쓰면, Zhipu API 키를 입력해 둔 경우 Zhipu의 무료 모델로 계속합니다. 속도가 느리고 대화 내용이 Zhipu로 전송됩니다. 유료 모델은 사용하지 않으며, Zhipu 설정에서 끌 수 있습니다.",
+              "개선: 처음 설정이 5단계에서 2단계로 줄었습니다.",
+              "개선: 음성 모델을 내려받는 동안 진행 상황이 실시간으로 표시됩니다.",
+              "개선: 설정, 연결 안내, 빈 페이지에 상어 그림을 추가했습니다.",
+              "수정: 길게 말하면 음성 인식이 중단되어 말한 내용이 사라질 수 있던 문제를 고쳤습니다."
             ]
           }
         ]
       }
     }
   },
-  "sig": "9ZxdF752088ewLfF4BfvhdjZ+NHlXG36EIs46Rvx9ySjrRkymZIXl8kU2BVajBoL5vcJyxDNiBGrR9/hWVevDQ=="
+  "sig": "WQyKPA/iS+BvVyAHRh7UhZLhn1UDxLtwVHFCsaml6a9+p+8P3mXi44C+HCIX4TnPqRhHuIVcxC7kYnUOCNpuBg=="
 }

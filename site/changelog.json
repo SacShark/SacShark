@@ -1,6 +1,93 @@
 {
  "versions": [
   {
+   "v": "0.7.2",
+   "date": "2026-12-27",
+   "zh": {
+    "summary": "新增西班牙语界面，SacShark 的英文声音可以选新版或原版，第一次使用更简单，还有不用配置 AI 就能用的快捷指令。",
+    "items": [
+     "新增：西班牙语界面（测试版），支持西班牙语语音输入、语音口令和会议记录。识别西班牙语需要先下载约 130 MB 的模型，配置较高的电脑会用更准的模型，共约 800 MB，都在本机运行。在「设置 → 显示与语言」切换。",
+     "新增：SacShark 的英文声音有新版和原版，默认新版。在「设置 → 语音 → 本机语音」的「详情」里选择。",
+     "新增：还没有配置 AI 时，也能使用一组现成的快捷指令，例如看看电脑状态、查找重复下载、找出最占空间的文件夹。",
+     "新增：所有免费额度都用完后，如果填写过智谱的 Key，会用智谱的免费模型继续，速度较慢，对话内容会发送给智谱。不会使用收费模型，可在智谱的设置里关闭。",
+     "优化：第一次使用的步骤从五步减到两步。",
+     "优化：下载语音模型时，进度会实时更新。",
+     "优化：设置、配置引导和空白页面加入了小鲨鱼插图。",
+     "修复：按住说话时间较长时，识别可能中断、内容丢失。"
+    ]
+   },
+   "en": {
+    "summary": "Spanish is here, SacShark's English voice comes in a new and an original version, setup is shorter, and some shortcuts now work without an AI service.",
+    "items": [
+     "New: Spanish interface (beta), with Spanish voice typing, voice commands and meeting notes. Spanish speech recognition needs a model of about 130 MB. More powerful computers use a more accurate one, about 800 MB in total. Both run on your computer. Switch in Settings → Display and language.",
+     "New: SacShark's English voice has a new version and the original one. The new one is on by default. Choose in Settings → Voice → On-device voice → Details.",
+     "New: a set of ready-made shortcuts works before you connect an AI service, such as checking your computer, finding duplicate downloads and seeing what takes up space.",
+     "New: once every free quota is used up, SacShark continues with Zhipu's free model if you have added a Zhipu key. It is slower, and your conversation is sent to Zhipu. Paid models are never used, and you can turn this off in the Zhipu settings.",
+     "Improved: first-time setup now takes two steps instead of five.",
+     "Improved: progress updates live while speech models download.",
+     "Improved: shark illustrations in Settings, the setup guide and empty pages.",
+     "Fixed: holding to talk for a long time could stop recognition and lose what you said."
+    ]
+   },
+   "es": {
+    "summary": "SacShark ya está en español. Además, su voz en inglés tiene una versión nueva y la original, la configuración inicial es más corta y hay atajos que funcionan sin un servicio de IA.",
+    "items": [
+     "Nuevo: interfaz en español (beta), con dictado, comandos de voz y notas de reunión en español. El reconocimiento de voz en español requiere descargar un modelo de unos 130 MB. Las computadoras más potentes usan uno más preciso, unos 800 MB en total. Ambos funcionan en tu computadora. Cambia el idioma en Configuración → Pantalla e idioma.",
+     "Nuevo: la voz en inglés de SacShark tiene una versión nueva y la original. La nueva está activada de forma predeterminada. Elígela en Configuración → Voz → Voz local → Detalles.",
+     "Nuevo: antes de conectar un servicio de IA ya puedes usar varios atajos, como revisar la computadora, buscar descargas duplicadas y ver qué ocupa más espacio.",
+     "Nuevo: cuando se agotan todas las cuotas gratuitas, SacShark sigue con el modelo gratuito de Zhipu si agregaste una clave de Zhipu. Es más lento y tu conversación se envía a Zhipu. Nunca usa modelos de pago y puedes desactivarlo en la configuración de Zhipu.",
+     "Mejora: la configuración inicial pasó de cinco pasos a dos.",
+     "Mejora: el progreso se actualiza en tiempo real mientras se descargan los modelos de voz.",
+     "Mejora: ilustraciones del tiburón en Configuración, en la guía de conexión y en las páginas vacías.",
+     "Corregido: al hablar durante mucho tiempo con el botón presionado, el reconocimiento podía detenerse y perder lo dicho."
+    ]
+   },
+   "ja": {
+    "summary": "スペイン語に対応しました。SacSharkの英語の声は新旧から選べます。初回の設定が短くなり、AIを接続しなくても使えるショートカットを追加しました。",
+    "items": [
+     "新機能：スペイン語の表示（ベータ版）を追加しました。音声入力、音声コマンド、会議の記録もスペイン語で使えます。スペイン語の音声認識には約130MBのモデルのダウンロードが必要です。性能の高いパソコンではより正確なモデルを使い、合計で約800MBになります。どちらもパソコン上で動作します。「設定 → 表示と言語」で切り替えられます。",
+     "新機能：SacSharkの英語の声を「新しい声」と「元の声」から選べます。初期設定は新しい声です。「設定 → 音声 → ローカル音声」の「詳細」で選べます。",
+     "新機能：AIサービスを接続する前でも、パソコンの点検、重複したダウンロードの検索、容量を使っているものの確認などのショートカットを使えます。",
+     "新機能：無料枠をすべて使い切ったとき、ZhipuのAPIキーを入力済みの場合は、Zhipuの無料モデルで続けます。速度は遅く、会話の内容はZhipuに送信されます。有料モデルは使いません。Zhipuの設定でオフにできます。",
+     "改善：初回の設定が5ステップから2ステップになりました。",
+     "改善：音声モデルのダウンロード中、進み具合がリアルタイムで表示されます。",
+     "改善：設定、接続ガイド、まだ何もないページにサメのイラストを追加しました。",
+     "修正：長く話し続けると、音声認識が途中で止まり、話した内容が失われることがある問題を修正しました。"
+    ]
+   },
+   "ko": {
+    "summary": "스페인어를 지원합니다. SacShark의 영어 음성은 새 음성과 기존 음성 중에서 고를 수 있고, 처음 설정이 짧아졌으며, AI를 연결하지 않아도 쓸 수 있는 단축어가 생겼습니다.",
+    "items": [
+     "새 기능: 스페인어 화면(베타)을 추가했습니다. 음성 입력, 음성 명령, 회의 기록도 스페인어로 쓸 수 있습니다. 스페인어 음성 인식에는 약 130MB 모델을 내려받아야 합니다. 성능이 높은 컴퓨터에서는 더 정확한 모델을 사용하며, 모두 합해 약 800MB입니다. 두 모델 모두 컴퓨터에서 실행됩니다. ‘설정 → 화면 및 언어’에서 바꿀 수 있습니다.",
+     "새 기능: SacShark의 영어 음성을 새 음성과 기존 음성 중에서 고를 수 있습니다. 기본은 새 음성입니다. ‘설정 → 음성 → 온디바이스 음성’의 ‘자세히’에서 선택하세요.",
+     "새 기능: AI 서비스를 연결하기 전에도 컴퓨터 점검, 중복 다운로드 찾기, 용량을 많이 차지하는 항목 보기 같은 단축어를 쓸 수 있습니다.",
+     "새 기능: 무료 사용량을 모두 쓰면, Zhipu API 키를 입력해 둔 경우 Zhipu의 무료 모델로 계속합니다. 속도가 느리고 대화 내용이 Zhipu로 전송됩니다. 유료 모델은 사용하지 않으며, Zhipu 설정에서 끌 수 있습니다.",
+     "개선: 처음 설정이 5단계에서 2단계로 줄었습니다.",
+     "개선: 음성 모델을 내려받는 동안 진행 상황이 실시간으로 표시됩니다.",
+     "개선: 설정, 연결 안내, 빈 페이지에 상어 그림을 추가했습니다.",
+     "수정: 길게 말하면 음성 인식이 중단되어 말한 내용이 사라질 수 있던 문제를 고쳤습니다."
+    ]
+   },
+   "tw": {
+    "summary": "新增西班牙文介面，SacShark 的英文聲音可以選新版或原版，第一次使用更簡單，還有不用設定 AI 就能用的快速指令。",
+    "items": [
+     "新增：西班牙文介面（測試版），支援西班牙文語音輸入、語音口令和會議記錄。辨識西班牙文需要先下載約 130 MB 的模型，配備較高的電腦會使用更準確的模型，共約 800 MB，都在本機執行。在「設定 → 顯示與語言」切換。",
+     "新增：SacShark 的英文聲音有新版和原版，預設新版。在「設定 → 語音 → 本機語音」的「詳情」裡選擇。",
+     "新增：還沒有設定 AI 時，也能使用一組現成的快速指令，例如看看電腦狀態、尋找重複下載、找出最占空間的資料夾。",
+     "新增：所有免費額度都用完後，如果填寫過智譜的 Key，會用智譜的免費模型繼續，速度較慢，對話內容會傳送給智譜。不會使用收費模型，可在智譜的設定裡關閉。",
+     "改善：第一次使用的步驟從五步減到兩步。",
+     "改善：下載語音模型時，進度會即時更新。",
+     "最佳化：設定、連接引導和空白頁面加入了小鯊魚插圖。",
+     "修正：按住說話時間較長時，辨識可能中斷、內容遺失。"
+    ]
+   },
+   "size": {
+    "win": 269630784,
+    "mac": 328027059
+   },
+   "zhDate": "2026-12-27"
+  },
+  {
    "v": "0.7.1",
    "date": "2026-12-26",
    "zh": {
