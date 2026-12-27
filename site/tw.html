@@ -237,8 +237,11 @@
   .E .n { padding-right:.05em; background:linear-gradient(176deg,#fff 12%,#c3cad6 44%,#7d8695 53%,#eef1f6 60%,#aab2bf 92%); -webkit-background-clip:text; background-clip:text; color:transparent; } .E .fin { right:6.5cqw; top:13.5cqw; width:41cqw; height:auto; } .E .w1 { right:7cqw; top:48.5cqw; width:36cqw; height:auto; } .E .w2 { right:14.5cqw; top:52.8cqw; width:21cqw; height:auto; }
   .cf .sh { height:auto; } .bd { list-style:none; margin:26px 0 0; padding:0; display:grid; gap:26px; } .bd li { display:grid; grid-template-columns:92px 1fr; gap:20px; align-items:center; } .bd li > img, .bd li > a img { display:block; width:92px; height:92px; } .bd h3 { font-size:18px; } .bd p { margin:0; color:var(--dim); font-size:15px; } .bd p + p { margin-top:4px; }
   .bd a { color:var(--acc-text); } .got { margin:26px 0 0; font-size:15px; } .rul { margin-top:12px; font-size:14px; color:var(--dim); } .rul summary { cursor:pointer; padding:6px 0; } .rul p { margin:6px 0 0; }
+  .nyl { margin-top:34px; } .nyl > div { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; } .nyl figure { margin:0; padding:26px 20px 20px; border-radius:20px; background:#07090f; border:1px solid rgba(255,255,255,.08); color:#f0f3fa; text-align:center; }
+  .nyl .sc { display:flex; align-items:center; justify-content:center; height:150px; } .nyl .hd { position:relative; width:92px; height:92px; } .nyl .hd img { display:block; width:92px; height:92px; border-radius:50%; } .nyl .hd .nyf { --g:#ffce54; --p:#ff7a96; --c:#6edcff; } .nyl canvas { display:block; width:150px; height:150px; }
+  .nyl figcaption b { display:block; font-size:16px; } .nyl figcaption span { display:block; margin-top:2px; color:#a5aec0; font-size:14px; }
   .fan + .note { text-align:center; margin-top:16px; } html.nyoff .nyx { display:none !important; }
-  @media (max-width:760px) { .sid { grid-template-columns:minmax(0,1fr); gap:34px; } .bd { margin-top:0; } .bd li { grid-template-columns:76px 1fr; gap:16px; } .bd li > img, .bd li > a img { width:76px; height:76px; } }
+  @media (max-width:560px) { .nyl > div { grid-template-columns:1fr; } } @media (max-width:760px) { .sid { grid-template-columns:minmax(0,1fr); gap:34px; } .bd { margin-top:0; } .bd li { grid-template-columns:76px 1fr; gap:16px; } .bd li > img, .bd li > a img { width:76px; height:76px; } }
   @media (prefers-reduced-motion:reduce) { .fan .idc { transition:none; } .fan [data-p="0"].up { animation:none; } } /* /鲨鱼号 */
   /* 点下载后的提示 */
   #dlg { outline:none; width:min(680px, calc(100vw - 28px)); max-height:calc(100dvh - 28px); overflow:auto; padding:28px 26px 24px; border:1px solid var(--line); border-radius:20px; background:var(--card); color:var(--fg); box-shadow:0 30px 90px rgba(0,0,0,.45); }
@@ -369,6 +372,10 @@
           <p class="en">首批鯊魚：國際版與中國大陸版各 100 枚，授予最先領取鯊魚號的使用者，不設序號。開發者另有 2 枚預留款，不計入 100 枚。</p></details>
       </div>
     </div>
+    <div class="nyl nyx" id="nylk"><h3 class="en">跨年限定外觀</h3><div>
+      <figure><div class="sc"><span class="hd"><img src="/logo.png" width="92" height="92" alt="" loading="lazy"></span></div><figcaption><b class="en">煙火外圈</b><span class="en">思考時頭像周圍綻放煙火</span></figcaption></figure>
+      <figure><div class="sc"><canvas aria-hidden="true"></canvas></div><figcaption><b class="en">煙火思考動畫</b><span class="en">藍、青、紅對應低、中、高思考強度</span></figcaption></figure>
+    </div></div>
   </section><!-- /鲨鱼号 -->
 
   <section>
@@ -514,6 +521,15 @@
   var f = document.getElementById('fan'), c = f && [].slice.call(f.querySelectorAll('.idc')); if (!f) return;
   ['coin3', 'gem3'].forEach(function(i){ var a = document.getElementById(i); a.href += (i === 'gem3' ? '&' : '?') + 'lang=' + document.documentElement.lang; });
   f.addEventListener('click', function(){ c.forEach(function(e){ var p = (+e.dataset.p + 3) % 4; e.dataset.p = p; e.classList.toggle('up', p === 0); }); }); })();</script>
+<script>/* 跨年限定外观：滚到这里才去取画法；离开画面、切走标签页就停；系统设了减少动态效果就只显示静态的外圈 */
+(function(){ var box = document.getElementById('nylk'); if (!box || !window.IntersectionObserver || new Date() >= new Date(2027, 0, 8)) return;
+  var ring, orb, seen = false, on = false, busy = false, i = 0, t = 0, LV = ['low', 'medium', 'high'], cv = box.querySelector('canvas'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function next(){ if (!on || busy) return; var l = LV[i++ % 3]; cv.dataset.level = l; ring.work(NYLook.PACE[l]); orb.start(); busy = true; t = setTimeout(out, 7000); }
+  function out(){ clearTimeout(t); orb.stop(function(){ busy = false; if (on) setTimeout(next, 400); }); }
+  function set(){ var v = seen && !document.hidden; if (!ring || calm || v === on) return; on = v; if (on) next(); else { ring.work(0); if (busy) out(); } }
+  function ready(){ ring = NYLook.frame(box.querySelector('.hd')); if (calm) return; orb = NYLook.orb(cv); set(); }
+  new IntersectionObserver(function(e, o){ seen = e[e.length - 1].isIntersecting; if (seen && !box.dataset.on) { box.dataset.on = 1; var s = document.createElement('script'); s.src = '/nylook.js'; s.onload = ready; document.head.append(s); } set(); }, { rootMargin: '80px' }).observe(box);
+  document.addEventListener('visibilitychange', set); })();</script>
 <script src="/holiday.js" defer></script>
 <script src="/gold.js"></script>
 <script>

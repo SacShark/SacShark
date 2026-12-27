@@ -41,7 +41,7 @@ async function page(req, env, name) {
 }
 
 // 编号卡：版本 1 字节（现在是 2）| 编号 3 字节 | 领取日期 2 字节（2026-01-01 起第几天）| 徽章数 1 | 留空 1 | 每枚徽章：活动 2 + 日期 2 + 序号 3（这个活动的第几枚，各活动都从 1 起）| 签名 64 字节
-const DAY0 = Date.UTC(2026, 0, 1), EVENTS = { 1: [Date.UTC(2026, 11, 20), Date.UTC(2027, 5, 1)] };   // 活动编号 → 什么时候能领。1=2027 跨年：元旦前就装了、晚几个月才更新的人也能领
+const DAY0 = Date.UTC(2026, 0, 1), EVENTS = { 1: [Date.UTC(2026, 11, 20), Date.UTC(2027, 2, 2, 12)] };   // 活动编号 → 什么时候能领。1=2027 跨年：徽章只发到 1 月 7 日，编号能补领到 3 月 1 日（含，按全世界最晚的时区算），给晚更新的人留时间
 const b64 = u => btoa(String.fromCharCode(...u)), CARD_TAG = new TextEncoder().encode('sacshark-card-v1\n');
 const LUCKY = [100, 520, 666, 888, 1314, 2027, 8888], reserved = n => n < 100 || LUCKY.includes(n), CN = n => n >= 200 && n < 300;   // 已经写在软件的鲨鱼号页里对外公布，要改两边一起改，而且只能在公开发到之前往里加。CN：留给国内版首发的一包，这里跳过；以后两边每次领 100 个一包，谁用完谁领下一包
 // 活动 2=「首批鲨鱼」：最先领到公开号的 100 位，只看号，不用软件报，也不排第几枚（序号存 0）。开发者另有 2 枚预留款，不在 100 枚之列，序号存最大值，界面显示「预留款」。国内版那 100 位是 200–299，由国内版自己发
@@ -84,6 +84,40 @@ async function card(req, env) {
   const { no, nth } = await r.json(), day = Math.floor((now - DAY0) / 864e5);
   return json({ ok: true, card: await signed(key, pack(no, want || !old ? day : old.day, [...(old?.badges || []), ...add.map((e, i) => [e, day, nth[i]]), ...(first(no) && !have ? [[FIRST, old?.no === no ? old.day : day, KEPT.includes(no) ? 0xffffff : 0]] : [])])) });
 }
+// 徽章分享页 /c/<20 位短码>：短码 = 活动 1 字节 | 鲨鱼号 3 | 第几枚 3 | 校验 8，用签名钥匙算出来的，改一个字就不认，所以没法冒充别的编号。里面没有整张卡，拿到链接的人用不了这个鲨鱼号；官网也不存谁分享过
+const LINK_TAG = 'sacshark-share-v1\n', NAMES = { 1: 'ny2027', 2: 'first100' }, FACES = 'BDAE', OVER = Date.UTC(2027, 0, 8, 12);   // OVER：全世界都过完 1 月 7 日，跨年活动结束，这以后才显示「共多少枚」
+const linkMac = async (key, u) => { const k = await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), t = new TextEncoder().encode(LINK_TAG), m = new Uint8Array(t.length + 7); m.set(t); m.set(u.subarray(0, 7), t.length); return new Uint8Array(await crypto.subtle.sign('HMAC', k, m)).subarray(0, 8); };
+const keyOf = env => { try { const k = Uint8Array.from(atob(env.CARD_KEY || ''), c => c.charCodeAt(0)); return k.length ? k : null; } catch { return null; } };
+async function cardLink(req, env) {
+  if (req.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
+  if (req.headers.get('x-sacshark') !== '1' || !/^application\/json\b/i.test(req.headers.get('content-type') || '')) return json({ ok: false, error: 'bad request' }, 400);
+  if (!(await env.CARD_IP.limit({ key: 'link ' + (req.headers.get('cf-connecting-ip') || '?') })).success) return json({ ok: false, error: 'rate' }, 429);
+  const raw = await req.text(); if (raw.length > 2000) return json({ ok: false, error: 'too large' }, 413);
+  let b, key; const raw8 = keyOf(env); try { b = JSON.parse(raw); } catch { return json({ ok: false, error: 'bad json' }, 400); }
+  try { key = await crypto.subtle.importKey('pkcs8', raw8, { name: 'Ed25519' }, false, ['sign']); } catch { return json({ ok: false, error: 'not ready' }, 503); }
+  const c = await oldCard(key, typeof b?.card === 'string' ? b.card : ''), x = c?.badges.find(x => x[0] === b.event); if (!c || !x || !Object.hasOwn(NAMES, x[0])) return json({ ok: false, error: 'card' }, 403);
+  // 卡面：B 天蓝鲨鱼、D 纪念票根谁都能用；A 要跨年徽章，E 要首批鲨鱼徽章，没有就用 B。记在第一个字节的高 4 位
+  const need = b.face === 'A' ? 1 : b.face === 'E' ? 2 : 0, f = need && !c.badges.some(x => x[0] === need) ? 0 : Math.max(0, typeof b.face === 'string' && b.face.length === 1 ? FACES.indexOf(b.face) : 0);
+  const u = new Uint8Array(15), v = new DataView(u.buffer); v.setUint32(3, x[2]); v.setUint32(0, c.no); u[0] = x[0] | f << 4; u.set(await linkMac(raw8, u), 7);
+  return json({ ok: true, url: 'https://sacshark.com/c/' + b64(u).replace(/\+/g, '-').replace(/\//g, '_') });
+}
+async function readLink(env, s) {
+  const key = keyOf(env); if (!key || !/^[A-Za-z0-9_-]{20}$/.test(s)) return null;
+  const u = Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), w = await linkMac(key, u); let d = 0; for (let i = 0; i < 8; i++) d |= w[i] ^ u[7 + i]; if (d || !NAMES[u[0] & 15] || !FACES[u[0] >> 4]) return null;
+  return { b: NAMES[u[0] & 15], no: u[1] << 16 | u[2] << 8 | u[3], nth: u[4] << 16 | u[5] << 8 | u[6], face: FACES[u[0] >> 4] };
+}
+// 聊天软件里显示的标题：l=分享的人用的语言（看的人打开后按自己的语言显示）
+const LINK_T = { zh: [n => `我的鲨鱼号是 ${n}`, '2027 跨年金币', '首批鲨鱼', n => `第 ${n} 枚`, 'SacShark 口袋鲨鱼 · AI 助手'], tw: [n => `我的鯊魚號是 ${n}`, '2027 跨年金幣', '首批鯊魚', n => `第 ${n} 枚`, 'SacShark · AI 助手'], ja: [n => `私の Shark ID は ${n}`, '2027 新年コイン', 'ファースト100', n => `${n} 枚目`, 'SacShark · AI アシスタント'], ko: [n => `내 Shark ID는 ${n}`, '2027 새해 코인', '퍼스트 100', n => `${n}번째`, 'SacShark · AI 비서'], es: [n => `Mi Shark ID es el ${n}`, 'Moneda de Año Nuevo 2027', 'Primeros 100', n => `n.º ${n}`, 'SacShark · Asistente de IA'], en: [n => `My Shark ID is ${n}`, 'New Year 2027 coin', 'First 100', n => `Coin #${n}`, 'SacShark · AI assistant'] };
+let ALL = { n: 0, at: 0 };   // 一共发了多少枚：五分钟数一次，不用每次打开都去数
+async function linkPage(req, env, s) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return json({ ok: false, error: 'method' }, 405);
+  const url = new URL(req.url), me = await readLink(env, s); if (!me) return Response.redirect(url.origin + '/coin', 302);   // 短码不对：只给看示例金币
+  if (me.b === 'ny2027' && Date.now() >= OVER) try { if (!(Date.now() - ALL.at < 3e5)) ALL = { n: (await (await env.CARDS.get(env.CARDS.idFromName('main')).fetch('https://cards/stat')).json()).all, at: Date.now() }; me.total = Math.max(ALL.n, me.nth === 0xffffff ? 0 : me.nth); } catch (e) { console.error('total failed', e.message); }
+  const page = await env.ASSETS.fetch(new Request(url.origin + '/coin')), T = LINK_T[Object.keys(LINK_T).find(x => x === url.searchParams.get('l')) || 'en'], t = T[0](me.no) + ' · SacShark', about = (me.b === 'first100' ? T[2] : T[1]) + (me.nth && me.nth !== 0xffffff ? ' · ' + T[3](me.nth) : '') + ' | ' + T[4];
+  const r = new HTMLRewriter().on('title', { element: e => { e.setInnerContent(t); } }).on('meta[property="og:title"]', { element: e => { e.setAttribute('content', t); } }).on('meta[name="description"]', { element: e => { e.setAttribute('content', about); } }).on('meta[property="og:description"]', { element: e => { e.setAttribute('content', about); } }).on('meta[property="og:image"]', { element: e => { if (me.b === 'first100') e.setAttribute('content', url.origin + '/coin/gem.jpg'); } }).on('link[rel=canonical]', { element: e => { e.remove(); } })
+    .on('head', { element: e => { e.append(`<meta name="robots" content="noindex"><script>window.MINE=${JSON.stringify(me)}</script>`, { html: true }); } }).transform(page);
+  return new Response(r.body, { status: page.status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300', 'x-robots-tag': 'noindex' } });
+}
 // GET /api/card/stat：开发者自己看两枚徽章发了多少，只有两个总数。钥匙只在开发者电脑上，这里只有它的 SHA-256；不对就当没有这个网址
 const STAT = 'fcad31cc6d32b8daa194ec249172ffa7d51a5c8c82b1c5bb0d67404ff8f2ec27';
 async function cardStat(req, env) {
@@ -101,7 +135,7 @@ export class Cards {
   stat() {   // 只读，不动计数。首批鲨鱼：数已经发出去的公开号里有几个在那 100 个之内（跳过的号不算）；跨年：减掉小鲨鱼和 Iris 那两枚
     const v = k => this.sql.exec('SELECT v FROM n WHERE k=?', k).toArray()[0]?.v || 0; let n = 0;
     for (let i = 101; i <= Math.min(v('no'), 300); i++) n += first(i) && !reserved(i) && !CN(i) && !this.hold.has(i);
-    return json({ ok: true, first: n, ny: Math.max(0, v('b1') - 2) });
+    return json({ ok: true, first: n, ny: Math.max(0, v('b1') - 2), all: v('b1') });   // all：发到第几枚，分享页用
   }
   async fetch(req) {
     if (new URL(req.url).pathname === '/stat') return this.stat();
@@ -120,6 +154,8 @@ export default {
     const p = new URL(req.url).pathname;
     if (p === '/api/feedback') return feedback(req, env);
     if (p === '/api/card') return card(req, env);
+    if (p === '/api/card/link') return cardLink(req, env);
+    const lk = /^\/c\/([^/]+)\/?$/.exec(p); if (lk) return linkPage(req, env, lk[1]);
     if (p === '/api/card/stat') return cardStat(req, env);
     if (p === '/api/fb/open' || p === '/api/fb/type') return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
     if (/^\/api\/hear\/(iris|sacshark)-(zh|en|ja|ko|es)$/.test(p)) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
