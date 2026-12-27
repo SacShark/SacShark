@@ -42,8 +42,8 @@
   addEventListener('resize', fit); addEventListener('load', fit); fit();
   function go(v) {
     if (here) { if (v !== 'fr') localStorage.setItem('lang', v); location.href = location.pathname + '?lang=' + v; return; }
-    var p = location.pathname; var P = { ja: 'jp', ko: 'kr' }, ES = /^\/(ios|android)?$/; if (own) p = p.replace(new RegExp('^/' + (P[own] || own) + '(?=/|$)'), '') || '/';   // 日文、韩文的网址用国家代码
-    localStorage.setItem('lang', v); if (v === 'es' && !ES.test(p)) p = '/';   // 西语只有首页和两个手机安装页，别的页回西语首页
+    var p = location.pathname; var P = { ja: 'jp', ko: 'kr' }; if (own) p = p.replace(new RegExp('^/' + (P[own] || own) + '(?=/|$)'), '') || '/';   // 日文、韩文的网址用国家代码
+    localStorage.setItem('lang', v);
     var to = v === 'en' ? p : '/' + (P[v] || v) + (p === '/' ? '' : p);
     if (to === location.pathname) location.reload(); else location.href = to + location.hash;
   }

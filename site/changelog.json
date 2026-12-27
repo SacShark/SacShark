@@ -130,6 +130,16 @@
      "0.7.0 이하 버전을 다시 설치하면 Mac에서 시스템 알림이 표시되지 않을 수 있습니다."
     ]
    },
+   "es": {
+    "summary": "Componentes principales actualizados y correcciones de visualización. En Mac se requiere macOS 13 o posterior. Si usas macOS 12, quédate en la versión 0.7.0. ¿Necesitas una versión para macOS 12? Dínoslo en Configuración → General → Comentarios o escribe a feedback@sacshark.com.",
+    "items": [
+     "Mejora: componentes principales actualizados. Esta actualización descarga el instalador completo. Tu configuración y tu historial se conservan.",
+     "Mejora: a partir de la próxima versión, la AppImage para Linux podrá instalar automáticamente las actualizaciones grandes.",
+     "Corrección: después de reconectarse, a veces “Pensando…” se quedaba en pantalla.",
+     "Corrección: en algunas computadoras con Linux, el texto en chino, japonés y coreano aparecía como cuadros en las imágenes para compartir y de respaldo.",
+     "Si vuelves a instalar la versión 0.7.0 o una anterior, es posible que las notificaciones del sistema no aparezcan en Mac."
+    ]
+   },
    "tw": {
     "summary": "升級了底層元件，並修正了幾處顯示問題。Mac 需要 macOS 13 或更新版本，macOS 12 請繼續使用 0.7.0。需要 macOS 12 版本？請在「設定 → 一般 → 意見回饋」告訴我們，或寄信到 feedback@sacshark.com。",
     "items": [
@@ -195,6 +205,18 @@
      "개선: 다크 모드가 짙은 파란색으로 바뀌고 설정 화면이 더 깔끔해졌습니다.",
      "개선: 요일이나 월말로 설정한 알림의 날짜가 더 정확해졌습니다.",
      "수정: 유휴 상태의 대화를 요약하는 동안 보낸 메시지가 요약이 끝난 뒤 자동으로 처리됩니다."
+    ]
+   },
+   "es": {
+    "summary": "Celebra el 2027: consigue tu Shark ID y una moneda de Año Nuevo.",
+    "items": [
+     "Nuevo: Shark ID. Obtén tu propio número en Configuración → Shark ID. Puedes compartirlo, guardar una copia y recuperarlo con la imagen de respaldo cuando cambies de computadora.",
+     "Nuevo: Colección. Usa SacShark hasta el 7 de enero de 2027 para recibir la moneda de Año Nuevo 2027. Las primeras 100 personas que obtengan un Shark ID en la edición internacional también reciben la insignia Primeros 100.",
+     "Nuevo: cuatro diseños de tarjeta para tu Shark ID. Cámbialos cuando quieras.",
+     "Nuevo: decoración de Año Nuevo 2027, con un anillo de fuegos artificiales y fuegos artificiales al pensar. Actívala en Configuración → Shark ID.",
+     "Mejora: el modo oscuro ahora usa un azul profundo y Configuración tiene un diseño más limpio.",
+     "Mejora: los recordatorios para un día de la semana o para fin de mes usan fechas más exactas.",
+     "Corrección: los mensajes enviados mientras se resume una conversación inactiva ahora se atienden automáticamente al terminar."
     ]
    },
    "tw": {
@@ -264,6 +286,18 @@
      "수정: 녹음 중에 Enter 키를 누르면 아직 인식이 끝나지 않은 말이 전송되던 문제를 수정했습니다.",
      "수정: 일부 Windows 컴퓨터에서 처음 실행할 때 시스템과 다른 언어로 표시되던 문제를 수정했습니다.",
      "개선: Mac에서 스크롤, 확대, 다른 앱 조작에 필요한 권한을 사용 중인 macOS 버전에 맞는 이름과 단계로 안내합니다."
+    ]
+   },
+   "es": {
+    "summary": "Tu contenido se guarda de forma más confiable y puedes continuar donde lo dejaste después de reiniciar.",
+    "items": [
+     "Mejora: los archivos adjuntos, los atajos y los registros de sincronización del teléfono se conservan cuando otro programa usa sus archivos por un momento.",
+     "Mejora: los mensajes en espera en la ventana de un proyecto siguen ahí después de reiniciar la app. Elige Enviar ahora para continuar.",
+     "Mejora: si una parte de una reunión no se puede transcribir, la transcripción lo indica.",
+     "Corrección: cuando un archivo adjunto ya no está disponible, se te pide agregarlo otra vez, y tu texto y los demás adjuntos se quedan en el cuadro de mensaje.",
+     "Corrección: al presionar Enter durante una grabación se enviaban palabras que todavía se estaban reconociendo.",
+     "Corrección: en algunas computadoras con Windows, el primer inicio usaba un idioma distinto al del sistema.",
+     "Mejora: en Mac, los permisos necesarios para desplazar, ampliar y controlar otras apps se muestran con los nombres y pasos de tu versión de macOS."
     ]
    },
    "tw": {
@@ -359,6 +393,24 @@
      "업데이트 후 한 번만: 브라우저로 여는 경우 허용을 선택해 주세요. 이전에 어시스턴트가 화면이나 프로그램을 바꿨다면 '적용'을, 단축어는 '단축어' 페이지에서 '유지'를 선택해 주세요."
     ]
    },
+   "es": {
+    "summary": "Notas de reunión más confiables y la posibilidad de revisar los cambios del asistente antes de usarlos.",
+    "items": [
+     "Nuevo: cuando el asistente cambia la interfaz o el programa, primero ves qué cambió y eliges Usarla para aplicar el cambio. Puedes alternar entre la versión nueva y la anterior desde la tarjeta del chat cuando quieras.",
+     "Nuevo: cuando se agota tu cuota y SacShark pasa a una IA gratuita, cada ventana indica primero a quién se enviará su contenido y solo lo envía si aceptas. Para los archivos confidenciales se vuelve a preguntar. También puedes esperar a que se restablezca tu cuota.",
+     "Nuevo: las imágenes de otros sitios web en las respuestas se cargan cuando haces clic en ellas.",
+     "Mejora: si el reconocimiento de voz se detiene durante una reunión, se reinicia solo. Si el disco está lleno, el texto se conserva y se guarda cuando hay espacio.",
+     "Mejora: lo que escribes mientras se reconoce la voz se conserva.",
+     "Mejora: actualizar y volver a una versión anterior es más confiable.",
+     "Nuevo: ícono de la app en azul cielo.",
+     "Mejora: la activación por voz reconoce mejor su nombre, incluso cuando hablan otras personas o estás un poco más lejos. En Mac, presiona Esc dos veces para detenerla.",
+     "Mejora: el asistente pregunta primero en más casos antes de hacer algo que no se puede deshacer, como eliminar o publicar.",
+     "Mejora: los avisos del clima indican cuándo volverá la lluvia o la nieve después de una pausa.",
+     "Corrección: al deshacer la sincronización con un teléfono no se recuperaban los chats de más de 30 días.",
+     "Corrección: no se podían guardar los archivos adjuntos con nombres muy largos.",
+     "Una sola vez después de actualizar: si abres SacShark en un navegador, autorízalo una vez. Si el asistente ya había cambiado la interfaz o el programa, confirma una vez que quieres usar esos cambios. En la página Atajos, confirma una vez que quieres conservar los tuyos."
+    ]
+   },
    "tw": {
     "summary": "會議記錄更可靠，助理做的改動先看再啟用。",
     "items": [
@@ -408,6 +460,12 @@
     "summary": "확인을 기다릴 때의 판단을 개선했습니다.",
     "items": [
      "확인을 기다릴 때 되물으면 한 번 더 확인합니다. 진행하려면 \"네\", 건너뛰려면 \"아니요\"라고 말하세요."
+    ]
+   },
+   "es": {
+    "summary": "Reconoce mejor si aprobaste algo o no.",
+    "items": [
+     "Mejora: cuando SacShark espera tu aprobación y respondes con una pregunta, vuelve a preguntar. Di que sí para permitirlo o que no para omitirlo."
     ]
    },
    "tw": {
@@ -493,6 +551,23 @@
      "Linux용 AppImage가 업데이트 후 자동으로 다시 열리지 않던 문제를 수정했습니다."
     ]
    },
+   "es": {
+    "summary": "Chats temporales que no dejan historial, japonés y coreano (beta), una orden para detenerse que funciona aunque la IA esté ocupada y una forma experimental de usar otras apps.",
+    "items": [
+     "Nuevo: Chat temporal (botón en la parte superior, o en el menú de arriba a la derecha en el teléfono). No se guarda, no se sincroniza ni se recuerda, no puede ver tus chats anteriores y se borra cuando presionas Finalizar. Puede conversar y buscar información en internet, pero no puede hacer tareas por ti. Lo que dices se sigue enviando a la IA que usas.",
+     "Experimental: Usar otras apps. Permite que el asistente abra y use otras apps de tu computadora, en Windows y Mac. Está desactivado de forma predeterminada; en Configuración, activa “Usar apps de esta computadora” y la opción aparece debajo. Al activarla, primero comprueba que tu modelo pueda leer las ventanas de las apps; Claude, ChatGPT, DeepSeek, Qwen y otros pueden hacerlo. Pregunta la primera vez que usa una app en un chat.",
+     "Nuevo: japonés y coreano (beta), con comandos de voz. Cambia el idioma en Configuración → Pantalla e idioma; si tu sistema está en japonés o coreano, se elige solo. Si algo suena raro, dínoslo en Comentarios.",
+     "Las órdenes de detenerse, como “detente” o “detén todas las tareas”, ahora funcionan de inmediato, aunque la IA esté ocupada o no tengas conexión. Las tareas en espera también se cancelan.",
+     "Una página de inicio de reuniones más sencilla: los ajustes de alertas se reúnen en una línea, con nombres más claros.",
+     "Mantén lo personal fuera de la computadora del trabajo: configura su sincronización para que conserve solo su propio contenido, y lo personal que digas en el teléfono no se enviará allí a menos que aceptes. Cuando le das una tarea desde el teléfono, solo se envía esa tarea, no tus otros chats.",
+     "Las tarjetas que necesitan tu aprobación muestran todos los detalles sin un clic adicional.",
+     "Usa mucho menos el procesador cuando la ventana está abierta e inactiva.",
+     "En Mac, los menús de la parte superior de la pantalla ahora siguen el idioma de la interfaz. Antes solo estaban en inglés.",
+     "Corrección: las notas de reunión marcaban categorías como “Tarea” y “Examen” como si nunca se hubieran mencionado.",
+     "Corrección: una tarea nueva mostraba por un momento el último paso de la tarea anterior.",
+     "Corrección: en Linux, la AppImage no volvía a abrirse sola después de una actualización."
+    ]
+   },
    "tw": {
     "summary": "新增不留記錄的臨時聊天，介面支援日語和韓語（測試版），AI 繁忙時說「停」也能停下，還可以讓助理操作其他軟體（實驗）。",
     "items": [
@@ -545,6 +620,13 @@
     "items": [
      "OpenRouter에서 무료 모델 하나가 중단된 뒤 다음 모델로 전환되지 않아 채팅 오류가 반복되던 문제를 수정했습니다. 이제 사용할 수 없는 모델은 건너뛰고 다음 모델을 자동으로 사용합니다.",
      "OpenRouter를 연결할 때 첫 번째 무료 모델을 사용할 수 없으면 연결에 실패하는 경우가 있던 문제를 수정했습니다. 이제 다른 무료 모델도 차례로 시도합니다."
+    ]
+   },
+   "es": {
+    "summary": "Corrige los chats que fallaban una y otra vez para los usuarios gratuitos de OpenRouter.",
+    "items": [
+     "Corrección: después de que OpenRouter retiró uno de sus modelos gratuitos, SacShark no pasaba al siguiente y todos los chats fallaban. Ahora omite los modelos que no funcionan y usa el siguiente.",
+     "Corrección: la conexión con OpenRouter podía fallar si el primer modelo gratuito no estaba disponible. Ahora SacShark también prueba los demás modelos gratuitos."
     ]
    },
    "tw": {
@@ -639,6 +721,25 @@
      "오프라인 상태로 10분이 넘은 휴대폰이 화면 상단에 계속 표시되던 문제를 수정했습니다."
     ]
    },
+   "es": {
+    "summary": "Agrega diapositivas, imágenes y notas a tus reuniones y clases, guarda con la voz lo que estás viendo y prepara la app de escritorio para sincronizarse con tu teléfono.",
+    "items": [
+     "Mientras grabas una reunión o una clase, puedes agregar archivos del curso (PowerPoint, Word, PDF) e imágenes, y escribir notas. Ayudan a corregir palabras mal reconocidas, se incluyen en las notas y permiten que las respuestas citen la página. El texto de las imágenes se lee en tu computadora. Las imágenes no se envían a ningún lado; el texto se envía a tu IA junto con la transcripción para redactar las notas.",
+     "Otra IA puede volver a redactar las notas de una reunión. Se guardan hasta 5 versiones y puedes alternar entre ellas.",
+     "Di “guarda esto” y SacShark enmarca la parte que estás viendo y la guarda en Notas. Funciona en Windows y Mac.",
+     "La respuesta completa aparece en pantalla y solo se leen en voz alta los puntos principales.",
+     "Sincronización con la app del teléfono: los chats (últimos 30 días), las notas, los recordatorios, la agenda y la memoria son los mismos en tu computadora y tu teléfono. Cada computadora puede conservar todo o solo su propio contenido, y puedes deshacer la primera sincronización. Requiere la versión 0.6.0 de la app del teléfono, que llegará pronto.",
+     "Nuevo: Portapapeles. Conserva los últimos 10 textos que copiaste y los elimina después de 24 horas. Intenta omitir contraseñas, claves y códigos, pero puede pasar alguno por alto. Está desactivado de forma predeterminada; actívalo en Herramientas → Portapapeles.",
+     "Los recordatorios suenan en tu computadora y en tu teléfono de forma predeterminada. Puedes cambiar a Inteligente, que suena solo en el dispositivo que estás usando.",
+     "Se reproduce un sonido breve después de la activación por voz. Puedes desactivarlo en Configuración.",
+     "En Windows, mientras el sistema antitrampas de un juego está en ejecución, se pausan el brillo de la pantalla, el desplazamiento y la ampliación por voz, “guarda esto”, las capturas de pantalla y el control de la computadora.",
+     "Puedes borrar el chat en Configuración → General.",
+     "Las claves de Claude nuevas usan Opus 5.6 y Sonnet 5.6 de forma predeterminada, al mismo precio que 5.5. Las que ya tenías no cambian y puedes elegir otro modelo.",
+     "Errores de IA más claros: SacShark ahora distingue entre enviar demasiado rápido, quedarse sin cuota y una clave sin permiso. En las reuniones, explica por qué no se puede conectar con la IA y pasa a un modelo que funciona, y pregunta antes si puede costar más.",
+     "Corrección: una clave de Tencent Cloud limitada a algunos modelos podía no guardarse.",
+     "Corrección: los teléfonos que llevan más de 10 minutos sin conexión ya no se quedan en la parte superior."
+    ]
+   },
    "tw": {
     "summary": "開會上課能加講義、圖片和筆記，看到的內容說一句就能存下來，電腦版也準備好和手機同步了。",
     "items": [
@@ -690,6 +791,12 @@
     "summary": "중국어 '확대'와 '위로 스크롤' 명령을 더 정확하게 인식합니다.",
     "items": [
      "이름을 부른 뒤 중국어로 '확대'나 '위로 스크롤'을 말하면 발음이 비슷한 다른 말로 인식되어 작동하지 않는 경우가 있던 문제를 수정했습니다. Windows와 Mac에 모두 적용됩니다."
+    ]
+   },
+   "es": {
+    "summary": "Mejor reconocimiento de “amplía” y “sube” en chino.",
+    "items": [
+     "Corrección: después del nombre, los comandos en chino para ampliar y para subir a veces se confundían con palabras de sonido parecido y no pasaba nada. SacShark ahora los reconoce, en Windows y en Mac."
     ]
    },
    "tw": {
@@ -746,6 +853,16 @@
      "\"아래로, 아래로\"처럼 같은 명령을 두 번 이어서 말해도 인식합니다.",
      "컴퓨터에 Codex가 여러 개 설치되어 있으면 이전 버전이 선택되어 ChatGPT 계정을 사용하는 작업이 모두 실패하는 경우가 있던 문제를 수정했습니다.",
      "선택한 모델을 현재 계정에서 사용할 수 없으면 이유와 해결 방법을 안내합니다."
+    ]
+   },
+   "es": {
+    "summary": "Desplaza y amplía con la voz también en Mac, con una ampliación que se ajusta al texto principal.",
+    "items": [
+     "Después de decir el nombre, los comandos en inglés “scroll down”, “stop” y “zoom in” ahora también funcionan en las Mac con chip de Apple, igual que en Windows. La primera vez, autoriza SacShark en Configuración del Sistema → Privacidad y seguridad → Accesibilidad.",
+     "“Zoom in” ahora ajusta el texto principal de una página a la ventana sin cambiar su diseño. Para deshacerlo, presiona Esc o di “reset” o “never mind”.",
+     "Ahora funciona decir un comando dos veces seguidas, como “scroll down, scroll down”.",
+     "Corrección: con más de una copia de Codex instalada, SacShark podía elegir una antigua y fallaban todas las tareas que usaban una cuenta de ChatGPT.",
+     "Si tu cuenta no puede usar el modelo seleccionado, el mensaje ahora explica por qué y qué hacer."
     ]
    },
    "tw": {
@@ -818,6 +935,19 @@
      "AI 서비스마다 연령 기준이 다르다는 안내를 추가하고, 영어 화면에서 번역되지 않은 일부 문구를 보완했습니다."
     ]
    },
+   "es": {
+    "summary": "Di un nombre para hablar, toma notas con la voz y disfruta de un mejor reconocimiento de voz en chino.",
+    "items": [
+     "Nuevo: activación por voz. Di “Iris” o el nombre de tu personaje cerca de la computadora y empieza a hablar, sin presionar ninguna tecla. En Windows también puedes decir “scroll down”, “stop” o “zoom in” mientras lees. Puedes elegir tu propia palabra de activación y, si SacShark no está segura de cómo suena, te pide que la digas varias veces. Está desactivada de forma predeterminada; actívala en Configuración → Voz.",
+     "Mientras la activación por voz está activa, el micrófono permanece abierto. Lo que se dice sin el nombre se comprueba en esta computadora y se descarta de inmediato, sin guardarse ni subirse. Después de decir el nombre, lo que se oye hasta que deja de escuchar (tras unos 45 segundos de silencio) se envía como texto a la IA que elegiste.",
+     "Nuevo: Notas. Díctalas o escríbelas. Las notas con hora te avisan. En Windows también puedes seleccionar texto y guardarlo con la voz. Pídele a la IA que las resuma en puntos principales cuando quieras.",
+     "Un nuevo modelo de reconocimiento de voz en chino, más preciso y que escribe bien los números y las horas. Si ya usas SacShark, ve a Configuración → Voz, elige chino como idioma de reconocimiento y descárgalo ahí (unos 175 MB).",
+     "Nuevo: dibujar en Paint (experimental, Windows 11). Mira cómo el asistente dibuja trazo a trazo en Paint, la app incluida en Windows. Requiere un modelo de Claude o ChatGPT. Está desactivado de forma predeterminada; primero activa “Usar apps de esta computadora” y después esta opción.",
+     "El texto del chat es un poco más pequeño de forma predeterminada. Puedes cambiarlo en Configuración → Pantalla e idioma.",
+     "Con una cuenta de ChatGPT, las respuestas rápidas y las comprobaciones ya no aparecen en tu lista de chats de Codex.",
+     "Se agregó un aviso de que los servicios de IA tienen sus propios requisitos de edad y se tradujeron algunas partes que faltaban en la interfaz en inglés."
+    ]
+   },
    "tw": {
     "summary": "叫一聲名字就能說話，新增備忘錄，中文聽得更準。",
     "items": [
@@ -881,6 +1011,17 @@
      "API 키 저장 방식을 개선했습니다. 시스템 암호화를 사용할 수 없으면 알려 드립니다. 앱을 다시 연 뒤 다시 입력하거나 그대로 저장하도록 선택할 수 있습니다.",
      "Mac 메뉴 막대 아이콘을 단색 상어 지느러미 모양으로 바꿨습니다. 메뉴 막대의 밝기에 따라 색이 달라집니다.",
      "앱을 처음 열었을 때 방금 직접 선택한 AI가 자동으로 선택된 AI로 바뀌는 경우가 있던 문제를 수정했습니다."
+    ]
+   },
+   "es": {
+    "summary": "El asistente puede usar apps de tu computadora, y es más fácil ingresar y guardar claves de API.",
+    "items": [
+     "Nuevo: usar apps de esta computadora. Pídeselo y el asistente usa tu editor de texto, la calculadora, la configuración del sistema y el navegador. Pregunta antes de enviar, pagar o eliminar. Presiona Detener en la parte superior de la pantalla, o Esc dos veces, para detenerlo. Está desactivado de forma predeterminada; actívalo en Configuración → IA y asistente.",
+     "Funciona con una suscripción de Claude, cuentas de ChatGPT (también las gratuitas), DeepSeek, OpenRouter, Kimi y más.",
+     "Cambio: el correo, el calendario, el almacenamiento en la nube y otros servicios vinculados a tu cuenta de Claude antes se incluían automáticamente. Ahora están desactivados de forma predeterminada. Actívalos en Configuración → IA y asistente cuando los necesites.",
+     "Se mejoró la forma de guardar las claves de API. Si el cifrado del sistema no está disponible, se te avisa: puedes ingresarlas otra vez al volver a abrir la app o decidir guardarlas de todos modos.",
+     "En Mac, el ícono de la barra de menús ahora es una aleta de tiburón de un solo color que se adapta a las barras claras y oscuras.",
+     "Corrección: la primera vez que abrías la app, la IA elegida automáticamente podía reemplazar la que acababas de elegir."
     ]
    },
    "tw": {
