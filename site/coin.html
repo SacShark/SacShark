@@ -16,7 +16,7 @@
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#000;color:#8f8f9a;font:14px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 #c,#v{display:block;--w:min(94vw,72vh,600px);width:var(--w);aspect-ratio:1;flex:none}#c{width:calc(var(--w)*1.24);margin:calc(var(--w)*-.12)}p{position:relative;pointer-events:none}[hidden]{display:none!important}p{margin:0;min-height:21px}
 #x{position:fixed;z-index:9;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#1c1c22;color:#e8e8ee;-webkit-tap-highlight-color:transparent}#x:hover{background:#2c2c34}#x:focus-visible{outline:2px solid #4da3ff;outline-offset:3px}
-main{width:100%;min-height:100dvh;padding:16px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+main{width:100%;min-height:100vh;min-height:100dvh;padding:16px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -272,7 +272,12 @@ for(const e of [q('c'),v])e.setAttribute('aria-label',T[0]);document.documentEle
 const x=q('x');x.href=({zh:'/zh',tw:'/tw',ja:'/jp',ko:'/kr',es:'/es'}[k]||'/')+'#shark-id';x.setAttribute('aria-label',{zh:'关闭',tw:'關閉',ja:'閉じる',ko:'닫기',es:'Cerrar',fr:'Fermer'}[k]||'Close');
 x.addEventListener('click',e=>{if(history.length>1&&document.referrer.startsWith(location.origin+'/')){e.preventDefault();history.back()}});addEventListener('keydown',e=>{if(e.key==='Escape')x.click()});
 const C=window.COIN=Coin3D(q('c'),{kind:GEM?'gem':undefined,no:37,label:T[0],lite:P.has('lite')||undefined,onslow:()=>{C.stop();film()},logo:'/coin/logo.png',sign:'/coin/sign.png',fin:'/coin/fin.png'});
-const film=()=>{q('h').textContent='';q('c').hidden=true;v.hidden=false;v.poster=GEM?'/coin/gem.jpg':'/coin/poster.jpg';v.src=GEM?'/coin/gem.mp4':'/coin/coin.mp4';const go=()=>v.play().catch(()=>{});go();addEventListener('touchend',go);addEventListener('click',go)};
+const TAP={zh:'点一下播放',tw:'點一下播放',ja:'タップして再生',ko:'탭해서 재생',es:'Toca para reproducir',fr:'Touchez pour lire'}[k]||'Tap to play';
+// 不支持 3D 的手机放短片。先整个下载再播：苹果要求服务器能分段给视频，官网给不了，直接放会停在封面；省电模式、微信里不让自动播，就提示点一下
+const film=()=>{q('h').textContent='';q('c').hidden=true;v.hidden=false;v.muted=true;v.poster=GEM?'/coin/gem.jpg':'/coin/poster.jpg';const u=GEM?'/coin/gem.mp4':'/coin/coin.mp4';
+const go=()=>{if(!v.src||document.hidden)return;const p=v.play();if(p)p.catch(()=>{if(v.paused)q('h').textContent=TAP})};
+v.addEventListener('playing',()=>{q('h').textContent=''});for(const e of ['touchend','click','pageshow'])addEventListener(e,go);document.addEventListener('visibilitychange',go);document.addEventListener('WeixinJSBridgeReady',go);
+fetch(u).then(a=>{if(!a.ok)throw 0;return a.blob()}).then(b=>{v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}))},()=>{v.src=u}).then(go)};
 C.ready.then(ok=>{window.OK=ok;ok?q('h').textContent=T[1]:film()})})();
 </script>
 </body>
