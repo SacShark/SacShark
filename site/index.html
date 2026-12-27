@@ -20,16 +20,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <style>
   /* 深色、浅色两套，跟随系统主题；颜色取自 logo：鲨鱼蓝 + 感叹号橙 */
-  :root { color-scheme:dark; --bg:#07111f; --glow:#0f2a4d; --card:#0e1b2e; --line:rgba(255,255,255,.08); --pill:rgba(255,255,255,.10);
-    --fg:#eaf1fb; --dim:#97a9c2; --acc:#2b74d6; --acc-fg:#ffffff; --acc-soft:rgba(64,150,240,.18); --acc-text:#6aaef5; --eye:#ff8a4c;
-    --shadow:0 10px 40px rgba(43,116,214,.35); --cta:linear-gradient(135deg, rgba(43,116,214,.24), rgba(43,116,214,.06)); --cta-line:rgba(64,150,240,.35); }
+  :root { color-scheme:dark; --bg:#0d2450; --glow:#1b488f; --card:#143363; --line:rgba(255,255,255,.11); --pill:rgba(255,255,255,.17);
+    --fg:#f1f6ff; --dim:#abc1e6; --acc:#3d7cd8; --acc-fg:#ffffff; --acc-soft:rgba(110,170,250,.18); --acc-text:#8fc3ff; --eye:#ff9a63; --btn:#ffffff; --btn-fg:#14234c; --ms:#091838;
+    --shadow:0 10px 40px rgba(4,14,40,.4); --cta:linear-gradient(135deg, rgba(75,142,232,.28), rgba(75,142,232,.09)); --cta-line:rgba(120,175,250,.40); }
   /* 手动选过主题就用手动的；没选过就跟随系统 */
-  :root[data-theme=light] { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+  :root[data-theme=light] { color-scheme:light; --bg:#f6f8fb; --btn:var(--acc); --btn-fg:var(--acc-fg); --ms:#202020; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
       --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
       --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
   }
   @media (prefers-color-scheme: light) {
-    :root:not([data-theme=dark]) { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+    :root:not([data-theme=dark]) { color-scheme:light; --bg:#f6f8fb; --btn:var(--acc); --btn-fg:var(--acc-fg); --ms:#202020; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
       --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
       --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
     }
@@ -62,11 +62,11 @@
   .sub { color:var(--dim); margin:0 auto; font-size:18px; max-width:640px; }
   .dl { margin-top:30px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   .dl.own:not(.all) .oth { display:none; } .dl .more { flex-basis:100%; display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; background:none; border:0; color:var(--dim); font:inherit; font-size:15px; cursor:pointer; } .dl.all .more svg { transform:rotate(180deg); }
-  .btn { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; padding:11px 26px; border-radius:14px; background:var(--acc); color:var(--acc-fg); font-weight:600; text-decoration:none; min-width:210px; }
+  .btn { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; padding:11px 26px; border-radius:14px; background:var(--btn); color:var(--btn-fg); font-weight:600; text-decoration:none; min-width:210px; }
   html.phone .note .pc { display:none; }   /* 版本号和安装提示只和电脑版有关 */
   .dl .store { display:block; border-radius:9px; } .dl .store img { display:block; height:56px; width:auto; }   /* 苹果官方徽章，原图不改 */
   .dl .tfl { flex-basis:100%; margin:6px 0 0; font-size:14px; color:var(--dim); text-align:center; } .dl .tfl a { color:inherit; white-space:nowrap; } header > .dl { max-width:740px; margin-left:auto; margin-right:auto; }
-  .btn.dlMs { flex-direction:row; gap:12px; padding:11px 20px; background:#202020; color:#fff; } .btn.dlMs[hidden] { display:none; } .btn.dlMs > span { display:flex; flex-direction:column; align-items:center; }   .btn.dlWin:has(+ .dlMs:not([hidden])), .btn.dlMs { box-sizing:border-box; width:320px; max-width:100%; } .dlWin:has(+ .dlMs:not([hidden])) .os, .dlWin:not(:has(+ .dlMs:not([hidden]))) .tip { display:none; }   /* 微软商店版，只给 Windows 电脑看；两个按钮一样宽 */
+  .btn.dlMs { flex-direction:row; gap:12px; padding:11px 20px; background:var(--ms); color:#fff; } .btn.dlMs[hidden] { display:none; } .btn.dlMs > span { display:flex; flex-direction:column; align-items:center; }   .btn.dlWin:has(+ .dlMs:not([hidden])), .btn.dlMs { box-sizing:border-box; width:320px; max-width:100%; } .dlWin:has(+ .dlMs:not([hidden])) .os, .dlWin:not(:has(+ .dlMs:not([hidden]))) .tip { display:none; }   /* 微软商店版，只给 Windows 电脑看；两个按钮一样宽 */
   .btn small { font-weight:400; font-size:12px; opacity:.85; }
   .btn.ghost { background:transparent; border:1px solid var(--acc); color:var(--fg); }
   button.btn { font:inherit; font-weight:600; cursor:pointer; min-width:120px; }
@@ -193,7 +193,7 @@
   .ui .rec { width:9px; height:9px; border-radius:50%; background:#f2545b; animation:blink 1.6s infinite; } @keyframes blink { 50% { opacity:.25; } } @media (prefers-reduced-motion:reduce) { .ui .rec { animation:none; } }
   .ui .ev { display:grid; grid-template-columns:104px 1fr; gap:10px; padding:9px 0; border-top:1px solid var(--line); } .ui .ev > span:first-child, .ui .dim { color:var(--dim); } .ui .ev small { display:block; color:var(--dim); font-size:13px; }
   .pop { border-radius:16px; padding:14px 16px; background:var(--acc-soft); border:1px solid var(--cta-line); } .ui:not(.bare) > .a + .a { margin-top:10px; } .ui > .ev + .ev { margin-top:0 !important; } .pop p { margin:0; } .pop.warn { background:color-mix(in srgb, var(--eye) 13%, transparent); border-color:color-mix(in srgb, var(--eye) 42%, transparent); } .pop.warn b { color:var(--eye); }
-  .bs { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; } .bs span { display:inline-block; } .bs > span { border-radius:999px; padding:6px 16px; font-size:14px; font-weight:600; border:1px solid var(--pill); } .bs > .go { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); }
+  .bs { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; } .bs span { display:inline-block; } .bs > span { border-radius:999px; padding:6px 16px; font-size:14px; font-weight:600; border:1px solid var(--pill); } .bs > .go { background:var(--btn); border-color:var(--btn); color:var(--btn-fg); }
   .ln { display:grid; grid-template-columns:46px 1fr; gap:10px; } .ln > span:first-child { color:var(--dim); font-size:13px; padding-top:1px; font-variant-numeric:tabular-nums; }
   .fix { position:relative; border-bottom:2px dotted var(--acc-text); white-space:nowrap; } .fix s { text-decoration-color:var(--eye); color:var(--dim); margin-right:5px; }
   .nt { border-top:1px solid var(--line); padding-top:12px; } .nt b { display:block; margin-bottom:3px; } .src { color:var(--acc-text); font-size:13px; white-space:nowrap; } .ui .tk { display:flex; gap:10px; align-items:flex-start; } .ui .tk > i { flex:none; width:17px; height:17px; margin-top:3px; border-radius:5px; border:1.6px solid var(--dim); } .ui .tk > i.on { border-color:var(--acc); background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l3 3 6-6.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat; }

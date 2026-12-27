@@ -12,16 +12,16 @@
 <link rel="apple-touch-icon" href="icon.png">
 <style>
   /* 深色、浅色两套，跟随系统主题；颜色取自 logo：鲨鱼蓝 + 感叹号橙 */
-  :root { color-scheme:dark; --bg:#07111f; --glow:#0f2a4d; --card:#0e1b2e; --line:rgba(255,255,255,.08); --pill:rgba(255,255,255,.10);
-    --fg:#eaf1fb; --dim:#97a9c2; --acc:#2b74d6; --acc-fg:#ffffff; --acc-soft:rgba(64,150,240,.18); --acc-text:#6aaef5; --eye:#ff8a4c;
-    --shadow:0 10px 40px rgba(43,116,214,.35); --cta:linear-gradient(135deg, rgba(43,116,214,.24), rgba(43,116,214,.06)); --cta-line:rgba(64,150,240,.35); }
+  :root { color-scheme:dark; --bg:#0d2450; --glow:#1b488f; --card:#143363; --line:rgba(255,255,255,.11); --pill:rgba(255,255,255,.17);
+    --fg:#f1f6ff; --dim:#abc1e6; --acc:#3d7cd8; --acc-fg:#ffffff; --acc-soft:rgba(110,170,250,.18); --acc-text:#8fc3ff; --eye:#ff9a63; --btn:#ffffff; --btn-fg:#14234c; --ms:#091838;
+    --shadow:0 10px 40px rgba(4,14,40,.4); --cta:linear-gradient(135deg, rgba(75,142,232,.28), rgba(75,142,232,.09)); --cta-line:rgba(120,175,250,.40); }
   /* 手动选过主题就用手动的；没选过就跟随系统 */
-  :root[data-theme=light] { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+  :root[data-theme=light] { color-scheme:light; --bg:#f6f8fb; --btn:var(--acc); --btn-fg:var(--acc-fg); --ms:#202020; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
       --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
       --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
   }
   @media (prefers-color-scheme: light) {
-    :root:not([data-theme=dark]) { color-scheme:light; --bg:#f6f8fb; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+    :root:not([data-theme=dark]) { color-scheme:light; --bg:#f6f8fb; --btn:var(--acc); --btn-fg:var(--acc-fg); --ms:#202020; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
       --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
       --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
     }
@@ -55,13 +55,13 @@
   .get a { text-decoration:none; border:1px solid var(--pill); border-radius:10px; padding:8px 16px; font-size:15px; font-weight:600; }
   .get a:hover { border-color:var(--acc); }
   .get small { color:var(--dim); font-weight:400; margin-left:6px; }
-  .latest .get a { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); }
+  .latest .get a { background:var(--btn); border-color:var(--btn); color:var(--btn-fg); }
   .latest .get small { color:inherit; }
   .gone { color:var(--dim); font-size:14px; margin:12px 0 0; }
   h2 { margin-top:34px; } .body p { margin:8px 0 0; } .body a { color:var(--acc-text); } .body li { font-size:16px; }
   :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px; }
   @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
-  .get a.dl { background:var(--acc); border-color:var(--acc); color:var(--acc-fg); } .get a.dl small { color:inherit; }
+  .get a.dl { background:var(--btn); border-color:var(--btn); color:var(--btn-fg); } .get a.dl small { color:inherit; }
   ol { margin:8px 0 0; padding-left:22px; } ol li { color:var(--fg); }
   .sum256 { font-size:14px; color:var(--dim); } .sum256 code { word-break:break-all; font-size:13px; }
   /* 招募测试：深浅两套主题都用同一块品牌蓝，白字白按钮 */
@@ -91,7 +91,7 @@
   .how .sam > i { color:var(--eye); } .samsung .how .sam { order:-1; }
   #aft { outline:none; width:min(480px, calc(100vw - 20px)); max-height:calc(100dvh - 20px); overflow:auto; padding:22px 18px 18px; border:1px solid var(--line); border-radius:22px; background:var(--card); color:var(--fg); box-shadow:0 30px 90px rgba(0,0,0,.45); } #aft::backdrop { background:rgba(3,8,16,.7); } #aft h2 { margin:0; font-size:21px; }
   @media (max-width:420px) { #aft { padding:18px 16px 14px; } #aft h2 { font-size:19px; } #aft .how li { padding:8px 0; gap:10px; } #aft .how b { font-size:15px; } #aft .how p { font-size:13px; } #aft .how .pic { height:52px; background-position:9px 8px, 9px 17px, 0 0; } #aft .how .sam .pic { display:none; } }
-  #aft .ok { display:block; width:100%; margin-top:14px; padding:12px; border:0; border-radius:12px; background:var(--acc); color:var(--acc-fg); font:inherit; font-weight:600; cursor:pointer; } #aft .alt { margin:12px 0 0; text-align:center; font-size:14px; } #aft .alt a { color:var(--acc-text); }
+  #aft .ok { display:block; width:100%; margin-top:14px; padding:12px; border:0; border-radius:12px; background:var(--btn); color:var(--btn-fg); font:inherit; font-weight:600; cursor:pointer; } #aft .alt { margin:12px 0 0; text-align:center; font-size:14px; } #aft .alt a { color:var(--acc-text); }
 </style>
 <script>
   (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
