@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta name="description" content="Spin SacShark’s New Year 2027 coin and the diamond First 100 badge in 3D. Get your own Shark ID in the SacShark app.">
+<link rel="canonical" href="https://sacshark.com/coin">
 <meta name="theme-color" content="#000000">
-<title>2027 · SacShark</title>
+<title>New Year 2027 coin in 3D · SacShark</title>
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icon.png">
-<meta property="og:title" content="2027 · SacShark">
+<meta property="og:title" content="New Year 2027 coin in 3D · SacShark">
 <meta property="og:image" content="https://sacshark.com/coin/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -265,7 +266,8 @@ return { ready: init().catch(e => { console.error('[coin] ' + e.message); return
 };
 })();
 (()=>{let GEM=0;const P=new URLSearchParams(location.search),l=(P.get('lang')||navigator.language||'en').toLowerCase(),k=/^zh-(tw|hk|mo|hant)/.test(l)?'tw':l.slice(0,2),q=s=>document.getElementById(s),v=q('v');
-const T={zh:['2027 跨年','按住转一转，点一下翻面'],tw:['2027 跨年','按住轉一轉，點一下翻面'],ja:['2027 新年','ドラッグで回転、タップで裏返し'],ko:['2027 새해','드래그해서 돌리고, 탭해서 뒤집기'],es:['Año Nuevo 2027','Arrastra para girarla, toca para voltearla'],fr:['Nouvel An 2027','Glissez pour la faire tourner, touchez pour la retourner']}[k]||['New Year 2027','Drag to spin, tap to flip'];if(P.get('b')==='first100'){GEM=1;T[0]={zh:'首批鲨鱼',tw:'首批鯊魚',ja:'ファースト100',ko:'퍼스트 100',es:'Primeros 100'}[k]||'First 100';document.title=T[0]+' · SacShark'}
+const T={zh:['2027 跨年','按住转一转，点一下翻面'],tw:['2027 跨年','按住轉一轉，點一下翻面'],ja:['2027 新年','ドラッグで回転、タップで裏返し'],ko:['2027 새해','드래그해서 돌리고, 탭해서 뒤집기'],es:['Año Nuevo 2027','Arrastra para girarla, toca para voltearla'],fr:['Nouvel An 2027','Glissez pour la faire tourner, touchez pour la retourner']}[k]||['New Year 2027','Drag to spin, tap to flip'];if(P.get('b')==='first100'){GEM=1;T[0]={zh:'首批鲨鱼',tw:'首批鯊魚',ja:'ファースト100',ko:'퍼스트 100',es:'Primeros 100'}[k]||'First 100'}
+document.title=T[0]+' · SacShark';
 for(const e of [q('c'),v])e.setAttribute('aria-label',T[0]);document.documentElement.lang=k==='tw'?'zh-Hant':T[1]==='Drag to spin, tap to flip'?'en':k;
 const x=q('x');x.href=({zh:'/zh',tw:'/tw',ja:'/jp',ko:'/kr',es:'/es'}[k]||'/')+'#shark-id';x.setAttribute('aria-label',{zh:'关闭',tw:'關閉',ja:'閉じる',ko:'닫기',es:'Cerrar',fr:'Fermer'}[k]||'Close');
 x.addEventListener('click',e=>{if(history.length>1&&document.referrer.startsWith(location.origin+'/')){e.preventDefault();history.back()}});addEventListener('keydown',e=>{if(e.key==='Escape')x.click()});
