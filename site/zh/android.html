@@ -74,7 +74,22 @@
   .play .get { margin-top:18px; } .play .get a { flex:1 1 220px; display:flex; align-items:center; justify-content:center; gap:10px; padding:12px 16px; font-size:16px; background:#fff; border-color:#fff; color:#124a9f; box-shadow:0 4px 12px rgba(4,24,64,.18); } .play .get a:hover { background:#eaf4ff; border-color:#eaf4ff; }
   .play .get i { display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#124a9f; color:#fff; font-style:normal; font-size:14px; }
   .play .note { font-size:14px; color:#dcecff; margin-top:14px; } .play .note + .note, .play .note + .note + .note { margin-top:8px; } .play :focus-visible { outline-color:#fff; }
-  @media (max-width:640px) { .play { padding:20px 18px; } .play .fin { position:static; display:block; width:210px; margin:0 auto 12px; } .play h2 { font-size:24px; margin-right:0; } .play .auto { margin-right:0; align-items:flex-start; } }
+  @media (max-width:640px) { .play { padding:20px 18px; } .play .fin { position:static; display:block; width:190px; margin:20px auto 4px; } .play h2 { font-size:24px; margin-right:0; } .play .auto { margin-right:0; align-items:flex-start; } }
+  /* 简体中文：安装包在最上面、说明直接展开。其他语言：先走 Google Play 测试，安装包收在下面 */
+  html.zh .apk2, html.zh #apk > summary, html:not(.zh) .apk1 { display:none; }
+  .play + p { margin-top:18px; }
+  @media (max-width:640px) { main { padding-top:58px; } h1 { margin-top:12px; font-size:26px; } .play { margin-top:16px; } .play .get { margin-top:14px; } .play .get a { flex-basis:100%; padding:12px 8px; } }   /* 手机第一屏就要看到两个按钮 */
+  #apk { margin-top:34px; scroll-margin-top:16px; } html:not(.zh) #apk { border:1px solid var(--line); background:var(--card); border-radius:16px; padding:6px 20px; } html:not(.zh) #apk[open] { padding-bottom:22px; } #apk > summary { font-size:18px; font-weight:600; padding:12px 0; width:auto; } html:not(.zh) #apk h2 { font-size:18px; margin-top:26px; } html.zh #apk > h2:first-of-type { margin-top:0; }
+  /* 安装三步：页面里一份，点下载时弹窗里再放一份 */
+  .how { list-style:none; padding:0; margin:12px 0 0; display:grid; grid-template-columns:minmax(0,1fr); } .how li { display:flex; align-items:center; gap:12px; margin:0; padding:11px 2px; border-top:1px solid var(--line); color:var(--fg); }
+  .how li > i { flex:none; width:20px; text-align:center; color:var(--dim); font-style:normal; font-weight:700; font-size:18px; } .how li > div { flex:1; min-width:0; } .how b { font-size:16px; line-height:1.35; } .how p { margin:2px 0 0; font-size:14px; line-height:1.45; color:var(--dim); }
+  /* 右边是缩小的系统提示画面，只是示意，不能做得像能点的按钮 */
+  .how .pic { flex:none; position:relative; width:92px; height:60px; border:1px solid var(--pill); border-radius:9px; background:linear-gradient(var(--pill),var(--pill)) 9px 10px/52px 5px no-repeat, linear-gradient(var(--pill),var(--pill)) 9px 20px/38px 5px no-repeat, var(--bg); pointer-events:none; user-select:none; }
+  .how .pic > span { position:absolute; right:5px; bottom:6px; padding:1px 5px; border:1.5px solid var(--eye); border-radius:7px; font-size:11px; line-height:1.4; font-weight:600; white-space:nowrap; color:var(--acc-text); } .how .pic u { display:block; position:relative; width:22px; height:12px; margin:2px 0; border-radius:6px; background:var(--acc); } .how .pic u::after { content:""; position:absolute; top:2px; right:2px; width:8px; height:8px; border-radius:50%; background:#fff; } .how .pic .off { background:var(--dim); } .how .pic .off::after { right:auto; left:2px; }
+  .how .sam > i { color:var(--eye); } .samsung .how .sam { order:-1; }
+  #aft { outline:none; width:min(480px, calc(100vw - 20px)); max-height:calc(100dvh - 20px); overflow:auto; padding:22px 18px 18px; border:1px solid var(--line); border-radius:22px; background:var(--card); color:var(--fg); box-shadow:0 30px 90px rgba(0,0,0,.45); } #aft::backdrop { background:rgba(3,8,16,.7); } #aft h2 { margin:0; font-size:21px; }
+  @media (max-width:420px) { #aft { padding:18px 16px 14px; } #aft h2 { font-size:19px; } #aft .how li { padding:8px 0; gap:10px; } #aft .how b { font-size:15px; } #aft .how p { font-size:13px; } #aft .how .pic { height:52px; background-position:9px 8px, 9px 17px, 0 0; } #aft .how .sam .pic { display:none; } }
+  #aft .ok { display:block; width:100%; margin-top:14px; padding:12px; border:0; border-radius:12px; background:var(--acc); color:var(--acc-fg); font:inherit; font-weight:600; cursor:pointer; } #aft .alt { margin:12px 0 0; text-align:center; font-size:14px; } #aft .alt a { color:var(--acc-text); }
 </style>
 <script>
   // 这页由 scripts/site-lang.mjs 生成，别直接改
@@ -92,10 +107,15 @@
   <h1 class="zh">SacShark 口袋鲨鱼 安卓版</h1>
   
   <p class="zh lead">在手机上独立运行，不需要电脑。免费。需要 64 位的安卓 10 或更高版本。</p>
-  <p class="get"><a class="dl" href="https://dl.sacshark.com/android/SacShark-0.6.1.apk"><span class="zh">下载安装包（APK）</span><small>v0.6.1 · 99 MB</small></a></p>
-  
+  <p class="get apk1"><a class="dl" href="https://dl.sacshark.com/android/SacShark-0.6.1.apk"><span class="zh">下载安装包（APK）</span><small>v0.6.1 · 99 MB</small></a></p>
   <p class="zh"><b>AI 可能误改或误删文件，重要文件请先备份。</b>下载即表示同意<a href="/terms?lang=zh">《使用条款》</a>。另见<a href="/privacy?lang=zh">《隐私政策》</a>。</p>
-  <section class="play">
+  <section class="play" id="play">
+    <p class="tag"><span class="zh">招募测试</span></p>
+    
+    <h2 class="zh">加入 Google Play 测试，<span style="white-space:nowrap">即可自动更新</span></h2>
+    
+    <p class="zh auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 00-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0014.3 4l1.7-2M20 20v-5h-5"/></svg><span>从 Google Play 装好就生效，<span style="white-space:nowrap">不用再手动下载安装包。</span></span></p>
+    <p class="get"><a href="https://groups.google.com/g/sacshark-testers" target="_blank" rel="noopener"><i>1</i><span class="zh">加入测试群组</span></a><a href="https://play.google.com/apps/testing/com.sacshark.android" target="_blank" rel="noopener"><i>2</i><span class="zh">参加测试并安装</span></a></p>
     <svg class="fin" viewBox="0 0 270 150" aria-hidden="true">
       <image href="/logo.png" x="0" y="14" width="126" height="126"/>
       <path d="M112 40 C134 14 160 14 176 34" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/><path d="M166 34l12 4 3-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -103,29 +123,30 @@
         <rect x="201" y="44" width="42" height="42" rx="11" fill="#cfe6ff"/><image href="/logo.png" x="203" y="46" width="38" height="38"/>
         <rect x="201" y="96" width="42" height="7" rx="3.5" fill="#c3d8f0"/><rect x="201" y="96" width="31" height="7" rx="3.5" fill="#1f6fdc"/><rect x="201" y="110" width="42" height="16" rx="8" fill="#1f6fdc"/><path d="M216 118l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
     </svg>
-    <p class="tag"><span class="zh">招募测试</span></p>
-    
-    <h2 class="zh">加入 Google Play 测试，<span style="white-space:nowrap">即可自动更新</span></h2>
-    
-    <p class="zh auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 00-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0014.3 4l1.7-2M20 20v-5h-5"/></svg><span>从 Google Play 装好就生效，<span style="white-space:nowrap">不用再手动下载安装包。</span></span></p>
     
     <p class="zh say">用谷歌账号加入测试群组，再从 Google Play 安装就行。免费，随时可以退出。欢迎多用两周，帮我们正式上架 Google Play。</p>
-    <p class="get"><a href="https://groups.google.com/g/sacshark-testers" target="_blank" rel="noopener"><i>1</i><span class="zh">加入测试群组</span></a><a href="https://play.google.com/apps/testing/com.sacshark.android" target="_blank" rel="noopener"><i>2</i><span class="zh">参加测试并安装</span></a></p>
+    
     
     
     <p class="zh note">两步要用同一个谷歌账号。中国大陆和法国暂不支持。</p>
     <p class="zh note">手机上装过官网版也没关系，不用卸载。在手机的 Google Play 商店 App 里打开 SacShark，点更新按钮，聊天和设置都会保留。浏览器网页上的按钮可能仍显示「安装」，这是正常的。</p>
   </section>
   
+  <details id="apk" open>
+  <summary><span class="zh">安装包</span></summary>
+  
+  <p class="get apk2"><a class="dl" href="https://dl.sacshark.com/android/SacShark-0.6.1.apk"><span class="zh">下载安装包（APK）</span><small>v0.6.1 · 99 MB</small></a></p>
+  
   <h2 class="zh">怎么安装</h2>
-  
-  <ol class="zh"><li>点「下载安装包」。浏览器如果提示文件可能有害，确认是从 sacshark.com 下载的再保留。</li><li>打开下载好的文件。第一次安装时，系统会让你允许浏览器安装应用，打开开关后返回。</li><li>点「安装」。Google Play 保护机制可能会先扫描，照常扫描即可。</li></ol>
-  
-  <h2 class="zh">三星手机提示已拦截？</h2>
-  
-  <p class="zh">较新的三星手机默认不让安装应用商店以外的应用。要安装 SacShark：</p>
-  
-  <ol class="zh"><li>打开「设置 → 安全和隐私」，找到 Auto Blocker（中文名称因地区和版本不同，可以在设置里搜索「Auto Blocker」或「拦截」）。</li><li>先关掉它，再打开下载好的安装包。</li><li>装好后请重新打开，它能保护你的手机。以后每次更新 SacShark，也要先临时关一下。</li></ol>
+  <ul class="how">
+    <li><i>1</i><div><b class="zh">弹出警告？选「保留」</b></div><span class="pic" aria-hidden="true"><span class="zh">保留</span></span></li>
+    <li><i>2</i><div><b class="zh">打开文件，允许浏览器安装</b></div><span class="pic" aria-hidden="true"><span><u></u></span></span></li>
+    <li><i>3</i><div><b class="zh">返回，点「安装」</b></div><span class="pic" aria-hidden="true"><span class="zh">安装</span></span></li>
+    <li class="sam"><i>!</i><div><b class="zh">三星手机被拦？</b><p class="zh">设置里搜「Auto Blocker」或「拦截」，先关掉，装好再打开。更新时也一样。</p></div><span class="pic" aria-hidden="true"><span><u class="off"></u></span></span></li>
+  </ul>
+  </details>
+  <script>/* 其他语言默认收起；从「重新下载」的链接过来就展开 */
+    (function(){ var d = document.getElementById('apk'), f = function(){ if (location.hash === '#apk') d.open = true; }; if (!document.documentElement.classList.contains('zh')) d.open = false; f(); addEventListener('hashchange', f); document.addEventListener('click', function(e){ if (e.target.closest('a[href="#apk"]')) d.open = true; }); })();</script>
   
   <h2 class="zh">怎么更新</h2>
   
@@ -144,6 +165,21 @@
   <p class="sum256"><span class="zh">签名证书 SHA-256</span><br><code>0280d6436f973d495e0d57cfe92b012e455c3cc851bd69e218c5aea4d006c991</code></p>
   </div>
 </main>
+<dialog id="aft" tabindex="-1" aria-labelledby="aftT">
+  <h2 id="aftT"><span class="zh">接下来，手机会弹出这些提示</span></h2>
+  <div id="aftHow"></div>
+  <form method="dialog"><button class="ok"><span class="zh">知道了</span></button></form>
+  <p class="alt"><a href="#play"><span class="zh">还是装不上？从 Google Play 安装</span></a></p>
+</dialog>
+<script>
+  // 点了下载才弹：写在按钮下面的说明，点完就没人看了。三星默认会拦，认出来就把那条放最前面
+  (function(){ var d = document.getElementById('aft'), H = document.documentElement, u = navigator.userAgentData; if (!d.showModal) return;
+    var sam = function(m){ if (/^SM-|SamsungBrowser|; SM-/i.test(m || '')) H.classList.add('samsung'); };
+    sam(navigator.userAgent); if (u && u.getHighEntropyValues) u.getHighEntropyValues(['model']).then(function(v){ sam(v.model); }).catch(function(){});
+    document.getElementById('aftHow').appendChild(document.querySelector('.how').cloneNode(true));
+    document.querySelectorAll('a.dl').forEach(function(a){ a.addEventListener('click', function(){ if (!d.open) d.showModal(); d.focus(); d.scrollTop = 0; }); });
+    d.addEventListener('click', function(e){ if (e.target === d || e.target.closest('a')) d.close(); }); })();
+</script>
 <script>
   // 深色/浅色切换：按钮显示要切到的那个；选过就记住
   (function(){
