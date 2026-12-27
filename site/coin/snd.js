@@ -1,9 +1,9 @@
 // 软件里的金币窗口和官网 /coin 共用（官网那份 site/coin/snd.js 由 scripts/site-coin.mjs 复制过去，别直接改）。
-// 金币的声音：跨年金币是八音盒《友谊地久天长》（公有领域旋律），首批鲨鱼是钢片琴版萨蒂《裸体歌舞一号》（1888，公有领域），都是自己合成的，循环放，加上烟花、翻面的音效（现场合成）。
-// 第一次点或拖金币才响；左上角的按钮能关，关了会记住。切到别的页面就停。音乐每拍正好 0.5 秒，beat() 告诉金币下一拍在多久以后。
+// 金币的声音：跨年金币是八音盒《友谊地久天长》（公有领域旋律），自己合成的；首批鲨鱼是钢琴版萨蒂《裸体歌舞一号》（1888，公有领域），用爱荷华大学公开的施坦威单音拼的（可用于任何项目，无限制）；循环放，加上烟花、翻面的音效（现场合成）。
+// 第一次点或拖金币才响；左上角的按钮能关，关了会记住。切到别的页面就停。音乐每拍 0.5 秒（首批鲨鱼 0.9 秒），一圈多长按文件算，beat() 告诉金币下一拍在多久以后。
 // 软件里另给：src 音乐地址；ac 点开窗口那一下建好的 AudioContext；level() 现在该多大声，0=不出声（静音、助手在说话、在录音），每 0.2 秒看一次；关窗口时调 stop()
 window.CoinSound = (btn, gem, o = {}) => {
-  const AC = window.AudioContext || window.webkitAudioContext, BEAT = .5, LOOP = 32, PRE = .25, LOUD = .4, MUSIC = gem ? .564 : .427; let ac = null, main = null, tune = null, room = null, nz = null, buf = null, t0 = 0, k = -1, live = false, off = false, lv = o.level ? o.level() : 1, gone = false;
+  const AC = window.AudioContext || window.webkitAudioContext, BEAT = gem ? .9 : .5, PRE = .25, LOUD = .4, MUSIC = gem ? .647 : .427; let ac = null, main = null, tune = null, room = null, nz = null, buf = null, t0 = 0, k = -1, live = false, off = false, lv = o.level ? o.level() : 1, gone = false;
   try { off = localStorage.getItem('coinMute') === '1'; } catch { /* 存不了就只管这次 */ }
   const on = () => !off && lv > 0 && !!ac && ac.state === 'running';   // 真的在响才显示「开着」
   const paint = () => { btn.setAttribute('aria-pressed', String(on())); btn.classList.toggle('off', !on()); out.onstate?.(on(), off); };
@@ -24,7 +24,7 @@ window.CoinSound = (btn, gem, o = {}) => {
     const b = await load(); if (!b || gone) return false;
     try { buf || (buf = await new Promise((ok, no) => { const p = ac.decodeAudioData(b.slice(0), ok, no); p?.then?.(ok, no); })); } catch { return false; } if (gone) return false;
     // 文件头尾各多录了一段循环内容，编码器在开头垫的那点空白不影响接缝
-    if (!live) { live = true; const s = ac.createBufferSource(), m = G(0, tune); s.buffer = buf; s.loop = true; s.loopStart = PRE; s.loopEnd = PRE + LOOP; s.connect(m); t0 = ac.currentTime + .01; s.start(t0, PRE); m.gain.setValueAtTime(0, t0); m.gain.linearRampToValueAtTime(1, t0 + .015); k = -1; beat.on = !off; if (!off) { main.gain.value = LOUD * lv; tune.gain.value = MUSIC * lv; } }
+    if (!live) { live = true; const s = ac.createBufferSource(), m = G(0, tune); s.buffer = buf; s.loop = true; s.loopStart = PRE; s.loopEnd = PRE + Math.round(buf.duration - .75); s.connect(m); t0 = ac.currentTime + .01; s.start(t0, PRE); m.gain.setValueAtTime(0, t0); m.gain.linearRampToValueAtTime(1, t0 + .015); k = -1; beat.on = !off; if (!off) { main.gain.value = LOUD * lv; tune.gain.value = MUSIC * lv; } }
     return true; })().then(ok => { if (!ok) busy = null; else if (!gone) paint(); return ok; }));
   // 在点按里调用：苹果要求放行必须在手指动作里，而且只认点一下，甩、拖都不算
   const go = () => {

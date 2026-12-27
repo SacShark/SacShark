@@ -119,9 +119,9 @@
   },
   "next": {
     "page": "https://sacshark.com/",
-    "version": "0.7.2",
+    "version": "0.7.3",
     "date": "2026-12-27",
-    "notes_url": "https://sacshark.com/changelog#v0.7.2",
+    "notes_url": "https://sacshark.com/changelog#v0.7.3",
     "downloads": {
       "win-x64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-Setup-0.7.2.exe",
       "mac-arm64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-0.7.2-arm64.dmg",
@@ -129,135 +129,150 @@
     },
     "app": {
       "win-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.7.2-win-x64.json",
-        "manifestSha": "a3db72d3f889425aeb6115d6be74c9e521d14628fe32c3b045b5498a406e3a3b",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.7.3-win-x64.json",
+        "manifestSha": "5f4a9ef03988cdefa3a6ccf34a266c18b6ee33b34eb6d783e8430c167d642619",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.7.2/SacShark-Setup-0.7.2.exe",
-          "sha256": "37eb025940517ff092587ba493403981b5240f80c3cb0a6c4ae181984a88edc4",
-          "size": 269630784
+          "url": "https://dl.sacshark.com/releases/v0.7.3/SacShark-Setup-0.7.3.exe",
+          "sha256": "f3106fc854822380d8df6c550dd23af662bbe056f317cb9c4ba176ce7b366596",
+          "size": 272069736
         }
       },
       "mac-arm64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.7.2-mac-arm64.json",
-        "manifestSha": "8f101c960f862396ad9675109e2a47e62c3ec268d1640ed6b82581171b4aa1c9",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.7.3-mac-arm64.json",
+        "manifestSha": "d466786da91e825fb7547859760e2f1e256d0424edb2559c8c1da2f889185939",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.7.2/SacShark-0.7.2-arm64.dmg",
-          "sha256": "37410e823ae7e2922e9a52b9648a4060689b2f6609cbabc13f707b78ddb54366",
-          "size": 328027059
+          "url": "https://dl.sacshark.com/releases/v0.7.3/SacShark-0.7.3-arm64.dmg",
+          "sha256": "c3ad6a073af61e0f8d88d65bea3225b10f4e943d44ca043a1b698f0bc7297b70",
+          "size": 330499842
         }
       },
       "linux-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.7.2-linux-x64.json",
-        "manifestSha": "7974bd11f725f7571d31e8e5810fb514eb69ad09a1772798d8228e8f1a4cf410",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.7.3-linux-x64.json",
+        "manifestSha": "b67544718a12d2f7608eadb15bb3b1ae20c1b7a7cf23101a5c634ed0cb04dcf4",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "appimage": {
-          "url": "https://dl.sacshark.com/releases/v0.7.2/SacShark-0.7.2-x86_64.AppImage",
-          "sha256": "3cd86a9036615d0817af602194e2793f3630c5fb702a8147b9ca3f8b84266547",
-          "size": 325071569
+          "url": "https://dl.sacshark.com/releases/v0.7.3/SacShark-0.7.3-x86_64.AppImage",
+          "sha256": "2e6725e2736bc96c4dad7d9998a0e2278e4131a9173dd10ef81d45f2c493ca27",
+          "size": 327528018
         }
       }
     },
     "notes": {
-      "zh": "新增西班牙语界面，SacShark 的英文声音可以选新版或原版，第一次使用更简单，还有不用配置 AI 就能用的快捷指令。",
-      "en": "Spanish is here, SacShark's English voice comes in a new and an original version, setup is shorter, and some shortcuts now work without an AI service."
+      "zh": "会议纪要断网后会自动接着写，还能看到预计时间；收藏的徽章可以分享给朋友。",
+      "en": "Meeting notes pick up where they left off after a network drop and show how long they will take. You can also share your badges with friends."
     },
     "patch": {
       "zh": {
-        "summary": "新增西班牙语界面，SacShark 的英文声音可以选新版或原版，第一次使用更简单，还有不用配置 AI 就能用的快捷指令。",
+        "summary": "会议纪要断网后会自动接着写，还能看到预计时间；收藏的徽章可以分享给朋友。",
         "groups": [
           {
-            "v": "0.7.2",
+            "v": "0.7.3",
             "items": [
-              "新增：西班牙语界面（测试版），支持西班牙语语音输入、语音口令和会议记录。识别西班牙语需要先下载约 130 MB 的模型，配置较高的电脑会用更准的模型，共约 800 MB，都在本机运行。在「设置 → 显示与语言」切换。",
-              "新增：SacShark 的英文声音有新版和原版，默认新版。在「设置 → 语音 → 本机语音」的「详情」里选择。",
-              "新增：还没有配置 AI 时，也能使用一组现成的快捷指令，例如看看电脑状态、查找重复下载、找出最占空间的文件夹。",
-              "新增：所有免费额度都用完后，如果填写过智谱的 Key，会用智谱的免费模型继续，速度较慢，对话内容会发送给智谱。不会使用收费模型，可在智谱的设置里关闭。",
-              "优化：第一次使用的步骤从五步减到两步。",
-              "优化：下载语音模型时，进度会实时更新。",
-              "优化：设置、配置引导和空白页面加入了小鲨鱼插图。",
-              "修复：按住说话时间较长时，识别可能中断、内容丢失。"
+              "新增：生成会议纪要时，显示进度和预计时间。",
+              "新增：生成纪要时网络中断，会先停下，恢复后自动接着写。文字都已保存，重新打开软件也会继续。",
+              "新增：会议记录和电脑上的文件夹合为一套，纪要自动存成 Word 文档，位置在用户目录的「SacShark」文件夹里。在电脑上新建、改名文件夹，或移动记录，软件里会同步；放进去的 PPT、Word 和 PDF 可以添加为课件。",
+              "新增：可以把课件直接拖进文件夹页；会议页可以打开所属的文件夹，长记录底部有「回到顶部」。",
+              "新增：在收藏品里打开徽章，可以生成分享链接和图片。朋友打开链接能看到 3D 徽章，页面会显示你的鲨鱼号。",
+              "新增：打开徽章时有背景音乐，跟随软件的音量和静音，也可以单独关闭。",
+              "优化：会议纪要里「下周三」这类截止日期换算得更准。",
+              "优化：百炼的用量改为显示在本应用里用了多少，剩余以官网为准。",
+              "优化：较长的会议标题会换行显示；窗口较窄时，顶部按钮不再挤在一起。",
+              "修复：点「修正文字并重写纪要」后，听错的字可能仍未修正。现在会换用写纪要的模型继续修正，仍不成功时会说明原因。",
+              "修复：西班牙语、日语和韩语界面里，确认操作的卡片会出现英文说明。"
             ]
           }
         ]
       },
       "en": {
-        "summary": "Spanish is here, SacShark's English voice comes in a new and an original version, setup is shorter, and some shortcuts now work without an AI service.",
+        "summary": "Meeting notes pick up where they left off after a network drop and show how long they will take. You can also share your badges with friends.",
         "groups": [
           {
-            "v": "0.7.2",
+            "v": "0.7.3",
             "items": [
-              "New: Spanish interface (beta), with Spanish voice typing, voice commands and meeting notes. Spanish speech recognition needs a model of about 130 MB. More powerful computers use a more accurate one, about 800 MB in total. Both run on your computer. Switch in Settings → Display and language.",
-              "New: SacShark's English voice has a new version and the original one. The new one is on by default. Choose in Settings → Voice → On-device voice → Details.",
-              "New: a set of ready-made shortcuts works before you connect an AI service, such as checking your computer, finding duplicate downloads and seeing what takes up space.",
-              "New: once every free quota is used up, SacShark continues with Zhipu's free model if you have added a Zhipu key. It is slower, and your conversation is sent to Zhipu. Paid models are never used, and you can turn this off in the Zhipu settings.",
-              "Improved: first-time setup now takes two steps instead of five.",
-              "Improved: progress updates live while speech models download.",
-              "Improved: shark illustrations in Settings, the setup guide and empty pages.",
-              "Fixed: holding to talk for a long time could stop recognition and lose what you said."
+              "New: progress and estimated time while meeting notes are being written.",
+              "New: if the network drops while notes are being written, SacShark pauses and continues once you are back online. The transcript is saved, and writing also continues after you reopen the app.",
+              "New: meeting folders are now real folders on your computer, inside the SacShark folder in your user folder, with notes saved as Word files. Create, rename or move things there and the app follows. PowerPoint, Word and PDF files you put in can be added as course files.",
+              "New: drop course files right onto a folder page. Open a meeting's folder from its page, and jump back to the top of long records.",
+              "New: open a badge in your collection to create a share link and image. Friends who open the link see the badge in 3D, along with your Shark ID.",
+              "New: badges play music when opened. It follows the app's volume and mute, and you can turn it off separately.",
+              "Improved: deadlines such as \"next Wednesday\" are converted to dates more accurately in meeting notes.",
+              "Improved: Model Studio usage now shows how much was used in this app. See their website for what is left.",
+              "Improved: long meeting titles wrap, and the top buttons no longer crowd together in a narrow window.",
+              "Fixed: \"Fix and rewrite notes\" could leave misheard words unfixed. SacShark now continues with the model that writes your notes, and tells you why if it still can't finish.",
+              "Fixed: confirmation cards could show English text in the Spanish, Japanese and Korean interfaces."
             ]
           }
         ]
       },
       "es": {
-        "summary": "SacShark ya está en español. Además, su voz en inglés tiene una versión nueva y la original, la configuración inicial es más corta y hay atajos que funcionan sin un servicio de IA.",
+        "summary": "Las notas de reunión continúan solas después de un corte de conexión y muestran cuánto falta. Además, puedes compartir tus insignias.",
         "groups": [
           {
-            "v": "0.7.2",
+            "v": "0.7.3",
             "items": [
-              "Nuevo: interfaz en español (beta), con dictado, comandos de voz y notas de reunión en español. El reconocimiento de voz en español requiere descargar un modelo de unos 130 MB. Las computadoras más potentes usan uno más preciso, unos 800 MB en total. Ambos funcionan en tu computadora. Cambia el idioma en Configuración → Pantalla e idioma.",
-              "Nuevo: la voz en inglés de SacShark tiene una versión nueva y la original. La nueva está activada de forma predeterminada. Elígela en Configuración → Voz → Voz local → Detalles.",
-              "Nuevo: antes de conectar un servicio de IA ya puedes usar varios atajos, como revisar la computadora, buscar descargas duplicadas y ver qué ocupa más espacio.",
-              "Nuevo: cuando se agotan todas las cuotas gratuitas, SacShark sigue con el modelo gratuito de Zhipu si agregaste una clave de Zhipu. Es más lento y tu conversación se envía a Zhipu. Nunca usa modelos de pago y puedes desactivarlo en la configuración de Zhipu.",
-              "Mejora: la configuración inicial pasó de cinco pasos a dos.",
-              "Mejora: el progreso se actualiza en tiempo real mientras se descargan los modelos de voz.",
-              "Mejora: ilustraciones del tiburón en Configuración, en la guía de conexión y en las páginas vacías.",
-              "Corregido: al hablar durante mucho tiempo con el botón presionado, el reconocimiento podía detenerse y perder lo dicho."
+              "Nuevo: progreso y tiempo estimado mientras se escriben las notas de reunión.",
+              "Nuevo: si se corta la conexión mientras se escriben las notas, SacShark se detiene y continúa cuando vuelve. La transcripción está guardada y también continúa si vuelves a abrir la app.",
+              "Nuevo: las carpetas de reuniones ahora son carpetas reales en tu computadora, dentro de la carpeta SacShark de tu carpeta de usuario, con las notas guardadas como archivos de Word. Si allí creas o renombras carpetas, o mueves registros, la app lo refleja. Los archivos de PowerPoint, Word y PDF que pongas se pueden agregar como archivos del curso.",
+              "Nuevo: arrastra archivos del curso a la página de una carpeta. Abre la carpeta de una reunión desde su página y vuelve arriba en los registros largos.",
+              "Nuevo: abre una insignia de tu colección para crear un enlace y una imagen para compartir. Quien abra el enlace verá la insignia en 3D y tu Shark ID.",
+              "Nuevo: las insignias tienen música al abrirlas. Sigue el volumen y el silencio de la app, y puedes apagarla por separado.",
+              "Mejora: las fechas límite como «el próximo miércoles» se convierten con más precisión en las notas de reunión.",
+              "Mejora: el uso de Model Studio ahora muestra lo usado en esta app. Consulta en su web lo que queda.",
+              "Mejora: los títulos largos de las reuniones pasan a otra línea, y los botones de arriba ya no se amontonan en ventanas estrechas.",
+              "Corregido: al corregir el texto y reescribir las notas, algunas palabras mal escuchadas podían quedar igual. Ahora SacShark continúa con el modelo que escribe las notas y, si aun así no puede terminar, te dice por qué.",
+              "Corregido: las tarjetas de confirmación podían mostrar texto en inglés en las interfaces en español, japonés y coreano."
             ]
           }
         ]
       },
       "ja": {
-        "summary": "スペイン語に対応しました。SacSharkの英語の声は新旧から選べます。初回の設定が短くなり、AIを接続しなくても使えるショートカットを追加しました。",
+        "summary": "ネットワークが切れても、議事録の作成を自動で再開します。所要時間の目安も表示します。集めたバッジは友だちに共有できます。",
         "groups": [
           {
-            "v": "0.7.2",
+            "v": "0.7.3",
             "items": [
-              "新機能：スペイン語の表示（ベータ版）を追加しました。音声入力、音声コマンド、会議の記録もスペイン語で使えます。スペイン語の音声認識には約130MBのモデルのダウンロードが必要です。性能の高いパソコンではより正確なモデルを使い、合計で約800MBになります。どちらもパソコン上で動作します。「設定 → 表示と言語」で切り替えられます。",
-              "新機能：SacSharkの英語の声を「新しい声」と「元の声」から選べます。初期設定は新しい声です。「設定 → 音声 → ローカル音声」の「詳細」で選べます。",
-              "新機能：AIサービスを接続する前でも、パソコンの点検、重複したダウンロードの検索、容量を使っているものの確認などのショートカットを使えます。",
-              "新機能：無料枠をすべて使い切ったとき、ZhipuのAPIキーを入力済みの場合は、Zhipuの無料モデルで続けます。速度は遅く、会話の内容はZhipuに送信されます。有料モデルは使いません。Zhipuの設定でオフにできます。",
-              "改善：初回の設定が5ステップから2ステップになりました。",
-              "改善：音声モデルのダウンロード中、進み具合がリアルタイムで表示されます。",
-              "改善：設定、接続ガイド、まだ何もないページにサメのイラストを追加しました。",
-              "修正：長く話し続けると、音声認識が途中で止まり、話した内容が失われることがある問題を修正しました。"
+              "新機能：議事録の作成中に、進み具合と所要時間の目安を表示します。",
+              "新機能：議事録の作成中にネットワークが切れた場合は一時停止し、接続が戻ると自動で再開します。文字起こしは保存済みで、アプリを開き直しても続きから作成します。",
+              "新機能：会議のフォルダが、パソコン上の実際のフォルダと連動するようになりました。場所はユーザーフォルダの「SacShark」の中で、議事録はWordファイルとして自動で保存されます。パソコン側でフォルダを作成、名前変更したり、記録を移動したりすると、アプリにも反映されます。入れたPowerPoint、Word、PDFは授業資料として追加できます。",
+              "新機能：授業資料をフォルダのページに直接ドラッグできます。会議のページからフォルダを開けるようになり、長い記録の一番下に「トップに戻る」を追加しました。",
+              "新機能：コレクションのバッジを開くと、共有用のリンクと画像を作成できます。リンクを開いた人には、3DのバッジとあなたのShark IDが表示されます。",
+              "新機能：バッジを開くと音楽が流れます。音量とミュートはアプリの設定に従い、音楽だけをオフにすることもできます。",
+              "改善：議事録で「来週の水曜日」などの期限を、より正確に日付へ変換します。",
+              "改善：Model Studioの使用量は、このアプリで使った量を表示するようになりました。残量は公式サイトでご確認ください。",
+              "改善：長い会議タイトルは折り返して表示します。ウィンドウの幅が狭いとき、上部のボタンが重ならないようにしました。",
+              "修正：「修正して議事録を作り直す」を実行しても、聞き間違いが直らないことがありました。議事録を作成するモデルで修正を続け、それでも完了できない場合は理由を表示します。",
+              "修正：スペイン語、日本語、韓国語の表示で、確認カードに英語が混ざることがある問題を修正しました。"
             ]
           }
         ]
       },
       "ko": {
-        "summary": "스페인어를 지원합니다. SacShark의 영어 음성은 새 음성과 기존 음성 중에서 고를 수 있고, 처음 설정이 짧아졌으며, AI를 연결하지 않아도 쓸 수 있는 단축어가 생겼습니다.",
+        "summary": "네트워크가 끊겨도 회의록 작성을 자동으로 이어서 하고, 예상 시간도 보여 줍니다. 모은 배지는 친구에게 공유할 수 있습니다.",
         "groups": [
           {
-            "v": "0.7.2",
+            "v": "0.7.3",
             "items": [
-              "새 기능: 스페인어 화면(베타)을 추가했습니다. 음성 입력, 음성 명령, 회의 기록도 스페인어로 쓸 수 있습니다. 스페인어 음성 인식에는 약 130MB 모델을 내려받아야 합니다. 성능이 높은 컴퓨터에서는 더 정확한 모델을 사용하며, 모두 합해 약 800MB입니다. 두 모델 모두 컴퓨터에서 실행됩니다. ‘설정 → 화면 및 언어’에서 바꿀 수 있습니다.",
-              "새 기능: SacShark의 영어 음성을 새 음성과 기존 음성 중에서 고를 수 있습니다. 기본은 새 음성입니다. ‘설정 → 음성 → 온디바이스 음성’의 ‘자세히’에서 선택하세요.",
-              "새 기능: AI 서비스를 연결하기 전에도 컴퓨터 점검, 중복 다운로드 찾기, 용량을 많이 차지하는 항목 보기 같은 단축어를 쓸 수 있습니다.",
-              "새 기능: 무료 사용량을 모두 쓰면, Zhipu API 키를 입력해 둔 경우 Zhipu의 무료 모델로 계속합니다. 속도가 느리고 대화 내용이 Zhipu로 전송됩니다. 유료 모델은 사용하지 않으며, Zhipu 설정에서 끌 수 있습니다.",
-              "개선: 처음 설정이 5단계에서 2단계로 줄었습니다.",
-              "개선: 음성 모델을 내려받는 동안 진행 상황이 실시간으로 표시됩니다.",
-              "개선: 설정, 연결 안내, 빈 페이지에 상어 그림을 추가했습니다.",
-              "수정: 길게 말하면 음성 인식이 중단되어 말한 내용이 사라질 수 있던 문제를 고쳤습니다."
+              "새 기능: 회의록을 작성하는 동안 진행 상황과 예상 시간을 보여 줍니다.",
+              "새 기능: 회의록 작성 중 네트워크가 끊기면 잠시 멈췄다가, 연결이 복구되면 자동으로 이어서 작성합니다. 녹취록은 저장되어 있으며, 앱을 다시 열어도 이어집니다.",
+              "새 기능: 회의 폴더가 컴퓨터의 실제 폴더와 연결됩니다. 위치는 사용자 폴더의 ‘SacShark’ 안이며, 회의록은 Word 파일로 자동 저장됩니다. 컴퓨터에서 폴더를 만들거나 이름을 바꾸거나 기록을 옮기면 앱에도 반영됩니다. 넣어 둔 PowerPoint, Word, PDF는 수업 자료로 추가할 수 있습니다.",
+              "새 기능: 수업 자료를 폴더 페이지로 바로 끌어다 놓을 수 있습니다. 회의 페이지에서 폴더를 열 수 있고, 긴 기록 아래에는 ‘맨 위로’ 버튼이 있습니다.",
+              "새 기능: 컬렉션에서 배지를 열면 공유 링크와 이미지를 만들 수 있습니다. 링크를 연 친구에게는 3D 배지와 내 Shark ID가 표시됩니다.",
+              "새 기능: 배지를 열면 음악이 나옵니다. 앱의 음량과 음소거 설정을 따르며, 음악만 따로 끌 수도 있습니다.",
+              "개선: 회의록에서 ‘다음 주 수요일’ 같은 마감일을 더 정확하게 날짜로 바꿉니다.",
+              "개선: Model Studio 사용량은 이 앱에서 사용한 양을 표시합니다. 남은 양은 웹사이트에서 확인하세요.",
+              "개선: 긴 회의 제목은 줄을 바꿔 표시하고, 창이 좁을 때 위쪽 버튼이 겹치지 않습니다.",
+              "수정: ‘수정하고 회의록 다시 작성’을 눌러도 잘못 들은 단어가 그대로 남을 수 있던 문제를 고쳤습니다. 회의록을 작성하는 모델로 이어서 수정하며, 그래도 안 되면 이유를 알려 줍니다.",
+              "수정: 스페인어, 일본어, 한국어 화면의 확인 카드에 영어가 섞여 나오던 문제를 고쳤습니다."
             ]
           }
         ]
       }
     }
   },
-  "sig": "WQyKPA/iS+BvVyAHRh7UhZLhn1UDxLtwVHFCsaml6a9+p+8P3mXi44C+HCIX4TnPqRhHuIVcxC7kYnUOCNpuBg=="
+  "sig": "Tl35jOp+Dl+yNBYtvhHedv1Z8ZEQ3geoCxEjaMqe2qcCWahiT6jLTNsmJNAiZebvfGKRhL1HjOAjGcVcHkpgBQ=="
 }

@@ -17,6 +17,7 @@
 *{box-sizing:border-box}html,body{height:100%;background:#000}body{margin:0;color:#8f8f9a;font:14px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 #c,#v{display:block;--w:min(94vw,72vh,600px);width:var(--w);aspect-ratio:1;flex:none}#c{width:calc(var(--w)*1.24);margin:calc(var(--w)*-.12)}p{position:relative;pointer-events:none}[hidden]{display:none!important}p{margin:0;min-height:21px}
 #x,#s{position:fixed;z-index:9;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));border:0;padding:0;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#1c1c22;color:#e8e8ee;-webkit-tap-highlight-color:transparent}#s{right:auto;left:calc(14px + env(safe-area-inset-left))}#s .w{transition:opacity .15s}#s .m{opacity:0}#s.off .w{opacity:0}#s.off .m{opacity:1}#x:hover,#s:hover{background:#2c2c34}#x:focus-visible,#s:focus-visible,#g:focus-visible,#b:focus-visible{outline:2px solid #4da3ff;outline-offset:3px}
+#m{position:fixed;z-index:8;top:calc(19px + env(safe-area-inset-top));left:62px;right:62px;pointer-events:none;text-wrap:balance;text-align:center;font-size:11px;line-height:1.5;letter-spacing:.02em;color:#9d9daa;opacity:0;transition:opacity 1.2s}#m i{display:block;font-size:12.5px;color:#dcdce6;font-family:Georgia,"Times New Roman",serif}#m.show{opacity:1}
 #n{pointer-events:auto;-webkit-user-select:text;user-select:text;text-align:center;color:#f3e3b8;font-size:clamp(24px,6.6vw,34px);line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums}#n small{display:block;margin-bottom:2px;color:#b9b9c4;font-size:15px;font-weight:500}#n.gem{color:#e6eaf2}
 #g{position:relative;margin-top:8px;padding:11px 24px;border-radius:999px;background:#fff;color:#111;font-weight:600;text-decoration:none}#g:hover{background:#e6e6ec}
 #b{display:block;--w:min(94vw,72vh,600px);width:calc(var(--w)*1.24);margin:calc(var(--w)*-.12);aspect-ratio:1;flex:none;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;perspective:1400px;border-radius:50%;-webkit-tap-highlight-color:transparent}#b>span{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d}
@@ -69,6 +70,7 @@ main{width:100%;min-height:100vh;min-height:100dvh;padding:16px 0;display:flex;f
 </div>
 </main>
 <a id="x" href="/" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></a>
+<div id="m" hidden><i>Erik Satie · Gymnopédie No. 1</i><span></span></div>
 <button type="button" id="s"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.8v4.4h2.9L10 15.6V4.4L5.9 7.8z"/><path class="w" d="M13 7.4a3.7 3.7 0 010 5.2M15.3 5.2a6.8 6.8 0 010 9.6"/><path class="m" d="M13.2 7.8l4.4 4.4M17.6 7.8l-4.4 4.4"/></svg></button>
 <script src="/coin/snd.js"></script>
 <script>
@@ -336,7 +338,7 @@ const C=window.COIN=Coin3D(q('c'),{kind:GEM?'gem':undefined,no:ME?ME.no:37,label
 const SPIN={zh:'甩一下，转起来',tw:'甩一下，轉起來',ja:'はじくと回ります',ko:'튕기면 돌아갑니다',es:'Deslízala para que gire',fr:'Lancez-la pour la faire tourner'}[k]||'Flick it to spin';
 const HEAR={zh:'点一下，打开声音',tw:'點一下，開啟聲音',ja:'タップで音が出ます',ko:'탭하면 소리가 나요',es:'Toca para activar el sonido',fr:'Touchez pour activer le son'}[k]||'Tap for sound';
 // 苹果手机上甩不算点：没出声之前先提示点一下，响了再提示甩
-const hint=()=>{if(ME&&READY)q('h').textContent=SND&&SND.want?HEAR:SPIN};let READY=0;if(SND)SND.onstate=hint;
+const hint=()=>{if(ME&&READY)q('h').textContent=SND&&SND.want?HEAR:SPIN};let READY=0;if(SND){const m=q('m');let mt=0;if(GEM){m.hidden=false;m.querySelector('span').textContent={zh:'Steinway & Sons Model B 钢琴采样',tw:'Steinway & Sons Model B 鋼琴取樣',ja:'Steinway & Sons Model B ピアノ音源',ko:'Steinway & Sons Model B 피아노 샘플',es:'Muestras de piano Steinway & Sons Model B',fr:'Échantillons de piano Steinway & Sons Model B'}[k]||'Steinway & Sons Model B piano samples'}const cap=on=>{if(!GEM)return;clearTimeout(mt);m.classList.toggle('show',on);if(on)mt=setTimeout(()=>m.classList.remove('show'),9000)};SND.onstate=on=>{hint();cap(on)};cap(s.getAttribute('aria-pressed')==='true')}
 const TAP={zh:'点一下播放',tw:'點一下播放',ja:'タップして再生',ko:'탭해서 재생',es:'Toca para reproducir',fr:'Touchez pour lire'}[k]||'Tap to play';
 // 分享页在不支持 3D 的手机上：正面循环短片 + 没刻字的背面，编号由网页写上，点一下翻面。示例短片背面是 37 号，不能拿来冒充
 const flat=()=>{const b=q('b'),f=(t,y,z,m)=>{const e=document.createElement('b');e.textContent=t;e.style.top=y+'%';e.dataset.z=z;e.dataset.m=m;return e};q('c').hidden=true;b.hidden=false;b.classList.toggle('gem',!!GEM);b.setAttribute('aria-label',T[0]+' · No. '+ME.no+(nth?' · '+nth:''));
