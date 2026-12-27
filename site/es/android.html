@@ -79,6 +79,7 @@
   html.zh .apk2, html.zh #apk > summary, html:not(.zh) .apk1 { display:none; }
   .play + p { margin-top:18px; }
   @media (max-width:640px) { main { padding-top:58px; } h1 { margin-top:12px; font-size:26px; } .play { margin-top:16px; } .play .get { margin-top:14px; } .play .get a { flex-basis:100%; padding:12px 8px; } }   /* 手机第一屏就要看到两个按钮 */
+  html.zh .body { display:flex; flex-direction:column; } html.zh .play { order:1; } html.zh #apk ~ * { order:2; }   /* 简体中文：安装步骤紧跟下载按钮，Google Play 放在步骤后面 */
   #apk { margin-top:34px; scroll-margin-top:16px; } html:not(.zh) #apk { border:1px solid var(--line); background:var(--card); border-radius:16px; padding:6px 20px; } html:not(.zh) #apk[open] { padding-bottom:22px; } #apk > summary { font-size:18px; font-weight:600; padding:12px 0; width:auto; } html:not(.zh) #apk h2 { font-size:18px; margin-top:26px; } html.zh #apk > h2:first-of-type { margin-top:0; }
   /* 安装三步：页面里一份，点下载时弹窗里再放一份 */
   .how { list-style:none; padding:0; margin:12px 0 0; display:grid; grid-template-columns:minmax(0,1fr); } .how li { display:flex; align-items:center; gap:12px; margin:0; padding:11px 2px; border-top:1px solid var(--line); color:var(--fg); }
