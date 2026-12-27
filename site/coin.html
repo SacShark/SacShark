@@ -12,14 +12,19 @@
 <meta property="og:image" content="https://sacshark.com/coin/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#000;color:#8f8f9a;font:14px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:100dvh;padding:16px;overflow:hidden;-webkit-user-select:none;user-select:none}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#000;color:#8f8f9a;font:14px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 #c,#v{display:block;--w:min(94vw,72vh,600px);width:var(--w);aspect-ratio:1;flex:none}#c{width:calc(var(--w)*1.24);margin:calc(var(--w)*-.12)}p{position:relative;pointer-events:none}[hidden]{display:none!important}p{margin:0;min-height:21px}
+#x{position:fixed;z-index:9;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#1c1c22;color:#e8e8ee;-webkit-tap-highlight-color:transparent}#x:hover{background:#2c2c34}#x:focus-visible{outline:2px solid #4da3ff;outline-offset:3px}
+main{width:100%;min-height:100dvh;padding:16px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}
 </style>
 </head>
 <body>
-<canvas id="c" role="img" aria-label="2027 coin, No. 37"></canvas>
-<video id="v" hidden muted loop playsinline preload="none" poster="/coin/poster.jpg" aria-label="2027 coin, No. 37"></video>
+<main>
+<canvas id="c" role="img"></canvas>
+<video id="v" hidden muted loop playsinline preload="none"></video>
 <p id="h"></p>
+</main>
+<a id="x" href="/" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></a>
 <script>
 const GOLD_LIB=`
 fn st(a:f32,b:f32,x:f32)->f32{return smoothstep(a,b,x);}
@@ -259,10 +264,13 @@ cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () =>
 return { ready: init().catch(e => { console.error('[coin] ' + e.message); return false; }), flip(to) { side = to === undefined ? Math.round(yaw / Math.PI) + 1 : Math.abs(side % 2) === to ? side : side + 1; idle = 0; vy = 5; }, set(p) { Object.assign(o, p); redo(); }, aim(a) { o.aim = a; idle = 0; }, face() { side = yaw = pitch = vy = vp = idle = 0; }, pose(y, p) { drag = {}; yaw = y; pitch = p; }, stop() { dead = true; cancelAnimationFrame(raf); gpu?.b?.destroy(); gpu?.fire.destroy(); gpu?.main?.destroy(); gpu?.buf.destroy(); gpu?.gem?.destroy(); if (gpu) { gpu.ctx.unconfigure(); gpu = null; cv.width = cv.height = 1; } } };
 };
 })();
-(()=>{const P=new URLSearchParams(location.search),l=(P.get('lang')||navigator.language||'en').toLowerCase(),k=/^zh-(tw|hk|mo|hant)/.test(l)?'tw':l.slice(0,2),q=s=>document.getElementById(s),v=q('v');
-const T={zh:['2027 跨年','按住转一转，点一下翻面'],tw:['2027 跨年','按住轉一轉，點一下翻面'],ja:['2027 新年','ドラッグで回転、タップで裏返し'],ko:['2027 새해','드래그해서 돌리고, 탭해서 뒤집기'],es:['Año Nuevo 2027','Arrastra para girarla, toca para voltearla'],fr:['Nouvel An 2027','Glissez pour la faire tourner, touchez pour la retourner']}[k]||['New Year 2027','Drag to spin, tap to flip'];document.documentElement.lang=k==='tw'?'zh-Hant':T[0]==='New Year 2027'?'en':k;
-const C=window.COIN=Coin3D(q('c'),{no:37,label:T[0],lite:P.has('lite')||undefined,onslow:()=>{C.stop();film()},logo:'/coin/logo.png',sign:'/coin/sign.png',fin:'/coin/fin.png'});
-const film=()=>{q('h').textContent='';q('c').hidden=true;v.hidden=false;v.src='/coin/coin.mp4';const go=()=>v.play().catch(()=>{});go();addEventListener('touchend',go);addEventListener('click',go)};
+(()=>{let GEM=0;const P=new URLSearchParams(location.search),l=(P.get('lang')||navigator.language||'en').toLowerCase(),k=/^zh-(tw|hk|mo|hant)/.test(l)?'tw':l.slice(0,2),q=s=>document.getElementById(s),v=q('v');
+const T={zh:['2027 跨年','按住转一转，点一下翻面'],tw:['2027 跨年','按住轉一轉，點一下翻面'],ja:['2027 新年','ドラッグで回転、タップで裏返し'],ko:['2027 새해','드래그해서 돌리고, 탭해서 뒤집기'],es:['Año Nuevo 2027','Arrastra para girarla, toca para voltearla'],fr:['Nouvel An 2027','Glissez pour la faire tourner, touchez pour la retourner']}[k]||['New Year 2027','Drag to spin, tap to flip'];if(P.get('b')==='first100'){GEM=1;T[0]={zh:'首批鲨鱼',tw:'首批鯊魚',ja:'ファースト100',ko:'퍼스트 100',es:'Primeros 100'}[k]||'First 100';document.title=T[0]+' · SacShark'}
+for(const e of [q('c'),v])e.setAttribute('aria-label',T[0]);document.documentElement.lang=k==='tw'?'zh-Hant':T[1]==='Drag to spin, tap to flip'?'en':k;
+const x=q('x');x.href=({zh:'/zh',tw:'/tw',ja:'/jp',ko:'/kr',es:'/es'}[k]||'/')+'#shark-id';x.setAttribute('aria-label',{zh:'关闭',tw:'關閉',ja:'閉じる',ko:'닫기',es:'Cerrar',fr:'Fermer'}[k]||'Close');
+x.addEventListener('click',e=>{if(history.length>1&&document.referrer.startsWith(location.origin+'/')){e.preventDefault();history.back()}});addEventListener('keydown',e=>{if(e.key==='Escape')x.click()});
+const C=window.COIN=Coin3D(q('c'),{kind:GEM?'gem':undefined,no:37,label:T[0],lite:P.has('lite')||undefined,onslow:()=>{C.stop();film()},logo:'/coin/logo.png',sign:'/coin/sign.png',fin:'/coin/fin.png'});
+const film=()=>{q('h').textContent='';q('c').hidden=true;v.hidden=false;v.poster=GEM?'/coin/gem.jpg':'/coin/poster.jpg';v.src=GEM?'/coin/gem.mp4':'/coin/coin.mp4';const go=()=>v.play().catch(()=>{});go();addEventListener('touchend',go);addEventListener('click',go)};
 C.ready.then(ok=>{window.OK=ok;ok?q('h').textContent=T[1]:film()})})();
 </script>
 </body>

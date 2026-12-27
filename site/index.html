@@ -221,6 +221,24 @@
   .day { margin-top:64px; } @media (min-width:1001px) { .sc:nth-of-type(3), .sc:nth-of-type(7) { padding-top:72px; } } @media (max-width:1000px) { .stk.side { position:relative; bottom:auto; left:-4px; margin-bottom:8px; } }
   @media (max-width:760px) { .day { margin-top:34px; } .sc > .ui.st, .sc > .shot { margin-top:72px; } .stk { height:88px; right:16px; } .stk img { height:82px; margin-top:6px; }  .stk.run { height:86px; } .stk.run img { height:80px; } .stk.side img { height:84px; } }
   @media (prefers-reduced-motion:reduce) { html.js .stk img, html.js .day .stk img, html.js .cta .stk img { transform:translateY(var(--dn,11px)) !important; opacity:1 !important; animation:none !important; transition:none !important; } }
+  /* 鲨鱼号：样卡和软件里 home.html 的 .idc 一样。跨年那枚 1 月 8 日零点起自动收起 */
+  .sid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:start; margin-top:20px; }
+  .fan { position:relative; width:100%; max-width:410px; margin:0 auto; padding:58px 0 0; border:0; background:none; font:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; } .fan:focus-visible { outline:2px solid var(--acc); outline-offset:10px; border-radius:20px; }
+  .idc { position:relative; display:block; width:100%; aspect-ratio:1.586; container-type:inline-size; } .idc .cf { position:absolute; inset:0; border-radius:5cqw; overflow:hidden; } .cf > * { position:absolute; }
+  .fan .idc + .idc { position:absolute; left:0; bottom:0; } .fan .idc { filter:drop-shadow(0 8px 16px rgba(3,10,24,.32)); transition:transform .45s cubic-bezier(.3,1.2,.5,1); }
+  .fan [data-p="0"] { z-index:4; } .fan [data-p="1"] { z-index:3; transform:translateY(-20px) scale(.96) rotate(3deg); } .fan [data-p="2"] { z-index:2; transform:translateY(-40px) scale(.92) rotate(-3deg); } .fan [data-p="3"] { z-index:1; transform:translateY(-60px) scale(.88) rotate(2.4deg); }
+  .fan [data-p="0"].up { animation:idup .5s cubic-bezier(.3,1.2,.5,1); } @keyframes idup { 0% { transform:translateY(-20px) scale(.96) rotate(3deg); } 45% { transform:translateY(-34px) rotate(-3deg); } 100% { transform:none; } }
+  .cf .t { left:6.5cqw; top:6.2cqw; font-size:4.5cqw; font-weight:700; line-height:1.4; } .cf .n { left:6cqw; top:14.5cqw; font-size:21cqw; font-weight:800; line-height:.95; letter-spacing:-.03em; } .cf .k { left:6.5cqw; top:37cqw; font-size:3.7cqw; line-height:1.35; } .cf .f { inset:0; width:100%; height:100%; }
+  .cf .b { left:6cqw; bottom:4.6cqw; display:flex; gap:2.2cqw; } .cf .b img { display:block; width:13.5cqw; height:13.5cqw; }
+  .cf.A { background:radial-gradient(90% 120% at 78% 20%,#2b3c9c,#131a52 48%,#070a26); color:#f0f0f5; } .A .n { color:#ffd873; } .A .sh { right:2cqw; bottom:-5cqw; width:38cqw; } .cf.B { background:linear-gradient(140deg,#e2efff,#8fc0fb); color:#06265c; } .B .n { color:#0a4aa8; } .B .sh { right:-3cqw; bottom:-7cqw; width:52cqw; }
+  .cf.D { background:#fff6e4; color:#33241a; -webkit-mask:radial-gradient(circle 3.5cqw at 69% 0,#0000 97%,#000),radial-gradient(circle 3.5cqw at 69% 100%,#0000 97%,#000); -webkit-mask-composite:source-in; mask:radial-gradient(circle 3.5cqw at 69% 0,#0000 97%,#000),radial-gradient(circle 3.5cqw at 69% 100%,#0000 97%,#000); mask-composite:intersect; } .D .r { right:0; top:0; bottom:0; width:31%; background:#ffd35c; } .D .p { left:69%; top:0; bottom:0; border-left:.7cqw dashed #fff6e4; transform:translateX(-50%); } .D .n { color:#e2481c; } .D .sh { right:1.6cqw; bottom:17cqw; width:26cqw; }
+  .cf.E { background:radial-gradient(70% 90% at 76% 42%,#1b2230,#0a0c11 60%,#050608); color:#e6eaf2; } .cf.E::after { content:""; position:absolute; inset:0; border-radius:5cqw; padding:.85cqw; background:conic-gradient(from 210deg,#6f7683,#f7f9fc 8%,#8a919e 17%,#dfe4ec 29%,#5d636f 38%,#fff 50%,#9aa1ad 60%,#e9edf4 73%,#646b77 86%,#6f7683); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); }
+  .E .n { padding-right:.05em; background:linear-gradient(176deg,#fff 12%,#c3cad6 44%,#7d8695 53%,#eef1f6 60%,#aab2bf 92%); -webkit-background-clip:text; background-clip:text; color:transparent; } .E .fin { right:6.5cqw; top:13.5cqw; width:41cqw; height:auto; } .E .w1 { right:7cqw; top:48.5cqw; width:36cqw; height:auto; } .E .w2 { right:14.5cqw; top:52.8cqw; width:21cqw; height:auto; }
+  .cf .sh { height:auto; } .bd { list-style:none; margin:26px 0 0; padding:0; display:grid; gap:26px; } .bd li { display:grid; grid-template-columns:92px 1fr; gap:20px; align-items:center; } .bd li > img, .bd li > a img { display:block; width:92px; height:92px; } .bd h3 { font-size:18px; } .bd p { margin:0; color:var(--dim); font-size:15px; } .bd p + p { margin-top:4px; }
+  .bd a { color:var(--acc-text); } .got { margin:26px 0 0; font-size:15px; } .rul { margin-top:12px; font-size:14px; color:var(--dim); } .rul summary { cursor:pointer; padding:6px 0; } .rul p { margin:6px 0 0; }
+  .fan + .note { text-align:center; margin-top:16px; } html.nyoff .nyx { display:none !important; }
+  @media (max-width:760px) { .sid { grid-template-columns:minmax(0,1fr); gap:34px; } .bd { margin-top:0; } .bd li { grid-template-columns:76px 1fr; gap:16px; } .bd li > img, .bd li > a img { width:76px; height:76px; } }
+  @media (prefers-reduced-motion:reduce) { .fan .idc { transition:none; } .fan [data-p="0"].up { animation:none; } } /* /鲨鱼号 */
   /* 点下载后的提示 */
   #dlg { outline:none; width:min(680px, calc(100vw - 28px)); max-height:calc(100dvh - 28px); overflow:auto; padding:28px 26px 24px; border:1px solid var(--line); border-radius:20px; background:var(--card); color:var(--fg); box-shadow:0 30px 90px rgba(0,0,0,.45); }
   #dlg [hidden] { display:none !important; } #dlg::backdrop { background:rgba(3,8,16,.66); }
@@ -320,6 +338,35 @@
     </div>
     <p class="note" style="text-align:center"><span class="en">Drawn from the app’s interface with sample content. The phone picture is a real run.</span><span class="zh">画面按软件界面绘制，内容为示例；手机那张是真实运行的截图。</span></p>
   </section>
+
+  <!-- 鲨鱼号 -->
+  <section id="shark-id">
+    <h2 class="en">Get your Shark ID</h2><h2 class="zh">领取你的鲨鱼号</h2>
+    <p class="lead en">A number that’s yours alone. Change the card design and share it with friends.</p>
+    <p class="lead zh">一个专属于你的编号，可以更换卡面，也可以分享给朋友。</p>
+    <div class="sid">
+      <div>
+        <button type="button" class="fan" id="fan"><span class="sr en">Show the next card design</span><span class="sr zh">看下一款卡面</span><span class="idc" aria-hidden="true" data-p="0"><span class="cf B"><span class="t"><span class="en">SacShark</span><span class="zh">SacShark 口袋鲨鱼</span></span><span class="n">2027</span><span class="k"><span class="en">Shark ID</span><span class="zh">鲨鱼号</span> · 2027.01.01</span><img class="sh" src="/art/id-shark.webp" width="360" height="360" alt="" loading="lazy"><span class="b"><img class="nyx" src="/art/id-ny2027.webp" width="300" height="300" alt="" loading="lazy"></span></span></span><span class="idc" aria-hidden="true" data-p="1"><span class="cf A"><svg class="f" viewBox="0 0 317 200" aria-hidden="true"><g stroke-linecap="round"><path d="M237.3 44.1L261.1 49.6M235.4 47.9L247.7 57.7M232.1 50.6L242.8 72.6M228.0 51.5L228.0 67.2M223.9 50.6L213.2 72.6M220.6 47.9L208.3 57.7M218.7 44.1L194.9 49.6M218.7 39.9L203.5 36.4M220.6 36.1L201.4 20.8M223.9 33.4L217.1 19.3M228.0 32.5L228.0 8.0M232.1 33.4L238.9 19.3M235.4 36.1L254.6 20.8M237.3 39.9L252.5 36.4" stroke="#ffce54" stroke-width="3"/><path d="M287.8 29.6L300.1 33.6M286.0 32.1L290.8 38.8M283.0 33.0L283.0 46.0M280.0 32.1L275.2 38.8M278.2 29.6L265.9 33.6M278.2 26.4L270.3 23.9M280.0 23.9L272.4 13.4M283.0 23.0L283.0 14.7M286.0 23.9L293.6 13.4M287.8 26.4L295.7 23.9" stroke="#ff7a96" stroke-width="2.6"/><path d="M178.0 26.3L188.3 29.6M176.5 28.4L180.5 34.0M174.0 29.2L174.0 40.0M171.5 28.4L167.5 34.0M170.0 26.3L159.7 29.6M170.0 23.7L163.4 21.6M171.5 21.6L165.2 12.9M174.0 20.8L174.0 13.9M176.5 21.6L182.8 12.9M178.0 23.7L184.6 21.6" stroke="#6edcff" stroke-width="2.4"/></g></svg><span class="t"><span class="en">SacShark</span><span class="zh">SacShark 口袋鲨鱼</span></span><span class="n">2027</span><span class="k"><span class="en">Shark ID</span><span class="zh">鲨鱼号</span> · 2027.01.01</span><img class="sh" src="/art/id-shark.webp" width="360" height="360" alt="" loading="lazy"><span class="b"><img class="nyx" src="/art/id-ny2027.webp" width="300" height="300" alt="" loading="lazy"></span></span></span><span class="idc" aria-hidden="true" data-p="2"><span class="cf D"><i class="r"></i><i class="p"></i><span class="t"><span class="en">SacShark</span><span class="zh">SacShark 口袋鲨鱼</span></span><span class="n">2027</span><span class="k"><span class="en">Shark ID</span><span class="zh">鲨鱼号</span> · 2027.01.01</span><img class="sh" src="/art/id-shark.webp" width="360" height="360" alt="" loading="lazy"><span class="b"><img class="nyx" src="/art/id-ny2027.webp" width="300" height="300" alt="" loading="lazy"></span></span></span><span class="idc" aria-hidden="true" data-p="3"><span class="cf E"><img class="fin" src="/art/id-fin.webp" width="420" height="325" alt="" loading="lazy"><img class="w1" src="/art/id-wave1.webp" width="340" height="23" alt="" loading="lazy"><img class="w2" src="/art/id-wave2.webp" width="220" height="24" alt="" loading="lazy"><span class="t"><span class="en">SacShark</span><span class="zh">SacShark 口袋鲨鱼</span></span><span class="n">2027</span><span class="k"><span class="en">Shark ID</span><span class="zh">鲨鱼号</span> · 2027.01.01</span><span class="b"><img class="nyx" src="/art/id-ny2027.webp" width="300" height="300" alt="" loading="lazy"><img src="/art/id-first100.webp" width="300" height="300" alt="" loading="lazy"></span></span></span></button>
+        <p class="note"><span class="en">Sample card. Click to see the other designs.</span><span class="zh">示例卡片，点一下看其他卡面。</span></p>
+      </div>
+      <div>
+        <ul class="bd">
+          <li class="nyx"><img src="/art/id-ny2027.webp" width="300" height="300" alt="" loading="lazy"><div><h3 class="en">New Year 2027 coin</h3><h3 class="zh">2027 跨年金币</h3>
+            <p class="en">For everyone who uses SacShark by January 7, 2027. Comes with the Night fireworks card and limited New Year looks.</p><p class="zh">2027 年 1 月 7 日（含）前使用过 SacShark 即可获得，附赠夜空烟花卡面和跨年限定外观。</p>
+            <p><a href="/coin" id="coin3"><span class="en">Spin it in 3D</span><span class="zh">查看 3D 效果</span></a></p></div></li>
+          <li><img src="/art/id-first100.webp" width="300" height="300" alt="" loading="lazy"><div><h3 class="en">First 100</h3><h3 class="zh">首批鲨鱼</h3>
+            <p class="en">For the first 100 people to get a Shark ID in the international edition. Comes with the Diamond fin card.</p><p class="zh">国际版前 100 位领取鲨鱼号的用户获得，附赠钻石鱼鳍卡面。</p>
+            <p><a href="/coin?b=first100" id="gem3"><span class="en">Spin it in 3D</span><span class="zh">查看 3D 效果</span></a></p></div></li>
+        </ul>
+        <p class="got en">Go to <b>Settings → Shark ID</b> in SacShark. No sign-up. Available on computers from version 0.7.0, and coming soon to the phone app.</p>
+        <p class="got zh">在「<b>设置 → 鲨鱼号</b>」中领取，无需注册。电脑版 0.7.0 起支持，手机版即将支持。</p>
+        <details class="rul"><summary><span class="en">Rules</span><span class="zh">规则</span></summary>
+          <p class="en">Numbers are given out in order. 1–100, 520, 666, 888, 1314, 2027 and 8888 are reserved by SacShark. 200–299 are reserved for the mainland China edition.</p><p class="zh">鲨鱼号按领取顺序发放。1–100、520、666、888、1314、2027、8888 由 SacShark 保留，200–299 为中国大陆版保留。</p>
+          <div class="nyx"><p class="en">New Year 2027: #1 belongs to the shark and #2 to Iris. From #3, badges are numbered in claim order. None are reserved, including for the developer.</p><p class="zh">2027 跨年：第 1 枚归小鲨鱼，第 2 枚归 Iris，自第 3 枚起按领取顺序编号。不设预留，开发者同样按顺序领取。</p></div>
+          <p class="en">First 100: 100 badges for each edition, international and mainland China, for the first to get a Shark ID. They are not numbered. The developer holds 2 reserved badges outside the 100.</p><p class="zh">首批鲨鱼：国际版与中国大陆版各 100 枚，授予最先领取鲨鱼号的用户，不设序号。开发者另有 2 枚预留款，不计入 100 枚。</p></details>
+      </div>
+    </div>
+  </section><!-- /鲨鱼号 -->
 
   <section>
     <h2 class="en">It does the work. You stay in charge</h2><h2 class="zh">事情它做，主意你拿</h2>
@@ -459,6 +506,11 @@
   </div>
 </dialog>
 <script src="feedback.js" defer></script>
+<script>/* 鲨鱼号：点一下换一款卡面；1 月 8 日（按访客当地时间）起收起跨年金币 */
+(function(){ if (new Date() >= new Date(2027, 0, 8)) document.documentElement.classList.add('nyoff');
+  var f = document.getElementById('fan'), c = f && [].slice.call(f.querySelectorAll('.idc')); if (!f) return;
+  ['coin3', 'gem3'].forEach(function(i){ var a = document.getElementById(i); a.href += (i === 'gem3' ? '&' : '?') + 'lang=' + document.documentElement.lang; });
+  f.addEventListener('click', function(){ c.forEach(function(e){ var p = (+e.dataset.p + 3) % 4; e.dataset.p = p; e.classList.toggle('up', p === 0); }); }); })();</script>
 <script src="holiday.js" defer></script>
 <script src="gold.js"></script>
 <script>
