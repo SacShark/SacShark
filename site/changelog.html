@@ -62,7 +62,7 @@
   @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
 </style>
 <script>
-  (function(){ var s = localStorage.getItem('lang'); var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  (function(){ var s = localStorage.getItem('lang'); var l = s === 'zh' || (!s && (navigator.language || '').toLowerCase().indexOf('zh') === 0) ? 'zh' : 'en';
     var o = /^(ja|ko|tw|zh)/.exec(s || (navigator.language || '').toLowerCase().replace(/^zh-(hant|tw|hk|mo).*/, 'tw')); if (o) { l = o[1] === 'zh' ? 'zh' : 'en'; location.replace('/' + ({ ja: 'jp', ko: 'kr' }[o[1]] || o[1]) + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash); }   // 有独立网址的语言
     document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     if (l === 'zh') document.title = '更新记录与历史版本 · SacShark 口袋鲨鱼';

@@ -2,7 +2,7 @@
 // 条款和隐私政策（window.SITE_LANGS 列出有哪些语言）所有语言在同一个网址，用 ?lang= 切换；法文只有条款有，不当成全站的语言。
 // 按钮上用地球：看不懂当前语言的人也认得出这是换语言的；字标只放在展开的列表里。
 (function () {
-  var L = [['en', 'English', 'A'], ['fr', 'Français', 'F'], ['zh', '简体中文', '简'], ['tw', '繁體中文', '繁'], ['ja', '日本語', 'あ'], ['ko', '한국어', '한']], here = window.SITE_LANGS, box = document.querySelector('.langsw'), own = window.SITE_LANG;
+  var L = [['en', 'English', 'A'], ['fr', 'Français', 'F'], ['zh', '简体中文', '简'], ['tw', '繁體中文', '繁'], ['ja', '日本語', 'あ'], ['ko', '한국어', '한'], ['es', 'Español', 'Ñ']], here = window.SITE_LANGS, box = document.querySelector('.langsw'), own = window.SITE_LANG;
   L = L.filter(function (x) { return here ? here.indexOf(x[0]) >= 0 : x[0] !== 'fr'; });
   // 用户自己的语言排第一：按浏览器的语言偏好（默认跟随系统）找第一个我们有的，其余顺序不变
   (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).some(function (t) { var c = String(t).toLowerCase().replace(/^zh-(hant|tw|hk|mo).*/, 'tw').split('-')[0], i = L.findIndex(function (x) { return x[0] === c; }); if (i > 0) L.unshift(L.splice(i, 1)[0]); return i >= 0; });
@@ -42,8 +42,9 @@
   addEventListener('resize', fit); addEventListener('load', fit); fit();
   function go(v) {
     if (here) { if (v !== 'fr') localStorage.setItem('lang', v); location.href = location.pathname + '?lang=' + v; return; }
-    var p = location.pathname; var P = { ja: 'jp', ko: 'kr' }; if (own) p = p.replace(new RegExp('^/' + (P[own] || own) + '(?=/|$)'), '') || '/';   // 日文、韩文的网址用国家代码
-    localStorage.setItem('lang', v); var to = v === 'en' ? p : '/' + (P[v] || v) + (p === '/' ? '' : p);
+    var p = location.pathname; var P = { ja: 'jp', ko: 'kr' }, ES = /^\/(ios|android)?$/; if (own) p = p.replace(new RegExp('^/' + (P[own] || own) + '(?=/|$)'), '') || '/';   // 日文、韩文的网址用国家代码
+    localStorage.setItem('lang', v); if (v === 'es' && !ES.test(p)) p = '/';   // 西语只有首页和两个手机安装页，别的页回西语首页
+    var to = v === 'en' ? p : '/' + (P[v] || v) + (p === '/' ? '' : p);
     if (to === location.pathname) location.reload(); else location.href = to + location.hash;
   }
 })();
