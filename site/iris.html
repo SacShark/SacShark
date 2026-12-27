@@ -89,15 +89,11 @@ const X={
 "Dreaming of the ocean shore":['梦见了海边','夢見了海邊','海辺の夢を見てる','바닷가 꿈을 꾸고 있어','Soñando con la orilla del mar'],
 "One more thing? Okay, okay!":['还有一件？好的好的！','還有一件？好的好的！','もうひとつ？オーケー！','하나 더? 좋아, 좋아!','¿Una cosa más? ¡Vale, vale!'],
 "Throw it here, I'll save the day":['扔过来，我来搞定','丟過來，我來搞定','こっちに投げて 助けてあげる','이리 던져, 내가 해결할게','Pásamela, yo lo arreglo'],
-"Done before you walk away":['你还没走开就做完了','你還沒走開就做完了','立ち去る前に終わってる','네가 가기도 전에 끝났어','Lista antes de que te vayas'],
-"Sticky notes on every wall":['每面墙都贴满便利贴','每面牆都貼滿便利貼','壁いっぱいのふせん','벽마다 가득한 메모지','Notas pegadas en cada pared'],
-"Ring, ring, ring, I take the call":['铃铃铃，电话我来接','鈴鈴鈴，電話我來接','リンリンリン 電話に出るよ','따르릉, 전화는 내가 받아','Ring, ring, ring, yo contesto'],
-"I may not be very tall":['我可能不太高','我可能不太高','背は高くないけど','키는 별로 안 크지만','Puede que no sea muy alta'],
-"But I never drop the ball":['但我从不掉链子','但我從不出錯','失敗はしないよ','실수는 절대 안 해','Pero nunca te fallo']};
+"Done before you walk away":['你还没走开就做完了','你還沒走開就做完了','立ち去る前に終わってる','네가 가기도 전에 끝났어','Lista antes de que te vayas']};
 const A1=[[.4,"Call me once, I'm on my way"],[3.8,'Stack it up, an easy day'],[7.6,"Didn't break a sweat, okay"],[10.4,'Iris! On it! All day']];
 const S=[{f:'on-it-chorus',t:'On It',k:'c',bpm:126,d:15,l:A1},{f:'on-it',t:'On It',k:'f',bpm:126,d:40,l:[...A1,[16,'Little shark is on my chair'],[19.6,"Doing nothing, I don't care"],[23.1,'Ten more files? Put them there'],[26.6,"I'll be done, then fix my hair"]]},
 {f:'too-easy',t:'Too Easy',bpm:126,d:49,l:[[.8,'Too easy, too easy'],[4,'Half the list is done already'],[7.6,'Too easy, too easy'],[11.6,"Catch me when you're ready"],[15.4,"Monday's knocking at my door"],[18,"Give me ten, I'll ask for more"],[23.2,'Little shark is on the floor'],[26.6,'Dreaming of the ocean shore'],[31.3,'Too easy, too easy'],[34.5,'Half the list is done already'],[38,'Too easy, too easy'],[41.8,"Catch me when you're ready"]]},
-{f:'one-more-thing',t:'One More Thing',bpm:124,d:50,l:[[.4,'One more thing? Okay, okay!'],[4.1,"Throw it here, I'll save the day"],[7.2,'One more thing? Okay, okay!'],[11.2,'Done before you walk away'],[15.9,'Sticky notes on every wall'],[19.6,'Ring, ring, ring, I take the call'],[23.1,'I may not be very tall'],[27.4,'But I never drop the ball'],[32.4,'One more thing? Okay, okay!'],[37.1,"Throw it here, I'll save the day"],[39.9,'One more thing? Okay, okay!'],[44.8,'Done before you walk away']]}];
+{f:'one-more-thing-chorus',t:'One More Thing',k:'c',bpm:124,d:16,l:[[.4,'One more thing? Okay, okay!'],[4.1,"Throw it here, I'll save the day"],[7.2,'One more thing? Okay, okay!'],[11.2,'Done before you walk away']]}];
 const $=i=>document.getElementById(i),A=new Audio(),K=['zh','tw','ja','ko','es'],ALL=['en',...K];let c=0,k=-2,L='en',B={},want=false,dirty=false;
 const f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),dur=()=>isFinite(A.duration)&&A.duration||S[c].d,name=s=>s.t+(s.k==='c'?' · '+T[L].c:'');
 // 官网不支持分段下载，iPhone 直接放链接可能没声音：先整段下载再播
