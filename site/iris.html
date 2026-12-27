@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Songs by Iris · SacShark</title>
-<meta name="description" content="Listen to On It, Too Easy and One More Thing, sung by Iris, the voice of the SacShark AI assistant. Free to download.">
+<meta name="description" content="Listen to Too Easy, On It and One More Thing, sung by Iris, the voice of the SacShark AI assistant. Free to download.">
 <link rel="canonical" href="https://sacshark.com/iris">
 <meta name="theme-color" content="#5b95ee">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta property="og:title" content="Songs by Iris · SacShark">
-<meta property="og:description" content="On It, Too Easy and One More Thing. Sung by Iris, free to download.">
+<meta property="og:description" content="Too Easy, On It and One More Thing. Sung by Iris, free to download.">
 <meta property="og:url" content="https://sacshark.com/iris">
 <meta property="og:image" content="https://sacshark.com/iris/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -92,13 +92,16 @@ const X={
 "Throw it here, I'll save the day":['扔过来，我来搞定','丟過來，我來搞定','こっちに投げて 助けてあげる','이리 던져, 내가 해결할게','Pásamela, yo lo arreglo'],
 "Done before you walk away":['你还没走开就做完了','你還沒走開就做完了','立ち去る前に終わってる','네가 가기도 전에 끝났어','Lista antes de que te vayas']};
 const A1=[[.2,"Call me once, I'm on, on my way"],[3.5,'Stack it up on me, easy game'],[7.6,"Didn't break a sweat, okay"],[10.4,'Iris! On it! All day']];
-const S=[{f:'on-it-chorus',t:'On It',k:'c',bpm:126,d:15,l:A1},{f:'on-it',t:'On It',k:'f',bpm:126,d:40,l:[...A1,[16,'Little shark is on my chair'],[19.6,"Doing nothing, I don't care"],[23.1,'Ten more files? Put them there'],[26.6,"I'll be done, then fix my hair"]]},
-{f:'too-easy',t:'Too Easy',bpm:126,d:49,l:[[.8,'Too easy, too easy'],[4,'Half the list is done already'],[7.6,'Too easy, too easy'],[11.6,"Catch me when you're ready"],[15.4,"Monday's knocking at my door"],[18,"Give me ten, I'll ask for more"],[23.2,'Little shark is on the floor'],[26.6,'Dreaming of the ocean shore'],[31.3,'Too easy, too easy'],[34.5,'Half the list is done already'],[38,'Too easy, too easy'],[41.8,"Catch me when you're ready"]]},
+const S=[{f:'too-easy',t:'Too Easy',bpm:126,d:49,l:[[0.49,'Too easy, too easy'],[3.69,'Half the list is done already'],[7.29,'Too easy, too easy'],[11.29,"Catch me when you're ready"],[15.09,"Monday's knocking at my door"],[17.69,"Give me ten, I'll ask for more"],[22.89,'Little shark is on the floor'],[26.29,'Dreaming of the ocean shore'],[30.99,'Too easy, too easy'],[34.19,'Half the list is done already'],[37.69,'Too easy, too easy'],[41.49,"Catch me when you're ready"]]},
+{f:'on-it-chorus',t:'On It',k:'c',bpm:126,d:15,l:A1},{f:'on-it',t:'On It',k:'f',bpm:126,d:40,l:[...A1,[16,'Little shark is on my chair'],[19.6,"Doing nothing, I don't care"],[23.1,'Ten more files? Put them there'],[26.6,"I'll be done, then fix my hair"]]},
 {f:'one-more-thing-chorus',t:'One More Thing',k:'c',bpm:124,d:16,l:[[.4,'One more thing? Okay, okay!'],[4.1,"Throw it here, I'll save the day"],[7.2,'One more thing? Okay, okay!'],[11.2,'Done before you walk away']]}];
-const $=i=>document.getElementById(i),A=new Audio(),K=['zh','tw','ja','ko','es'],ALL=['en',...K];let c=0,k=-2,L='en',B={},want=false,dirty=false,M=0;
+const $=i=>document.getElementById(i),A=new Audio(),K=['zh','tw','ja','ko','es'],ALL=['en',...K];let c=0,k=-2,L='en',B={},want=false,dirty=false,M=2,heard=0,last=0,sent=false;
 const f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),dur=()=>isFinite(A.duration)&&A.duration||S[c].d,name=s=>s.t+(s.k==='c'?' · '+T[L].c:'');
 // 官网不支持分段下载，iPhone 直接放链接可能没声音：先整段下载再播
 const get=i=>B[i]??=fetch('/iris/'+S[i].f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(()=>{delete B[i];return '/iris/'+S[i].f+'.mp3'});
+// 只数每首歌被听了几遍：实际听满 5 秒算一遍，听到结尾再记一次。信号是空的，不用 cookie
+const say=x=>fetch('/api/hear/song-'+S[c].f+x,{method:'POST',keepalive:true}).catch(()=>{}),zero=()=>{heard=last=0;sent=false},fin=()=>{if(heard>=dur()*.8)say('-end');zero()};
+function count(){if(dirty)return;const t=A.currentTime,d=t-last;if(A.loop&&d<-1&&last>dur()-1.5)fin();else if(d>0&&d<1.5)heard+=d;last=t;if(!sent&&heard>=5){sent=true;say('')}}
 const R='M7 7h10v3l4-4-4-4v3H5v6h2zM17 17H7v-3l-4 4 4 4v-3h12v-6h-2z';
 // M：0 顺序播放，1 单曲循环，2 列表循环
 function mode(){A.loop=M===1;$('lp').classList.toggle('go',M>0);$('lt').textContent=T[L].o[M];$('li').setAttribute('d',M?R+(M===1?'M11 9.2h1.9v5.6h-1.7v-4h-1.1z':''):'M3 6h13v2H3zM3 11h13v2H3zM3 16h8v2H3zM15 13l6 4-6 4z')}
@@ -109,10 +112,10 @@ $('nv').innerHTML=S.map((s,i)=>`<button data-i="${i}">${name(s)}</button>`).join
 $('ly').innerHTML=S[c].l.map(x=>`<button data-t="${x[0]}">${x[1]}${j<0?'':`<small lang="${document.documentElement.lang}">${X[x[1]][j]}</small>`}</button>`).join('');
 [...$('nv').children].forEach((b,i)=>{b.classList.toggle('cur',i===c);b.setAttribute('aria-pressed',i===c)});$('pv').setAttribute('aria-label',t.b[0]);$('nx').setAttribute('aria-label',t.b[3]);
 const h=L==='en'?'/':'/'+({ja:'jp',ko:'kr'}[L]||L);$('hm').href=$('go').href=h;$('lg').value=L;document.body.style.setProperty('--beat',60/S[c].bpm+'s');k=-2;tick();icon();mode()}
-async function load(i,play,at){c=(i+S.length)%S.length;const me=c;want=!!play;A.pause();dirty=true;draw();document.body.classList.toggle('wait',!!play);const u=await get(me);if(me!==c)return;A.src=u;dirty=false;document.body.classList.remove('wait');if(at)A.currentTime=at;tick();
+async function load(i,play,at){c=(i+S.length)%S.length;const me=c;want=!!play;A.pause();dirty=true;zero();draw();document.body.classList.toggle('wait',!!play);const u=await get(me);if(me!==c)return;A.src=u;dirty=false;document.body.classList.remove('wait');if(at)A.currentTime=at;tick();
 if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:name(S[c]),artist:'Iris · SacShark',artwork:[{src:'/iris/share.jpg',sizes:'1200x630',type:'image/jpeg'}]});
 if(want)A.play().catch(()=>{want=false;icon()});icon()}
-A.ontimeupdate=A.onseeked=A.onloadedmetadata=tick;A.onended=()=>load(c+1,M===2||c+1<S.length);A.onplay=()=>{want=true;icon()};A.onpause=()=>{if(!dirty&&!A.ended)want=false;icon()};
+A.onseeked=A.onloadedmetadata=tick;A.ontimeupdate=()=>{count();tick()};A.onended=()=>{count();fin();load(c+1,M===2||c+1<S.length)};A.onplay=()=>{want=true;icon()};A.onpause=()=>{if(!dirty&&!A.ended)want=false;icon()};
 $('pp').onclick=()=>{if(dirty){want=!want;icon();document.body.classList.toggle('wait',want)}else if(A.paused)A.play().catch(()=>{});else A.pause()};
 $('pv').onclick=()=>load(c-1,1);$('nx').onclick=()=>load(c+1,1);$('sk').oninput=e=>{if(!dirty)A.currentTime=e.target.value/1000*dur()};
 $('lp').onclick=()=>{M=[2,0,1][M];try{localStorage.setItem('irisloop',M)}catch{}mode()};
@@ -121,7 +124,7 @@ $('ly').onclick=e=>{const b=e.target.closest('button');if(b&&!dirty){A.currentTi
 $('lg').onchange=e=>{L=e.target.value;try{localStorage.setItem('irislang',L)}catch{}draw()};
 const g=x=>{try{return localStorage.getItem(x)}catch{return null}},q=new URLSearchParams(location.search).get('lang');
 L=[q,g('irislang'),g('lang')].find(x=>ALL.includes(x))||(navigator.languages?.length?navigator.languages:[navigator.language||'']).map(t=>String(t).toLowerCase().replace(/^zh-(hant|tw|hk|mo).*/,'tw').split('-')[0]).find(x=>ALL.includes(x))||'en';
-M={1:1,2:2}[g('irisloop')]||0;
+M={0:0,1:1}[g('irisloop')]??2;
 load(Math.max(0,S.findIndex(s=>'#'+s.f===location.hash)),0).then(async()=>{for(let i=0;i<S.length;i++)await get(i)});
 }
 </script>

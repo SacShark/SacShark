@@ -1,6 +1,6 @@
 // 官网接口：只有 POST /api/feedback（软件里和官网上「问题和建议」窗口发来的内容），转成邮件发给开发者。其余请求都是静态文件。
 // /api/fb/open、/api/fb/type：有人打开了反馈窗口、开始写了。只回一个空的 204，什么都不存，次数看 Cloudflare 自带的请求统计。
-// /api/hear/<角色>-<语言>：有人点了试听，同样只回空的 204。
+// /api/hear/<角色>-<语言>：有人点了试听，同样只回空的 204。/api/hear/song-<歌>：在 /iris 听满 5 秒；加 -end：听完了。
 // 收件人是 feedback@sacshark.com（在 Cloudflare Email Service 的 Destination Addresses 里验证过），再由 Email Routing 转到开发者的邮箱。
 // 反馈不存数据库、不写日志内容；发件人的 IP 只用来限流，不写进邮件。
 // POST /api/card：领鲨鱼号。只存「发到第几号」、每个活动发了多少枚、哪些预留号已经领走，不存谁领的；IP 只在内存里用来限流。卡的格式见软件里的 card.js。
@@ -158,7 +158,7 @@ export default {
     const lk = /^\/c\/([^/]+)\/?$/.exec(p); if (lk) return linkPage(req, env, lk[1]);
     if (p === '/api/card/stat') return cardStat(req, env);
     if (p === '/api/fb/open' || p === '/api/fb/type') return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
-    if (/^\/api\/hear\/(iris|sacshark)-(zh|en|ja|ko|es)$/.test(p)) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+    if (/^\/api\/hear\/((iris|sacshark)-(zh|en|ja|ko|es)|song-(too-easy|on-it-chorus|on-it|one-more-thing-chorus)(-end)?)$/.test(p)) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
     const c = /^\/(ko|ja)(?=\/|$)/i.exec(p); if (c) return new Response(null, { status: 301, headers: { location: `/${c[1].toLowerCase() === 'ko' ? 'kr' : 'jp'}${p.slice(3)}${new URL(req.url).search}`, 'cache-control': 'public, max-age=3600' } });   // 韩文、日文页以前的网址
     if (p === '/voices' || p === '/voices/') return page(req, env, 'voices');
     return env.ASSETS.fetch(req);
