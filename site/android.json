@@ -1,12 +1,13 @@
 {
- "code": 18,
- "version": "0.6.1",
- "size": 103816679,
- "sha256": "5bea2130266c9b39e0910ad5acfcff0282f99a8d1fcb4a634e90177398c1e950",
+ "code": 22,
+ "version": "0.7.1",
+ "size": 106615511,
+ "sha256": "a250f1aa20c80daefff6313eac61ca03e74640240c4a200f7cfb1623de4a1fb4",
  "notes": {
-  "zh": "可以连接电脑了，聊天、备忘和提醒两边同步。新增日语和韩语界面，横屏自动进入全屏。",
-  "en": "Connect your computer to keep chat, notes and reminders in sync. Adds Japanese and Korean, plus automatic full screen in landscape.",
-  "ja": "パソコンに接続して、チャット、メモ、リマインダーを同期できます。日本語と韓国語に対応し、横向きで自動的に全画面表示になります。",
-  "ko": "컴퓨터에 연결하면 채팅, 메모, 미리 알림이 동기화됩니다. 일본어와 한국어를 지원하고, 가로로 돌리면 자동으로 전체 화면이 됩니다."
+  "zh": "新增鲨鱼号和 2027 跨年金币，1 月 7 日前使用即可获得金币。新增西班牙语界面。没连接 AI 也能用天气、专注计时和提醒，长时间按住说话时识别更稳定。",
+  "en": "Get your Shark ID, and the New Year 2027 coin if you use SacShark by January 7. Adds Spanish. Weather, focus timer and reminders now work before you connect an AI service, and long hold-to-talk is more reliable.",
+  "ja": "Shark IDを取得できるようになりました。2027年1月7日までに使用すると「2027 新年」コインも獲得できます。スペイン語に対応し、AIサービスに接続する前でも天気、集中タイマー、リマインダーを使えます。長く押して話すときの音声認識も安定しました。",
+  "ko": "Shark ID를 받을 수 있습니다. 2027년 1월 7일까지 사용하면 ‘2027 새해’ 코인도 받습니다. 스페인어를 지원하고, AI 서비스를 연결하기 전에도 날씨, 집중 타이머, 알림을 쓸 수 있습니다. 오래 누르고 말할 때 음성 인식도 더 안정적입니다.",
+  "es": "Obtén tu Shark ID y, si usas SacShark antes del 8 de enero, la moneda de Año Nuevo 2027. La app ya está en español. El clima, el temporizador y los recordatorios funcionan antes de conectar un servicio de IA, y mantener presionado para hablar es más confiable."
  }
 }
