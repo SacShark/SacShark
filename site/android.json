@@ -1,8 +1,12 @@
 {
- "code": 5,
- "version": "0.4.7.4",
+ "code": 18,
+ "version": "0.6.1",
+ "size": 103816679,
+ "sha256": "5bea2130266c9b39e0910ad5acfcff0282f99a8d1fcb4a634e90177398c1e950",
  "notes": {
-  "zh": "可以导出和导入数据，换手机时带走聊天和文件。不再支持 http:// 开头的中转站地址，因为不加密。",
-  "en": "Export and import your data to take chats and files to a new phone. Relay addresses starting with http:// are no longer supported because they aren't encrypted."
+  "zh": "可以连接电脑了，聊天、备忘和提醒两边同步。新增日语和韩语界面，横屏自动进入全屏。",
+  "en": "Connect your computer to keep chat, notes and reminders in sync. Adds Japanese and Korean, plus automatic full screen in landscape.",
+  "ja": "パソコンに接続して、チャット、メモ、リマインダーを同期できます。日本語と韓国語に対応し、横向きで自動的に全画面表示になります。",
+  "ko": "컴퓨터에 연결하면 채팅, 메모, 미리 알림이 동기화됩니다. 일본어와 한국어를 지원하고, 가로로 돌리면 자동으로 전체 화면이 됩니다."
  }
 }
