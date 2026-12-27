@@ -93,6 +93,7 @@
   h3 { margin:0 0 6px; font-size:16px; }
   .ic { display:block; width:24px; height:24px; margin-bottom:12px; fill:none; stroke:var(--acc-text); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   .steps, .grid, .privacy { margin-top:28px; }
+  .more { margin:20px 0 0; text-align:center; color:var(--dim); font-size:14.5px; } .more a { color:var(--acc-text); }
   .card p, .step p { margin:0; color:var(--dim); font-size:14.5px; }
   .privacy { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
   .privacy div { border-top:2px solid var(--acc); padding-top:14px; }
@@ -379,6 +380,16 @@
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><h3 class="en">選んだAIへ、直接送信</h3><p class="en">作業に必要な内容は、SacSharkの開発元を経由せず、選んだプロバイダーに直接送信されます。SacSharkがサインイン情報を読み取ることはありません。</p></div>
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h3 class="en">スマートフォンとの通信は暗号化</h3><p class="en">接続できるのは、ペアリング済みのデバイスだけ。チャット、音声、ファイルは、エンドツーエンドで暗号化して送受信します。</p></div>
     </div>
+  </section>
+
+  <section id="trust">
+    <h2 class="en"><span class="w">信頼できるかどうかは、</span><span class="w">ご自身で確かめられます</span></h2>
+    <div class="grid">
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><h3 class="en">コードを確認できる</h3><p class="en">パソコン版の自社コードは暗号化されていません。ご自身で読むことも、お好きなAIに確認を頼むこともできます。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><h3 class="en">変更しても、元に戻せる</h3><p class="en">画面やプログラムの変更をアシスタントに頼めます。変更後に起動できない場合は、動作するバージョンに自動で戻ります。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10 6.2A9.6 9.6 0 0112 6c5 0 8.4 4 9.5 6a16 16 0 01-2.9 3.6M6.5 7.6A15.600 15.600 0 002.500 12c1.100 2 4.500 6 9.500 6a9.500 9.500 0 004-.9"/><path d="M10 10a3 3 0 004 4"/></svg><h3 class="en">使い方は記録しません</h3><p class="en">アカウントはなく、操作の内容や利用時間も記録しません。利用者数は、アップデートの確認回数とアプリストアの数値から推定しています。</p></div>
+    </div>
+    <p class="more en">当方が受け取る情報は、すべて<a href="/privacy?lang=ja">プライバシーポリシー</a>に記載しています。詳しくは<a href="/jp/safety">安全性とよくある質問</a>をご覧ください。</p>
   </section>
 
   <section>

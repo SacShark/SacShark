@@ -93,6 +93,7 @@
   h3 { margin:0 0 6px; font-size:16px; }
   .ic { display:block; width:24px; height:24px; margin-bottom:12px; fill:none; stroke:var(--acc-text); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   .steps, .grid, .privacy { margin-top:28px; }
+  .more { margin:20px 0 0; text-align:center; color:var(--dim); font-size:14.5px; } .more a { color:var(--acc-text); }
   .card p, .step p { margin:0; color:var(--dim); font-size:14.5px; }
   .privacy { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
   .privacy div { border-top:2px solid var(--acc); padding-top:14px; }
@@ -380,6 +381,16 @@
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><h3 class="en">直接傳給你選的 AI</h3><p class="en">工作需要的內容，會直接傳給你選的供應商，不經過我們。SacShark 不會讀取你的登入資訊。</p></div>
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h3 class="en">手機連線全程加密</h3><p class="en">只有配對過的裝置才能連線。聊天、語音和檔案在傳輸途中都是端對端加密。</p></div>
     </div>
+  </section>
+
+  <section id="trust">
+    <h2 class="en">是否可信，你可以自己查</h2>
+    <div class="grid">
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><h3 class="en">程式碼可以直接看</h3><p class="en">電腦版自己的程式碼沒有加密。你可以自己看，也可以請任何一個 AI 檢查。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><h3 class="en">可以改，也能復原</h3><p class="en">可以請助手修改介面和程式。改完無法啟動時，會自動換回能用的版本。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10 6.2A9.6 9.6 0 0112 6c5 0 8.4 4 9.5 6a16 16 0 01-2.9 3.6M6.5 7.6A15.600 15.600 0 002.500 12c1.100 2 4.500 6 9.500 6a9.500 9.500 0 004-.9"/><path d="M10 10a3 3 0 004 4"/></svg><h3 class="en">不記錄你怎麼用</h3><p class="en">沒有帳戶，也不記錄你做了什麼、用了多久。使用者人數只能靠檢查更新的次數和應用程式商店的數據估算。</p></div>
+    </div>
+    <p class="more en">我們會收到的資訊，都列在<a href="/privacy?lang=tw">《隱私權政策》</a>裡。更多說明請看<a href="/tw/safety">安全與常見問題</a>。</p>
   </section>
 
   <section>

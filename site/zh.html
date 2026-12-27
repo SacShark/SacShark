@@ -93,6 +93,7 @@
   h3 { margin:0 0 6px; font-size:16px; }
   .ic { display:block; width:24px; height:24px; margin-bottom:12px; fill:none; stroke:var(--acc-text); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   .steps, .grid, .privacy { margin-top:28px; }
+  .more { margin:20px 0 0; text-align:center; color:var(--dim); font-size:14.5px; } .more a { color:var(--acc-text); }
   .card p, .step p { margin:0; color:var(--dim); font-size:14.5px; }
   .privacy { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
   .privacy div { border-top:2px solid var(--acc); padding-top:14px; }
@@ -376,6 +377,16 @@
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><h3 class="zh">直接发给你选的 AI</h3><p class="zh">任务需要的内容直接发给你选的服务商，不经过我们。SacShark 不读取你的登录信息。</p></div>
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h3 class="zh">手机访问全程加密</h3><p class="zh">只有配对过的设备能连接，聊天、语音和文件在途中都是端到端加密。</p></div>
     </div>
+  </section>
+
+  <section id="trust">
+    <h2 class="zh">是否可信，你可以自己查</h2>
+    <div class="grid">
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><h3 class="zh">代码可以直接看</h3><p class="zh">电脑版自身的代码没有加密。你可以自己看，也可以让任何一个 AI 来检查。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><h3 class="zh">可以改，也能退回</h3><p class="zh">可以让助手修改界面和程序。改完无法启动时，会自动换回能用的版本。</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10 6.2A9.6 9.6 0 0112 6c5 0 8.4 4 9.5 6a16 16 0 01-2.9 3.6M6.5 7.6A15.600 15.600 0 002.500 12c1.100 2 4.500 6 9.500 6a9.500 9.500 0 004-.9"/><path d="M10 10a3 3 0 004 4"/></svg><h3 class="zh">不记录你怎么用</h3><p class="zh">没有账号，也不记录你做了什么、用了多久。用户数只能靠检查更新的次数和应用商店的数据估算。</p></div>
+    </div>
+    <p class="more zh">我们会收到的信息，都列在<a href="/privacy?lang=zh">《隐私政策》</a>里。更多说明请看<a href="/zh/safety">安全与常见问题</a>。</p>
   </section>
 
   <section>
