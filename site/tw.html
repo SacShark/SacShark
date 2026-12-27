@@ -505,6 +505,9 @@ const SND = (() => {
   };
   return { load, play };
 })();
+// 英文鲨鱼有三段，点一次换下一段（两处按钮接着轮）；别的声音只有一段
+const TAKE = (() => { let i = 0; const S = ['', '-2', '-3'], en = f => /^\/?sacshark-en\.mp3$/.test(f), at = (f, k) => f.replace('.mp3', S[k % 3] + '.mp3');
+  return f => { if (!en(f)) return f; const g = at(f, i++); SND.load(at(f, i)).catch(() => {}); return g; }; })();
 // 首屏小鲨鱼下面的按钮：放它当前语言的那段声音，播放时头像和光圈跟着音量动；和下面「听听它的声音」不会同时响。
 // 不支持网页音频的浏览器退回 audio 元素
 (() => {
@@ -521,14 +524,14 @@ const SND = (() => {
     if (on) return stop();
     document.querySelectorAll('.hear button.on').forEach(x => x.click());
     const r = ++run; on = true; b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
-    let dur = 0, pos = () => 0;
+    let dur = 0, pos = () => 0; const g = TAKE(f);
     try {
-      const p = await SND.play(f, () => r === run, () => { if (r === run) stop(); });
+      const p = await SND.play(g, () => r === run, () => { if (r === run) stop(); });
       if (!p || r !== run) return p && p.stop();
       snd = p; an = p.an; dur = p.dur; pos = p.pos;
     } catch (_) {   // 退回 audio 元素（没有音量分析，头像按固定节奏动）
       if (r !== run) return;
-      an = null; if (!el) el = new Audio(f);
+      an = null; if (!el) el = new Audio(); el.src = g;
       el.currentTime = 0; el.onended = el.onerror = () => { if (r === run) stop(); };
       el.play().catch(() => { if (r === run) stop(); });
       pos = () => el.currentTime; dur = 0;
@@ -561,14 +564,14 @@ const SND = (() => {
     const me = now = { a: {}, b };
     b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
     const over = () => { if (now === me) stop(); };
-    let len = () => 0, pos = () => 0;
+    let len = () => 0, pos = () => 0; const g = TAKE(b.dataset.a);
     try {
-      const p = await SND.play(b.dataset.a, () => now === me, over);
+      const p = await SND.play(g, () => now === me, over);
       if (!p || now !== me) return p && p.stop();
       me.a = p; len = () => p.dur; pos = p.pos;
     } catch (_) {   // 退回 audio 元素
       if (now !== me) return;
-      const a = me.a = new Audio(b.dataset.a); a.onended = a.onerror = over; a.play().catch(over);
+      const a = me.a = new Audio(g); a.onended = a.onerror = over; a.play().catch(over);
       len = () => a.duration; pos = () => a.currentTime;
     }
     fetch('/api/hear/' + b.dataset.a.slice(1).replace('.mp3', ''), { method: 'POST', keepalive: true }).catch(() => {});   // 只数每段声音被播了几次：信号是空的，不用 cookie
