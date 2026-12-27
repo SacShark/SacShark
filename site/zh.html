@@ -208,6 +208,19 @@
     .swim { left:20px; width:46px; height:46px; margin:-23px 0 0 -23px; } .swim img { width:32px; height:32px; } .swim circle { stroke-width:3.4; }
     .ui { padding:15px; } .ui .ev { grid-template-columns:92px 1fr; } .ln { grid-template-columns:42px 1fr; gap:8px; } .shot { width:100%; max-width:300px; margin:0; } .small > span { padding:7px 13px; font-size:14px; }
     .key { gap:5px 14px; } .key > span.zh:first-child, .key > span.en { flex-basis:100%; text-align:center; } }
+  /* 小鲨鱼从卡片后面探出来，到位就停 */
+  .stk { position:absolute; right:22px; bottom:100%; height:112px; overflow:hidden; pointer-events:none; } .stk img { display:block; height:104px; width:auto; margin-top:8px; transform:translateY(var(--dn,11px)); }
+  html.js .day .stk img { transform:translateY(108%); } html.js .day .in .stk img { transform:translateY(var(--dn,11px)); transition:transform .62s cubic-bezier(.3,1.45,.5,1) .25s; }
+  .shot .stk img { width:auto; aspect-ratio:auto; object-fit:fill; border:0; border-radius:0; box-shadow:none; }
+  .stk.run { --dn:0px; height:110px; } .stk.run img { height:102px; } html.js .day .stk.run img { transform:translateX(70%); opacity:0; } html.js .day .in .stk.run img { transform:none; opacity:1; transition:transform .7s cubic-bezier(.2,.9,.3,1) .25s, opacity .3s .25s; }
+  .sc .tx { position:relative; } .stk.side { left:-6px; right:auto; bottom:calc(100% + 6px); height:auto; overflow:visible; } .stk.side img { margin:0; --dn:0px; }
+  html.js .day .stk.side img { transform:translateY(16px) scale(.9); transform-origin:50% 100%; opacity:0; } html.js .day .in .stk.side img { transform:none; opacity:1; transition:transform .55s cubic-bezier(.3,1.6,.5,1) .25s, opacity .25s .25s; }
+  .stk.two img + img { position:absolute; left:0; bottom:0; } .stk.two img:first-child { visibility:hidden; } html.js .day .in .stk.two img + img { transition-delay:1.6s; }
+  html.js .day .in .stk.two img:first-child { visibility:visible; transition:none; animation:swap 1.55s .15s both; } @keyframes swap { 0% { opacity:0; transform:translateY(16px) scale(.9); } 22%, 88% { opacity:1; transform:none; } 100% { opacity:0; transform:scale(.94); } }
+  .cta { position:relative; margin-top:190px; } .cta .stk { right:auto; left:50%; height:142px; transform:translateX(-50%); } .cta .stk img { height:134px; --dn:16px; } html.js .cta .stk img { transform:translateY(108%); } html.js .cta.in .stk img { transform:translateY(var(--dn)); transition:transform .7s cubic-bezier(.3,1.45,.5,1) .1s; }
+  .day { margin-top:64px; } @media (min-width:1001px) { .sc:nth-of-type(3), .sc:nth-of-type(7) { padding-top:72px; } } @media (max-width:1000px) { .stk.side { position:relative; bottom:auto; left:-4px; margin-bottom:8px; } }
+  @media (max-width:760px) { .day { margin-top:34px; } .sc > .ui.st, .sc > .shot { margin-top:72px; } .stk { height:88px; right:16px; } .stk img { height:82px; margin-top:6px; }  .stk.run { height:86px; } .stk.run img { height:80px; } .stk.side img { height:84px; } }
+  @media (prefers-reduced-motion:reduce) { html.js .stk img, html.js .day .stk img, html.js .cta .stk img { transform:translateY(var(--dn,11px)) !important; opacity:1 !important; animation:none !important; transition:none !important; } }
   /* 点下载后的提示 */
   #dlg { outline:none; width:min(680px, calc(100vw - 28px)); max-height:calc(100dvh - 28px); overflow:auto; padding:28px 26px 24px; border:1px solid var(--line); border-radius:20px; background:var(--card); color:var(--fg); box-shadow:0 30px 90px rgba(0,0,0,.45); }
   #dlg [hidden] { display:none !important; } #dlg::backdrop { background:rgba(3,8,16,.66); }
@@ -276,14 +289,14 @@
     <div class="swim auto" aria-hidden="true"><svg viewBox="0 0 68 68"><circle cx="34" cy="34" r="30.4"/></svg><img src="/logo.png" alt=""></div>
     <article class="sc" data-t="low" data-sky="255,178,102,.20">
       <div class="tx"><time>08:55</time><h3 class="zh"><span class="w">该上课了，</span><span class="w">它先提醒你</span></h3><p class="zh">把课程表截图发给它，确认一下就导入了，单双周和临时调课都认得。上课前提醒你，还会问要不要开始记录。</p></div>
-      <div class="ui" aria-hidden="true"><div class="hd"><b class="zh">今天</b><em><span class="zh">日程</span></em></div><div class="a ev" style="--n:0"><span>09:00–10:35</span><span><span class="zh">高数</span><small><span class="zh">A203 · 王老师</span></small></span></div><div class="a ev" style="--n:1"><span>14:00–15:00</span><span><span class="zh">项目周会</span><small><span class="zh">线上</span></small></span></div><div class="a pop" style="--n:2.4"><p class="zh">高数 5 分钟后开始（A203）。要开始记录吗？</p><div class="bs"><span class="go"><span class="zh">开始记录</span></span><span><span class="zh">这次不用</span></span></div></div></div>
+      <div class="ui st" aria-hidden="true"><div class="stk" aria-hidden="true"><img src="/art/hi-n.webp" alt="" fetchpriority="low" decoding="async"></div><div class="hd"><b class="zh">今天</b><em><span class="zh">日程</span></em></div><div class="a ev" style="--n:0"><span>09:00–10:35</span><span><span class="zh">高数</span><small><span class="zh">A203 · 王老师</span></small></span></div><div class="a ev" style="--n:1"><span>14:00–15:00</span><span><span class="zh">项目周会</span><small><span class="zh">线上</span></small></span></div><div class="a pop" style="--n:2.4"><p class="zh">高数 5 分钟后开始（A203）。要开始记录吗？</p><div class="bs"><span class="go"><span class="zh">开始记录</span></span><span><span class="zh">这次不用</span></span></div></div></div>
     </article>
     <article class="sc" data-t="medium" data-sky="86,190,255,.20">
       <div class="tx"><time>09:40</time><h3 class="zh">老师讲，它来记</h3><p class="zh">边听边转成文字，下课就有纪要和考试重点。放进课件，听错的术语会对照着改对，还标出在第几页。</p></div>
       <div class="ui" aria-hidden="true"><div class="hd"><i class="rec"></i><b class="zh">高数 · 正在记录</b><em>23:10</em></div><div class="a ln" style="--n:0"><span>22:51</span><span><span class="zh">复合函数求导，要用</span> <span class="fix"><span class="zh"><s>练式法则</s>链式法则</span></span><span class="zh">。</span></span></div><div class="a ln" style="--n:1"><span>23:10</span><span><span class="zh">这个期末一定考，先对外层求导。</span></span></div><div class="a nt" style="--n:2.4"><b class="zh">考试重点</b><span class="zh">链式法则期末必考，先对外层求导。</span> <span class="src"><span class="zh">《第三章 导数》第 12 页</span></span></div><div class="a nt" style="--n:3.4"><b class="zh">课程信息</b><span class="zh">平时分 40%，期末 60%。</span></div></div>
     </article>
     <article class="sc" data-t="low" data-sky="64,140,255,.20">
-      <div class="tx"><time>14:20</time><h3 class="zh"><span class="w">开会走神了？</span><span class="w">有人叫你，它会说</span></h3><p class="zh">一提到你的名字，马上弹出提醒：刚才在讲什么，问了你什么。答应下来的事，散会后记进你的待办。</p><p class="zh fine">会议记录只存文字，不存录音。Mac 上记录线上会议需要 macOS 14.4 或更高版本。</p></div>
+      <div class="tx"><div class="stk side two" aria-hidden="true"><img src="/art/slack-n.webp" alt="" fetchpriority="low" decoding="async"><img src="/art/shock-n.webp" alt="" fetchpriority="low" decoding="async"></div><time>14:20</time><h3 class="zh"><span class="w">开会走神了？</span><span class="w">有人叫你，它会说</span></h3><p class="zh">一提到你的名字，马上弹出提醒：刚才在讲什么，问了你什么。答应下来的事，散会后记进你的待办。</p><p class="zh fine">会议记录只存文字，不存录音。Mac 上记录线上会议需要 macOS 14.4 或更高版本。</p></div>
       <div class="ui" aria-hidden="true"><div class="hd"><i class="rec"></i><b class="zh">项目周会 · 正在记录</b><em>20:34</em></div><div class="a ln" style="--n:0"><span>20:21</span><span class="dim"><span class="zh">那这一版就按周五上线来排。</span></span></div><div class="a pop warn" style="--n:1.4"><p><b class="zh">有人提到「小鲨」</b><br><span class="zh">问你预算表明天中午前能不能给。刚才在定周五上线的安排。</span></p></div><div class="a tk nt" style="--n:3.2"><i></i><span><span class="zh">把预算表发给老陈</span><small><span class="zh">你的待办 · 明天 12:00 前</span></small></span></div></div>
     </article>
     <article class="sc" data-t="medium" data-sky="70,190,180,.18">
@@ -292,14 +305,14 @@
     </article>
     <article class="sc" data-t="low" data-sky="255,118,84,.20">
       <div class="tx"><time>18:30</time><h3 class="zh"><span class="w">出门在外，</span><span class="w">电脑继续工作</span></h3><p class="zh">手机扫一次码就连上。在外面也能交代事情、批准操作、收文件，电脑开着就行。iPhone 和安卓 App 也可以独立使用。</p></div>
-      <figure class="shot"><img class="zh" src="/demo-zh.webp" width="660" height="1353" loading="lazy" alt="手机上的 SacShark：让它把 PPT 的日期改成周五，它改好后把文件发回来"><figcaption><span class="zh">真实运行，不到 20 秒就改好发回。</span></figcaption></figure>
+      <figure class="shot"><div class="stk run" aria-hidden="true"><img src="/art/hug-n.webp" alt="" fetchpriority="low" decoding="async"></div><img class="zh" src="/demo-zh.webp" width="660" height="1353" loading="lazy" alt="手机上的 SacShark：让它把 PPT 的日期改成周五，它改好后把文件发回来"><figcaption><span class="zh">真实运行，不到 20 秒就改好发回。</span></figcaption></figure>
     </article>
     <article class="sc" data-t="high" data-sky="120,92,240,.22">
       <div class="tx"><time>22:40</time><h3 class="zh">额度用完，任务不中断</h3><p class="zh">一家 AI 的额度用完或出了问题，可以换另一家从停下的地方接着做，不用从头再说一遍。</p><p class="zh fine">换过去时，这个窗口的对话内容会发给新的那家。从 ChatGPT、Claude 换出去，默认先问你；几家免费平台之间会自动换。</p></div>
       <div class="ui" aria-hidden="true"><div class="hd"><b class="zh">周报 PPT</b><em><span class="zh">做到第 6 页</span></em></div><div class="a pop" style="--n:0.4"><p class="zh">ChatGPT 的额度已用完，预计 01:20 恢复。可以先改用魔搭的免费额度接着做，恢复后自动换回。</p><div class="bs"><span class="go"><span class="zh">改用魔搭继续</span></span></div></div><div class="a " style="--n:2.4"><p><span class="ok">✓</span> <span class="zh">魔搭接着做完了：周报.pptx</span></p></div><div class="a " style="--n:3.4"><p class="dim"><span class="zh">01:20 额度恢复，已换回 ChatGPT。</span></p></div></div>
     </article>
     <article class="sc" data-t="rest" data-sky="40,60,130,.20">
-      <div class="tx"><time>23:50</time><h3 class="zh">日常小事，也会留意</h3><p class="zh">没事的时候，它就在口袋里待着，不打扰你。</p></div>
+      <div class="tx"><div class="stk side" aria-hidden="true"><img src="/art/night-n.webp" alt="" fetchpriority="low" decoding="async"></div><time>23:50</time><h3 class="zh">日常小事，也会留意</h3><p class="zh">没事的时候，它就在口袋里待着，不打扰你。</p></div>
       <div class="ui bare small"><span class="a " style="--n:0.0"><span class="zh">快下雨了，提醒你带伞</span></span><span class="a " style="--n:0.3"><span class="zh">到点叫你</span></span><span class="a " style="--n:0.6"><span class="zh">要配图，直接画一张</span></span><span class="a " style="--n:0.8999999999999999"><span class="zh">硬盘快满了，先列清单再清理</span></span><span class="a " style="--n:1.2"><span class="zh">AirPods 充电盒快没电，提前说（Mac）</span></span><span class="a " style="--n:1.5"><span class="zh">每天用了多少额度，一页看清</span></span></div>
     </article>
     </div>
@@ -377,6 +390,7 @@
   </section>
 
   <section class="cta">
+    <div class="stk" aria-hidden="true"><img src="/art/love-n.webp" alt="" fetchpriority="low" decoding="async"></div>
     
     <h2 class="zh">先交给它一件小事试试</h2>
     <p class="lead zh">好用的话，也分享给朋友。</p>
@@ -608,9 +622,10 @@ const TAKE = (() => { let i = 0; const S = ['', '-2', '-3'], en = f => /^\/?sacs
   }
   const on = () => { if (!busy) busy = requestAnimationFrame(at); };
   addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); addEventListener('load', on); at();
-  if (!window.IntersectionObserver) return sc.forEach(e => e.classList.add('in'));
+  if (!window.IntersectionObserver) return [...sc, document.querySelector('.cta')].forEach(e => e.classList.add('in'));
   const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.parentElement.classList.add('in'); io.unobserve(x.target); } }), { threshold: .3 });
   sc.forEach(e => io.observe(e.lastElementChild));
+  const ct = document.querySelector('.cta'); new IntersectionObserver((l, o) => { if (l.some(x => x.isIntersecting)) { ct.classList.add('in'); o.disconnect(); } }, { threshold: .35 }).observe(ct);
 })();
 </script>
 <script>
