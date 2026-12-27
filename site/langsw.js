@@ -14,7 +14,9 @@
     + '.lgs-m{position:absolute;top:42px;right:0;min-width:172px;max-height:calc(100vh - 100px);overflow-y:auto;padding:6px;border-radius:16px;background:var(--card);background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--pill);box-shadow:0 18px 48px rgba(0,10,30,.32);visibility:hidden;opacity:0;transform:translateY(-6px) scale(.97);transform-origin:100% 0;transition:opacity .16s,transform .16s,visibility .16s}.lgs-m.open{visibility:visible;opacity:1;transform:none}'
     + '.langsw .lgs-m button{display:flex;align-items:center;gap:10px;width:100%;height:44px;padding:0 12px 0 8px;border:0;border-radius:11px;color:var(--fg);font-size:14.5px;text-align:left}.langsw .lgs-m button:hover,.langsw .lgs-m button:focus-visible{background:var(--acc-soft)}.langsw .lgs-m [aria-checked=true]{font-weight:650}.lgs-m [aria-checked=false] .lgs-i{background:var(--acc-soft);color:var(--acc-text);box-shadow:none}.lgs-k{margin-left:auto;width:16px;height:16px;stroke-width:2.6;color:var(--acc-text)}.lgs-m [aria-checked=false] .lgs-k{visibility:hidden}'
     + '.langsw.mini .lgs-b{padding:0 3px}.mini .lgs-n,.mini .lgs-c{display:none}'
-    + '.langsw .lgs button:focus-visible{outline:2px solid var(--acc-text);outline-offset:1px}.langsw .lgs-m button:focus-visible{outline-offset:-2px}@media(prefers-reduced-motion:reduce){.lgs-m,.lgs-c{transition:none}}';
+    + '.langsw .lgs button:focus-visible{outline:2px solid var(--acc-text);outline-offset:1px}.langsw .lgs-m button:focus-visible{outline-offset:-2px}@media(prefers-reduced-motion:reduce){.lgs-m,.lgs-c{transition:none}}'
+    + '.lgs-t{position:absolute;top:44px;right:0;display:flex;align-items:center;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--pill);box-shadow:0 14px 36px rgba(0,10,30,.28);white-space:nowrap;animation:lgs-t .22s ease-out}.lgs-t::before{content:"";position:absolute;top:-6px;right:16px;width:10px;height:10px;background:var(--card);border:solid var(--pill);border-width:1px 0 0 1px;transform:rotate(45deg)}@keyframes lgs-t{from{opacity:0;transform:translateY(-6px)}}'
+    + '.langsw .lgs-t button{height:44px;border:0;border-radius:10px;background:none;color:var(--acc-text);font-size:15px;font-weight:600;padding:0 6px 0 14px}.langsw .lgs-t button+button{width:44px;padding:0;color:var(--fg);opacity:.6;font-size:15px;font-weight:400}.langsw .lgs-t button:hover{background:var(--acc-soft);opacity:1}@media(prefers-reduced-motion:reduce){.lgs-t{animation:none}}';
   document.head.appendChild(st); w.className = 'lgs'; b.className = 'lgs-b'; b.type = 'button'; m.className = 'lgs-m';
   b.setAttribute('aria-label', 'Language'); b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false'); m.setAttribute('role', 'menu'); m.setAttribute('aria-label', 'Language');
   b.innerHTML = '<span class="lgs-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg></span><span class="lgs-n"></span><svg class="lgs-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -25,7 +27,7 @@
     o.onclick = function () { open(false); b.focus(); if (!on) go(x[0]); }; rows.push(o); m.appendChild(o);
   });
   w.appendChild(b); w.appendChild(m); box.appendChild(w);
-  function open(v, i) { m.classList.toggle('open', v); b.setAttribute('aria-expanded', String(v)); if (v && i != null) setTimeout(function () { rows[i].focus(); }, 30); }
+  function open(v, i) { if (v && tip) shut(); m.classList.toggle('open', v); b.setAttribute('aria-expanded', String(v)); if (v && i != null) setTimeout(function () { rows[i].focus(); }, 30); }
   function isOpen() { return m.classList.contains('open'); }
   function cur() { return Math.max(0, L.findIndex(function (x) { return x[0] === now; })); }
   b.onclick = function (e) { open(!isOpen(), e.detail ? null : cur()); };   // 键盘按下的（detail 为 0）才把焦点移进列表
@@ -47,4 +49,17 @@
     var to = v === 'en' ? p : '/' + (P[v] || v) + (p === '/' ? '' : p);
     if (to === location.pathname) location.reload(); else location.href = to + location.hash;
   }
+  // 浏览器是英文、人在日本这类地方：不跳转，只在语言按钮下面问一句。点了、关了、或自己选过语言，就不再出现
+  var tip = null;
+  function shut() { if (tip) tip.remove(); tip = null; try { localStorage.setItem('langtip', '1'); } catch (e) {} }
+  (function () {
+    var C = { JP: 'ja', KR: 'ko', TW: 'tw', HK: 'tw', MO: 'tw' }, T = { ja: ['日本語で見る', '閉じる'], ko: ['한국어로 보기', '닫기'], tw: ['改看繁體中文', '關閉'], es: ['Ver en español', 'Cerrar'] };
+    'ES MX AR CO CL PE VE EC GT CU BO DO HN PY SV NI CR PA UY PR'.split(' ').forEach(function (c) { C[c] = 'es'; });
+    try { if (here || now !== 'en' || !/^en/i.test(navigator.language || '') || localStorage.getItem('lang') || localStorage.getItem('langtip') || !window.fetch) return; } catch (e) { return; }
+    fetch('/cdn-cgi/trace').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {   // Cloudflare 自带的地址，只读出国家代码，不记录
+      var v = C[(/^loc=(\w+)/m.exec(t) || [])[1]], a, x; if (!v || isOpen()) return;
+      tip = document.createElement('div'); tip.className = 'lgs-t'; tip.lang = v === 'tw' ? 'zh-Hant' : v; a = document.createElement('button'); x = document.createElement('button'); a.type = x.type = 'button';
+      a.textContent = T[v][0]; x.textContent = '✕'; x.setAttribute('aria-label', T[v][1]); a.onclick = function () { shut(); go(v); }; x.onclick = shut; tip.appendChild(a); tip.appendChild(x); w.appendChild(tip);
+    }).catch(function () {});
+  })();
 })();
