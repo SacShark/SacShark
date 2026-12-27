@@ -330,6 +330,7 @@
         <p class="en">Nuestra mascota: un tiburoncito que vive en una bolsita. Rápido, directo y un poco presumido. ¿Prefieres al tiburón? Elígelo como asistente cuando quieras.</p>
         
         <div class="hear"><span class="en">Escucha su voz</span>
+          <button type="button" data-v="es" data-a="/sacshark-es.mp3" aria-pressed="false"><i></i><span>Español</span></button>
           <button type="button" data-v="zh" data-a="/sacshark-zh.mp3" aria-pressed="false"><i></i><span class="en">Chino</span></button>
           <button type="button" data-v="en" data-a="/sacshark-en.mp3" aria-pressed="false"><i></i><span class="en">Inglés</span></button></div>
         </div>
@@ -341,6 +342,7 @@
         <p class="en">Tu asistente predeterminada: confiable y directa, con un toque de ingenio. Déjala como es o personalízala hasta hacerla totalmente tuya.</p>
         
         <div class="hear"><span class="en">Escucha su voz</span>
+          <button type="button" data-v="es" data-a="/iris-es.mp3" aria-pressed="false"><i></i><span>Español</span></button>
           <button type="button" data-v="zh" data-a="/iris-zh.mp3" aria-pressed="false"><i></i><span class="en">Chino</span></button>
           <button type="button" data-v="en" data-a="/iris-en.mp3" aria-pressed="false"><i></i><span class="en">Inglés</span></button></div>
         </div>
@@ -508,7 +510,7 @@ const SND = (() => {
 // 不支持网页音频的浏览器退回 audio 元素
 (() => {
   const b = document.querySelector('.say'), box = document.getElementById('auto'), wave = box.querySelector('.wave'), img = box.querySelector('.pal');
-  const f = '/sacshark-en.mp3';
+  const f = '/sacshark-es.mp3';
   let an = null, data = new Uint8Array(512), snd = null, el = null, on = false, run = 0;
   SND.load(f).catch(() => {});   // 页面一打开就开始下（文件很小）
   const stop = () => { if (!on) return; on = false; run++;
