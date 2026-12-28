@@ -64,7 +64,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
 <footer><a href="/gift" lang="en" data-l="en">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/jp/gift" lang="ja" data-l="ja">日本語</a><a href="/kr/gift" lang="ko" data-l="ko">한국어</a><a href="/es/gift" lang="es" data-l="es">Español</a><a href="/fr/gift" lang="fr" data-l="fr" aria-current="page">Français</a></footer>
 <script>
 (function () {
-  var T = {"copy":"Copier le lien","share":"Envoyer","ok":"Copié. Colle-le dans la conversation","no":"Impossible de copier. Appuie longuement sur le lien ci-dessus","empty":"Écris d’abord un prénom","long":"C’est un peu long. Dans le ciel, on verra « {n} »","msg":"Un feu d’artifice en cadeau 🎆","rh":"On t’offre un feu d’artifice","back":"En offrir un aussi","ny":"Bonne\nannée","done":"Bonne année, {n}","end":"J’espère que ça t’a plu, {n}"}, $ = function (i) { return document.getElementById(i); };
+  var T = {"copy":"Copier le lien","share":"Envoyer","ok":"Copié. Colle-le dans la conversation","no":"Impossible de copier. Appuie longuement sur le lien ci-dessus","empty":"Écris d’abord un prénom","long":"C’est un peu long. Dans le ciel, on verra « {n} »","msg":"{n}, je t’offre un feu d’artifice 🎆","rh":"On t’offre un feu d’artifice","back":"En offrir un aussi","ny":"Bonne\nannée","done":"Bonne année, {n}","end":"J’espère que ça t’a plu, {n}"}, $ = function (i) { return document.getElementById(i); };
   // 只留文字、数字和几种连接符：名字里塞不进网址和表情；太长就截断：一个汉字算 2，一个字母算 1；有汉字、假名、韩文的最多 16，其余最多 24（放烟花时在空格处分两行），单个词最多 16
   var cut = false;   // 上一次 clean 有没有因为太长截短
   // 名字里的点：Dr. Lee、J.K.、J.-P. 照留；Dr.Lee 补个空格；别的点（evil.com 这种网址）去掉。不用后行断言，旧 iPhone 不认

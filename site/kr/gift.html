@@ -64,7 +64,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
 <footer><a href="/gift" lang="en" data-l="en">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/jp/gift" lang="ja" data-l="ja">日本語</a><a href="/kr/gift" lang="ko" data-l="ko" aria-current="page">한국어</a><a href="/es/gift" lang="es" data-l="es">Español</a><a href="/fr/gift" lang="fr" data-l="fr">Français</a></footer>
 <script>
 (function () {
-  var T = {"copy":"링크 복사","share":"보내기","ok":"복사했어요. 친구에게 붙여넣어 보내세요","no":"복사하지 못했어요. 위 링크를 길게 눌러 주세요","empty":"이름을 먼저 적어 주세요","long":"이름이 길어서 불꽃놀이에는 ‘{n}’까지만 나와요","msg":"불꽃놀이 선물이에요 🎆","rh":"불꽃놀이가 도착했어요","back":"나도 보내기","ny":"새해 복\n많이 받으세요","done":"{n}, 새해 복 많이 받으세요","end":"{n}, 불꽃놀이 어떠셨어요?"}, $ = function (i) { return document.getElementById(i); };
+  var T = {"copy":"링크 복사","share":"보내기","ok":"복사했어요. 친구에게 붙여넣어 보내세요","no":"복사하지 못했어요. 위 링크를 길게 눌러 주세요","empty":"이름을 먼저 적어 주세요","long":"이름이 길어서 불꽃놀이에는 ‘{n}’까지만 나와요","msg":"{n}, 불꽃놀이 선물이에요 🎆","rh":"불꽃놀이가 도착했어요","back":"나도 보내기","ny":"새해 복\n많이 받으세요","done":"{n}, 새해 복 많이 받으세요","end":"{n}, 불꽃놀이 어떠셨어요?"}, $ = function (i) { return document.getElementById(i); };
   // 只留文字、数字和几种连接符：名字里塞不进网址和表情；太长就截断：一个汉字算 2，一个字母算 1；有汉字、假名、韩文的最多 16，其余最多 24（放烟花时在空格处分两行），单个词最多 16
   var cut = false;   // 上一次 clean 有没有因为太长截短
   // 名字里的点：Dr. Lee、J.K.、J.-P. 照留；Dr.Lee 补个空格；别的点（evil.com 这种网址）去掉。不用后行断言，旧 iPhone 不认

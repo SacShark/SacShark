@@ -64,7 +64,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
 <footer><a href="/gift" lang="en" data-l="en">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/jp/gift" lang="ja" data-l="ja" aria-current="page">日本語</a><a href="/kr/gift" lang="ko" data-l="ko">한국어</a><a href="/es/gift" lang="es" data-l="es">Español</a><a href="/fr/gift" lang="fr" data-l="fr">Français</a></footer>
 <script>
 (function () {
-  var T = {"copy":"リンクをコピー","share":"送る","ok":"コピーしました。友だちに送ってください","no":"コピーできませんでした。上のリンクを長押ししてください","empty":"名前を入力してください","long":"少し長いので、花火では「{n}」と表示されます","msg":"花火を贈ります 🎆","rh":"花火が届きました","back":"自分も贈る","ny":"よい\nお年を","ny2":"あけまして\nおめでとう","done":"{n}、よいお年を","done2":"{n}、あけましておめでとう","end":"{n}、花火はいかがでしたか"}, $ = function (i) { return document.getElementById(i); };
+  var T = {"copy":"リンクをコピー","share":"送る","ok":"コピーしました。友だちに送ってください","no":"コピーできませんでした。上のリンクを長押ししてください","empty":"名前を入力してください","long":"少し長いので、花火では「{n}」と表示されます","msg":"{n}へ、花火を贈ります 🎆","rh":"花火が届きました","back":"自分も贈る","ny":"よい\nお年を","ny2":"あけまして\nおめでとう","done":"{n}、よいお年を","done2":"{n}、あけましておめでとう","end":"{n}、花火はいかがでしたか"}, $ = function (i) { return document.getElementById(i); };
   // 只留文字、数字和几种连接符：名字里塞不进网址和表情；太长就截断：一个汉字算 2，一个字母算 1；有汉字、假名、韩文的最多 16，其余最多 24（放烟花时在空格处分两行），单个词最多 16
   var cut = false;   // 上一次 clean 有没有因为太长截短
   // 名字里的点：Dr. Lee、J.K.、J.-P. 照留；Dr.Lee 补个空格；别的点（evil.com 这种网址）去掉。不用后行断言，旧 iPhone 不认

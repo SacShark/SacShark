@@ -72,7 +72,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
 <footer><a href="/gift" lang="en" data-l="en" aria-current="page">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/jp/gift" lang="ja" data-l="ja">日本語</a><a href="/kr/gift" lang="ko" data-l="ko">한국어</a><a href="/es/gift" lang="es" data-l="es">Español</a><a href="/fr/gift" lang="fr" data-l="fr">Français</a></footer>
 <script>
 (function () {
-  var T = {"copy":"Copy link","share":"Send","ok":"Copied. Paste it to your friend","no":"Couldn’t copy. Select the link above","empty":"Type a name first","long":"That’s a bit long. The fireworks will show “{n}”","msg":"These fireworks are for you 🎆","rh":"Someone sent you fireworks","back":"Send one to a friend","ny":"Happy\nNew Year","done":"{n}, happy New Year","end":"Hope you liked it, {n}"}, $ = function (i) { return document.getElementById(i); };
+  var T = {"copy":"Copy link","share":"Send","ok":"Copied. Paste it to your friend","no":"Couldn’t copy. Select the link above","empty":"Type a name first","long":"That’s a bit long. The fireworks will show “{n}”","msg":"{n}, these fireworks are for you 🎆","rh":"Someone sent you fireworks","back":"Send one to a friend","ny":"Happy\nNew Year","done":"{n}, happy New Year","end":"Hope you liked it, {n}"}, $ = function (i) { return document.getElementById(i); };
   // 只留文字、数字和几种连接符：名字里塞不进网址和表情；太长就截断：一个汉字算 2，一个字母算 1；有汉字、假名、韩文的最多 16，其余最多 24（放烟花时在空格处分两行），单个词最多 16
   var cut = false;   // 上一次 clean 有没有因为太长截短
   // 名字里的点：Dr. Lee、J.K.、J.-P. 照留；Dr.Lee 补个空格；别的点（evil.com 这种网址）去掉。不用后行断言，旧 iPhone 不认
