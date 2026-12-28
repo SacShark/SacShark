@@ -42,6 +42,8 @@ const RED='rgb(255,72,72)',GOLD='rgb(255,200,90)',BLUE='rgb(90,170,255)',TEAL='r
 // 声音：整场是一条混好的音轨（真烟花录音，Freesound 的 CC0 公有领域 789562、193700、193701，按现场录音的音色配平，加余响；垫一点八音盒，旋律是公有领域的 Auld Lang Syne，合成的），和下面 plan() 的发射时间对好的，改了时间要重做音轨。倒数现场合成；音轨没下载到，就连爆炸也用合成的。
 // 只有调用时给了 sound 才有；vol=软件里的音量，hush=软件静音了，先不出声；audio=点按钮那一下建好的 AudioContext（苹果浏览器要求在点击里建）
 const TR={};const track=y=>TR[y]=TR[y]||(async()=>{if(window.FWTRACK)return Uint8Array.from(atob(window.FWTRACK),c=>c.charCodeAt(0)).buffer;const r=await fetch(`/sfx/fireworks${y&&'-'+y}.m4a`);if(!r.ok)throw 0;return r.arrayBuffer()})().catch(()=>{delete TR[y];return null});
+// iPhone 静音键打开时，网页现场合成的声音默认不响；点开烟花就是要听，所以有声音时说明是在放音乐，关声音或放完就还回去。只给官网用：软件里别照搬，会影响麦克风
+const loud=on=>{try{if(navigator.audioSession)navigator.audioSession.type=on?'playback':'auto'}catch{}};
 let S=null,VOL=1;const kit=ac=>{
   const sr=ac.sampleRate,buf=(s,f)=>{const b=ac.createBuffer(1,Math.round(sr*s),sr),d=b.getChannelData(0);f(d);return b},G=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g};
   const lim=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=8;lim.attack.value=.012;lim.release.value=.22;lim.connect(ac.destination);const main=G(.4*VOL,lim);
@@ -63,7 +65,7 @@ let S=null,VOL=1;const kit=ac=>{
     bells(notes){if(st>=0||ac.state!=='running')return;const p=spot(W/2,1.1);notes.forEach((f,i)=>{const t=T()+i*.085;tone(p,t,f,f,.1,.005,.26,1.3);tone(p,t,f*2.01,f*2.01,.1,.004,.07,.6)})},
     tick(last){if(ac.state!=='running')return;const p=spot(W/2,.4);tone(p,T(),last?880:660,last?880:660,.1,.004,.2,.16)},
     mute(m){main.gain.setTargetAtTime(m?0:.4*VOL,ac.currentTime,.03)},
-    end(){main.gain.setTargetAtTime(0,ac.currentTime,.35);setTimeout(()=>ac.close().catch(()=>{}),2000)}}};
+    end(){main.gain.setTargetAtTime(0,ac.currentTime,.35);setTimeout(()=>{ac.close().catch(()=>{});if(!S)loud(false)},2000)}}};
 const rocket=(x,y,kind,c,c2,T=R(1.05,.85))=>{S?.lift(x,T);P.push({k:'r',x0:x+R(40,-40),x,y0:H+10,y,b:now,T,kind,c,c2})};
 function burst(p){
   const U=Math.min(W*1.1,H),z=U*(p.kind==='gold'?.36:.3),n=p.kind==='ring'?70:p.kind==='gold'?130:150;
@@ -141,8 +143,8 @@ window.fireworks=async({at=0,ready=null,seen=null,sound=false,audio=null,vol=1,h
   const b=box=document.createElement('div');b.id='fwk';b.innerHTML='<canvas aria-hidden="true"></canvas><div class="n" aria-hidden="true"></div><div class="s"></div>';if(ask){const c=document.createElement('button');c.type='button';c.className='c';c.textContent=ask;c.onclick=e=>{e.stopPropagation();saw();over('cta')};b.append(c)}b.style.visibility='hidden';document.body.append(b);
   if(sound){VOL=vol;let off=hush;if(!hush)try{off=localStorage.getItem('fwsound')==='off'}catch{}   // 右上角开关声音，选过就记住；自动放的那场没有 audio，默认静音，点一下才出声
     const m=document.createElement('button'),on=()=>!!S&&!off&&S.ac.state==='running',say=()=>{m.textContent=EN?(TA(on()?'Sound on':'Sound off')):(on()?'声音：开':'声音：关');m.setAttribute('aria-pressed',on())};m.type='button';m.className='m';
-    const start=a=>{try{S=kit(a);a.onstatechange=()=>say();a.resume?.().catch(()=>{});S.mute(off)}catch{S=null}};if(audio)start(audio);say();b.append(m);
-    m.onclick=e=>{e.stopPropagation();if(!S){off=false;start(new (window.AudioContext||window.webkitAudioContext)())}else{off=on();S.mute(off);if(!off)S.ac.resume?.().catch(()=>{})}try{localStorage.setItem('fwsound',off?'off':'on')}catch{}say();m.blur()}}
+    const start=a=>{loud(!off);try{S=kit(a);a.onstatechange=()=>say();a.resume?.().catch(()=>{});S.mute(off)}catch{S=null}};if(audio)start(audio);say();b.append(m);
+    m.onclick=e=>{e.stopPropagation();if(!S){off=false;start(new (window.AudioContext||window.webkitAudioContext)())}else{off=on();loud(!off);S.mute(off);if(!off)S.ac.resume?.().catch(()=>{})}try{localStorage.setItem('fwsound',off?'off':'on')}catch{}say();m.blur()}}
   sky=b.firstChild;count=b.children[1];HDR=matchMedia('(dynamic-range: high)').matches;fit();
   const ended=new Promise(r=>finish=r);b.onclick=skip;addEventListener('resize',fit);document.addEventListener('visibilitychange',hid);
   try{await pic.decode()}catch{}
