@@ -1,9 +1,9 @@
 // 右上角的语言菜单。加一种语言：在 L 里加一行（代码、本族语名字、字标），再跑 node scripts/site-lang.mjs。英文是不带代码的网址，其它语言（含中文）是 /<代码>、/<代码>/ios 这样的独立网址。
-// 条款和隐私政策（window.SITE_LANGS 列出有哪些语言）所有语言在同一个网址，用 ?lang= 切换；法文只有条款有，不当成全站的语言。
+// 条款和隐私政策（window.SITE_LANGS 列出有哪些语言）所有语言在同一个网址，用 ?lang= 切换。
 // 按钮上用地球：看不懂当前语言的人也认得出这是换语言的；字标只放在展开的列表里。
 (function () {
-  var L = [['en', 'English', 'A'], ['fr', 'Français', 'F'], ['zh', '简体中文', '简'], ['tw', '繁體中文', '繁'], ['ja', '日本語', 'あ'], ['ko', '한국어', '한'], ['es', 'Español', 'Ñ']], here = window.SITE_LANGS, box = document.querySelector('.langsw'), own = window.SITE_LANG;
-  L = L.filter(function (x) { return here ? here.indexOf(x[0]) >= 0 : x[0] !== 'fr'; });
+  var L = [['en', 'English', 'A'], ['zh', '简体中文', '简'], ['tw', '繁體中文', '繁'], ['ja', '日本語', 'あ'], ['ko', '한국어', '한'], ['es', 'Español', 'Ñ'], ['fr', 'Français', 'Ç']], here = window.SITE_LANGS, box = document.querySelector('.langsw'), own = window.SITE_LANG;
+  L = L.filter(function (x) { return !here || here.indexOf(x[0]) >= 0; });
   // 用户自己的语言排第一：按浏览器的语言偏好（默认跟随系统）找第一个我们有的，其余顺序不变
   (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).some(function (t) { var c = String(t).toLowerCase().replace(/^zh-(hant|tw|hk|mo).*/, 'tw').split('-')[0], i = L.findIndex(function (x) { return x[0] === c; }); if (i > 0) L.unshift(L.splice(i, 1)[0]); return i >= 0; });
   var now = own || (here ? document.documentElement.className.split(' ').filter(function (c) { return here.indexOf(c) >= 0; })[0] : document.documentElement.classList.contains('zh') ? 'zh' : 'en') || 'en';
@@ -43,7 +43,7 @@
   if (window.MutationObserver) { var seen = null; new MutationObserver(function () { var x = document.getElementById('xb'); if (x && x !== seen) { seen = x; if (window.ResizeObserver) new ResizeObserver(fit).observe(x); fit(); } }).observe(document.body, { childList: true }); }
   addEventListener('resize', fit); addEventListener('load', fit); fit();
   function go(v) {
-    if (here) { if (v !== 'fr') localStorage.setItem('lang', v); location.href = location.pathname + '?lang=' + v; return; }
+    if (here) { localStorage.setItem('lang', v); location.href = location.pathname + '?lang=' + v; return; }
     var p = location.pathname; var P = { ja: 'jp', ko: 'kr' }; if (own) p = p.replace(new RegExp('^/' + (P[own] || own) + '(?=/|$)'), '') || '/';   // 日文、韩文的网址用国家代码
     localStorage.setItem('lang', v);
     var to = v === 'en' ? p : '/' + (P[v] || v) + (p === '/' ? '' : p);
@@ -53,7 +53,7 @@
   var tip = null;
   function shut() { if (tip) tip.remove(); tip = null; try { localStorage.setItem('langtip', '1'); } catch (e) {} }
   (function () {
-    var C = { JP: 'ja', KR: 'ko', TW: 'tw', HK: 'tw', MO: 'tw' }, T = { ja: ['日本語で見る', '閉じる'], ko: ['한국어로 보기', '닫기'], tw: ['改看繁體中文', '關閉'], es: ['Ver en español', 'Cerrar'] };
+    var C = { JP: 'ja', KR: 'ko', TW: 'tw', HK: 'tw', MO: 'tw', FR: 'fr', MC: 'fr' }, T = { ja: ['日本語で見る', '閉じる'], ko: ['한국어로 보기', '닫기'], tw: ['改看繁體中文', '關閉'], es: ['Ver en español', 'Cerrar'], fr: ['Voir en français', 'Fermer'] };
     'ES MX AR CO CL PE VE EC GT CU BO DO HN PY SV NI CR PA UY PR'.split(' ').forEach(function (c) { C[c] = 'es'; });
     try { if (here || now !== 'en' || !/^en/i.test(navigator.language || '') || localStorage.getItem('lang') || localStorage.getItem('langtip') || !window.fetch) return; } catch (e) { return; }
     fetch('/cdn-cgi/trace').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {   // Cloudflare 自带的地址，只读出国家代码，不记录

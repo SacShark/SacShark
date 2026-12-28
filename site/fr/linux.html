@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SacShark pour Linux (bêta)</title>
+<link rel="canonical" href="https://sacshark.com/fr/linux">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/linux"><link rel="alternate" hreflang="en" href="https://sacshark.com/linux"><link rel="alternate" hreflang="es" href="https://sacshark.com/es/linux"><link rel="alternate" hreflang="fr" href="https://sacshark.com/fr/linux"><link rel="alternate" hreflang="ja" href="https://sacshark.com/jp/linux"><link rel="alternate" hreflang="ko" href="https://sacshark.com/kr/linux"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/linux"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/linux"><!-- /langs -->
+<script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
+<meta name="description" content="Téléchargez la bêta de SacShark pour Linux : un .deb pour Ubuntu et Debian, une AppImage pour Arch, CachyOS, Fedora et autres. Gratuit.">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+  /* 深色、浅色两套，跟随系统主题；颜色取自 logo：鲨鱼蓝 + 感叹号橙 */
+  :root { color-scheme:dark; --bg:#0d2450; --glow:#1b488f; --card:#143363; --line:rgba(255,255,255,.11); --pill:rgba(255,255,255,.17);
+    --fg:#f1f6ff; --dim:#abc1e6; --acc:#3d7cd8; --acc-fg:#ffffff; --acc-soft:rgba(110,170,250,.18); --acc-text:#8fc3ff; --eye:#ff9a63; --btn:#ffffff; --btn-fg:#14234c; --ms:#091838;
+    --shadow:0 10px 40px rgba(4,14,40,.4); --cta:linear-gradient(135deg, rgba(75,142,232,.28), rgba(75,142,232,.09)); --cta-line:rgba(120,175,250,.40); }
+  /* 手动选过主题就用手动的；没选过就跟随系统 */
+  :root[data-theme=light] { color-scheme:light; --bg:#f6f8fb; --btn:var(--acc); --btn-fg:var(--acc-fg); --ms:#202020; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme=dark]) { color-scheme:light; --bg:#f6f8fb; --btn:var(--acc); --btn-fg:var(--acc-fg); --ms:#202020; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 640px at 50% -10%, var(--glow) 0%, var(--bg) 60%); color:var(--fg);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; min-height:100vh; }
+  html.en .zh, html.zh .en { display:none !important; }
+  a { color:inherit; }
+  .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
+  .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
+  .langsw .theme { padding:3px 9px; margin-right:6px; }
+  main { max-width:760px; margin:0 auto; padding:28px 22px 60px; }
+  .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
+  .home img { width:34px; height:34px; }
+  h1 { font-size:34px; line-height:1.25; margin:36px 0 8px; }
+  .lead { color:var(--dim); margin:0; }
+  .lead b { color:var(--fg); font-weight:600; }
+  article { padding:28px 0; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
+  .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+  h2 { font-size:22px; line-height:1.3; margin:0; }
+  .top time { color:var(--dim); font-size:14px; }
+  .new { color:var(--acc-text); font-size:14px; font-weight:600; }
+  .label { margin:8px 0 0; width:fit-content; background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
+  .sum { margin:8px 0 0; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; color:var(--acc-text); width:fit-content; padding:4px 0; }
+  ul { margin:8px 0 0; padding-left:20px; }
+  li { margin:7px 0; color:var(--dim); font-size:15px; }
+  .get { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .get a { text-decoration:none; border:1px solid var(--pill); border-radius:10px; padding:8px 16px; font-size:15px; font-weight:600; }
+  .get a:hover { border-color:var(--acc); }
+  .get small { color:var(--dim); font-weight:400; margin-left:6px; }
+  .latest .get a { background:var(--btn); border-color:var(--btn); color:var(--btn-fg); }
+  .latest .get small { color:inherit; }
+  .gone { color:var(--dim); font-size:14px; margin:12px 0 0; }
+  h2 { margin-top:34px; } .body p { margin:8px 0 0; } .body a { color:var(--acc-text); } .body li { font-size:16px; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
+  .get a.dl { background:var(--btn); border-color:var(--btn); color:var(--btn-fg); } .get a.dl small { color:inherit; }
+  ol { margin:8px 0 0; padding-left:22px; } ol li { color:var(--fg); }
+  .sum256 { font-size:14px; color:var(--dim); } .sum256 code { word-break:break-all; font-size:13px; }
+  pre { margin:8px 0 0; padding:12px 14px; overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; font:14px/1.6 ui-monospace, Consolas, monospace; }
+  .get a { display:flex; flex-direction:column; } .get small { margin-left:0; }
+  html.fr .fix { white-space:normal; }
+  @media (max-width:380px) { html.fr #xb { zoom:.88; max-width:calc((100vw - 98px) / .88); } }
+</style>
+<script>
+  // 这页由 scripts/site-lang.mjs 生成，别直接改
+  (function(){ document.documentElement.className = 'en fr'; var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
+</script>
+<script>window.SITE_LANG='fr';window.SITE_T={"Close":"Fermer","Feedback":"Commentaires","Trouble installing, something broken, or a feature you want? Just say it.":"Un souci d’installation, quelque chose qui ne marche pas ou une fonction que vous aimeriez avoir ? Dites-le-nous.","Your feedback":"Votre commentaire","Write here. If you saw an error, please include what it said":"Écrivez ici. Si une erreur s’est affichée, indiquez son message","Contact":"Contact","Email or other contact (optional)":"Adresse e-mail ou autre contact (facultatif)","Send":"Envoyer","Include your system and browser to help track down problems: ":"Joindre votre système et votre navigateur pour nous aider à trouver le problème : ",", ":", ","English":"Français","Please write something first":"Écrivez d’abord quelque chose","Sending…":"Envoi…","✓ Sent. Thank you!":"✓ Envoyé. Merci !","Too many messages. Try again in a minute":"Trop de messages. Réessayez dans une minute","Couldn't send. ":"Échec de l’envoi. ","SacShark feedback":"Commentaire sur SacShark","Email it instead":"Envoyer par e-mail","Click to skip the countdown":"Touchez pour passer le compte à rebours","Click to close":"Touchez pour fermer","Sound on":"Son activé","Sound off":"Son coupé","New Year countdown":"Compte à rebours du Nouvel An","Happy New Year":"Bonne année","Fireworks":"Feu d’artifice","Send fireworks":"Offrir","Turn off":"Retirer le décor","Holiday look":"Décor de fête","Windows":"Windows","Mac":"Mac","Latest":"Dernière version","The installer for this version is no longer available.":"Le programme d’installation de cette version n’est plus disponible.","What's new ({0})":"Nouveautés ({0})","The release notes didn't load. Please refresh and try again.":"Les notes de version ne se sont pas chargées. Actualisez la page et réessayez."}</script>
+</head>
+<body>
+<div class="langsw"><button class="theme" id="themeBtn"></button></div>
+<script src="/langsw.js"></script>
+<main>
+  <a class="home" href="/fr"><img src="/logo.png" alt="">SacShark</a>
+  <div class="body">
+  <h1 class="en">SacShark pour Linux <span class="new">Bêta</span></h1>
+  
+  <p class="en lead">Gratuit. Pour ordinateurs Intel et AMD 64 bits. Version 0.7.3.</p>
+  
+  <p class="get"><a class="dl" href="https://dl.sacshark.com/releases/v0.7.3/SacShark-0.7.3-amd64.deb"><span class="en">Télécharger le .deb</span><small class="en">Ubuntu, Debian, Linux Mint · 282 Mo</small></a><a class="dl" href="https://dl.sacshark.com/releases/v0.7.3/SacShark-0.7.3-x86_64.AppImage"><span class="en">Télécharger l’AppImage</span><small class="en">CachyOS, Arch, Fedora et autres · 328 Mo</small></a></p>
+  <p class="en"><b>L’IA peut modifier ou supprimer les mauvais fichiers. Sauvegardez d’abord ce qui est important.</b> En téléchargeant, vous acceptez les <a href="/terms?lang=fr">Conditions d’utilisation</a>. Consultez aussi la <a href="/privacy?lang=fr">Politique de confidentialité</a>.</p>
+  
+  <h2 class="en">Installer</h2>
+  
+  <p class="en">Ouvrez un terminal dans votre dossier de téléchargements.</p>
+  
+  <p>.deb</p>
+  <pre>sudo apt install ./SacShark-0.7.3-amd64.deb</pre>
+  <p>AppImage</p>
+  <pre>chmod +x SacShark-0.7.3-x86_64.AppImage
+./SacShark-0.7.3-x86_64.AppImage</pre>
+  <h2 class="en">Avant de commencer</h2>
+  
+  <ul class="en"><li>Il s’agit d’une première bêta. Nous ne l’avons testée pour l’instant que sur un bureau Ubuntu virtuel : vous pourriez rencontrer des problèmes sur votre ordinateur.</li><li>Les nouvelles versions se téléchargent en arrière-plan. Pour passer à la nouvelle version, choisissez la mise à jour dans SacShark, ou quittez l’application et rouvrez-la. Les mises à jour volumineuses de la version .deb sont à télécharger sur cette page, et SacShark vous prévient quand il y en a une.</li><li>Les clés de vos services d’IA sont chiffrées avec GNOME Keyring ou KDE Wallet. Si vous n’avez ni l’un ni l’autre, vous choisissez d’enregistrer ou non les clés sans chiffrement.</li><li>Fermer la fenêtre laisse SacShark en marche. Pour quitter, allez dans Settings → General → Quit SacShark.</li></ul>
+  
+  <h2 class="en">Pas encore disponible sur Linux</h2>
+  
+  <ul class="en"><li>Utiliser d’autres applications à votre place, et faire défiler ou zoomer à la voix</li><li>Une touche pour parler qui fonctionne dans toutes les applications</li><li>Enregistrer les autres participants des réunions en ligne. Les notes de réunion n’utilisent que le son de votre micro.</li><li>Importer des enregistrements</li></ul>
+  
+  <h2 class="en">Un problème ?</h2>
+  
+  <p class="en">Dans SacShark, allez dans Settings → General → Feedback. Indiquez votre distribution et votre bureau, par exemple CachyOS avec KDE.</p>
+  
+  <p class="sum256">SHA-256<br>.deb <code>e5ccd1c2431e8b7ac38feb4165a023d3c553b422f90539f5ae36049046b01188</code><br>AppImage <code>2e6725e2736bc96c4dad7d9998a0e2278e4131a9173dd10ef81d45f2c493ca27</code></p>
+  </div>
+</main>
+<script>
+  // 深色/浅色切换：按钮显示要切到的那个；选过就记住
+  (function(){
+    var b = document.getElementById('themeBtn'), zh = document.documentElement.classList.contains('zh');
+    function cur(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+    function paint(){ var d = cur() === 'dark'; b.textContent = d ? '☀' : '☾';
+      b.title = d ? (zh ? '切换到浅色' : 'Passer au thème clair') : (zh ? '切换到深色' : 'Passer au thème sombre'); b.setAttribute('aria-label', b.title); }
+    b.onclick = function(){ var n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); paint(); };
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', paint); paint();
+  })();
+</script>
+</body>
+</html>

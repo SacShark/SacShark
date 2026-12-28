@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes de version et téléchargements · SacShark</title>
+<link rel="canonical" href="https://sacshark.com/fr/changelog">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="en" href="https://sacshark.com/changelog"><link rel="alternate" hreflang="es" href="https://sacshark.com/es/changelog"><link rel="alternate" hreflang="fr" href="https://sacshark.com/fr/changelog"><link rel="alternate" hreflang="ja" href="https://sacshark.com/jp/changelog"><link rel="alternate" hreflang="ko" href="https://sacshark.com/kr/changelog"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/changelog"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/changelog"><!-- /langs -->
+<script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
+<meta name="description" content="Ce qui a changé dans chaque version de SacShark, avec les programmes d’installation des versions récentes.">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+  /* 深色、浅色两套，跟随系统主题；颜色取自 logo：鲨鱼蓝 + 感叹号橙 */
+  :root { color-scheme:dark; --bg:#0d2450; --glow:#1b488f; --card:#143363; --line:rgba(255,255,255,.11); --pill:rgba(255,255,255,.17);
+    --fg:#f1f6ff; --dim:#abc1e6; --acc:#3d7cd8; --acc-fg:#ffffff; --acc-soft:rgba(110,170,250,.18); --acc-text:#8fc3ff; --eye:#ff9a63; --btn:#ffffff; --btn-fg:#14234c; --ms:#091838;
+    --shadow:0 10px 40px rgba(4,14,40,.4); --cta:linear-gradient(135deg, rgba(75,142,232,.28), rgba(75,142,232,.09)); --cta-line:rgba(120,175,250,.40); }
+  /* 手动选过主题就用手动的；没选过就跟随系统 */
+  :root[data-theme=light] { color-scheme:light; --bg:#f6f8fb; --btn:var(--acc); --btn-fg:var(--acc-fg); --ms:#202020; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme=dark]) { color-scheme:light; --bg:#f6f8fb; --btn:var(--acc); --btn-fg:var(--acc-fg); --ms:#202020; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 640px at 50% -10%, var(--glow) 0%, var(--bg) 60%); color:var(--fg);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; min-height:100vh; }
+  html.en .zh, html.zh .en { display:none !important; }
+  a { color:inherit; }
+  .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
+  .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
+  .langsw .theme { padding:3px 9px; margin-right:6px; }
+  main { max-width:760px; margin:0 auto; padding:28px 22px 60px; }
+  .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
+  .home img { width:34px; height:34px; }
+  h1 { font-size:34px; line-height:1.25; margin:36px 0 8px; }
+  .lead { color:var(--dim); margin:0; }
+  .lead b { color:var(--fg); font-weight:600; }
+  article { padding:28px 0; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
+  .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+  h2 { font-size:22px; line-height:1.3; margin:0; }
+  .top time { color:var(--dim); font-size:14px; }
+  .new { color:var(--acc-text); font-size:14px; font-weight:600; }
+  .label { margin:8px 0 0; width:fit-content; background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
+  .sum { margin:8px 0 0; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; color:var(--acc-text); width:fit-content; padding:4px 0; }
+  ul { margin:8px 0 0; padding-left:20px; }
+  li { margin:7px 0; color:var(--dim); font-size:15px; }
+  .get { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .get a { text-decoration:none; border:1px solid var(--pill); border-radius:10px; padding:8px 16px; font-size:15px; font-weight:600; }
+  .get a:hover { border-color:var(--acc); }
+  .get small { color:var(--dim); font-weight:400; margin-left:6px; }
+  .latest .get a { background:var(--btn); border-color:var(--btn); color:var(--btn-fg); }
+  .latest .get small { color:inherit; }
+  .gone { color:var(--dim); font-size:14px; margin:12px 0 0; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
+  html.fr .fix { white-space:normal; }
+  @media (max-width:380px) { html.fr #xb { zoom:.88; max-width:calc((100vw - 98px) / .88); } }
+</style>
+<script>
+  // 这页由 scripts/site-lang.mjs 生成，别直接改
+  (function(){ document.documentElement.className = 'en fr'; var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
+</script>
+<script>window.SITE_LANG='fr';window.SITE_T={"Close":"Fermer","Feedback":"Commentaires","Trouble installing, something broken, or a feature you want? Just say it.":"Un souci d’installation, quelque chose qui ne marche pas ou une fonction que vous aimeriez avoir ? Dites-le-nous.","Your feedback":"Votre commentaire","Write here. If you saw an error, please include what it said":"Écrivez ici. Si une erreur s’est affichée, indiquez son message","Contact":"Contact","Email or other contact (optional)":"Adresse e-mail ou autre contact (facultatif)","Send":"Envoyer","Include your system and browser to help track down problems: ":"Joindre votre système et votre navigateur pour nous aider à trouver le problème : ",", ":", ","English":"Français","Please write something first":"Écrivez d’abord quelque chose","Sending…":"Envoi…","✓ Sent. Thank you!":"✓ Envoyé. Merci !","Too many messages. Try again in a minute":"Trop de messages. Réessayez dans une minute","Couldn't send. ":"Échec de l’envoi. ","SacShark feedback":"Commentaire sur SacShark","Email it instead":"Envoyer par e-mail","Click to skip the countdown":"Touchez pour passer le compte à rebours","Click to close":"Touchez pour fermer","Sound on":"Son activé","Sound off":"Son coupé","New Year countdown":"Compte à rebours du Nouvel An","Happy New Year":"Bonne année","Fireworks":"Feu d’artifice","Send fireworks":"Offrir","Turn off":"Retirer le décor","Holiday look":"Décor de fête","Windows":"Windows","Mac":"Mac","Latest":"Dernière version","The installer for this version is no longer available.":"Le programme d’installation de cette version n’est plus disponible.","What's new ({0})":"Nouveautés ({0})","The release notes didn't load. Please refresh and try again.":"Les notes de version ne se sont pas chargées. Actualisez la page et réessayez."}</script>
+</head>
+<body>
+<div class="langsw"><button class="theme" id="themeBtn"></button></div>
+<script src="/langsw.js"></script>
+<main>
+  <a class="home" href="/fr"><img src="/logo.png" alt="">SacShark</a>
+  <h1 class="en">Notes de version et téléchargements</h1>
+  
+  <p class="lead en">Les programmes d’installation des versions récentes sont conservés. Depuis la 0.2.3, une ancienne version se met à jour toute seule vers la plus récente après l’installation. <b>Pour revenir à la version que vous aviez avant, utilisez plutôt Settings → Version dans l’application.</b></p>
+  
+  <div id="list" aria-live="polite"></div>
+  <p class="gone"><a href="mailto:feedback@sacshark.com" data-feedback><span class="en">Un problème avec une version ? Dites-le-nous</span></a></p>
+</main>
+<script src="/feedback.js" defer></script>
+<script>
+  // 深色/浅色切换：按钮显示要切到的那个；选过就记住
+  (function(){
+    var b = document.getElementById('themeBtn'), zh = document.documentElement.classList.contains('zh');
+    function cur(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+    function paint(){ var d = cur() === 'dark'; b.textContent = d ? '☀' : '☾';
+      b.title = d ? (zh ? '切换到浅色' : 'Passer au thème clair') : (zh ? '切换到深色' : 'Passer au thème sombre'); b.setAttribute('aria-label', b.title); }
+    b.onclick = function(){ var n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); paint(); };
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', paint); paint();
+  })();
+  // 内容来自 changelog.json（发版时由 scripts/release-notes.mjs 生成）
+  (function(){
+    var zh = document.documentElement.classList.contains('zh'), box = document.getElementById('list');
+    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    var T = window.SITE_T || {}, own = window.SITE_LANG;   // 其它语言的页面（scripts/site-lang.mjs 生成）会带上这两个
+    function L(z, e){ return zh ? z : T[e] || e; }
+    function link(v, name, file, size){ var a = el('a', '', L('下载 ' + name, name)); a.href = 'https://dl.sacshark.com/releases/v' + v + '/' + file; a.appendChild(el('small', '', Math.round(size / 1e6) + ' MB')); return a; }
+    fetch('/changelog.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+      j.versions.forEach(function(x, i){
+        var t = zh ? x.zh : (own && x[own]) || x.en, a = el('article', i ? '' : 'latest'), top = el('div', 'top'), day = zh && x.zhDate || x.date, d = new Date(day + 'T12:00:00'); a.id = 'v' + x.v;
+        top.appendChild(el('h2', '', 'v' + x.v)); var time = el('time', '', d.toLocaleDateString(zh ? 'zh-CN' : own ? document.documentElement.lang : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })); time.dateTime = day; top.appendChild(time);
+        if (!i) top.appendChild(el('span', 'new', L('最新版', 'Latest')));
+        a.appendChild(top); if (x.label) a.appendChild(el('p', 'label', zh ? x.label.zh : (own && x.label[own]) || x.label.en)); a.appendChild(el('p', 'sum', t.summary));
+        var s = x.size || {}, g = el('div', 'get');
+        if (s.win) g.appendChild(link(x.v, L('Windows 版', 'Windows'), 'SacShark-Setup-' + x.v + '.exe', s.win));
+        if (s.mac) g.appendChild(link(x.v, L('Mac 版', 'Mac'), (s.macDir || '') + 'SacShark-' + x.v + '-arm64.dmg', s.mac));
+        a.appendChild(g.children.length ? g : el('p', 'gone', L('这个版本已不提供安装包。', 'The installer for this version is no longer available.')));
+        var de = el('details'), ul = el('ul'); de.appendChild(el('summary', '', L('更新内容（{0} 项）', "What's new ({0})").replace('{0}', t.items.length)));
+        t.items.forEach(function(s){ ul.appendChild(el('li', '', s)); }); de.appendChild(ul); if (!i || location.hash === '#v' + x.v) de.open = true; a.appendChild(de);
+        box.appendChild(a);
+      });
+      var at = /^#v[\d.]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView();
+    }).catch(function(){ box.appendChild(el('p', 'gone', L('更新记录没有加载出来，请刷新重试。', "The release notes didn't load. Please refresh and try again."))); });
+  })();
+</script>
+</body>
+</html>

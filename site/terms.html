@@ -67,7 +67,7 @@
 </style>
 <script>
   // 看哪种语言：网址里的 ?lang=，其次是在官网选过的，再其次看浏览器；这页没有的语言用英文
-  (function(){ var A = ['en', 'fr', 'zh', 'ja', 'ko', 'es'], ok = function(x){ if (x === 'tw') x = 'zh'; return A.indexOf(x) >= 0 && x; };   // 繁体还没有，先看简体
+  (function(){ var A = ['en', 'zh', 'ja', 'ko', 'es', 'fr'], ok = function(x){ if (x === 'tw') x = 'zh'; return A.indexOf(x) >= 0 && x; };   // 繁体还没有，先看简体
     var l = ok((/[?&]lang=([a-z]{2})\b/.exec(location.search) || [])[1]) || ok(localStorage.getItem('lang')) || ok((navigator.language || '').toLowerCase().slice(0, 2)) || 'en';
     document.documentElement.className = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : l; window.SITE_LANGS = A;
     var title = {fr:'Conditions d\'utilisation · SacShark', zh:'使用条款 · SacShark 口袋鲨鱼', ja:'利用規約 · SacShark', ko:'이용약관 · SacShark', es:'Términos de uso · SacShark'}[l]; if (title) document.title = title;
@@ -343,7 +343,7 @@
   <p class="en">If something goes wrong or you have a suggestion, email <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>. We will try to help. See also the <a href="/privacy">privacy policy</a>.</p>
   <p class="es">Si algo sale mal o tienes una sugerencia, escribe a <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>. Intentaremos ayudarte. Consulta también la <a href="/privacy?lang=es">política de privacidad</a>.</p>
   <p class="fr">Si vous n'avez pas l'âge de la majorité là où vous vivez, n'utilisez SacShark qu'avec le consentement d'un parent ou tuteur. Si ces conditions changent de façon importante, l'application vous demandera de les accepter de nouveau; d'ici là, la version que vous avez acceptée s'applique. Si une partie des présentes conditions est invalide, le reste demeure applicable.</p>
-  <p class="fr">En cas de problème ou pour toute suggestion, écrivez à <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>. Nous essaierons de vous aider. Voir aussi la <a href="/privacy">politique de confidentialité</a> (en anglais et en chinois).</p>
+  <p class="fr">En cas de problème ou pour toute suggestion, écrivez à <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>. Nous essaierons de vous aider. Voir aussi la <a href="/privacy">politique de confidentialité</a>.</p>
   <p class="zh">如果你还没到所在地的成年年龄，请在父母或监护人同意后使用。条款有重要变动时，软件会再次请你确认；在你确认之前，适用你同意过的那一版。条款中某一部分无效时，其余部分仍然有效。</p>
   <p class="zh">遇到问题或有建议，欢迎写信到 <a href="mailto:hi@sacshark.com">hi@sacshark.com</a>，我们会尽量帮忙。另见<a href="/privacy">《隐私政策》</a>。</p>
   <p class="ko">거주지의 법령상 성년에 이르지 않은 이용자는 부모 또는 법정대리인의 동의를 받은 경우에만 SacShark를 이용할 수 있습니다. 이 약관에 중요한 변경이 있는 경우 앱에서 다시 동의를 요청하며, 이용자가 동의하기 전까지는 이전에 동의한 버전이 적용됩니다. 이 약관의 일부가 무효로 판단되더라도 나머지 부분은 계속 유효합니다.</p>
@@ -354,7 +354,7 @@
 </main>
 <script>
   // 返回首页、去隐私政策时带着当前语言（从别人发的链接进来的，浏览器语言和页面不一定一样）
-  (function(){ var l = document.documentElement.className.split(' ')[0]; if (l === 'fr') return;
+  (function(){ var l = document.documentElement.className.split(' ')[0];
     if (l !== 'en') document.querySelector('a.home').setAttribute('href', '/' + l);
     document.querySelectorAll('a[href="/privacy"]').forEach(function(a){ a.setAttribute('href', '/privacy?lang=' + l); }); })();
 </script>

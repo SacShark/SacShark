@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SacShark pour Android</title>
+<link rel="canonical" href="https://sacshark.com/fr/android">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/android"><link rel="alternate" hreflang="en" href="https://sacshark.com/android"><link rel="alternate" hreflang="es" href="https://sacshark.com/es/android"><link rel="alternate" hreflang="fr" href="https://sacshark.com/fr/android"><link rel="alternate" hreflang="ja" href="https://sacshark.com/jp/android"><link rel="alternate" hreflang="ko" href="https://sacshark.com/kr/android"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/android"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/android"><!-- /langs -->
+<script>if (location.hostname === 'www.sacshark.com') location.replace('https://sacshark.com' + location.pathname + location.search + location.hash);</script>
+<meta name="description" content="Téléchargez SacShark pour Android et découvrez comment l’installer.">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+  /* 深色、浅色两套，跟随系统主题；颜色取自 logo：鲨鱼蓝 + 感叹号橙 */
+  :root { color-scheme:dark; --bg:#0d2450; --glow:#1b488f; --card:#143363; --line:rgba(255,255,255,.11); --pill:rgba(255,255,255,.17);
+    --fg:#f1f6ff; --dim:#abc1e6; --acc:#3d7cd8; --acc-fg:#ffffff; --acc-soft:rgba(110,170,250,.18); --acc-text:#8fc3ff; --eye:#ff9a63; --btn:#ffffff; --btn-fg:#14234c; --ms:#091838;
+    --shadow:0 10px 40px rgba(4,14,40,.4); --cta:linear-gradient(135deg, rgba(75,142,232,.28), rgba(75,142,232,.09)); --cta-line:rgba(120,175,250,.40); }
+  /* 手动选过主题就用手动的；没选过就跟随系统 */
+  :root[data-theme=light] { color-scheme:light; --bg:#f6f8fb; --btn:var(--acc); --btn-fg:var(--acc-fg); --ms:#202020; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme=dark]) { color-scheme:light; --bg:#f6f8fb; --btn:var(--acc); --btn-fg:var(--acc-fg); --ms:#202020; --glow:#dceafc; --card:#ffffff; --line:rgba(10,30,60,.09); --pill:rgba(10,30,60,.12);
+      --fg:#0d1b2e; --dim:#53657d; --acc:#1f63c4; --acc-fg:#ffffff; --acc-soft:rgba(31,99,196,.10); --acc-text:#1f63c4; --eye:#c04a12;
+      --shadow:0 10px 30px rgba(31,99,196,.18); --cta:linear-gradient(135deg, rgba(31,99,196,.10), rgba(31,99,196,.03)); --cta-line:rgba(31,99,196,.22);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 640px at 50% -10%, var(--glow) 0%, var(--bg) 60%); color:var(--fg);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; min-height:100vh; }
+  html.en .zh, html.zh .en { display:none !important; }
+  a { color:inherit; }
+  .langsw { position:absolute; top:18px; right:22px; display:flex; gap:4px; font-size:13px; }
+  .langsw button { background:transparent; color:var(--dim); border:1px solid var(--pill); border-radius:999px; padding:3px 12px; cursor:pointer; font:inherit; }
+  .langsw .theme { padding:3px 9px; margin-right:6px; }
+  main { max-width:760px; margin:0 auto; padding:28px 22px 60px; }
+  .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
+  .home img { width:34px; height:34px; }
+  h1 { font-size:34px; line-height:1.25; margin:36px 0 8px; }
+  .lead { color:var(--dim); margin:0; }
+  .lead b { color:var(--fg); font-weight:600; }
+  article { padding:28px 0; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
+  .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+  h2 { font-size:22px; line-height:1.3; margin:0; }
+  .top time { color:var(--dim); font-size:14px; }
+  .new { color:var(--acc-text); font-size:14px; font-weight:600; }
+  .label { margin:8px 0 0; width:fit-content; background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
+  .sum { margin:8px 0 0; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; color:var(--acc-text); width:fit-content; padding:4px 0; }
+  ul { margin:8px 0 0; padding-left:20px; }
+  li { margin:7px 0; color:var(--dim); font-size:15px; }
+  .get { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .get a { text-decoration:none; border:1px solid var(--pill); border-radius:10px; padding:8px 16px; font-size:15px; font-weight:600; }
+  .get a:hover { border-color:var(--acc); }
+  .get small { color:var(--dim); font-weight:400; margin-left:6px; }
+  .latest .get a { background:var(--btn); border-color:var(--btn); color:var(--btn-fg); }
+  .latest .get small { color:inherit; }
+  .gone { color:var(--dim); font-size:14px; margin:12px 0 0; }
+  h2 { margin-top:34px; } .body p { margin:8px 0 0; } .body a { color:var(--acc-text); } .body li { font-size:16px; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px; }
+  @media (max-width:760px) { .langsw { top:12px; right:12px; } main { padding-top:64px; } h1 { font-size:28px; margin-top:20px; } }
+  .get a.dl { background:var(--btn); border-color:var(--btn); color:var(--btn-fg); } .get a.dl small { color:inherit; }
+  ol { margin:8px 0 0; padding-left:22px; } ol li { color:var(--fg); }
+  .sum256 { font-size:14px; color:var(--dim); } .sum256 code { word-break:break-all; font-size:13px; }
+  /* 招募测试：深浅两套主题都用同一块品牌蓝，白字白按钮 */
+  .play { position:relative; overflow:hidden; margin-top:28px; padding:26px 28px 24px; border-radius:20px; color:#fff; background:radial-gradient(420px 300px at 92% 0%, #58b4ff 0%, rgba(88,180,255,0) 70%), linear-gradient(135deg, #1550ad 0%, #1f6fdc 100%); box-shadow:0 14px 36px rgba(20,80,173,.28); }
+  .play .fin { position:absolute; right:20px; top:20px; width:226px; height:auto; filter:drop-shadow(0 8px 16px rgba(4,24,64,.35)); }
+  .play .tag { margin:0; font-size:14px; font-weight:600; color:#d3e8ff; } .play h2 { margin:4px 250px 0 0; font-size:28px; line-height:1.28; }
+  .play .auto { display:flex; align-items:center; gap:8px; margin:12px 250px 0 0; font-size:17px; font-weight:600; line-height:1.45; } .play .auto svg { flex:none; width:22px; height:22px; }
+  html.en .play .auto.zh, html.zh .play .auto.en { display:none; }
+  .play .say { margin-top:14px; color:#eaf4ff; }
+  .play .get { margin-top:18px; } .play .get a { flex:1 1 220px; display:flex; align-items:center; justify-content:center; gap:10px; padding:12px 16px; font-size:16px; background:#fff; border-color:#fff; color:#124a9f; box-shadow:0 4px 12px rgba(4,24,64,.18); } .play .get a:hover { background:#eaf4ff; border-color:#eaf4ff; }
+  .play .get i { display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#124a9f; color:#fff; font-style:normal; font-size:14px; }
+  .play .wait { margin-top:18px; padding:14px 18px 16px; border-radius:14px; background:rgba(4,24,64,.30); } .play .wait h3 { margin:0; font-size:18px; line-height:1.4; } .play .wait p { margin:6px 0 0; font-size:16px; color:#fff; } .play .wait a { color:#fff; font-weight:600; text-underline-offset:3px; }
+  .play .note { font-size:14px; color:#dcecff; margin-top:14px; } .play .note + .note, .play .note + .note + .note { margin-top:8px; } .play :focus-visible { outline-color:#fff; }
+  @media (max-width:640px) { .play { padding:20px 18px; } .play .fin { position:static; display:block; width:190px; margin:20px auto 4px; } .play h2 { font-size:24px; margin-right:0; } .play .auto { margin-right:0; align-items:flex-start; } }
+  /* 简体中文：安装包在最上面、说明直接展开。其他语言：先走 Google Play 测试，安装包收在下面 */
+  html.zh .apk2, html.zh #apk > summary, html:not(.zh) .apk1 { display:none; }
+  .play + p { margin-top:18px; }
+  @media (max-width:640px) { main { padding-top:58px; } h1 { margin-top:12px; font-size:26px; } .play { margin-top:16px; } .play .get { margin-top:14px; } .play .get a { flex-basis:100%; padding:12px 8px; } }   /* 手机第一屏就要看到两个按钮 */
+  html.zh .body { display:flex; flex-direction:column; } html.zh .play { order:1; } html.zh #apk ~ * { order:2; }   /* 简体中文：安装步骤紧跟下载按钮，Google Play 放在步骤后面 */
+  #apk { margin-top:34px; scroll-margin-top:16px; } html:not(.zh) #apk { border:1px solid var(--line); background:var(--card); border-radius:16px; padding:6px 20px; } html:not(.zh) #apk[open] { padding-bottom:22px; } #apk > summary { font-size:18px; font-weight:600; padding:12px 0; width:auto; } html:not(.zh) #apk h2 { font-size:18px; margin-top:26px; } html.zh #apk > h2:first-of-type { margin-top:0; }
+  /* 安装三步：页面里一份，点下载时弹窗里再放一份 */
+  .how { list-style:none; padding:0; margin:12px 0 0; display:grid; grid-template-columns:minmax(0,1fr); } .how li { display:flex; align-items:center; gap:12px; margin:0; padding:11px 2px; border-top:1px solid var(--line); color:var(--fg); }
+  .how li > i { flex:none; width:20px; text-align:center; color:var(--dim); font-style:normal; font-weight:700; font-size:18px; } .how li > div { flex:1; min-width:0; } .how b { font-size:16px; line-height:1.35; } .how p { margin:2px 0 0; font-size:14px; line-height:1.45; color:var(--dim); }
+  /* 右边是缩小的系统提示画面，只是示意，不能做得像能点的按钮 */
+  .how .pic { flex:none; position:relative; width:92px; height:60px; border:1px solid var(--pill); border-radius:9px; background:linear-gradient(var(--pill),var(--pill)) 9px 10px/52px 5px no-repeat, linear-gradient(var(--pill),var(--pill)) 9px 20px/38px 5px no-repeat, var(--bg); pointer-events:none; user-select:none; }
+  .how .pic > span { position:absolute; right:5px; bottom:6px; padding:1px 5px; border:1.5px solid var(--eye); border-radius:7px; font-size:11px; line-height:1.4; font-weight:600; white-space:nowrap; color:var(--acc-text); } .how .pic u { display:block; position:relative; width:22px; height:12px; margin:2px 0; border-radius:6px; background:var(--acc); } .how .pic u::after { content:""; position:absolute; top:2px; right:2px; width:8px; height:8px; border-radius:50%; background:#fff; } .how .pic .off { background:var(--dim); } .how .pic .off::after { right:auto; left:2px; }
+  .how .sam > i { color:var(--eye); } .samsung .how .sam { order:-1; }
+  #aft { outline:none; width:min(480px, calc(100vw - 20px)); max-height:calc(100dvh - 20px); overflow:auto; padding:22px 18px 18px; border:1px solid var(--line); border-radius:22px; background:var(--card); color:var(--fg); box-shadow:0 30px 90px rgba(0,0,0,.45); } #aft::backdrop { background:rgba(3,8,16,.7); } #aft h2 { margin:0; font-size:21px; }
+  @media (max-width:420px) { #aft { padding:18px 16px 14px; } #aft h2 { font-size:19px; } #aft .how li { padding:8px 0; gap:10px; } #aft .how b { font-size:15px; } #aft .how p { font-size:13px; } #aft .how .pic { height:52px; background-position:9px 8px, 9px 17px, 0 0; } #aft .how .sam .pic { display:none; } }
+  #aft .ok { display:block; width:100%; margin-top:14px; padding:12px; border:0; border-radius:12px; background:var(--btn); color:var(--btn-fg); font:inherit; font-weight:600; cursor:pointer; } #aft .alt { margin:12px 0 0; text-align:center; font-size:14px; } #aft .alt a { color:var(--acc-text); }
+  html.fr .fix { white-space:normal; }
+  @media (max-width:380px) { html.fr #xb { zoom:.88; max-width:calc((100vw - 98px) / .88); } }
+</style>
+<script>
+  // 这页由 scripts/site-lang.mjs 生成，别直接改
+  (function(){ document.documentElement.className = 'en fr'; var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
+</script>
+<script>window.SITE_LANG='fr';window.SITE_T={"Close":"Fermer","Feedback":"Commentaires","Trouble installing, something broken, or a feature you want? Just say it.":"Un souci d’installation, quelque chose qui ne marche pas ou une fonction que vous aimeriez avoir ? Dites-le-nous.","Your feedback":"Votre commentaire","Write here. If you saw an error, please include what it said":"Écrivez ici. Si une erreur s’est affichée, indiquez son message","Contact":"Contact","Email or other contact (optional)":"Adresse e-mail ou autre contact (facultatif)","Send":"Envoyer","Include your system and browser to help track down problems: ":"Joindre votre système et votre navigateur pour nous aider à trouver le problème : ",", ":", ","English":"Français","Please write something first":"Écrivez d’abord quelque chose","Sending…":"Envoi…","✓ Sent. Thank you!":"✓ Envoyé. Merci !","Too many messages. Try again in a minute":"Trop de messages. Réessayez dans une minute","Couldn't send. ":"Échec de l’envoi. ","SacShark feedback":"Commentaire sur SacShark","Email it instead":"Envoyer par e-mail","Click to skip the countdown":"Touchez pour passer le compte à rebours","Click to close":"Touchez pour fermer","Sound on":"Son activé","Sound off":"Son coupé","New Year countdown":"Compte à rebours du Nouvel An","Happy New Year":"Bonne année","Fireworks":"Feu d’artifice","Send fireworks":"Offrir","Turn off":"Retirer le décor","Holiday look":"Décor de fête","Windows":"Windows","Mac":"Mac","Latest":"Dernière version","The installer for this version is no longer available.":"Le programme d’installation de cette version n’est plus disponible.","What's new ({0})":"Nouveautés ({0})","The release notes didn't load. Please refresh and try again.":"Les notes de version ne se sont pas chargées. Actualisez la page et réessayez."}</script>
+</head>
+<body>
+<div class="langsw"><button class="theme" id="themeBtn"></button></div>
+<script src="/langsw.js"></script>
+<main>
+  <a class="home" href="/fr"><img src="/logo.png" alt="">SacShark</a>
+  <div class="body">
+  <h1 class="en">SacShark pour Android</h1>
+    <p class="note">L’application n’est pas encore en français. Vous pouvez déjà lui écrire en français et elle vous répond en français, mais la dictée et les notes de réunion ne prennent pas encore en charge le français.</p>
+  
+  <p class="en lead">Fonctionne seule sur votre téléphone, sans ordinateur. Gratuite. Android 10 ou version ultérieure, 64 bits.</p>
+  
+  <p class="get apk1" id="dl" style="scroll-margin-top:24px"><a class="dl" href="https://dl.sacshark.com/android/SacShark-0.7.1.apk"><span class="en">Télécharger l’APK</span><small>v0.7.1 · 102 MB</small></a></p>
+  
+  <section class="play" id="play">
+    <p class="tag"><span class="en">Test sur Google Play</span></p>
+    <h2 class="en">Installez depuis Google Play en deux étapes</h2>
+    
+    <p class="en auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 00-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0014.3 4l1.7-2M20 20v-5h-5"/></svg><span>Les mises à jour arrivent automatiquement.</span></p>
+    
+    <p class="get"><a href="https://groups.google.com/g/sacshark-testers" target="_blank" rel="noopener"><i>1</i><span class="en">Rejoindre le groupe de test</span></a><a href="https://play.google.com/apps/testing/com.sacshark.android" target="_blank" rel="noopener"><i>2</i><span class="en">Rejoindre le test et installer</span></a></p>
+    <div class="wait">
+      <h3 class="en">Combien de temps avant de pouvoir la télécharger ?</h3>
+      <p class="en">Google peut mettre de quelques minutes à quelques heures pour vous donner accès. Si l’étape 2 indique que l’application n’est pas disponible, vérifiez que vous avez terminé l’étape 1, puis réessayez plus tard. Inutile de vous inscrire de nouveau.</p>
+      <p class="en">Vous la voulez tout de suite ? <a href="#apk">Téléchargez d’abord l’APK</a>. Il faut quelques gestes de plus : si un avertissement s’affiche, conservez le fichier, puis autorisez votre navigateur à l’installer. Vous pourrez rejoindre le test Google Play plus tard sans désinstaller l’application, en gardant vos conversations et vos réglages.</p>
+      
+      
+      
+    </div>
+    <svg class="fin" viewBox="0 0 270 150" aria-hidden="true">
+      <image href="/logo.png" x="0" y="14" width="126" height="126"/>
+      <path d="M112 40 C134 14 160 14 176 34" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/><path d="M166 34l12 4 3-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="rotate(7 222 82)"><rect x="185" y="18" width="74" height="126" rx="14" fill="#0b2c66"/><rect x="190" y="23" width="64" height="116" rx="10" fill="#f3f9ff"/><rect x="211" y="28" width="22" height="5" rx="2.5" fill="#0b2c66"/>
+        <rect x="201" y="44" width="42" height="42" rx="11" fill="#cfe6ff"/><image href="/logo.png" x="203" y="46" width="38" height="38"/>
+        <rect x="201" y="96" width="42" height="7" rx="3.5" fill="#c3d8f0"/><rect x="201" y="96" width="31" height="7" rx="3.5" fill="#1f6fdc"/><rect x="201" y="110" width="42" height="16" rx="8" fill="#1f6fdc"/><path d="M216 118l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </svg>
+    <p class="en say">SacShark est encore en test sur Google Play : rejoignez d’abord le groupe de test, puis installez l’application. C’est gratuit, et vous pouvez partir à tout moment. Rester environ deux semaines nous aide à publier l’application sur Google Play.</p>
+    
+    <p class="en note">Utilisez le même compte Google pour les deux étapes. Pas encore disponible en Chine continentale ni en France.</p>
+    <p class="en note">Vous utilisez déjà la version de notre site ? Ne la désinstallez pas. Ouvrez SacShark dans l’application Google Play Store de votre téléphone et touchez « Mettre à jour depuis Play ». Vos conversations et vos réglages sont conservés. Dans un navigateur, le bouton peut encore afficher « Installer ». C’est normal.</p>
+    
+    
+  </section>
+  <p class="en"><b>L’IA peut modifier ou supprimer les mauvais fichiers. Sauvegardez d’abord ce qui est important.</b> En téléchargeant, vous acceptez les <a href="/terms?lang=fr">Conditions d’utilisation</a>. Consultez aussi la <a href="/privacy?lang=fr">Politique de confidentialité</a>.</p>
+  <details id="apk" open>
+  <summary><span class="en">Vous ne pouvez pas utiliser Google Play ?</span></summary>
+  <p class="en">En France, en Chine continentale ou sur un téléphone sans Google Play, téléchargez l’APK depuis notre site. Votre téléphone vous demandera d’autoriser l’installation.</p>
+  <p class="get apk2"><a class="dl" href="https://dl.sacshark.com/android/SacShark-0.7.1.apk"><span class="en">Télécharger l’APK</span><small>v0.7.1 · 102 MB</small></a></p>
+  <h2 class="en">Installer</h2>
+  
+  <ul class="how">
+    <li><i>1</i><div><b class="en">Un avertissement ? Conservez le fichier</b></div><span class="pic" aria-hidden="true"><span class="en">Conserver</span></span></li>
+    <li><i>2</i><div><b class="en">Ouvrez-le et autorisez l’installation</b></div><span class="pic" aria-hidden="true"><span><u></u></span></span></li>
+    <li><i>3</i><div><b class="en">Revenez en arrière et touchez Installer</b></div><span class="pic" aria-hidden="true"><span class="en">Installer</span></span></li>
+    <li class="sam"><i>!</i><div><b class="en">Bloquée sur Samsung ?</b><p class="en">Dans Paramètres, cherchez « Bloqueur automatique » et désactivez-le. Réactivez-le après l’installation. Même chose pour les mises à jour.</p></div><span class="pic" aria-hidden="true"><span><u class="off"></u></span></span></li>
+  </ul>
+  </details>
+  <script>/* 其他语言默认收起；从「重新下载」的链接过来就展开 */
+    (function(){ var d = document.getElementById('apk'), f = function(){ if (location.hash === '#apk') d.open = true; }; if (!document.documentElement.classList.contains('zh')) d.open = false; f(); addEventListener('hashchange', f); document.addEventListener('click', function(e){ if (e.target.closest('a[href="#apk"]')) d.open = true; }); })();</script>
+  <h2 class="en">Mettre à jour</h2>
+  
+  <p class="en">Si vous l’avez installée depuis Google Play, les mises à jour sont automatiques. Si vous avez installé l’APK, l’application vous prévient quand une nouvelle version est disponible. À partir de la version 0.6.1, vous pouvez la mettre à jour dans l’application. Sur les versions précédentes, <a href="#apk">téléchargez de nouveau l’APK</a> et installez-le par-dessus la version actuelle. <b>Ne la désinstallez pas avant</b> : cela supprimerait vos conversations, enregistrements, réglages et clés.</p>
+  
+  <h2 class="en">Différences avec l’application de bureau</h2>
+  
+  <p class="en">Elle peut discuter, prendre des notes de réunion, programmer des rappels et créer des documents. Elle ne peut pas exécuter de commandes ni contrôler d’autres applications. Les réponses sont lues avec la voix de votre téléphone ; les voix d’Iris et de SacShark ne servent qu’à de courtes phrases enregistrées.</p>
+  
+  <p class="en">Connectez-vous à SacShark sur votre ordinateur pour lui confier des tâches depuis votre téléphone et synchroniser conversations, notes et rappels. Il faut la version 0.6.0 ou ultérieure sur l’ordinateur, et les deux appareils doivent être sur le même réseau Wi-Fi ou utiliser Tailscale.</p>
+  
+  <h2 class="en">Vérifier le fichier</h2>
+  
+  <p class="en">Facultatif. Ces valeurs doivent correspondre au fichier que vous avez téléchargé.</p>
+  
+  <p class="sum256">SHA-256<br><code>a250f1aa20c80daefff6313eac61ca03e74640240c4a200f7cfb1623de4a1fb4</code></p>
+  <p class="sum256"><span class="en">SHA-256 du certificat de signature</span><br><code>0280d6436f973d495e0d57cfe92b012e455c3cc851bd69e218c5aea4d006c991</code></p>
+  </div>
+</main>
+<dialog id="aft" tabindex="-1" aria-labelledby="aftT">
+  <h2 id="aftT"><span class="en">Votre téléphone affichera ces messages</span></h2>
+  <div id="aftHow"></div>
+  <form method="dialog"><button class="ok"><span class="en">Compris</span></button></form>
+  <p class="alt"><a href="#play"><span class="en">Toujours bloquée ? Installez depuis Google Play</span></a></p>
+</dialog>
+<script>
+  // 点了下载才弹：写在按钮下面的说明，点完就没人看了。三星默认会拦，认出来就把那条放最前面
+  (function(){ var d = document.getElementById('aft'), H = document.documentElement, u = navigator.userAgentData; if (!d.showModal) return;
+    var sam = function(m){ if (/^SM-|SamsungBrowser|; SM-/i.test(m || '')) H.classList.add('samsung'); };
+    sam(navigator.userAgent); if (u && u.getHighEntropyValues) u.getHighEntropyValues(['model']).then(function(v){ sam(v.model); }).catch(function(){});
+    document.getElementById('aftHow').appendChild(document.querySelector('.how').cloneNode(true));
+    document.querySelectorAll('a.dl').forEach(function(a){ a.addEventListener('click', function(){ if (!d.open) d.showModal(); d.focus(); d.scrollTop = 0; }); });
+    d.addEventListener('click', function(e){ if (e.target === d || e.target.closest('a')) d.close(); }); })();
+</script>
+<script>
+  // 深色/浅色切换：按钮显示要切到的那个；选过就记住
+  (function(){
+    var b = document.getElementById('themeBtn'), zh = document.documentElement.className === 'zh';
+    function cur(){ return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+    function paint(){ var d = cur() === 'dark'; b.textContent = d ? '☀' : '☾';
+      b.title = d ? (zh ? '切换到浅色' : 'Passer au thème clair') : (zh ? '切换到深色' : 'Passer au thème sombre'); b.setAttribute('aria-label', b.title); }
+    b.onclick = function(){ var n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); paint(); };
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', paint); paint();
+  })();
+</script>
+</body>
+</html>

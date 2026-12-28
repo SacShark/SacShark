@@ -55,7 +55,7 @@ input{width:100%;height:44px;margin:0;accent-color:var(--teal);cursor:pointer}#t
 <body>
 <main>
 <section class="stage">
-  <header><a href="/" id="hm"><img src="/icon.png" alt="" width="34" height="34"><span>SacShark</span></a><select id="lg" aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option><option value="tw">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option></select></header>
+  <header><a href="/" id="hm"><img src="/icon.png" alt="" width="34" height="34"><span>SacShark</span></a><select id="lg" aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option><option value="tw">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option></select></header>
   <div class="who"><img src="/iris/iris.webp" alt="Iris" width="890" height="960" fetchpriority="high"></div>
   <div class="sing"><h1 data-t="h">Songs by Iris</h1><div id="nv"></div><div id="ly"></div></div>
 </section>
@@ -73,32 +73,33 @@ zh:{x:['分享','已复制'],o:['顺序播放','单曲循环','列表循环'],h:
 tw:{x:['分享','已複製'],o:['順序播放','單曲循環','清單循環'],h:'Iris 的歌',d:'免費下載',n:'可用於你自己的影片，請註明 SacShark。',w:'Iris 的本職工作',a:'她是 SacShark 裡的角色之一。SacShark 是裝在電腦和手機上的 AI 助手。',g:'下載 SacShark',m:'歌曲和 Iris 的聲音均由 AI 製作。',c:'副歌',f:'完整版',s:'下載',t:'Iris 的歌 · SacShark',b:['上一首','播放','暫停','下一首']},
 ja:{x:['共有','コピー済み'],o:['順番に再生','1曲リピート','全曲リピート'],h:'Iris の歌',d:'無料ダウンロード',n:'ご自身の動画に使えます。SacShark のクレジット表記をお願いします。',w:'Iris の本業',a:'パソコンとスマホで使える AI アシスタント SacShark のキャラクターのひとりです。',g:'SacShark を入手',m:'楽曲と Iris の声は AI で制作しています。',c:'サビ',f:'フル',s:'ダウンロード',t:'Iris の歌 · SacShark',b:['前の曲','再生','一時停止','次の曲']},
 ko:{x:['공유','복사됨'],o:['순서대로 재생','한 곡 반복','전체 반복'],h:'Iris의 노래',d:'무료 다운로드',n:'직접 만드는 영상에 사용할 수 있습니다. SacShark 출처를 표기해 주세요.',w:'Iris의 본업',a:'컴퓨터와 휴대폰에서 쓰는 AI 비서 SacShark의 캐릭터 중 한 명입니다.',g:'SacShark 받기',m:'노래와 Iris의 목소리는 AI로 제작했습니다.',c:'후렴',f:'전체 곡',s:'다운로드',t:'Iris의 노래 · SacShark',b:['이전 곡','재생','일시정지','다음 곡']},
-es:{x:['Compartir','Copiado'],o:['En orden','Repetir una','Repetir todo'],h:'Canciones de Iris',d:'Descarga gratis',n:'Puedes usarlas en tus videos. Menciona a SacShark, por favor.',w:'Iris también tiene otro trabajo',a:'Es una de las voces de SacShark, un asistente de IA para tu computadora y tu teléfono.',g:'Descargar SacShark',m:'Las canciones y la voz de Iris se hicieron con IA.',c:'Estribillo',f:'Canción completa',s:'Descargar',t:'Canciones de Iris · SacShark',b:['Anterior','Reproducir','Pausa','Siguiente']}};
-// 歌词译文，顺序：zh tw ja ko es
+es:{x:['Compartir','Copiado'],o:['En orden','Repetir una','Repetir todo'],h:'Canciones de Iris',d:'Descarga gratis',n:'Puedes usarlas en tus videos. Menciona a SacShark, por favor.',w:'Iris también tiene otro trabajo',a:'Es una de las voces de SacShark, un asistente de IA para tu computadora y tu teléfono.',g:'Descargar SacShark',m:'Las canciones y la voz de Iris se hicieron con IA.',c:'Estribillo',f:'Canción completa',s:'Descargar',t:'Canciones de Iris · SacShark',b:['Anterior','Reproducir','Pausa','Siguiente']},
+fr:{x:['Partager','Copié'],o:['Dans l’ordre','Répéter le titre','Tout répéter'],h:'Les chansons d’Iris',d:'Téléchargement gratuit',n:'Vous pouvez les utiliser dans vos vidéos. Merci de mentionner SacShark.',w:'Iris a aussi un vrai travail',a:'C’est l’une des voix de SacShark, un assistant IA pour votre ordinateur et votre téléphone.',g:'Obtenir SacShark',m:'Les chansons et la voix d’Iris ont été créées avec l’IA.',c:'Refrain',f:'Version complète',s:'Télécharger',t:'Les chansons d’Iris · SacShark',b:['Précédent','Lecture','Pause','Suivant']}};
+// 歌词译文，顺序：zh tw ja ko es fr
 const X={
-"Call me once, I'm on, on my way":['叫我一声，我就在，马上来','叫我一聲，我就在，馬上來','一度呼べば ここにいる すぐ行くよ','한 번만 불러, 나 여기 있어, 바로 갈게','Llámame una vez: aquí estoy, ya voy'],
-"Stack it up on me, easy game":['都堆给我，轻松拿下','都堆給我，輕鬆搞定','ぜんぶ任せて 楽勝だよ','다 나한테 맡겨, 식은 죽 먹기야','Échamelo todo, pan comido'],
-"Didn't break a sweat, okay":['一滴汗都没流','一滴汗都沒流','汗ひとつかいてないよ','땀 한 방울 안 흘렸어','Ni una gota de sudor'],
-"Iris! On it! All day":['Iris！在做了！一整天','Iris！在做了！一整天','Iris！まかせて！一日中','Iris! 하고 있어! 하루 종일','¡Iris! ¡En ello! Todo el día'],
-"Little shark is on my chair":['小鲨鱼占了我的椅子','小鯊魚佔了我的椅子','小さなサメが私のイスに','꼬마 상어가 내 의자에 앉아','El tiburoncito está en mi silla'],
-"Doing nothing, I don't care":['什么都不干，随它吧','什麼都不做，隨牠吧','なにもしてない 気にしない','아무것도 안 해, 괜찮아','No hace nada, me da igual'],
-"Ten more files? Put them there":['还有十份文件？放那儿','還有十份檔案？放那裡','ファイルあと10個？そこに置いて','파일 열 개 더? 거기 둬','¿Diez archivos más? Déjalos ahí'],
-"I'll be done, then fix my hair":['做完我再理理头发','做完我再整理頭髮','終わったら髪を直すね','끝내고 머리나 만져야지','Termino y me arreglo el pelo'],
-"Too easy, too easy":['太简单，太简单','太簡單，太簡單','簡単すぎる 簡単すぎる','너무 쉬워, 너무 쉬워','Muy fácil, muy fácil'],
-"Half the list is done already":['清单已经做完一半','清單已經做完一半','リストはもう半分終わり','목록은 벌써 반이나 끝났어','Ya va media lista'],
-"Catch me when you're ready":['准备好了，就跟上来吧','準備好了，再跟上來就好','準備できたら、ついてきてね','준비되면 그때 따라와','Cuando quieras, me sigues'],
-"Monday's knocking at my door":['星期一来敲我的门','星期一來敲我的門','月曜がドアをノックする','월요일이 문을 두드려','El lunes llama a mi puerta'],
-"Give me ten, I'll ask for more":['给我十件，我还想要','給我十件，我還想要','10個くれたら もっとちょうだい','열 개를 줘, 더 달라고 할게','Dame diez y pediré más'],
-"Little shark is on the floor":['小鲨鱼趴在地板上','小鯊魚趴在地板上','小さなサメは床の上','꼬마 상어는 바닥에 누워','El tiburoncito está en el suelo'],
-"Dreaming of the ocean shore":['梦见了海边','夢見了海邊','海辺の夢を見てる','바닷가 꿈을 꾸고 있어','Soñando con la orilla del mar'],
-"One more thing? Okay, okay!":['还有一件？好的好的！','還有一件？好的好的！','もうひとつ？オーケー！','하나 더? 좋아, 좋아!','¿Una cosa más? ¡Vale, vale!'],
-"Throw it here, I'll save the day":['扔过来，我来搞定','丟過來，我來搞定','こっちに投げて 助けてあげる','이리 던져, 내가 해결할게','Pásamela, yo lo arreglo'],
-"Done before you walk away":['你还没走开就做完了','你還沒走開就做完了','立ち去る前に終わってる','네가 가기도 전에 끝났어','Lista antes de que te vayas']};
+"Call me once, I'm on, on my way":['叫我一声，我就在，马上来','叫我一聲，我就在，馬上來','一度呼べば ここにいる すぐ行くよ','한 번만 불러, 나 여기 있어, 바로 갈게','Llámame una vez: aquí estoy, ya voy','Appelle-moi une fois, je suis là, j’arrive'],
+"Stack it up on me, easy game":['都堆给我，轻松拿下','都堆給我，輕鬆搞定','ぜんぶ任せて 楽勝だよ','다 나한테 맡겨, 식은 죽 먹기야','Échamelo todo, pan comido','Empile tout sur moi, c’est du gâteau'],
+"Didn't break a sweat, okay":['一滴汗都没流','一滴汗都沒流','汗ひとつかいてないよ','땀 한 방울 안 흘렸어','Ni una gota de sudor','Même pas une goutte de sueur'],
+"Iris! On it! All day":['Iris！在做了！一整天','Iris！在做了！一整天','Iris！まかせて！一日中','Iris! 하고 있어! 하루 종일','¡Iris! ¡En ello! Todo el día','Iris ! Je m’en occupe ! Toute la journée'],
+"Little shark is on my chair":['小鲨鱼占了我的椅子','小鯊魚佔了我的椅子','小さなサメが私のイスに','꼬마 상어가 내 의자에 앉아','El tiburoncito está en mi silla','Petit requin est sur ma chaise'],
+"Doing nothing, I don't care":['什么都不干，随它吧','什麼都不做，隨牠吧','なにもしてない 気にしない','아무것도 안 해, 괜찮아','No hace nada, me da igual','Il ne fait rien, ça m’est égal'],
+"Ten more files? Put them there":['还有十份文件？放那儿','還有十份檔案？放那裡','ファイルあと10個？そこに置いて','파일 열 개 더? 거기 둬','¿Diez archivos más? Déjalos ahí','Dix fichiers de plus ? Pose-les là'],
+"I'll be done, then fix my hair":['做完我再理理头发','做完我再整理頭髮','終わったら髪を直すね','끝내고 머리나 만져야지','Termino y me arreglo el pelo','Je finis, puis je me recoiffe'],
+"Too easy, too easy":['太简单，太简单','太簡單，太簡單','簡単すぎる 簡単すぎる','너무 쉬워, 너무 쉬워','Muy fácil, muy fácil','Trop facile, trop facile'],
+"Half the list is done already":['清单已经做完一半','清單已經做完一半','リストはもう半分終わり','목록은 벌써 반이나 끝났어','Ya va media lista','La moitié de la liste est déjà faite'],
+"Catch me when you're ready":['准备好了，就跟上来吧','準備好了，再跟上來就好','準備できたら、ついてきてね','준비되면 그때 따라와','Cuando quieras, me sigues','Rejoins-moi quand tu es prêt'],
+"Monday's knocking at my door":['星期一来敲我的门','星期一來敲我的門','月曜がドアをノックする','월요일이 문을 두드려','El lunes llama a mi puerta','Lundi frappe à ma porte'],
+"Give me ten, I'll ask for more":['给我十件，我还想要','給我十件，我還想要','10個くれたら もっとちょうだい','열 개를 줘, 더 달라고 할게','Dame diez y pediré más','Donne-m’en dix, j’en redemande'],
+"Little shark is on the floor":['小鲨鱼趴在地板上','小鯊魚趴在地板上','小さなサメは床の上','꼬마 상어는 바닥에 누워','El tiburoncito está en el suelo','Petit requin est par terre'],
+"Dreaming of the ocean shore":['梦见了海边','夢見了海邊','海辺の夢を見てる','바닷가 꿈을 꾸고 있어','Soñando con la orilla del mar','Il rêve du bord de l’océan'],
+"One more thing? Okay, okay!":['还有一件？好的好的！','還有一件？好的好的！','もうひとつ？オーケー！','하나 더? 좋아, 좋아!','¿Una cosa más? ¡Vale, vale!','Encore une chose ? D’accord, d’accord !'],
+"Throw it here, I'll save the day":['扔过来，我来搞定','丟過來，我來搞定','こっちに投げて 助けてあげる','이리 던져, 내가 해결할게','Pásamela, yo lo arreglo','Envoie-la-moi, je m’en charge'],
+"Done before you walk away":['你还没走开就做完了','你還沒走開就做完了','立ち去る前に終わってる','네가 가기도 전에 끝났어','Lista antes de que te vayas','C’est fait avant que tu t’en ailles']};
 const A1=[[.2,"Call me once, I'm on, on my way"],[3.5,'Stack it up on me, easy game'],[7.6,"Didn't break a sweat, okay"],[10.4,'Iris! On it! All day']];
 const S=[{f:'too-easy',t:'Too Easy',bpm:126,d:49,l:[[0.49,'Too easy, too easy'],[3.69,'Half the list is done already'],[7.29,'Too easy, too easy'],[11.29,"Catch me when you're ready"],[15.09,"Monday's knocking at my door"],[17.69,"Give me ten, I'll ask for more"],[22.89,'Little shark is on the floor'],[26.29,'Dreaming of the ocean shore'],[30.99,'Too easy, too easy'],[34.19,'Half the list is done already'],[37.69,'Too easy, too easy'],[41.49,"Catch me when you're ready"]]},
 {f:'on-it-chorus',t:'On It',k:'c',bpm:126,d:15,l:A1},{f:'on-it',t:'On It',k:'f',bpm:126,d:40,l:[...A1,[16,'Little shark is on my chair'],[19.6,"Doing nothing, I don't care"],[23.1,'Ten more files? Put them there'],[26.6,"I'll be done, then fix my hair"]]},
 {f:'one-more-thing-chorus',t:'One More Thing',k:'c',bpm:124,d:16,l:[[.4,'One more thing? Okay, okay!'],[4.1,"Throw it here, I'll save the day"],[7.2,'One more thing? Okay, okay!'],[11.2,'Done before you walk away']]}];
-const $=i=>document.getElementById(i),A=new Audio(),K=['zh','tw','ja','ko','es'],ALL=['en',...K];let c=0,k=-2,L='en',B={},want=false,dirty=false,M=2,heard=0,last=0,sent=false;
+const $=i=>document.getElementById(i),A=new Audio(),K=['zh','tw','ja','ko','es','fr'],ALL=['en',...K];let c=0,k=-2,L='en',B={},want=false,dirty=false,M=2,heard=0,last=0,sent=false;
 const f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),dur=()=>isFinite(A.duration)&&A.duration||S[c].d,name=s=>s.t+(s.k==='c'?' · '+T[L].c:'');
 // 官网不支持分段下载，iPhone 直接放链接可能没声音：先整段下载再播
 const get=i=>B[i]??=fetch('/iris/'+S[i].f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(()=>{delete B[i];return '/iris/'+S[i].f+'.mp3'});

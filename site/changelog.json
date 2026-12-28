@@ -99,6 +99,22 @@
      "修正：西班牙文、日文和韓文介面裡，確認操作的卡片會出現英文說明。"
     ]
    },
+   "fr": {
+    "summary": "Après une coupure de réseau, la rédaction des notes de réunion reprend là où elle s’était arrêtée, et le temps restant s’affiche. Vous pouvez aussi partager vos badges avec vos amis.",
+    "items": [
+     "Nouveau : progression et temps estimé pendant la rédaction des notes de réunion.",
+     "Nouveau : si le réseau est coupé pendant la rédaction des notes, SacShark se met en pause et reprend dès que vous êtes de nouveau en ligne. La transcription est enregistrée, et la rédaction continue aussi après la réouverture de l’application.",
+     "Nouveau : les dossiers de réunion sont maintenant de vrais dossiers sur votre ordinateur, dans le dossier SacShark de votre dossier d’utilisateur, avec les notes enregistrées au format Word. Créez, renommez ou déplacez-y des éléments, et l’application suit. Les fichiers PowerPoint, Word et PDF que vous y placez peuvent être ajoutés comme documents de cours.",
+     "Nouveau : déposez des documents de cours directement sur la page d’un dossier. Ouvrez le dossier d’une réunion depuis sa page, et revenez d’un geste en haut des longs enregistrements.",
+     "Nouveau : ouvrez un badge de votre collection pour créer un lien et une image à partager. Vos amis qui ouvrent le lien voient le badge en 3D, avec votre Shark ID.",
+     "Nouveau : les badges jouent de la musique à l’ouverture. Elle suit le volume et le mode muet de l’application, et vous pouvez la désactiver séparément.",
+     "Amélioré : dans les notes de réunion, les échéances comme « mercredi prochain » sont converties en dates avec plus de précision.",
+     "Amélioré : la page d’usage de Model Studio indique maintenant ce qui a été consommé dans cette application. Pour connaître le solde, consultez son site.",
+     "Amélioré : les longs titres de réunion passent à la ligne, et les boutons du haut ne sont plus trop serrés dans une fenêtre étroite.",
+     "Corrigé : « Fix and rewrite notes » pouvait laisser des mots mal entendus sans les corriger. SacShark continue maintenant avec le modèle qui rédige vos notes, et vous explique pourquoi s’il n’y arrive toujours pas.",
+     "Corrigé : les cartes de confirmation pouvaient afficher du texte anglais dans les interfaces espagnole, japonaise et coréenne."
+    ]
+   },
    "size": {
     "win": 272069736,
     "mac": 330499842
@@ -186,6 +202,19 @@
      "修正：按住說話時間較長時，辨識可能中斷、內容遺失。"
     ]
    },
+   "fr": {
+    "summary": "L’espagnol arrive, la voix anglaise de SacShark existe en deux versions, la nouvelle et l’originale, la configuration est plus courte, et certains raccourcis fonctionnent sans service d’IA.",
+    "items": [
+     "Nouveau : interface en espagnol (bêta), avec dictée, commandes vocales et notes de réunion en espagnol. La reconnaissance vocale de l’espagnol nécessite un modèle d’environ 130 Mo. Les ordinateurs plus puissants utilisent un modèle plus précis, environ 800 Mo au total. Les deux fonctionnent sur votre ordinateur. Changez de langue dans Settings → Display and language.",
+     "Nouveau : la voix anglaise de SacShark existe en nouvelle version et en version originale. La nouvelle est activée par défaut. Choisissez dans Settings → Voice → On-device voice → Details.",
+     "Nouveau : des raccourcis prêts à l’emploi fonctionnent avant même de connecter un service d’IA, par exemple pour vérifier votre ordinateur, trouver les téléchargements en double et voir ce qui prend de la place.",
+     "Nouveau : quand tous les quotas gratuits sont épuisés, SacShark continue avec le modèle gratuit de Zhipu si vous avez ajouté une clé Zhipu. Il est plus lent, et votre conversation est envoyée à Zhipu. Les modèles payants ne sont jamais utilisés, et vous pouvez désactiver cette option dans les réglages de Zhipu.",
+     "Amélioré : la première configuration se fait maintenant en deux étapes au lieu de cinq.",
+     "Amélioré : la progression s’affiche en direct pendant le téléchargement des modèles vocaux.",
+     "Amélioré : des illustrations du requin dans Settings, le guide de configuration et les pages vides.",
+     "Corrigé : maintenir longtemps la touche pour parler pouvait arrêter la reconnaissance et faire perdre ce que vous aviez dit."
+    ]
+   },
    "size": {
     "win": 269630784,
     "mac": 328027059
@@ -253,6 +282,16 @@
      "修正：斷線重連後，「思考中…」有時不會消失。",
      "修正：部分 Linux 電腦上，分享圖和備份圖裡的中文、日文、韓文顯示成方塊。",
      "如果重新安裝 0.7.0 或更早的版本，Mac 上的系統通知可能不會顯示。"
+    ]
+   },
+   "fr": {
+    "summary": "Composants principaux mis à jour et quelques problèmes d’affichage corrigés. Sur Mac, macOS 13 ou version ultérieure est nécessaire. Si vous utilisez macOS 12, restez sur la version 0.7.0. Vous avez besoin d’une version pour macOS 12 ? Dites-le-nous dans Settings → General → Feedback ou écrivez à feedback@sacshark.com.",
+    "items": [
+     "Amélioré : composants principaux mis à jour. Cette mise à jour télécharge le programme d’installation complet. Vos réglages et votre historique sont conservés.",
+     "Amélioré : à partir de la prochaine version, l’AppImage pour Linux pourra installer automatiquement les mises à jour volumineuses.",
+     "Corrigé : après une reconnexion, « Thinking… » restait parfois affiché.",
+     "Corrigé : sur certains ordinateurs Linux, le texte chinois, japonais et coréen des images partagées et de sauvegarde s’affichait sous forme de carrés.",
+     "Si vous réinstallez la version 0.7.0 ou une version antérieure, les notifications du système peuvent ne pas apparaître sur Mac."
     ]
    },
    "size": {
@@ -334,6 +373,18 @@
      "改善：深色模式改為深藍配色，設定頁更簡潔。",
      "改善：依星期幾、月底設定的提醒，日期更準確。",
      "修正：閒置整理對話期間傳來的訊息，整理完成後會自動處理。"
+    ]
+   },
+   "fr": {
+    "summary": "Fêtez 2027 : obtenez votre Shark ID et une pièce du Nouvel An.",
+    "items": [
+     "Nouveau : Shark ID. Obtenez votre propre numéro dans Settings → Shark ID. Partagez-le, sauvegardez-le et rétablissez-le à partir de l’image de sauvegarde quand vous changez d’ordinateur.",
+     "Nouveau : Collection. Utilisez SacShark au plus tard le 7 janvier 2027 pour recevoir la pièce du Nouvel An 2027. Les 100 premières personnes à obtenir un Shark ID dans l’édition internationale reçoivent aussi le badge « Les 100 premiers ».",
+     "Nouveau : quatre designs de carte pour votre Shark ID. Changez-en quand vous voulez.",
+     "Nouveau : décors du Nouvel An 2027, avec un anneau et une animation de réflexion en feux d’artifice. Activez-les dans Settings → Shark ID.",
+     "Amélioré : le mode sombre est maintenant bleu profond, et Settings a une mise en page plus claire.",
+     "Amélioré : les rappels fixés à un jour de la semaine ou à la fin d’un mois utilisent des dates plus précises.",
+     "Corrigé : les messages envoyés pendant le résumé d’une conversation inactive sont maintenant traités automatiquement une fois le résumé terminé."
     ]
    },
    "size": {
