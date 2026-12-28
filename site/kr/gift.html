@@ -62,9 +62,10 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>SacShark가 보내 드렸어요. 말만 하면 컴퓨터 일을 대신 해주는 무료 AI 비서예요. <a href="/kr">무엇을 할 수 있는지 보기</a></span></div>
 </main>
 <footer><a href="/gift" lang="en" data-l="en">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/jp/gift" lang="ja" data-l="ja">日本語</a><a href="/kr/gift" lang="ko" data-l="ko" aria-current="page">한국어</a><a href="/es/gift" lang="es" data-l="es">Español</a><a href="/fr/gift" lang="fr" data-l="fr">Français</a></footer>
+<script src="/gift-names.js"></script>
 <script>
 (function () {
-  var T = {"copy":"링크 복사","share":"보내기","ok":"복사했어요. 친구에게 붙여넣어 보내세요","no":"복사하지 못했어요. 위 링크를 길게 눌러 주세요","empty":"이름을 먼저 적어 주세요","long":"이름이 길어서 불꽃놀이에는 ‘{n}’까지만 나와요","msg":"{n}, 불꽃놀이 선물이에요 🎆","rh":"불꽃놀이가 도착했어요","back":"나도 보내기","ny":"새해 복\n많이 받으세요","done":"{n}, 새해 복 많이 받으세요","end":"{n}, 불꽃놀이 어떠셨어요?"}, $ = function (i) { return document.getElementById(i); };
+  var T = {"copy":"링크 복사","share":"보내기","ok":"복사했어요. 친구에게 붙여넣어 보내세요","no":"복사하지 못했어요. 위 링크를 길게 눌러 주세요","empty":"이름을 먼저 적어 주세요","bad":"다른 이름으로 해 주세요","any":"당신에게","long":"이름이 길어서 불꽃놀이에는 ‘{n}’까지만 나와요","msg":"{n}, 불꽃놀이 선물이에요 🎆","rh":"불꽃놀이가 도착했어요","back":"나도 보내기","ny":"새해 복\n많이 받으세요","done":"{n}, 새해 복 많이 받으세요","end":"{n}, 불꽃놀이 어떠셨어요?"}, $ = function (i) { return document.getElementById(i); };
   // 只留文字、数字和几种连接符：名字里塞不进网址和表情；太长就截断：一个汉字算 2，一个字母算 1；有汉字、假名、韩文的最多 16，其余最多 24（放烟花时在空格处分两行），单个词最多 16
   var cut = false;   // 上一次 clean 有没有因为太长截短
   // 名字里的点：Dr. Lee、J.K.、J.-P. 照留；Dr.Lee 补个空格；别的点（evil.com 这种网址）去掉。不用后行断言，旧 iPhone 不认
@@ -79,7 +80,9 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   function enc(s) { return btoa(String.fromCharCode.apply(null, new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function dec(h) { try { h = h.replace(/^#/, '').split(/[&?]/)[0]; if (h.length > 300) return ''; h = h.replace(/-/g, '+').replace(/_/g, '/'); return clean(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(h), function (c) { return c.charCodeAt(0); }))); } catch (e) { return ''; } }
   var d = new Date(), m = d.getMonth(), n = d.getDate(), NY = m === 11 && n >= 26 || m === 0 && n <= 7, base = location.origin + location.pathname.replace(/\/$/, ''), to = '', busy = false;
-  function put(k, x) { return T[k].replace('{n}', function () { return x; }); }
+  // 不合适的名字（gift-names.js）：填的时候不给做链接；别人自己拼的链接，夜空里换成 T.any，句子里去掉名字
+  function no(x) { return !!(x && window.giftBad && window.giftBad(x)); }
+  function put(k, x) { if (no(x)) { x = T[k].replace(/^\{n\}(?:[，、,]|へ、)\s*|[，,]\s*\{n\}/, ''); return x.charAt(0).toUpperCase() + x.slice(1); } return T[k].replace('{n}', function () { return x; }); }
   function hit(k) { try { fetch('/api/gift/' + k, { method: 'POST', keepalive: true }).catch(function () {}); } catch (e) { /* 数不上就算了 */ } }   // 只数次数：信号是空的，没有名字
   function say(x) { $('say').textContent = x || ''; }
   // ---- 放烟花：按钮里建声音，苹果浏览器才让出声 ----
@@ -91,7 +94,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   // ---- 收到的人 ----
   var seen = false, reply = false;   // reply：是收到以后又来送的
   function got() { to = dec(location.hash); seen = false; var r = !!to; if (!r) try { reply = reply || sessionStorage.getItem('giftback') === '1'; sessionStorage.removeItem('giftback'); } catch (e) { /* 只影响计数 */ } document.title = r ? "불꽃놀이 선물이에요 🎆" : "친구에게 불꽃놀이 보내기 · SacShark"; $('s').hidden = r; $('r').hidden = !r; $('r1').hidden = false; $('r2').hidden = true; if (r) { $('rh').textContent = put('rh', to); load().then(function () { window.fireworks.warm(); }, function () {}); } }
-  function show() { if (!seen) { seen = true; hit('open'); } fire(to, function (v) { if (v === 'cta') return mine(); $('rh').textContent = put(NY ? (T.done2 && m === 0 ? 'done2' : 'done') : 'end', to); $('r1').hidden = true; $('r2').hidden = false; }, T.back); }
+  function show() { if (!seen) { seen = true; hit('open'); } fire(no(to) ? T.any : to, function (v) { if (v === 'cta') return mine(); $('rh').textContent = put(NY ? (T.done2 && m === 0 ? 'done2' : 'done') : 'end', to); $('r1').hidden = true; $('r2').hidden = false; }, T.back); }
   $('open').onclick = $('again').onclick = show;
   function mine() { try { sessionStorage.setItem('giftback', '1'); } catch (e) { /* 只影响计数 */ } if (window.toMine && window.toMine()) return; history.pushState(null, '', base); got(); scrollTo(0, 0); $('n').focus(); }
   $('back').onclick = mine;
@@ -103,9 +106,9 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   function link() { return base + '#' + enc(name()); }
   var made = '';
   function sent() { if (made === link()) return; made = link(); hit('made'); if (reply) { reply = false; hit('back'); } }   // 同一条链接发几次只算一次
-  function typed(e) { var x = name(), long = cut; $('lk').textContent = x ? link().replace(/^https?:\/\//, '') : ''; say(long && !e.isComposing ? put('long', x) : ''); }   // 拼音还没选字时先不提醒
+  function typed(e) { var x = name(), long = cut; if (no(x)) { $('lk').textContent = ''; say(e.isComposing ? '' : T.bad); return; } $('lk').textContent = x ? link().replace(/^https?:\/\//, '') : ''; say(long && !e.isComposing ? put('long', x) : ''); }   // 拼音还没选字时先不提醒
   inp.addEventListener('input', typed); inp.addEventListener('compositionend', typed);
-  function need() { if (name()) return false; say(T.empty); inp.focus(); return true; }
+  function need() { var x = name(); if (x && !no(x)) return false; say(x ? T.bad : T.empty); inp.focus(); return true; }
   $('see').onclick = function () { if (need()) return; inp.blur(); fire(name()); };
   $('f').onsubmit = async function (e) {
     e.preventDefault(); if (need()) return; var msg = put('msg', name()), all = msg + ' ' + link();
