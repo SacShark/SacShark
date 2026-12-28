@@ -181,6 +181,7 @@
   :root { --t1:#4da3ff; --t2:#81d8d0; --t3:#ff3b4e; } :root[data-theme=light] { --t1:#1769e0; --t2:#0c857b; --t3:#cf0011; } @media (prefers-color-scheme: light) { :root:not([data-theme=dark]) { --t1:#1769e0; --t2:#0c857b; --t3:#cf0011; } }
   @property --sky { syntax:"<color>"; inherits:true; initial-value:transparent; }
   .sky { position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(110% 62% at 50% 104%, var(--sky), transparent 72%); transition:--sky 1.4s; }
+  @media (hover:none) { .sky { background:radial-gradient(120% 52% at 50% 66%, var(--sky), transparent 76%); -webkit-mask:linear-gradient(#000 62%, transparent 97%); mask:linear-gradient(#000 62%, transparent 97%); } }   /* 手机：iPhone 工具栏后面铺不到这一层，光晕要在到底之前淡完，不然有一条边 */
   .day { position:relative; margin-top:44px; }
   .line { position:absolute; left:50%; top:0; bottom:0; width:3px; margin-left:-1.5px; border-radius:3px; background:var(--pill); } .line i { position:absolute; inset:0; border-radius:3px; background:linear-gradient(transparent, var(--acc-text) 160px); transform-origin:top; transform:scaleY(var(--p,0)); }
   .swim { position:absolute; left:50%; top:0; width:72px; height:72px; margin:-36px 0 0 -36px; z-index:1; display:grid; place-items:center; will-change:transform; }
