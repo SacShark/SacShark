@@ -86,6 +86,7 @@ const word=(t,col)=>{const wide=/[\u3040-\u9fff\uac00-\ud7af]/.test(t),tall=H>W*
   return sample(x=>{x.font=`700 ${f}px ${FONT}`;x.textAlign='center';x.textBaseline='middle';let y=0;l.forEach((t,i)=>{x.font=`700 ${f*k[i]}px ${FONT}`;x.fillText(t,w/2,f*1.2*(y+k[i]/2));y+=k[i]})},w,h,Math.max(2.4,f/30),()=>{const r=R();return r<.62?col[0]:r<.86?col[1]:col[2]})};
 const digit=n=>{const h=Math.round(Math.min(H*.42,W*.62)),w=Math.round(h*1.5),[step,pts]=sample(x=>{x.font=`800 ${h*.98}px "Segoe UI",Arial,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),w/2,h/2)},w,h,Math.max(6,h/34),()=>n<4?(R()<.7?WHT:GOLD):(R()<.85?GOLD:ORG));
   Q.push({x:W/2,y:H*.48,b:now,c:GOLD,r:Math.min(W,H)*.45});for(const [x,y,c] of pts)P.push({k:'t',x0:W/2+x*.35,y0:H*.48+y*.35,x1:W/2+x,y1:H*.48+y,x:W/2,y:H*.48,b:now,D:R(.3,.16),hold:.74+R(.1),T:1.3,c,r:step*.95,tw:1,vy:0})};
+const STAY=30;let ask='';
 // 编排：倒数 → 三轮烟花 → 拼出年份（只在新年前后）→ 拼出小鲨鱼 → 齐放
 function plan(){
   let nth=0;P=[];Q=[];const L=[];if(!calm)for(let n=cnt;n;n--)L.push([.3+cnt-n,()=>{digit(n);S?.tick(n===1)}]);
@@ -100,9 +101,10 @@ function plan(){
   if(to&&note){go(w,.12,.74,'peony',TEAL,GOLD);go(w+.55,.88,.7,'peony',PINK,WHT);go(w+.8,.5,.8,'peony',ORG,WHT);go(w+1.5,.16,.68,'ring',BLUE);go(w+1.6,.7,.78,'gold',GOLD);go(w+2.2,.32,.76,'peony',RED,GOLD)}   // 升空时间和音轨对着的，不能改；只挪到字的下面，不挡字
   else{go(w,.3,.3,'peony',TEAL,GOLD);go(w+.55,.72,.26,'peony',PINK,WHT);go(w+.8,.5,.4,'peony',ORG,WHT);go(w+1.5,.18,.24,'ring',BLUE);go(w+1.6,.6,.36,'gold',GOLD);go(w+2.2,.85,.34,'peony',RED,GOLD)}
   // 平时：小鲨鱼（第 21 拍）→ 齐放。送朋友那场反过来：齐放 → 小鲨鱼压轴（第 25 拍），整只慢慢变暗的同时画面淡出，音乐也正好唱完
-  const e=to?9.9:12.9;L.push([z+BT(to?25:21),()=>{to?shape(fish(),W/2,H*.42,2,1,.95,1.6):shape(fish(),W/2,H*.42,1.9,1);S?.bells([783.99,987.77,1174.66,1568])}]);
+  const e=to?9.9:12.9;L.push([z+BT(to?25:21),()=>{to?shape(fish(),W/2,H*.42,ask?STAY:2,1,.95,1.6):shape(fish(),W/2,H*.42,1.9,1);S?.bells([783.99,987.77,1174.66,1568])}]);
   for(let i=0;i<9;i++)go(e+i*.13,.1+.1*i,R(.42,.18),i%3===1?'gold':'peony',i%3===1?GOLD:pick(),i%2?WHT:0);
-  show={t0:now,L:L.sort((a,b)=>a[0]-b[0]),end:z+(to?16.5:17.6)}}
+  if(ask)L.push([z+BT(25)+1.1,()=>box?.querySelector('.c')?.classList.add('on')]);   // 小鲨鱼拼好了，按钮才浮出来；小鲨鱼留着不熄，没人点就再等 30 秒
+  show={t0:now,L:L.sort((a,b)=>a[0]-b[0]),end:z+(ask?BT(25)+STAY+1.6:to?16.5:17.6)}}
 function fire(dt){
   if(!show)return;const e=now-show.t0;S?.run(e-LEAD());while(show.L.length&&show.L[0][0]<=e)show.L.shift()[1]();if(e>show.end)return over();
   nI=0;if(fw)spr(3,WHT,W/2,H/2,Math.max(W,H)/2,1);else{sk.globalAlpha=1;sk.clearRect(0,0,W,H);sk.globalCompositeOperation='lighter'}
@@ -118,24 +120,25 @@ function fire(dt){
 const css=`#fwk{position:fixed;inset:0;z-index:1500;background:radial-gradient(120% 80% at 50% 100%,#0a1a3c,#02040c 62%);opacity:0;transition:opacity .7s;cursor:pointer;overflow:hidden}#fwk.on{opacity:1}
 #fwk canvas{position:absolute;inset:0;width:100%;height:100%}#fwk .n{position:absolute;left:0;right:0;top:max(11%,64px);text-align:center;font:700 clamp(24px,4.6vmin,46px)/1.3 "Segoe UI","Microsoft YaHei",Arial,sans-serif;color:#ffd98a;transition:opacity .9s}#fwk .n.off{opacity:0}
 #fwk .s{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#9fb0d0;font-size:14px}
+#fwk .c{position:absolute;left:50%;top:min(42% + min(37vw,30vh) + 26px,100% - 112px - env(safe-area-inset-bottom));transform:translate(-50%,14px);opacity:0;visibility:hidden;transition:opacity .7s,transform .7s,visibility .7s;max-width:86vw;min-height:56px;padding:8px 38px;border:0;border-radius:999px;color:#2b1700;background:linear-gradient(180deg,#ffdc93,#ffb845);box-shadow:0 6px 34px #ffb84a59;font:700 18px/1.3 "Segoe UI","PingFang SC","Hiragino Sans","Microsoft YaHei","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;word-break:keep-all;cursor:pointer}#fwk .c.on{opacity:1;visibility:visible;transform:translate(-50%,0)}#fwk .c:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #fwk .m{position:absolute;top:calc(16px + env(safe-area-inset-top));right:18px;font:13px/1.5 inherit;font-family:inherit;color:#c4d0e8;background:#0b173388;border:1px solid #ffffff2e;border-radius:999px;padding:5px 14px;cursor:pointer;transition:opacity .6s,visibility .6s}#fwk .m:hover{color:#fff;border-color:#ffffff66}#fwk .m.off{opacity:0;visibility:hidden}`;
 // 量画布真正显示的大小，不用 innerHeight：手机键盘开着时它只有半屏，键盘一收画面就被拉长
 function fit(){const D=Math.min(devicePixelRatio||1,1.5);W=sky.clientWidth||innerWidth;H=sky.clientHeight||innerHeight;sky.width=Math.max(1,Math.round(W*D));sky.height=Math.max(1,Math.round(H*D));if(sk)sk.setTransform(D,0,0,D,0,0)}
 function frame(ms){raf=requestAnimationFrame(frame);if(sky.clientWidth&&(sky.clientWidth!==W||sky.clientHeight!==H))fit();const t=ms/1000,dt=Math.min(.05,Math.max(0,t-last));last=t;now=t;fire(dt)}
 // 倒数时点一下：跳过倒数直接开始放；放起来以后点一下才是关闭。零点那场的倒数是真的，不能跳，点一下就关。连点两下不会误关
 let real=false,jumped=0;const counting=()=>!!show&&!real&&!calm&&now-show.t0<LEAD()-.05,hint=()=>{const e=box?.querySelector('.s');if(e)e.textContent=counting()?(EN?TA('Click to skip the countdown'):'点一下跳过倒数'):(EN?TA('Click to close'):'点一下关闭')};
-const skip=()=>{if(counting()){show.L=show.L.filter(l=>l[0]>=LEAD());show.t0=now-LEAD();P=[];Q=[];jumped=performance.now();hint();return}if(performance.now()-jumped<700)return;saw();over()},key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();saw();over()}else if(!e.repeat&&!['Shift','Control','Alt','Meta'].includes(e.key)){if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();skip()}else{saw();over()}}},hid=()=>{if(document.hidden)over()};
-function over(){   // 放完、点了跳过、窗口被藏起来、来了要批准的操作
+const skip=()=>{if(counting()){show.L=show.L.filter(l=>l[0]>=LEAD());show.t0=now-LEAD();P=[];Q=[];jumped=performance.now();hint();return}if(performance.now()-jumped<700)return;saw();over()},key=e=>{const c=box?.querySelector('.c.on');if(c&&(e.key==='Tab'||e.target===c&&(e.key===' '||e.key==='Enter'))){if(e.key==='Tab'){e.preventDefault();c.focus()}return}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();saw();over()}else if(!e.repeat&&!['Shift','Control','Alt','Meta'].includes(e.key)){if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();skip()}else{saw();over()}}},hid=()=>{if(document.hidden)over()};
+function over(v){   // 放完、点了跳过、窗口被藏起来、来了要批准的操作
   if(!box)return;cancelAnimationFrame(raf);show=null;P=[];Q=[];const b=box,f=fw,done=finish;S?.end();S=null;box=fw=sk=sky=finish=seenCb=null;
   removeEventListener('keydown',key,true);removeEventListener('resize',fit);document.removeEventListener('visibilitychange',hid);
-  b.classList.remove('on');b.style.pointerEvents='none';setTimeout(()=>{b.remove();try{f?.vb?.destroy();f?.mid?.destroy();f?.ub.destroy()}catch{}},750);done&&done()}
+  b.classList.remove('on');b.style.pointerEvents='none';setTimeout(()=>{b.remove();try{f?.vb?.destroy();f?.mid?.destroy();f?.ub.destroy()}catch{}},750);done&&done(v)}
 // 软件里和思考动画共用一个显卡设备；官网没有 ThinkOrb，自己要一个，几场共用；掉了就下次重新要
 let DEV=null;const gpu=async()=>{if(typeof ThinkOrb!=='undefined')return ThinkOrb.device();if(DEV)return DEV;const a=navigator.gpu&&await navigator.gpu.requestAdapter(),v=a&&await a.requestDevice();if(v){DEV=v;v.lost.then(()=>{DEV=null})}return v};
-window.fireworks=async({at=0,ready=null,seen=null,sound=false,audio=null,vol=1,hush=false,name='',wish=''}={})=>{   // name：送给谁（只有 /gift 页会传），wish：名字散开后拼的祝福
-  if(box){audio?.close();return}seenCb=seen;const d=new Date(at||Date.now()),m=d.getMonth();to=name;note=wish;cnt=at&&at-Date.now()>11e3?10:3;yr=m===0&&d.getDate()<=7?d.getFullYear():0;   // 新年到了才拼年份：零点倒数那场（at 就是 1 月 1 日）和元旦头几天
+window.fireworks=async({at=0,ready=null,seen=null,sound=false,audio=null,vol=1,hush=false,name='',wish='',cta=''}={})=>{   // name：送给谁（只有 /gift 页会传），wish：名字散开后拼的祝福，cta：结尾小鲨鱼下面那个按钮的字，点了就返回 'cta'
+  if(box){audio?.close();return}seenCb=seen;const d=new Date(at||Date.now()),m=d.getMonth();to=name;note=wish;ask=name?cta:'';cnt=at&&at-Date.now()>11e3?10:3;yr=m===0&&d.getDate()<=7?d.getFullYear():0;   // 新年到了才拼年份：零点倒数那场（at 就是 1 月 1 日）和元旦头几天
 
   if(!document.getElementById('fwkcss')){const s=document.createElement('style');s.id='fwkcss';s.textContent=css;document.head.append(s)}
-  const b=box=document.createElement('div');b.id='fwk';b.innerHTML='<canvas aria-hidden="true"></canvas><div class="n" aria-hidden="true"></div><div class="s"></div>';b.style.visibility='hidden';document.body.append(b);
+  const b=box=document.createElement('div');b.id='fwk';b.innerHTML='<canvas aria-hidden="true"></canvas><div class="n" aria-hidden="true"></div><div class="s"></div>';if(ask){const c=document.createElement('button');c.type='button';c.className='c';c.textContent=ask;c.onclick=e=>{e.stopPropagation();saw();over('cta')};b.append(c)}b.style.visibility='hidden';document.body.append(b);
   if(sound){VOL=vol;let off=hush;if(!hush)try{off=localStorage.getItem('fwsound')==='off'}catch{}   // 右上角开关声音，选过就记住；自动放的那场没有 audio，默认静音，点一下才出声
     const m=document.createElement('button'),on=()=>!!S&&!off&&S.ac.state==='running',say=()=>{m.textContent=EN?(TA(on()?'Sound on':'Sound off')):(on()?'声音：开':'声音：关');m.setAttribute('aria-pressed',on())};m.type='button';m.className='m';
     const start=a=>{try{S=kit(a);a.onstatechange=()=>say();a.resume?.().catch(()=>{});S.mute(off)}catch{S=null}};if(audio)start(audio);say();b.append(m);
