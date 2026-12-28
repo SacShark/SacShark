@@ -1,13 +1,13 @@
 {
- "code": 22,
- "version": "0.7.1",
- "size": 106615511,
- "sha256": "a250f1aa20c80daefff6313eac61ca03e74640240c4a200f7cfb1623de4a1fb4",
+ "code": 23,
+ "version": "0.7.2",
+ "size": 109064259,
+ "sha256": "50bc381b4910550c0118190433a51b90b30f7cade76226b53c19dc39c0ec2c63",
  "notes": {
-  "zh": "新增鲨鱼号和 2027 跨年金币，1 月 7 日前使用即可获得金币。新增西班牙语界面。没连接 AI 也能用天气、专注计时和提醒，长时间按住说话时识别更稳定。",
-  "en": "Get your Shark ID, and the New Year 2027 coin if you use SacShark by January 7. Adds Spanish. Weather, focus timer and reminders now work before you connect an AI service, and long hold-to-talk is more reliable.",
-  "ja": "Shark IDを取得できるようになりました。2027年1月7日までに使用すると「2027 新年」コインも獲得できます。スペイン語に対応し、AIサービスに接続する前でも天気、集中タイマー、リマインダーを使えます。長く押して話すときの音声認識も安定しました。",
-  "ko": "Shark ID를 받을 수 있습니다. 2027년 1월 7일까지 사용하면 ‘2027 새해’ 코인도 받습니다. 스페인어를 지원하고, AI 서비스를 연결하기 전에도 날씨, 집중 타이머, 알림을 쓸 수 있습니다. 오래 누르고 말할 때 음성 인식도 더 안정적입니다.",
-  "es": "Obtén tu Shark ID y, si usas SacShark antes del 8 de enero, la moneda de Año Nuevo 2027. La app ya está en español. El clima, el temporizador y los recordatorios funcionan antes de conectar un servicio de IA, y mantener presionado para hablar es más confiable."
+  "zh": "会议纪要断网后会自动接着写，还能看到预计时间；收藏的徽章可以分享给朋友。",
+  "en": "Meeting notes pick up where they left off after a network drop and show how long they will take. You can also share your badges with friends.",
+  "ja": "ネットワークが切れても、議事録の作成を自動で再開します。所要時間の目安も表示します。集めたバッジは友だちに共有できます。",
+  "ko": "네트워크가 끊겨도 회의록 작성을 자동으로 이어서 하고, 예상 시간도 보여 줍니다. 모은 배지는 친구에게 공유할 수 있습니다.",
+  "es": "Las notas de reunión continúan solas después de un corte de conexión y muestran cuánto falta. Además, puedes compartir tus insignias."
  }
 }
