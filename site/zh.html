@@ -728,7 +728,7 @@ const TAKE = (() => { let i = 0; const S = ['', '-2', '-3'], en = f => /^\/?sacs
     function say(s){ b.textContent = s; clearTimeout(t); t = setTimeout(function(){ b.innerHTML = old; }, 2500); }
     b.onclick = function(){
       if (navigator.share && !/MicroMessenger|\bQQ\//i.test(navigator.userAgent) && matchMedia('(pointer:coarse)').matches) {   // 微信、QQ 里面用系统分享再选它自己会直接退出，走下面的复制
-        navigator.share({ title: zh ? 'SacShark 口袋鲨鱼' : 'SacShark', text: text, url: url }).catch(function(){}); return; }
+        navigator.share({ text: text + ' ' + url }).catch(function(){}); return; }   // 链接并在文字里：分成 text 和 url 两样时，微信会把链接当文件发
       (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.reject()).then(function(){ say(zh ? '✓ 已复制' : '✓ Copied'); }, function(){ say('sacshark.com'); });
     };
   })();

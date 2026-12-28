@@ -117,7 +117,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   $('see').onclick = function () { if (need()) return; inp.blur(); fire(name()); };
   $('f').onsubmit = async function (e) {
     e.preventDefault(); if (need()) return; var msg = put('msg', name()), all = msg + ' ' + link();
-    if (can) { try { await navigator.share({ text: msg, url: link() }); sent(); return; } catch (x) { if (x && x.name === 'AbortError') return; } }
+    if (can) { try { await navigator.share({ text: all }); sent(); return; } catch (x) { if (x && x.name === 'AbortError') return; } }   // 链接并在文字里：分成 text 和 url 两样时，微信会把链接当文件发
     try { await navigator.clipboard.writeText(all); say(T.ok); sent(); return; } catch (x) { /* 旧浏览器、有些 App 里的网页：换老办法 */ }
     var t = document.createElement('textarea'), ok = false; t.value = all; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (x) { /* 下面提示手动复制 */ } t.remove(); say(ok ? T.ok : T.no); if (ok) sent();
   };
