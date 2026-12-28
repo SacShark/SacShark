@@ -72,6 +72,7 @@
   button.btn { font:inherit; font-weight:600; cursor:pointer; min-width:120px; }
   .note { margin:14px auto 0; font-size:13px; color:var(--dim); max-width:660px; }
   section { margin-top:76px; }
+  @media (max-width:760px) { main > header { padding-top:43px; } .orb { zoom:.82; } }   /* 给顶上的「Iris 的歌」按钮（floor.js）让位 */
   h2 { font-size:30px; line-height:1.25; margin:8px 0 10px; text-align:center; }
   .lead { text-align:center; color:var(--dim); max-width:640px; margin:0 auto 28px; }
   .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:s; }
@@ -304,6 +305,7 @@
     <p class="note zh"><b>AI 可能误改或误删文件，重要文件请先备份。</b>下载即表示同意<a href="/terms">《使用条款》</a>。</p>
     <p class="note"><a href="/changelog"><span class="en">Release notes and older versions</span><span class="zh">更新记录与历史版本</span></a></p>
   </header>
+  <script src="gift-card.js"></script>
 
   <section>
     <h2 class="en">A day with SacShark</h2><h2 class="zh">从早到晚，都能交给它</h2>
@@ -539,6 +541,7 @@
   new IntersectionObserver(function(e, o){ seen = e[e.length - 1].isIntersecting; if (seen && !box.dataset.on) { box.dataset.on = 1; var s = document.createElement('script'); s.src = '/nylook.js'; s.onload = ready; document.head.append(s); } set(); }, { rootMargin: '80px' }).observe(box);
   document.addEventListener('visibilitychange', set); })();</script>
 <script src="holiday.js" defer></script>
+<script src="floor.js" defer></script>
 <script src="gold.js"></script>
 <script>
 // 小鲨鱼外面的圈：干一会儿、歇一会儿。干活时圈出现，按难度变色变速，有时中途换一档；歇着时圈消失。每次多久都不一样。

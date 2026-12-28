@@ -72,6 +72,7 @@
   button.btn { font:inherit; font-weight:600; cursor:pointer; min-width:120px; }
   .note { margin:14px auto 0; font-size:13px; color:var(--dim); max-width:660px; }
   section { margin-top:76px; }
+  @media (max-width:760px) { main > header { padding-top:43px; } .orb { zoom:.82; } }   /* 给顶上的「Iris 的歌」按钮（floor.js）让位 */
   h2 { font-size:30px; line-height:1.25; margin:8px 0 10px; text-align:center; }
   .lead { text-align:center; color:var(--dim); max-width:640px; margin:0 auto 28px; }
   .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:s; }
@@ -270,7 +271,7 @@
   // 这页由 scripts/site-lang.mjs 生成，别直接改
   (function(){ document.documentElement.className = 'en tw'; document.documentElement.classList.add('js'); var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
 </script>
-<script>window.SITE_LANG='tw';window.SITE_T={"Close":"關閉","Feedback":"問題與建議","Trouble installing, something broken, or a feature you want? Just say it.":"裝不起來、哪裡壞了，或想要什麼功能，都可以跟我們說。","Your feedback":"內容","Write here. If you saw an error, please include what it said":"寫在這裡。如果有錯誤訊息，請一併附上","Contact":"聯絡方式","Email or other contact (optional)":"電子郵件或其他聯絡方式（選填）","Send":"送出","Include your system and browser to help track down problems: ":"附上系統和瀏覽器資訊，方便找出問題：",", ":"、","English":"繁體中文","Please write something first":"請先寫點內容","Sending…":"傳送中…","✓ Sent. Thank you!":"✓ 已送出，謝謝你！","Too many messages. Try again in a minute":"傳送太頻繁了，請過一分鐘再試","Couldn't send. ":"沒有送出去。","SacShark feedback":"SacShark 問題與建議","Email it instead":"改用電子郵件","Click to skip the countdown":"點一下跳過倒數","Click to close":"點一下關閉","Sound on":"開啟聲音","Sound off":"關閉聲音","New Year countdown":"跨年倒數","Happy New Year":"新年快樂","Fireworks":"放煙火","Send to a friend":"送朋友","Turn off":"關閉裝飾","Holiday look":"節日裝飾","Windows":"Windows 版","Mac":"Mac 版","Latest":"最新版","The installer for this version is no longer available.":"這個版本已經不提供安裝程式。","What's new ({0})":"更新內容（{0} 項）","The release notes didn't load. Please refresh and try again.":"更新紀錄沒有載入，請重新整理頁面再試。"}</script>
+<script>window.SITE_LANG='tw';window.SITE_T={"Close":"關閉","Feedback":"問題與建議","Trouble installing, something broken, or a feature you want? Just say it.":"裝不起來、哪裡壞了，或想要什麼功能，都可以跟我們說。","Your feedback":"內容","Write here. If you saw an error, please include what it said":"寫在這裡。如果有錯誤訊息，請一併附上","Contact":"聯絡方式","Email or other contact (optional)":"電子郵件或其他聯絡方式（選填）","Send":"送出","Include your system and browser to help track down problems: ":"附上系統和瀏覽器資訊，方便找出問題：",", ":"、","English":"繁體中文","Please write something first":"請先寫點內容","Sending…":"傳送中…","✓ Sent. Thank you!":"✓ 已送出，謝謝你！","Too many messages. Try again in a minute":"傳送太頻繁了，請過一分鐘再試","Couldn't send. ":"沒有送出去。","SacShark feedback":"SacShark 問題與建議","Email it instead":"改用電子郵件","Click to skip the countdown":"點一下跳過倒數","Click to close":"點一下關閉","Sound on":"開啟聲音","Sound off":"關閉聲音","New Year countdown":"跨年倒數","Happy New Year":"新年快樂","Fireworks":"放煙火","Send fireworks":"送煙火","Turn off":"關閉裝飾","Holiday look":"節日裝飾","Windows":"Windows 版","Mac":"Mac 版","Latest":"最新版","The installer for this version is no longer available.":"這個版本已經不提供安裝程式。","What's new ({0})":"更新內容（{0} 項）","The release notes didn't load. Please refresh and try again.":"更新紀錄沒有載入，請重新整理頁面再試。"}</script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -306,6 +307,7 @@
     
     <p class="note"><a href="/tw/changelog"><span class="en">更新紀錄與舊版本</span></a></p>
   </header>
+  <script src="/gift-card.js"></script>
 
   <section>
     <h2 class="en">從早到晚，都能交給它</h2>
@@ -531,6 +533,7 @@
   new IntersectionObserver(function(e, o){ seen = e[e.length - 1].isIntersecting; if (seen && !box.dataset.on) { box.dataset.on = 1; var s = document.createElement('script'); s.src = '/nylook.js'; s.onload = ready; document.head.append(s); } set(); }, { rootMargin: '80px' }).observe(box);
   document.addEventListener('visibilitychange', set); })();</script>
 <script src="/holiday.js" defer></script>
+<script src="/floor.js" defer></script>
 <script src="/gold.js"></script>
 <script>
 // 小鲨鱼外面的圈：干一会儿、歇一会儿。干活时圈出现，按难度变色变速，有时中途换一档；歇着时圈消失。每次多久都不一样。

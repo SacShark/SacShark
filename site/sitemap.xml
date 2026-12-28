@@ -2,7 +2,7 @@
 <!-- 由 scripts/site-lang.mjs 生成，别直接改 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sacshark.com/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://sacshark.com/ios</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://sacshark.com/ios</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://sacshark.com/android</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://sacshark.com/linux</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://sacshark.com/changelog</loc><lastmod>2026-12-27</lastmod></url>
@@ -26,13 +26,13 @@
   <url><loc>https://sacshark.com/kr/changelog</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://sacshark.com/kr/safety</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://sacshark.com/tw</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://sacshark.com/tw/ios</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://sacshark.com/tw/ios</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://sacshark.com/tw/android</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://sacshark.com/tw/linux</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://sacshark.com/tw/changelog</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://sacshark.com/tw/safety</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://sacshark.com/zh</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://sacshark.com/zh/ios</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://sacshark.com/zh/ios</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://sacshark.com/zh/android</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://sacshark.com/zh/linux</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://sacshark.com/zh/changelog</loc><lastmod>2026-12-27</lastmod></url>
