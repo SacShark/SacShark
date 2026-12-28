@@ -119,9 +119,9 @@
   },
   "next": {
     "page": "https://sacshark.com/",
-    "version": "0.7.3",
-    "date": "2026-12-27",
-    "notes_url": "https://sacshark.com/changelog#v0.7.3",
+    "version": "0.7.4",
+    "date": "2026-12-28",
+    "notes_url": "https://sacshark.com/changelog#v0.7.4",
     "downloads": {
       "win-x64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-Setup-0.7.2.exe",
       "mac-arm64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-0.7.2-arm64.dmg",
@@ -129,150 +129,145 @@
     },
     "app": {
       "win-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.7.3-win-x64.json",
-        "manifestSha": "5f4a9ef03988cdefa3a6ccf34a266c18b6ee33b34eb6d783e8430c167d642619",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.7.4-win-x64.json",
+        "manifestSha": "0eb616232fb7b31a7534251c0d99c9edfa82122ca6445081dd0f7ed8010a8d19",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.7.3/SacShark-Setup-0.7.3.exe",
-          "sha256": "f3106fc854822380d8df6c550dd23af662bbe056f317cb9c4ba176ce7b366596",
-          "size": 272069736
+          "url": "https://dl.sacshark.com/releases/v0.7.4/SacShark-Setup-0.7.4.exe",
+          "sha256": "0115ad66613c859fb835ed722275a0e29b8a09cfe4dc3b0b5396a3837bae8aff",
+          "size": 272356336
         }
       },
       "mac-arm64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.7.3-mac-arm64.json",
-        "manifestSha": "d466786da91e825fb7547859760e2f1e256d0424edb2559c8c1da2f889185939",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.7.4-mac-arm64.json",
+        "manifestSha": "b55f64f99eda6ff80b73f92a6007032c340eb69b525c1304b41139362c845bc8",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.7.3/SacShark-0.7.3-arm64.dmg",
-          "sha256": "c3ad6a073af61e0f8d88d65bea3225b10f4e943d44ca043a1b698f0bc7297b70",
-          "size": 330499842
+          "url": "https://dl.sacshark.com/releases/v0.7.4/SacShark-0.7.4-arm64.dmg",
+          "sha256": "a6f74ec403bc8881e0daab3ff4d1eca7fb1134c06857af8f50aa6cd0092f0048",
+          "size": 330792706
         }
       },
       "linux-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.7.3-linux-x64.json",
-        "manifestSha": "b67544718a12d2f7608eadb15bb3b1ae20c1b7a7cf23101a5c634ed0cb04dcf4",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.7.4-linux-x64.json",
+        "manifestSha": "d14035bd2eca442fe7332999c7c056753be42880a00df51868a525be4114b621",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "appimage": {
-          "url": "https://dl.sacshark.com/releases/v0.7.3/SacShark-0.7.3-x86_64.AppImage",
-          "sha256": "2e6725e2736bc96c4dad7d9998a0e2278e4131a9173dd10ef81d45f2c493ca27",
-          "size": 327528018
+          "url": "https://dl.sacshark.com/releases/v0.7.4/SacShark-0.7.4-x86_64.AppImage",
+          "sha256": "465188f6fd4c871a48cac49b899b07c1535e9ce9ff3c4ff58a7b2591f1ed063e",
+          "size": 327823588
         }
       }
     },
     "notes": {
-      "zh": "会议纪要断网后会自动接着写，还能看到预计时间；收藏的徽章可以分享给朋友。",
-      "en": "Meeting notes pick up where they left off after a network drop and show how long they will take. You can also share your badges with friends."
+      "zh": "连接手机的入口合成了一个；Linux 上手机连不上时，会告诉你怎么放行防火墙。",
+      "en": "One place to connect your phone, plus help on Linux when a firewall keeps the phone app from connecting."
     },
     "patch": {
       "zh": {
-        "summary": "会议纪要断网后会自动接着写，还能看到预计时间；收藏的徽章可以分享给朋友。",
+        "summary": "连接手机的入口合成了一个；Linux 上手机连不上时，会告诉你怎么放行防火墙。",
         "groups": [
           {
-            "v": "0.7.3",
+            "v": "0.7.4",
             "items": [
-              "新增：生成会议纪要时，显示进度和预计时间。",
-              "新增：生成纪要时网络中断，会先停下，恢复后自动接着写。文字都已保存，重新打开软件也会继续。",
-              "新增：会议记录和电脑上的文件夹合为一套，纪要自动存成 Word 文档，位置在用户目录的「SacShark」文件夹里。在电脑上新建、改名文件夹，或移动记录，软件里会同步；放进去的 PPT、Word 和 PDF 可以添加为课件。",
-              "新增：可以把课件直接拖进文件夹页；会议页可以打开所属的文件夹，长记录底部有「回到顶部」。",
-              "新增：在收藏品里打开徽章，可以生成分享链接和图片。朋友打开链接能看到 3D 徽章，页面会显示你的鲨鱼号。",
-              "新增：打开徽章时有背景音乐，跟随软件的音量和静音，也可以单独关闭。",
-              "优化：会议纪要里「下周三」这类截止日期换算得更准。",
-              "优化：百炼的用量改为显示在本应用里用了多少，剩余以官网为准。",
-              "优化：较长的会议标题会换行显示；窗口较窄时，顶部按钮不再挤在一起。",
-              "修复：点「修正文字并重写纪要」后，听错的字可能仍未修正。现在会换用写纪要的模型继续修正，仍不成功时会说明原因。",
-              "修复：西班牙语、日语和韩语界面里，确认操作的卡片会出现英文说明。"
+              "优化：「手机访问」和「连接手机 App」合并为「工具」里的「连接手机」，打开后选手机 App 或手机浏览器。",
+              "新增：Linux 上开着 ufw 或 firewalld 时，「手机 App」窗口会给出放行命令，可以直接复制。",
+              "新增：朗读的声音多了「猫叫」。用真猫的叫声代替念文字，需要批准时响「叮咚」。无需下载，可以在「设置 → 语音」里换。",
+              "新增：雨雪提醒有了备用天气来源，平时的来源连不上时改问挪威气象局。",
+              "优化：还没设置城市时，雨雪提醒会说明原因；预报没取到时更快重试。",
+              "优化：静音时打开徽章，喇叭按钮会保留，点一下即可取消静音。",
+              "优化：等待网络恢复时，会先检查正在使用的 AI，更快接着写会议纪要。",
+              "修复：在手机 App 里打开电脑界面时，无法正常显示。",
+              "修复：停止会议记录时刚好断网，最后几句里听错的字没有修正。",
+              "修复：窗口较窄时，徽章的曲名会挡住徽章。"
             ]
           }
         ]
       },
       "en": {
-        "summary": "Meeting notes pick up where they left off after a network drop and show how long they will take. You can also share your badges with friends.",
+        "summary": "One place to connect your phone, plus help on Linux when a firewall keeps the phone app from connecting.",
         "groups": [
           {
-            "v": "0.7.3",
+            "v": "0.7.4",
             "items": [
-              "New: progress and estimated time while meeting notes are being written.",
-              "New: if the network drops while notes are being written, SacShark pauses and continues once you are back online. The transcript is saved, and writing also continues after you reopen the app.",
-              "New: meeting folders are now real folders on your computer, inside the SacShark folder in your user folder, with notes saved as Word files. Create, rename or move things there and the app follows. PowerPoint, Word and PDF files you put in can be added as course files.",
-              "New: drop course files right onto a folder page. Open a meeting's folder from its page, and jump back to the top of long records.",
-              "New: open a badge in your collection to create a share link and image. Friends who open the link see the badge in 3D, along with your Shark ID.",
-              "New: badges play music when opened. It follows the app's volume and mute, and you can turn it off separately.",
-              "Improved: deadlines such as \"next Wednesday\" are converted to dates more accurately in meeting notes.",
-              "Improved: Model Studio usage now shows how much was used in this app. See their website for what is left.",
-              "Improved: long meeting titles wrap, and the top buttons no longer crowd together in a narrow window.",
-              "Fixed: \"Fix and rewrite notes\" could leave misheard words unfixed. SacShark now continues with the model that writes your notes, and tells you why if it still can't finish.",
-              "Fixed: confirmation cards could show English text in the Spanish, Japanese and Korean interfaces."
+              "Improved: \"Phone access\" and \"Connect phone app\" are now one \"Connect phone\" button under Tools. Open it and choose the phone app or your phone's browser.",
+              "New: on Linux, if ufw or firewalld is on, the phone app window shows the command that lets your phone through, ready to copy.",
+              "New: a cat voice. Real cat sounds instead of words, and a chime when it needs your OK. Nothing to download. Switch to it in Settings → Voice.",
+              "New: rain and snow reminders have a backup. If the usual weather source can't be reached, SacShark asks the Norwegian Meteorological Institute.",
+              "Improved: rain and snow reminders tell you when no city is set, and retry sooner if a forecast doesn't load.",
+              "Improved: when you open a badge with the sound muted, the speaker button stays. Tap it to unmute.",
+              "Improved: while waiting for the network, SacShark checks the AI you are using first, so meeting notes continue sooner.",
+              "Fixed: your computer's screen didn't display correctly in the phone app.",
+              "Fixed: if the network dropped just as you stopped a meeting recording, misheard words in the last few lines were not fixed.",
+              "Fixed: in a narrow window, the music title could cover the badge."
             ]
           }
         ]
       },
       "es": {
-        "summary": "Las notas de reunión continúan solas después de un corte de conexión y muestran cuánto falta. Además, puedes compartir tus insignias.",
+        "summary": "Un solo lugar para conectar tu teléfono y, en Linux, ayuda cuando el firewall no deja conectar la app.",
         "groups": [
           {
-            "v": "0.7.3",
+            "v": "0.7.4",
             "items": [
-              "Nuevo: progreso y tiempo estimado mientras se escriben las notas de reunión.",
-              "Nuevo: si se corta la conexión mientras se escriben las notas, SacShark se detiene y continúa cuando vuelve. La transcripción está guardada y también continúa si vuelves a abrir la app.",
-              "Nuevo: las carpetas de reuniones ahora son carpetas reales en tu computadora, dentro de la carpeta SacShark de tu carpeta de usuario, con las notas guardadas como archivos de Word. Si allí creas o renombras carpetas, o mueves registros, la app lo refleja. Los archivos de PowerPoint, Word y PDF que pongas se pueden agregar como archivos del curso.",
-              "Nuevo: arrastra archivos del curso a la página de una carpeta. Abre la carpeta de una reunión desde su página y vuelve arriba en los registros largos.",
-              "Nuevo: abre una insignia de tu colección para crear un enlace y una imagen para compartir. Quien abra el enlace verá la insignia en 3D y tu Shark ID.",
-              "Nuevo: las insignias tienen música al abrirlas. Sigue el volumen y el silencio de la app, y puedes apagarla por separado.",
-              "Mejora: las fechas límite como «el próximo miércoles» se convierten con más precisión en las notas de reunión.",
-              "Mejora: el uso de Model Studio ahora muestra lo usado en esta app. Consulta en su web lo que queda.",
-              "Mejora: los títulos largos de las reuniones pasan a otra línea, y los botones de arriba ya no se amontonan en ventanas estrechas.",
-              "Corregido: al corregir el texto y reescribir las notas, algunas palabras mal escuchadas podían quedar igual. Ahora SacShark continúa con el modelo que escribe las notas y, si aun así no puede terminar, te dice por qué.",
-              "Corregido: las tarjetas de confirmación podían mostrar texto en inglés en las interfaces en español, japonés y coreano."
+              "Mejora: “Acceso desde el teléfono” y “Conectar app del teléfono” ahora son un solo botón en Herramientas: “Conectar teléfono”. Ábrelo y elige la app o el navegador del teléfono.",
+              "Nuevo: en Linux, si ufw o firewalld está activado, la ventana de la app del teléfono muestra el comando para permitir la conexión, listo para copiar.",
+              "Nuevo: voz de gato. Maullidos reales en lugar de palabras y un timbre cuando necesita tu aprobación. No hay que descargar nada. Actívala en Configuración → Voz.",
+              "Nuevo: los avisos de lluvia y nieve tienen una fuente de respaldo. Si la habitual no responde, SacShark consulta al Instituto Meteorológico de Noruega.",
+              "Mejora: los avisos de lluvia y nieve te dicen si falta elegir una ciudad y vuelven a intentarlo antes si no se carga el pronóstico.",
+              "Mejora: al abrir una insignia con el sonido silenciado, el botón del altavoz sigue ahí. Tócalo para activar el sonido.",
+              "Mejora: mientras espera la conexión, SacShark revisa primero la IA que estás usando, así las notas de reunión continúan antes.",
+              "Corregido: la pantalla de tu computadora no se mostraba bien en la app del teléfono.",
+              "Corregido: si la conexión se cortaba justo al detener la grabación de una reunión, no se corregían las palabras mal entendidas de las últimas líneas.",
+              "Corregido: en una ventana estrecha, el título de la música podía tapar la insignia."
             ]
           }
         ]
       },
       "ja": {
-        "summary": "ネットワークが切れても、議事録の作成を自動で再開します。所要時間の目安も表示します。集めたバッジは友だちに共有できます。",
+        "summary": "スマートフォンの接続を1か所にまとめました。Linuxでファイアウォールが原因でつながらないときは、許可する方法を表示します。",
         "groups": [
           {
-            "v": "0.7.3",
+            "v": "0.7.4",
             "items": [
-              "新機能：議事録の作成中に、進み具合と所要時間の目安を表示します。",
-              "新機能：議事録の作成中にネットワークが切れた場合は一時停止し、接続が戻ると自動で再開します。文字起こしは保存済みで、アプリを開き直しても続きから作成します。",
-              "新機能：会議のフォルダが、パソコン上の実際のフォルダと連動するようになりました。場所はユーザーフォルダの「SacShark」の中で、議事録はWordファイルとして自動で保存されます。パソコン側でフォルダを作成、名前変更したり、記録を移動したりすると、アプリにも反映されます。入れたPowerPoint、Word、PDFは授業資料として追加できます。",
-              "新機能：授業資料をフォルダのページに直接ドラッグできます。会議のページからフォルダを開けるようになり、長い記録の一番下に「トップに戻る」を追加しました。",
-              "新機能：コレクションのバッジを開くと、共有用のリンクと画像を作成できます。リンクを開いた人には、3DのバッジとあなたのShark IDが表示されます。",
-              "新機能：バッジを開くと音楽が流れます。音量とミュートはアプリの設定に従い、音楽だけをオフにすることもできます。",
-              "改善：議事録で「来週の水曜日」などの期限を、より正確に日付へ変換します。",
-              "改善：Model Studioの使用量は、このアプリで使った量を表示するようになりました。残量は公式サイトでご確認ください。",
-              "改善：長い会議タイトルは折り返して表示します。ウィンドウの幅が狭いとき、上部のボタンが重ならないようにしました。",
-              "修正：「修正して議事録を作り直す」を実行しても、聞き間違いが直らないことがありました。議事録を作成するモデルで修正を続け、それでも完了できない場合は理由を表示します。",
-              "修正：スペイン語、日本語、韓国語の表示で、確認カードに英語が混ざることがある問題を修正しました。"
+              "改善：「スマートフォンからアクセス」と「スマートフォンアプリを接続」を、「ツール」の「スマートフォンを接続」にまとめました。開いてから、アプリかブラウザを選べます。",
+              "新機能：Linuxでufwまたはfirewalldが有効な場合、スマートフォンアプリの接続画面に許可用のコマンドを表示します。そのままコピーできます。",
+              "新機能：読み上げの声に「猫の声」を追加しました。文章の代わりに本物の猫が鳴き、承認が必要なときはチャイムが鳴ります。ダウンロード不要。「設定 → 音声」で切り替えられます。",
+              "新機能：雨と雪のお知らせに予備の天気情報を追加しました。通常の提供元につながらないときは、ノルウェー気象研究所に問い合わせます。",
+              "改善：都市が未設定のときは、雨と雪のお知らせでその旨を表示します。予報を取得できなかったときの再試行も早くなりました。",
+              "改善：ミュート中にバッジを開いても、スピーカーのボタンが残るようになりました。タップするとミュートを解除できます。",
+              "改善：ネットワークの復旧を待つとき、使用中のAIを先に確認するため、議事録の作成をより早く再開できます。",
+              "修正：スマートフォンアプリでパソコンの画面が正しく表示されない問題を修正しました。",
+              "修正：会議の記録を停止した瞬間にネットワークが切れると、最後の数行の聞き間違いが直らない問題を修正しました。",
+              "修正：ウィンドウの幅が狭いとき、曲名がバッジに重なる問題を修正しました。"
             ]
           }
         ]
       },
       "ko": {
-        "summary": "네트워크가 끊겨도 회의록 작성을 자동으로 이어서 하고, 예상 시간도 보여 줍니다. 모은 배지는 친구에게 공유할 수 있습니다.",
+        "summary": "휴대폰 연결을 한곳으로 모았습니다. Linux에서 방화벽 때문에 휴대폰 앱이 연결되지 않으면 허용하는 방법을 알려 줍니다.",
         "groups": [
           {
-            "v": "0.7.3",
+            "v": "0.7.4",
             "items": [
-              "새 기능: 회의록을 작성하는 동안 진행 상황과 예상 시간을 보여 줍니다.",
-              "새 기능: 회의록 작성 중 네트워크가 끊기면 잠시 멈췄다가, 연결이 복구되면 자동으로 이어서 작성합니다. 녹취록은 저장되어 있으며, 앱을 다시 열어도 이어집니다.",
-              "새 기능: 회의 폴더가 컴퓨터의 실제 폴더와 연결됩니다. 위치는 사용자 폴더의 ‘SacShark’ 안이며, 회의록은 Word 파일로 자동 저장됩니다. 컴퓨터에서 폴더를 만들거나 이름을 바꾸거나 기록을 옮기면 앱에도 반영됩니다. 넣어 둔 PowerPoint, Word, PDF는 수업 자료로 추가할 수 있습니다.",
-              "새 기능: 수업 자료를 폴더 페이지로 바로 끌어다 놓을 수 있습니다. 회의 페이지에서 폴더를 열 수 있고, 긴 기록 아래에는 ‘맨 위로’ 버튼이 있습니다.",
-              "새 기능: 컬렉션에서 배지를 열면 공유 링크와 이미지를 만들 수 있습니다. 링크를 연 친구에게는 3D 배지와 내 Shark ID가 표시됩니다.",
-              "새 기능: 배지를 열면 음악이 나옵니다. 앱의 음량과 음소거 설정을 따르며, 음악만 따로 끌 수도 있습니다.",
-              "개선: 회의록에서 ‘다음 주 수요일’ 같은 마감일을 더 정확하게 날짜로 바꿉니다.",
-              "개선: Model Studio 사용량은 이 앱에서 사용한 양을 표시합니다. 남은 양은 웹사이트에서 확인하세요.",
-              "개선: 긴 회의 제목은 줄을 바꿔 표시하고, 창이 좁을 때 위쪽 버튼이 겹치지 않습니다.",
-              "수정: ‘수정하고 회의록 다시 작성’을 눌러도 잘못 들은 단어가 그대로 남을 수 있던 문제를 고쳤습니다. 회의록을 작성하는 모델로 이어서 수정하며, 그래도 안 되면 이유를 알려 줍니다.",
-              "수정: 스페인어, 일본어, 한국어 화면의 확인 카드에 영어가 섞여 나오던 문제를 고쳤습니다."
+              "개선: '휴대폰에서 접속'과 '휴대폰 앱 연결'을 '도구'의 '휴대폰 연결'로 합쳤습니다. 열어서 휴대폰 앱이나 휴대폰 브라우저를 선택하세요.",
+              "새 기능: Linux에서 ufw나 firewalld가 켜져 있으면 휴대폰 앱 연결 창에 허용 명령이 표시되며, 바로 복사할 수 있습니다.",
+              "새 기능: 답변 음성에 '고양이 소리'를 추가했습니다. 글을 읽는 대신 진짜 고양이 울음소리가 나고, 승인이 필요할 때는 딩동 소리가 납니다. 다운로드가 필요 없으며 '설정 → 음성'에서 바꿀 수 있습니다.",
+              "새 기능: 비와 눈 알림에 예비 날씨 정보를 추가했습니다. 평소 제공처에 연결되지 않으면 노르웨이 기상연구소에 요청합니다.",
+              "개선: 도시를 설정하지 않았으면 비와 눈 알림에서 알려 주고, 예보를 받지 못하면 더 빨리 다시 시도합니다.",
+              "개선: 음소거 상태에서 배지를 열어도 스피커 버튼이 남아 있어, 누르면 음소거가 해제됩니다.",
+              "개선: 네트워크 복구를 기다릴 때 사용 중인 AI를 먼저 확인해 회의록 작성을 더 빨리 이어 갑니다.",
+              "수정: 휴대폰 앱에서 컴퓨터 화면이 제대로 표시되지 않던 문제를 해결했습니다.",
+              "수정: 회의 기록을 멈추는 순간 네트워크가 끊기면 마지막 몇 줄의 잘못 들은 단어가 고쳐지지 않던 문제를 해결했습니다.",
+              "수정: 창이 좁을 때 곡명이 배지를 가리던 문제를 해결했습니다."
             ]
           }
         ]
       }
     }
   },
-  "sig": "Tl35jOp+Dl+yNBYtvhHedv1Z8ZEQ3geoCxEjaMqe2qcCWahiT6jLTNsmJNAiZebvfGKRhL1HjOAjGcVcHkpgBQ=="
+  "sig": "zwhZecriXzNe8X2H9+RbAxPeqecUTg6rsw/kpvOMC+qcXL0Egp/GjSqjXVwHnSWWX9qFslboQZHaLjbRzIKtAg=="
 }
