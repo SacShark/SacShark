@@ -1,13 +1,13 @@
 {
- "code": 23,
- "version": "0.7.2",
- "size": 109064259,
- "sha256": "50bc381b4910550c0118190433a51b90b30f7cade76226b53c19dc39c0ec2c63",
+ "code": 25,
+ "version": "0.7.3",
+ "size": 109364479,
+ "sha256": "6e663138f2987fd0d53381c0f7b4e9e0f7258347eea9a52ec7bc12d5840e9406",
  "notes": {
-  "zh": "会议纪要断网后会自动接着写，还能看到预计时间；收藏的徽章可以分享给朋友。",
-  "en": "Meeting notes pick up where they left off after a network drop and show how long they will take. You can also share your badges with friends.",
-  "ja": "ネットワークが切れても、議事録の作成を自動で再開します。所要時間の目安も表示します。集めたバッジは友だちに共有できます。",
-  "ko": "네트워크가 끊겨도 회의록 작성을 자동으로 이어서 하고, 예상 시간도 보여 줍니다. 모은 배지는 친구에게 공유할 수 있습니다.",
-  "es": "Las notas de reunión continúan solas después de un corte de conexión y muestran cuánto falta. Además, puedes compartir tus insignias."
+  "zh": "可以连接多台电脑，选一台作为主电脑来同步；锁屏时也能收到雨雪和明天天气的提醒；朗读的声音多了「猫叫」。",
+  "en": "Connect more than one computer and sync with your main one. Rain, snow and tomorrow's weather reminders now arrive on the lock screen, and there's a new cat voice.",
+  "ja": "複数のパソコンに接続し、メインの1台と同期できます。雨、雪、明日の天気のお知らせがロック画面にも届きます。読み上げに「猫の声」も加わりました。",
+  "ko": "여러 대의 컴퓨터에 연결하고 주 컴퓨터와 동기화할 수 있습니다. 비, 눈, 내일 날씨 알림이 잠금 화면에도 표시되며, 고양이 소리도 추가했습니다.",
+  "es": "Conecta más de una computadora y sincroniza con la principal. Los avisos de lluvia, nieve y del tiempo de mañana llegan a la pantalla de bloqueo, y hay una nueva voz de gato."
  }
 }
