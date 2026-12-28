@@ -4,10 +4,10 @@
    "v": "0.7.4",
    "date": "2026-12-28",
    "zh": {
-    "summary": "连接手机的入口合成了一个；Linux 上手机连不上时，会告诉你怎么放行防火墙。",
+    "summary": "朗读多了「猫叫」；连接手机的入口合成了一个；Linux 电脑上手机连不上时，会告诉你怎么放行防火墙。",
     "items": [
      "优化：「手机访问」和「连接手机 App」合并为「工具」里的「连接手机」，打开后选手机 App 或手机浏览器。",
-     "新增：Linux 上开着 ufw 或 firewalld 时，「手机 App」窗口会给出放行命令，可以直接复制。",
+     "新增：Linux 电脑开着 ufw 或 firewalld 时，电脑上的「连接手机」窗口会给出放行命令，可以直接复制到终端运行。",
      "新增：朗读的声音多了「猫叫」。用真猫的叫声代替念文字，需要批准时响「叮咚」。无需下载，可以在「设置 → 语音」里换。",
      "新增：雨雪提醒有了备用天气来源，平时的来源连不上时改问挪威气象局。",
      "优化：还没设置城市时，雨雪提醒会说明原因；预报没取到时更快重试。",
@@ -19,10 +19,10 @@
     ]
    },
    "en": {
-    "summary": "One place to connect your phone, plus help on Linux when a firewall keeps the phone app from connecting.",
+    "summary": "A new cat voice, one place to connect your phone, and help on Linux when a firewall keeps the phone app from connecting.",
     "items": [
      "Improved: \"Phone access\" and \"Connect phone app\" are now one \"Connect phone\" button under Tools. Open it and choose the phone app or your phone's browser.",
-     "New: on Linux, if ufw or firewalld is on, the phone app window shows the command that lets your phone through, ready to copy.",
+     "New: on a Linux computer with ufw or firewalld turned on, the Connect phone window on the computer shows the command that lets your phone through, ready to paste into a terminal.",
      "New: a cat voice. Real cat sounds instead of words, and a chime when it needs your OK. Nothing to download. Switch to it in Settings → Voice.",
      "New: rain and snow reminders have a backup. If the usual weather source can't be reached, SacShark asks the Norwegian Meteorological Institute.",
      "Improved: rain and snow reminders tell you when no city is set, and retry sooner if a forecast doesn't load.",
@@ -34,10 +34,10 @@
     ]
    },
    "es": {
-    "summary": "Un solo lugar para conectar tu teléfono y, en Linux, ayuda cuando el firewall no deja conectar la app.",
+    "summary": "Nueva voz de gato, un solo lugar para conectar tu teléfono y, en Linux, ayuda cuando el firewall no deja conectar la app.",
     "items": [
      "Mejora: “Acceso desde el teléfono” y “Conectar app del teléfono” ahora son un solo botón en Herramientas: “Conectar teléfono”. Ábrelo y elige la app o el navegador del teléfono.",
-     "Nuevo: en Linux, si ufw o firewalld está activado, la ventana de la app del teléfono muestra el comando para permitir la conexión, listo para copiar.",
+     "Nuevo: en una computadora con Linux, si ufw o firewalld está activado, la ventana “Conectar teléfono” de la computadora muestra el comando para permitir la conexión, listo para pegar en la terminal.",
      "Nuevo: voz de gato. Maullidos reales en lugar de palabras y un timbre cuando necesita tu aprobación. No hay que descargar nada. Actívala en Configuración → Voz.",
      "Nuevo: los avisos de lluvia y nieve tienen una fuente de respaldo. Si la habitual no responde, SacShark consulta al Instituto Meteorológico de Noruega.",
      "Mejora: los avisos de lluvia y nieve te dicen si falta elegir una ciudad y vuelven a intentarlo antes si no se carga el pronóstico.",
@@ -49,10 +49,10 @@
     ]
    },
    "ja": {
-    "summary": "スマートフォンの接続を1か所にまとめました。Linuxでファイアウォールが原因でつながらないときは、許可する方法を表示します。",
+    "summary": "読み上げに「猫の声」を追加し、スマートフォンの接続を1か所にまとめました。Linuxでファイアウォールが原因でつながらないときは、許可する方法を表示します。",
     "items": [
      "改善：「スマートフォンからアクセス」と「スマートフォンアプリを接続」を、「ツール」の「スマートフォンを接続」にまとめました。開いてから、アプリかブラウザを選べます。",
-     "新機能：Linuxでufwまたはfirewalldが有効な場合、スマートフォンアプリの接続画面に許可用のコマンドを表示します。そのままコピーできます。",
+     "新機能：Linuxパソコンでufwまたはfirewalldが有効な場合、パソコンの「スマートフォンを接続」画面に許可用のコマンドを表示します。コピーしてターミナルで実行できます。",
      "新機能：読み上げの声に「猫の声」を追加しました。文章の代わりに本物の猫が鳴き、承認が必要なときはチャイムが鳴ります。ダウンロード不要。「設定 → 音声」で切り替えられます。",
      "新機能：雨と雪のお知らせに予備の天気情報を追加しました。通常の提供元につながらないときは、ノルウェー気象研究所に問い合わせます。",
      "改善：都市が未設定のときは、雨と雪のお知らせでその旨を表示します。予報を取得できなかったときの再試行も早くなりました。",
@@ -64,10 +64,10 @@
     ]
    },
    "ko": {
-    "summary": "휴대폰 연결을 한곳으로 모았습니다. Linux에서 방화벽 때문에 휴대폰 앱이 연결되지 않으면 허용하는 방법을 알려 줍니다.",
+    "summary": "답변 음성에 '고양이 소리'를 추가하고, 휴대폰 연결을 한곳으로 모았습니다. Linux에서 방화벽 때문에 휴대폰 앱이 연결되지 않으면 허용하는 방법을 알려 줍니다.",
     "items": [
      "개선: '휴대폰에서 접속'과 '휴대폰 앱 연결'을 '도구'의 '휴대폰 연결'로 합쳤습니다. 열어서 휴대폰 앱이나 휴대폰 브라우저를 선택하세요.",
-     "새 기능: Linux에서 ufw나 firewalld가 켜져 있으면 휴대폰 앱 연결 창에 허용 명령이 표시되며, 바로 복사할 수 있습니다.",
+     "새 기능: Linux 컴퓨터에서 ufw나 firewalld가 켜져 있으면 컴퓨터의 '휴대폰 연결' 창에 허용 명령이 표시됩니다. 복사해서 터미널에서 실행하면 됩니다.",
      "새 기능: 답변 음성에 '고양이 소리'를 추가했습니다. 글을 읽는 대신 진짜 고양이 울음소리가 나고, 승인이 필요할 때는 딩동 소리가 납니다. 다운로드가 필요 없으며 '설정 → 음성'에서 바꿀 수 있습니다.",
      "새 기능: 비와 눈 알림에 예비 날씨 정보를 추가했습니다. 평소 제공처에 연결되지 않으면 노르웨이 기상연구소에 요청합니다.",
      "개선: 도시를 설정하지 않았으면 비와 눈 알림에서 알려 주고, 예보를 받지 못하면 더 빨리 다시 시도합니다.",
@@ -79,10 +79,10 @@
     ]
    },
    "tw": {
-    "summary": "連接手機的入口合成了一個；Linux 上手機連不上時，會告訴你怎麼放行防火牆。",
+    "summary": "朗讀多了「貓叫」；連接手機的入口合成了一個；Linux 電腦上手機連不上時，會告訴你怎麼放行防火牆。",
     "items": [
      "優化：「手機訪問」和「連接手機 App」合併為「工具」裡的「連接手機」，打開後選手機 App 或手機瀏覽器。",
-     "新增：Linux 上開著 ufw 或 firewalld 時，「手機 App」視窗會給出放行指令，可以直接複製。",
+     "新增：Linux 電腦開著 ufw 或 firewalld 時，電腦上的「連接手機」視窗會給出放行指令，可以直接複製到終端機執行。",
      "新增：朗讀的聲音多了「貓叫」。用真貓的叫聲代替唸文字，需要批准時響「叮咚」。無需下載，可以在「設定 → 語音」裡更換。",
      "新增：雨雪提醒有了備用天氣來源，平時的來源連不上時改問挪威氣象局。",
      "優化：還沒設定城市時，雨雪提醒會說明原因；預報沒取到時更快重試。",
@@ -94,10 +94,10 @@
     ]
    },
    "fr": {
-    "summary": "Un seul endroit pour connecter votre téléphone et, sous Linux, une aide lorsque le pare-feu bloque l’application mobile.",
+    "summary": "Une nouvelle voix de chat, un seul endroit pour connecter votre téléphone et, sous Linux, une aide lorsque le pare-feu bloque l’application mobile.",
     "items": [
      "Amélioré : « Phone access » et « Connect phone app » sont réunis dans un seul bouton « Connect phone », sous Tools. Ouvrez-le, puis choisissez l’application ou le navigateur du téléphone.",
-     "Nouveau : sous Linux, si ufw ou firewalld est activé, la fenêtre de l’application mobile affiche la commande qui autorise la connexion, prête à copier.",
+     "Nouveau : sur un ordinateur Linux où ufw ou firewalld est activé, la fenêtre « Connect phone » de l’ordinateur affiche la commande qui autorise la connexion, prête à coller dans un terminal.",
      "Nouveau : une voix de chat. De vrais miaulements à la place des mots, et un carillon quand votre accord est nécessaire. Rien à télécharger. À choisir dans Settings → Voice.",
      "Nouveau : les rappels de pluie et de neige ont une source de secours. Si la source habituelle ne répond pas, SacShark interroge l’Institut météorologique norvégien.",
      "Amélioré : les rappels de pluie et de neige signalent quand aucune ville n’est choisie et réessaient plus vite si les prévisions ne se chargent pas.",
