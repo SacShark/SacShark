@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="es" data-lang="en">
+<html lang="zh-CN" data-lang="zh">
 <!-- 由 scripts/site-gift.mjs 生成，别直接改 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Regala fuegos artificiales · SacShark</title>
-<meta name="description" content="Escribe un nombre y manda el enlace. Al abrirlo, el nombre se ilumina en el cielo.">
+<title>口袋鲨鱼送烟花：填上名字，送朋友一场烟花</title>
+<meta name="description" content="填上名字，把链接发过去。对方点开，名字会在夜空里亮起来。">
 <meta name="theme-color" content="#040916">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icon.png">
-<link rel="canonical" href="https://sacshark.com/es/gift">
-<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/gift"><link rel="alternate" hreflang="en" href="https://sacshark.com/gift"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/gift"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/gift"><link rel="alternate" hreflang="ja" href="https://sacshark.com/jp/gift"><link rel="alternate" hreflang="ko" href="https://sacshark.com/kr/gift"><link rel="alternate" hreflang="es" href="https://sacshark.com/es/gift"><link rel="alternate" hreflang="fr" href="https://sacshark.com/fr/gift"><!-- /langs -->
+<link rel="canonical" href="https://sacshark.com/zh/fireworks">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/fireworks"><link rel="alternate" hreflang="en" href="https://sacshark.com/fireworks"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/fireworks"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/fireworks"><link rel="alternate" hreflang="ja" href="https://sacshark.com/jp/fireworks"><link rel="alternate" hreflang="ko" href="https://sacshark.com/kr/fireworks"><link rel="alternate" hreflang="es" href="https://sacshark.com/es/fireworks"><link rel="alternate" hreflang="fr" href="https://sacshark.com/fr/fireworks"><!-- /langs -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://sacshark.com/es/gift">
-<meta property="og:title" content="Fuegos artificiales para ti 🎆">
-<meta property="og:description" content="Ábrelo y mira tu nombre iluminarse en el cielo.">
+<meta property="og:url" content="https://sacshark.com/zh/fireworks">
+<meta property="og:title" content="送你一场烟花 🎆">
+<meta property="og:description" content="点开看看，夜空里有你的名字。">
 <meta property="og:image" content="https://sacshark.com/share-gift.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,36 +36,35 @@ button:hover,.b:hover{border-color:#ffffff80}button:active{transform:scale(.98)}
 .by{display:flex;align-items:center;gap:14px;margin-top:44px;padding:16px 18px;border-radius:18px;border:1px solid #ffffff1f;background:#0b173366;text-align:left;font-size:14.5px;line-height:1.55;color:#c4d0e8}.by img{flex:none;width:52px;height:52px;border-radius:13px}.by a{color:#ffd98a;white-space:nowrap}
 footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center;font-size:13px;line-height:2.1}footer a{color:#8191b8;text-decoration:none;margin:0 7px;white-space:nowrap}footer a:hover{color:#fff}footer [aria-current]{color:#c4d0e8}
 </style>
-<script>window.SITE_T={"Click to skip the countdown":"Toca para saltar la cuenta regresiva","Click to close":"Toca para cerrar","Sound on":"Sonido: sí","Sound off":"Sonido: no"}</script>
+<script>window.SITE_T={}</script>
 </head>
 <body>
 <canvas id="st" aria-hidden="true"></canvas>
 <main>
   <section id="s">
-    <h1>Regala fuegos artificiales</h1>
-    <p>Escribe un nombre y manda el enlace. Al abrirlo, el nombre se ilumina en el cielo.</p>
+    <h1>送朋友一场烟花</h1>
+    <p>填上名字，把链接发过去。对方点开，名字会在夜空里亮起来。</p>
     <form id="f" autocomplete="off">
-      <label for="n">¿Para quién es?</label>
-      <input id="n" maxlength="40" enterkeyhint="done" spellcheck="false" autocomplete="off" data-1p-ignore placeholder="Sofía, o Los del cole">
+      <label for="n">送给谁</label>
+      <input id="n" maxlength="40" enterkeyhint="done" spellcheck="false" autocomplete="off" data-1p-ignore placeholder="小明，或者 高中同学们">
       <div class="lk" id="lk"></div>
-      <div class="row"><button type="button" id="see">Ver antes</button><button type="submit" class="go" id="cp">Copiar enlace</button></div>
-      <div class="apps" id="apps" hidden><a class="b" data-a="wa" target="_blank" rel="noopener" href="#">WhatsApp</a><a class="b" data-a="sms" target="_blank" rel="noopener" href="#">Mensajes</a></div>
+      <div class="row"><button type="button" id="see">先看一眼</button><button type="submit" class="go" id="cp">复制链接</button></div>
     </form>
     <p class="say" id="say" role="status"></p>
-    <p class="priv">El nombre solo va en el enlace. Nosotros no lo vemos.</p>
+    <p class="priv">名字只在链接里，我们看不到。</p>
   </section>
   <section id="r" hidden>
     <h1 id="rh"></h1>
-    <div id="r1"><button type="button" class="go" id="open">Abrir</button><p class="hint">Con sonido, unos 20 segundos</p></div>
-    <div id="r2" hidden><div class="row"><button type="button" id="again">Ver otra vez</button><button type="button" class="go" id="back" style="min-height:52px;padding:8px 20px;margin:0;font-size:16px">Mandar uno yo también</button></div></div>
+    <div id="r1"><button type="button" class="go" id="open">点开看看</button><p class="hint">有声音，大约 20 秒</p></div>
+    <div id="r2" hidden><div class="row"><button type="button" id="again">再看一遍</button><button type="button" class="go" id="back" style="min-height:52px;padding:8px 20px;margin:0;font-size:16px">我也送一场</button></div></div>
   </section>
-  <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>De SacShark, un asistente de IA gratis: le hablas y te hace el trabajo en la computadora. <a href="/es">Mira lo que hace</a></span></div>
+  <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>来自 SacShark 口袋鲨鱼：免费的 AI 助理，说一声就帮你办好电脑上的事。 <a href="/zh">看看它能做什么</a></span></div>
 </main>
-<footer><a href="/gift" lang="en" data-l="en">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/jp/gift" lang="ja" data-l="ja">日本語</a><a href="/kr/gift" lang="ko" data-l="ko">한국어</a><a href="/es/gift" lang="es" data-l="es" aria-current="page">Español</a><a href="/fr/gift" lang="fr" data-l="fr">Français</a></footer>
+<footer><a href="/fireworks" lang="en" data-l="en">English</a><a href="/zh/fireworks" lang="zh-CN" data-l="zh" aria-current="page">简体中文</a><a href="/tw/fireworks" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/jp/fireworks" lang="ja" data-l="ja">日本語</a><a href="/kr/fireworks" lang="ko" data-l="ko">한국어</a><a href="/es/fireworks" lang="es" data-l="es">Español</a><a href="/fr/fireworks" lang="fr" data-l="fr">Français</a></footer>
 <script src="/gift-names.js"></script>
 <script>
 (function () {
-  var T = {"copy":"Copiar enlace","share":"Enviar","ok":"Copiado. Pégalo en el chat","no":"No se pudo copiar. Mantén presionado el enlace de arriba","empty":"Primero escribe un nombre","bad":"Prueba con otro nombre","any":"Para ti","long":"Es un poco largo. En el cielo saldrá «{n}»","msg":"{n}, te mando fuegos artificiales 🎆","rh":"Te mandaron fuegos artificiales","back":"Mandar uno yo también","ny":"Feliz\nAño Nuevo","done":"{n}, feliz Año Nuevo","end":"Ojalá te hayan gustado, {n}"}, $ = function (i) { return document.getElementById(i); };
+  var T = {"copy":"复制链接","share":"发给朋友","ok":"已复制，去粘贴给朋友吧","no":"没复制上，请长按上面的链接复制","empty":"先写上朋友的名字","bad":"换个名字试试","any":"送给你","long":"名字有点长，烟花里会显示「{n}」","msg":"{n}，送你一场烟花 🎆","rh":"有人送你一场烟花","back":"我也送一场","ny":"新年\n快乐","done":"{n}，新年快乐","end":"{n}，烟花放完啦"}, $ = function (i) { return document.getElementById(i); };
   // 只留文字、数字和几种连接符：名字里塞不进网址和表情；太长就截断：一个汉字算 2，一个字母算 1；有汉字、假名、韩文的最多 16，其余最多 24（放烟花时在空格处分两行），单个词最多 16
   var cut = false;   // 上一次 clean 有没有因为太长截短
   // 名字里的点：Dr. Lee、J.K.、J.-P. 照留；Dr.Lee 补个空格；别的点（evil.com 这种网址）去掉。不用后行断言，旧 iPhone 不认
@@ -93,7 +92,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   }
   // ---- 收到的人 ----
   var seen = false, reply = false;   // reply：是收到以后又来送的
-  function got() { to = dec(location.hash); seen = false; var r = !!to; if (!r) try { reply = reply || sessionStorage.getItem('giftback') === '1'; sessionStorage.removeItem('giftback'); } catch (e) { /* 只影响计数 */ } document.title = r ? "Fuegos artificiales para ti 🎆" : "Regala fuegos artificiales · SacShark"; $('s').hidden = r; $('r').hidden = !r; $('r1').hidden = false; $('r2').hidden = true; if (r) { $('rh').textContent = put('rh', to); load().then(function () { window.fireworks.warm(); }, function () {}); } }
+  function got() { to = dec(location.hash); seen = false; var r = !!to; if (!r) try { reply = reply || sessionStorage.getItem('giftback') === '1'; sessionStorage.removeItem('giftback'); } catch (e) { /* 只影响计数 */ } document.title = r ? "送你一场烟花 🎆" : "口袋鲨鱼送烟花：填上名字，送朋友一场烟花"; $('s').hidden = r; $('r').hidden = !r; $('r1').hidden = false; $('r2').hidden = true; if (r) { $('rh').textContent = put('rh', to); load().then(function () { window.fireworks.warm(); }, function () {}); } }
   function show() { if (!seen) { seen = true; hit('open'); } fire(no(to) ? T.any : to, function (v) { if (v === 'cta') return mine(); $('rh').textContent = put(NY ? (T.done2 && m === 0 ? 'done2' : 'done') : 'end', to); $('r1').hidden = true; $('r2').hidden = false; }, T.back); }
   $('open').onclick = $('again').onclick = show;
   function mine() { try { sessionStorage.setItem('giftback', '1'); } catch (e) { /* 只影响计数 */ } if (window.toMine && window.toMine()) return; history.pushState(null, '', base); got(); scrollTo(0, 0); $('n').focus(); }

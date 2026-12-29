@@ -162,6 +162,7 @@ export default {
     if (/^\/api\/hear\/((iris|sacshark)-(zh|en|ja|ko|es)|song-(too-easy|on-it-chorus|on-it|one-more-thing-chorus)(-end)?)$/.test(p)) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
     if (/^\/api\/gift\/(made|open|back)$/.test(p)) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
     const c = /^\/(ko|ja)(?=\/|$)/i.exec(p); if (c) return new Response(null, { status: 301, headers: { location: `/${c[1].toLowerCase() === 'ko' ? 'kr' : 'jp'}${p.slice(3)}${new URL(req.url).search}`, 'cache-control': 'public, max-age=3600' } });   // 韩文、日文页以前的网址
+    const g = /^(\/(?:zh|tw|jp|kr|es|fr))?\/gift(?:\.html)?\/?$/i.exec(p); if (g) return new Response(null, { status: 301, headers: { location: `${(g[1] || '').toLowerCase()}/fireworks${new URL(req.url).search}`, 'cache-control': 'public, max-age=3600' } });   // 送烟花以前的网址：发出去的链接和视频里写的都是它，别删。# 后面的名字浏览器会自己带过去
     if (p === '/voices' || p === '/voices/') return page(req, env, 'voices');
     return env.ASSETS.fetch(req);
   },

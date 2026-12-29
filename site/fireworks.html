@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="ko" data-lang="en">
+<html lang="en" data-lang="en">
 <!-- 由 scripts/site-gift.mjs 生成，别直接改 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>친구에게 불꽃놀이 보내기 · SacShark</title>
-<meta name="description" content="이름을 적고 링크를 보내세요. 친구가 열면 밤하늘에 이름이 떠올라요.">
+<title>Send a friend fireworks · SacShark</title>
+<meta name="description" content="Type a name and send the link. When they open it, their name lights up the night sky.">
 <meta name="theme-color" content="#040916">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icon.png">
-<link rel="canonical" href="https://sacshark.com/kr/gift">
-<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/gift"><link rel="alternate" hreflang="en" href="https://sacshark.com/gift"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/gift"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/gift"><link rel="alternate" hreflang="ja" href="https://sacshark.com/jp/gift"><link rel="alternate" hreflang="ko" href="https://sacshark.com/kr/gift"><link rel="alternate" hreflang="es" href="https://sacshark.com/es/gift"><link rel="alternate" hreflang="fr" href="https://sacshark.com/fr/gift"><!-- /langs -->
+<link rel="canonical" href="https://sacshark.com/fireworks">
+<!-- langs --><link rel="alternate" hreflang="x-default" href="https://sacshark.com/fireworks"><link rel="alternate" hreflang="en" href="https://sacshark.com/fireworks"><link rel="alternate" hreflang="zh" href="https://sacshark.com/zh/fireworks"><link rel="alternate" hreflang="zh-Hant" href="https://sacshark.com/tw/fireworks"><link rel="alternate" hreflang="ja" href="https://sacshark.com/jp/fireworks"><link rel="alternate" hreflang="ko" href="https://sacshark.com/kr/fireworks"><link rel="alternate" hreflang="es" href="https://sacshark.com/es/fireworks"><link rel="alternate" hreflang="fr" href="https://sacshark.com/fr/fireworks"><!-- /langs -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://sacshark.com/kr/gift">
-<meta property="og:title" content="불꽃놀이 선물이에요 🎆">
-<meta property="og:description" content="열어 보세요. 밤하늘에 이름이 떠올라요.">
+<meta property="og:url" content="https://sacshark.com/fireworks">
+<meta property="og:title" content="Fireworks for you 🎆">
+<meta property="og:description" content="Open it and watch your name light up the night sky.">
 <meta property="og:image" content="https://sacshark.com/share-gift.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,36 +36,44 @@ button:hover,.b:hover{border-color:#ffffff80}button:active{transform:scale(.98)}
 .by{display:flex;align-items:center;gap:14px;margin-top:44px;padding:16px 18px;border-radius:18px;border:1px solid #ffffff1f;background:#0b173366;text-align:left;font-size:14.5px;line-height:1.55;color:#c4d0e8}.by img{flex:none;width:52px;height:52px;border-radius:13px}.by a{color:#ffd98a;white-space:nowrap}
 footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center;font-size:13px;line-height:2.1}footer a{color:#8191b8;text-decoration:none;margin:0 7px;white-space:nowrap}footer a:hover{color:#fff}footer [aria-current]{color:#c4d0e8}
 </style>
-<script>window.SITE_T={"Click to skip the countdown":"클릭하면 카운트다운을 건너뛰어요","Click to close":"클릭하면 닫혀요","Sound on":"소리: 켬","Sound off":"소리: 끔"}</script>
+<script>window.SITE_T={}</script>
+<script>
+  // 不带语言的 /fireworks：先看上次手动选的，再按浏览器的语言偏好找第一个我们有的。收到的链接（带 #名字）不跳，用送的人那种语言
+  (window.toMine = function () {
+    var A = ["en","zh","tw","ja","ko","es","fr"], v = null, g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }; v = g('giftlang') || g('lang');
+    if (A.indexOf(v) < 0) { v = 'en'; (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).some(function (t) { var c = String(t).toLowerCase().replace(/^zh-(hant|tw|hk|mo).*/, 'tw').split('-')[0]; if (A.indexOf(c) < 0) return false; v = c; return true; }); }
+    if (v === 'en') return false; location.replace('/' + ({ ja: 'jp', ko: 'kr' }[v] || v) + '/fireworks' + location.search); return true;
+  }); if (location.hash) document.title = "Fireworks for you 🎆"; else window.toMine();
+</script>
 </head>
 <body>
 <canvas id="st" aria-hidden="true"></canvas>
 <main>
   <section id="s">
-    <h1>친구에게 불꽃놀이 보내기</h1>
-    <p>이름을 적고 링크를 보내세요. 친구가 열면 밤하늘에 이름이 떠올라요.</p>
+    <h1>Send a friend fireworks</h1>
+    <p>Type a name and send the link. When they open it, their name lights up the night sky.</p>
     <form id="f" autocomplete="off">
-      <label for="n">받는 사람</label>
-      <input id="n" maxlength="40" enterkeyhint="done" spellcheck="false" autocomplete="off" data-1p-ignore placeholder="지수, 또는 우리 반 친구들">
+      <label for="n">Who is it for?</label>
+      <input id="n" maxlength="40" enterkeyhint="done" spellcheck="false" autocomplete="off" data-1p-ignore placeholder="Alex, or The Lunch Crew">
       <div class="lk" id="lk"></div>
-      <div class="row"><button type="button" id="see">미리 보기</button><button type="submit" class="go" id="cp">링크 복사</button></div>
-      <div class="apps" id="apps" hidden><a class="b" data-a="sms" target="_blank" rel="noopener" href="#">문자 메시지</a></div>
+      <div class="row"><button type="button" id="see">Preview</button><button type="submit" class="go" id="cp">Copy link</button></div>
+      <div class="apps" id="apps" hidden><a class="b" data-a="wa" target="_blank" rel="noopener" href="#">WhatsApp</a><a class="b" data-a="sms" target="_blank" rel="noopener" href="#">Messages</a></div>
     </form>
     <p class="say" id="say" role="status"></p>
-    <p class="priv">이름은 링크 안에만 있어요. 저희는 볼 수 없어요.</p>
+    <p class="priv">The name stays in the link. We never see it.</p>
   </section>
   <section id="r" hidden>
     <h1 id="rh"></h1>
-    <div id="r1"><button type="button" class="go" id="open">열어 보기</button><p class="hint">소리가 나요 (약 20초)</p></div>
-    <div id="r2" hidden><div class="row"><button type="button" id="again">다시 보기</button><button type="button" class="go" id="back" style="min-height:52px;padding:8px 20px;margin:0;font-size:16px">나도 보내기</button></div></div>
+    <div id="r1"><button type="button" class="go" id="open">Open</button><p class="hint">With sound, about 20 seconds</p></div>
+    <div id="r2" hidden><div class="row"><button type="button" id="again">Watch again</button><button type="button" class="go" id="back" style="min-height:52px;padding:8px 20px;margin:0;font-size:16px">Send one to a friend</button></div></div>
   </section>
-  <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>SacShark가 보내 드렸어요. 말만 하면 컴퓨터 일을 대신 해주는 무료 AI 비서예요. <a href="/kr">무엇을 할 수 있는지 보기</a></span></div>
+  <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>From SacShark, a free AI assistant. Just ask, and it gets things done on your computer. <a href="/">See what it does</a></span></div>
 </main>
-<footer><a href="/gift" lang="en" data-l="en">English</a><a href="/zh/gift" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/gift" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/jp/gift" lang="ja" data-l="ja">日本語</a><a href="/kr/gift" lang="ko" data-l="ko" aria-current="page">한국어</a><a href="/es/gift" lang="es" data-l="es">Español</a><a href="/fr/gift" lang="fr" data-l="fr">Français</a></footer>
+<footer><a href="/fireworks" lang="en" data-l="en" aria-current="page">English</a><a href="/zh/fireworks" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/fireworks" lang="zh-Hant" data-l="tw">繁體中文</a><a href="/jp/fireworks" lang="ja" data-l="ja">日本語</a><a href="/kr/fireworks" lang="ko" data-l="ko">한국어</a><a href="/es/fireworks" lang="es" data-l="es">Español</a><a href="/fr/fireworks" lang="fr" data-l="fr">Français</a></footer>
 <script src="/gift-names.js"></script>
 <script>
 (function () {
-  var T = {"copy":"링크 복사","share":"보내기","ok":"복사했어요. 친구에게 붙여넣어 보내세요","no":"복사하지 못했어요. 위 링크를 길게 눌러 주세요","empty":"이름을 먼저 적어 주세요","bad":"다른 이름으로 해 주세요","any":"당신에게","long":"이름이 길어서 불꽃놀이에는 ‘{n}’까지만 나와요","msg":"{n}, 불꽃놀이 선물이에요 🎆","rh":"불꽃놀이가 도착했어요","back":"나도 보내기","ny":"새해 복\n많이 받으세요","done":"{n}, 새해 복 많이 받으세요","end":"{n}, 불꽃놀이 어떠셨어요?"}, $ = function (i) { return document.getElementById(i); };
+  var T = {"copy":"Copy link","share":"Send","ok":"Copied. Paste it to your friend","no":"Couldn’t copy. Select the link above","empty":"Type a name first","bad":"Let’s try a different name","any":"For you","long":"That’s a bit long. The fireworks will show “{n}”","msg":"{n}, these fireworks are for you 🎆","rh":"Someone sent you fireworks","back":"Send one to a friend","ny":"Happy\nNew Year","done":"{n}, happy New Year","end":"Hope you liked it, {n}"}, $ = function (i) { return document.getElementById(i); };
   // 只留文字、数字和几种连接符：名字里塞不进网址和表情；太长就截断：一个汉字算 2，一个字母算 1；有汉字、假名、韩文的最多 16，其余最多 24（放烟花时在空格处分两行），单个词最多 16
   var cut = false;   // 上一次 clean 有没有因为太长截短
   // 名字里的点：Dr. Lee、J.K.、J.-P. 照留；Dr.Lee 补个空格；别的点（evil.com 这种网址）去掉。不用后行断言，旧 iPhone 不认
@@ -93,7 +101,7 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
   }
   // ---- 收到的人 ----
   var seen = false, reply = false;   // reply：是收到以后又来送的
-  function got() { to = dec(location.hash); seen = false; var r = !!to; if (!r) try { reply = reply || sessionStorage.getItem('giftback') === '1'; sessionStorage.removeItem('giftback'); } catch (e) { /* 只影响计数 */ } document.title = r ? "불꽃놀이 선물이에요 🎆" : "친구에게 불꽃놀이 보내기 · SacShark"; $('s').hidden = r; $('r').hidden = !r; $('r1').hidden = false; $('r2').hidden = true; if (r) { $('rh').textContent = put('rh', to); load().then(function () { window.fireworks.warm(); }, function () {}); } }
+  function got() { to = dec(location.hash); seen = false; var r = !!to; if (!r) try { reply = reply || sessionStorage.getItem('giftback') === '1'; sessionStorage.removeItem('giftback'); } catch (e) { /* 只影响计数 */ } document.title = r ? "Fireworks for you 🎆" : "Send a friend fireworks · SacShark"; $('s').hidden = r; $('r').hidden = !r; $('r1').hidden = false; $('r2').hidden = true; if (r) { $('rh').textContent = put('rh', to); load().then(function () { window.fireworks.warm(); }, function () {}); } }
   function show() { if (!seen) { seen = true; hit('open'); } fire(no(to) ? T.any : to, function (v) { if (v === 'cta') return mine(); $('rh').textContent = put(NY ? (T.done2 && m === 0 ? 'done2' : 'done') : 'end', to); $('r1').hidden = true; $('r2').hidden = false; }, T.back); }
   $('open').onclick = $('again').onclick = show;
   function mine() { try { sessionStorage.setItem('giftback', '1'); } catch (e) { /* 只影响计数 */ } if (window.toMine && window.toMine()) return; history.pushState(null, '', base); got(); scrollTo(0, 0); $('n').focus(); }

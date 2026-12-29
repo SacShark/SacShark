@@ -79,7 +79,7 @@ function sample(draw,w,h,step,col){const c=document.createElement('canvas');c.wi
 const year=()=>{const w=Math.round(Math.min(W*.86,H*1.25)),h=Math.round(w*.42);return sample(x=>{x.font=`800 ${h*.98}px "Segoe UI",Arial,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(String(yr),w/2,h/2)},w,h,Math.max(6,w/84),()=>R()<.85?GOLD:ORG)};
 const fish=()=>{const w=Math.round(Math.min(W*.74,H*.6));return sample(x=>x.drawImage(pic,0,0,w,w),w,w,Math.max(4.5,w/84),(r,g,b)=>r>200&&g>200?WHT:r>200?ORG:g>120?BLUE:b>120?'rgb(38,104,214)':'rgb(20,48,128)')};
 // 倒数的数字：也用光点拼，比拼年份快得多，一秒一个；读屏软件不念
-// 送朋友的那场（/gift）：在拼年份的位置先拼名字，散开后再拼祝福。文字里的换行是竖屏时的断行处，横屏接成一行；没写断行的长名字竖屏自动分两行。字越小点越密，笔画多的字也认得出
+// 送朋友的那场（/fireworks 页）：在拼年份的位置先拼名字，散开后再拼祝福。文字里的换行是竖屏时的断行处，横屏接成一行；没写断行的长名字竖屏自动分两行。字越小点越密，笔画多的字也认得出
 const FONT='"Segoe UI","PingFang SC","Hiragino Sans","Microsoft YaHei","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif';
 const word=(t,col)=>{const wide=/[\u3040-\u9fff\uac00-\ud7af]/.test(t),tall=H>W*1.1;let l=tall?t.split('\n'):[t.replace('\n',/[\u3040-\u9fff]/.test(t)?'':' ')];
   const sep=/ ?& ?| [Aa]nd | y | et /g,who=t.split(sep),mid=t.match(sep)||[],duo=tall&&l.length<2&&mid.length>0&&mid.length<3&&who.every(Boolean);if(duo)l=who.flatMap((x,i)=>i?[mid[i-1].trim(),x]:[x]);   // 两三个人的名字：竖屏一人一行，中间的 & 单独一行、小一号，最多五行
@@ -136,7 +136,7 @@ function over(v){   // 放完、点了跳过、窗口被藏起来、来了要批
   b.classList.remove('on');b.style.pointerEvents='none';setTimeout(()=>{b.remove();try{f?.vb?.destroy();f?.mid?.destroy();f?.ub.destroy()}catch{}},750);done&&done(v)}
 // 软件里和思考动画共用一个显卡设备；官网没有 ThinkOrb，自己要一个，几场共用；掉了就下次重新要
 let DEV=null;const gpu=async()=>{if(typeof ThinkOrb!=='undefined')return ThinkOrb.device();if(DEV)return DEV;const a=navigator.gpu&&await navigator.gpu.requestAdapter(),v=a&&await a.requestDevice();if(v){DEV=v;v.lost.then(()=>{DEV=null})}return v};
-window.fireworks=async({at=0,ready=null,seen=null,sound=false,audio=null,vol=1,hush=false,name='',wish='',cta=''}={})=>{   // name：送给谁（只有 /gift 页会传），wish：名字散开后拼的祝福，cta：结尾小鲨鱼下面那个按钮的字，点了就返回 'cta'
+window.fireworks=async({at=0,ready=null,seen=null,sound=false,audio=null,vol=1,hush=false,name='',wish='',cta=''}={})=>{   // name：送给谁（只有 /fireworks 页会传），wish：名字散开后拼的祝福，cta：结尾小鲨鱼下面那个按钮的字，点了就返回 'cta'
   if(box){audio?.close();return}seenCb=seen;const d=new Date(at||Date.now()),m=d.getMonth();to=name;note=wish;ask=name?cta:'';cnt=at&&at-Date.now()>11e3?10:3;yr=m===0&&d.getDate()<=7?d.getFullYear():0;   // 新年到了才拼年份：零点倒数那场（at 就是 1 月 1 日）和元旦头几天
 
   if(!document.getElementById('fwkcss')){const s=document.createElement('style');s.id='fwkcss';s.textContent=css;document.head.append(s)}
