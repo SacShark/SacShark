@@ -119,9 +119,9 @@
   },
   "next": {
     "page": "https://sacshark.com/",
-    "version": "0.7.4",
-    "date": "2026-12-28",
-    "notes_url": "https://sacshark.com/changelog#v0.7.4",
+    "version": "0.7.5",
+    "date": "2026-12-29",
+    "notes_url": "https://sacshark.com/changelog#v0.7.5",
     "downloads": {
       "win-x64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-Setup-0.7.2.exe",
       "mac-arm64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-0.7.2-arm64.dmg",
@@ -129,145 +129,165 @@
     },
     "app": {
       "win-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.7.4-win-x64.json",
-        "manifestSha": "0eb616232fb7b31a7534251c0d99c9edfa82122ca6445081dd0f7ed8010a8d19",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.7.5-win-x64.json",
+        "manifestSha": "1e0673f00fae6af241573bdac2751ce24910363fc0d2f8fee0ab7170412f95e6",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.7.4/SacShark-Setup-0.7.4.exe",
-          "sha256": "0115ad66613c859fb835ed722275a0e29b8a09cfe4dc3b0b5396a3837bae8aff",
-          "size": 272356336
+          "url": "https://dl.sacshark.com/releases/v0.7.5/SacShark-Setup-0.7.5.exe",
+          "sha256": "95ad5b0e8181e086081f37c33e22339427008c45f6478330318a3c2e9fedd667",
+          "size": 272428176
         }
       },
       "mac-arm64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.7.4-mac-arm64.json",
-        "manifestSha": "b55f64f99eda6ff80b73f92a6007032c340eb69b525c1304b41139362c845bc8",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.7.5-mac-arm64.json",
+        "manifestSha": "2f6cd533b9f4ba45747c84836295546c8f36ccb1e4a5279f7b85c3862c67b343",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.7.4/SacShark-0.7.4-arm64.dmg",
-          "sha256": "a6f74ec403bc8881e0daab3ff4d1eca7fb1134c06857af8f50aa6cd0092f0048",
-          "size": 330792706
+          "url": "https://dl.sacshark.com/releases/v0.7.5/SacShark-0.7.5-arm64.dmg",
+          "sha256": "c6b61035c74ce18bcbe14e0a6680798c159bb4d96cedd2d8a011fdbad2202b76",
+          "size": 330866032
         }
       },
       "linux-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.7.4-linux-x64.json",
-        "manifestSha": "d14035bd2eca442fe7332999c7c056753be42880a00df51868a525be4114b621",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.7.5-linux-x64.json",
+        "manifestSha": "51a08b50447f853e697cfe95b0b7aea0e0411f1bfd1b768106dcd9453c959b4e",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "appimage": {
-          "url": "https://dl.sacshark.com/releases/v0.7.4/SacShark-0.7.4-x86_64.AppImage",
-          "sha256": "465188f6fd4c871a48cac49b899b07c1535e9ce9ff3c4ff58a7b2591f1ed063e",
-          "size": 327823588
+          "url": "https://dl.sacshark.com/releases/v0.7.5/SacShark-0.7.5-x86_64.AppImage",
+          "sha256": "28d8526611dd28d24379c70ae29b7d4ab3722ad5fad4dbc3ad4d0d11bfaea406",
+          "size": 327905490
         }
       }
     },
     "notes": {
-      "zh": "连接手机的入口合成了一个；Linux 上手机连不上时，会告诉你怎么放行防火墙。",
-      "en": "One place to connect your phone, plus help on Linux when a firewall keeps the phone app from connecting."
+      "zh": "删除文件和关机会单独请你确认，并列出会删什么；项目窗口断线时发的话，连上后会自动发出去。",
+      "en": "Deleting files and shutting down now get their own confirmation that lists what will be deleted, and messages you send from a project window while disconnected go out once it reconnects."
     },
     "patch": {
       "zh": {
-        "summary": "连接手机的入口合成了一个；Linux 上手机连不上时，会告诉你怎么放行防火墙。",
+        "summary": "删除文件和关机会单独请你确认，并列出会删什么；项目窗口断线时发的话，连上后会自动发出去。",
         "groups": [
           {
-            "v": "0.7.4",
+            "v": "0.7.5",
             "items": [
-              "优化：「手机访问」和「连接手机 App」合并为「工具」里的「连接手机」，打开后选手机 App 或手机浏览器。",
-              "新增：Linux 上开着 ufw 或 firewalld 时，「手机 App」窗口会给出放行命令，可以直接复制。",
-              "新增：朗读的声音多了「猫叫」。用真猫的叫声代替念文字，需要批准时响「叮咚」。无需下载，可以在「设置 → 语音」里换。",
-              "新增：雨雪提醒有了备用天气来源，平时的来源连不上时改问挪威气象局。",
-              "优化：还没设置城市时，雨雪提醒会说明原因；预报没取到时更快重试。",
-              "优化：静音时打开徽章，喇叭按钮会保留，点一下即可取消静音。",
-              "优化：等待网络恢复时，会先检查正在使用的 AI，更快接着写会议纪要。",
-              "修复：在手机 App 里打开电脑界面时，无法正常显示。",
-              "修复：停止会议记录时刚好断网，最后几句里听错的字没有修正。",
-              "修复：窗口较窄时，徽章的曲名会挡住徽章。"
+              "优化：助手要删除文件或关机时，会单独请你确认，不和别的步骤混在一起。卡片上会列出会删哪些文件、能不能找回来。和以前一样，默认移到回收站。选了「全部允许」的窗口照旧不弹卡片。",
+              "优化：助手不会代你删光整个桌面、文档或用户文件夹，需要的话请自己动手。",
+              "优化：几张确认卡片同时等着时，说「可以」会先问你是哪一张。删除和关机要在卡片上点，或者先叫助手的名字再说，打字回复也可以。",
+              "优化：有反作弊的游戏在运行时，按键说话默认暂停，关掉游戏后自动恢复（Windows）。Steam 上的单机游戏也会这样。想在游戏里也用，可以在「设置 → 语音」里打开「游戏时也能按键说话」。",
+              "优化：因为电脑没开而错过的定时任务，晚了 10 分钟以上会先问你还做不做。每天或每周重复的，晚了 1 小时以上仍然跳过，等下一次。只提醒一声的不受影响。",
+              "优化：助手自己安排到点自动去办的事时，会先出一张卡片，你点「同意」才生效。",
+              "优化：项目窗口断线时发的话会留在输入框里，连上后自动发出去。隔了 10 分钟以上才连上，或者不确定有没有送到的，由你决定要不要再发。",
+              "优化：聊天很长的项目窗口打开更快。先显示最近一段，往上翻会接着显示更早的内容。",
+              "优化：语音设置换了新排法。「本机语音」改名为「Iris 和 SacShark 的声音」，在线语音和猫叫改成两个按钮，点一下就换上并试听。",
+              "优化：软件重启后，主界面里排队的任务还在，会先问你要不要接着做。",
+              "优化：在会议里添加课件或图片时，看起来像机密文件的会先问你。换了 AI 后，接着聊读过机密文件的对话，也会先问一次。",
+              "修复：「可是」「没问题吧」这类话，有时会被当成同意。",
+              "修复：语音唤醒后说的话，有时没有反应。",
+              "修复：夏令时切换或换了时区后，重复提醒的时间会变。"
             ]
           }
         ]
       },
       "en": {
-        "summary": "One place to connect your phone, plus help on Linux when a firewall keeps the phone app from connecting.",
+        "summary": "Deleting files and shutting down now get their own confirmation that lists what will be deleted, and messages you send from a project window while disconnected go out once it reconnects.",
         "groups": [
           {
-            "v": "0.7.4",
+            "v": "0.7.5",
             "items": [
-              "Improved: \"Phone access\" and \"Connect phone app\" are now one \"Connect phone\" button under Tools. Open it and choose the phone app or your phone's browser.",
-              "New: on Linux, if ufw or firewalld is on, the phone app window shows the command that lets your phone through, ready to copy.",
-              "New: a cat voice. Real cat sounds instead of words, and a chime when it needs your OK. Nothing to download. Switch to it in Settings → Voice.",
-              "New: rain and snow reminders have a backup. If the usual weather source can't be reached, SacShark asks the Norwegian Meteorological Institute.",
-              "Improved: rain and snow reminders tell you when no city is set, and retry sooner if a forecast doesn't load.",
-              "Improved: when you open a badge with the sound muted, the speaker button stays. Tap it to unmute.",
-              "Improved: while waiting for the network, SacShark checks the AI you are using first, so meeting notes continue sooner.",
-              "Fixed: your computer's screen didn't display correctly in the phone app.",
-              "Fixed: if the network dropped just as you stopped a meeting recording, misheard words in the last few lines were not fixed.",
-              "Fixed: in a narrow window, the music title could cover the badge."
+              "Improved: when the assistant wants to delete files or shut down, it asks you separately instead of mixing it with other steps. The card lists the files and says whether they can be restored. Files still go to the Recycle Bin (Trash on Mac) by default. As before, windows set to \"Allow everything\" don't show cards.",
+              "Improved: the assistant won't clear out your entire Desktop, Documents or user folder for you. If you need that, please do it yourself.",
+              "Improved: if several confirmation cards are waiting and you say \"OK\", SacShark asks which one you mean. For deleting and shutting down, tap the card or say the assistant's name first. Typing your reply works too.",
+              "Improved: push to talk pauses by default while a game with anti-cheat is running, and resumes when you close the game (Windows). Single-player games on Steam count too. To use it during games, turn on \"Push to talk in games\" in Settings → Voice.",
+              "Improved: if a scheduled task is more than 10 minutes late because your computer was off, SacShark asks whether you still want it done. Repeating tasks more than an hour late still wait for the next time. Simple reminders are not affected.",
+              "Improved: when the assistant schedules a task on its own, you get a card first. The task is set only after you choose Agree.",
+              "Improved: messages you send from a project window while disconnected stay in the text box and are sent once it reconnects. If more than 10 minutes have passed, or it isn't clear whether a message arrived, you decide whether to send it again.",
+              "Improved: project windows with long chats open faster. The latest part shows first, and earlier messages load as you scroll up.",
+              "Improved: a new layout for voice settings. \"On-device voice\" is now called \"Iris and SacShark voices\", and the online voice and the cat are two buttons. Click one to switch to it and hear it.",
+              "Improved: tasks waiting in line on the main screen are kept when the app restarts, and SacShark asks whether to continue.",
+              "Improved: when you add a course file or picture to a meeting, SacShark asks first if it looks confidential. After you switch to another AI, it also asks once before continuing a chat that includes confidential files.",
+              "Fixed: phrases such as \"is it OK?\" were sometimes taken as a yes.",
+              "Fixed: what you said after waking SacShark by voice sometimes got no response.",
+              "Fixed: repeating reminders could shift to a different time after a clock change or a move to another time zone."
             ]
           }
         ]
       },
       "es": {
-        "summary": "Un solo lugar para conectar tu teléfono y, en Linux, ayuda cuando el firewall no deja conectar la app.",
+        "summary": "Eliminar archivos y apagar la computadora ahora se confirman por separado, con la lista de lo que se eliminará. Además, los mensajes que envías desde la ventana de un proyecto sin conexión salen solos cuando se reconecta.",
         "groups": [
           {
-            "v": "0.7.4",
+            "v": "0.7.5",
             "items": [
-              "Mejora: “Acceso desde el teléfono” y “Conectar app del teléfono” ahora son un solo botón en Herramientas: “Conectar teléfono”. Ábrelo y elige la app o el navegador del teléfono.",
-              "Nuevo: en Linux, si ufw o firewalld está activado, la ventana de la app del teléfono muestra el comando para permitir la conexión, listo para copiar.",
-              "Nuevo: voz de gato. Maullidos reales en lugar de palabras y un timbre cuando necesita tu aprobación. No hay que descargar nada. Actívala en Configuración → Voz.",
-              "Nuevo: los avisos de lluvia y nieve tienen una fuente de respaldo. Si la habitual no responde, SacShark consulta al Instituto Meteorológico de Noruega.",
-              "Mejora: los avisos de lluvia y nieve te dicen si falta elegir una ciudad y vuelven a intentarlo antes si no se carga el pronóstico.",
-              "Mejora: al abrir una insignia con el sonido silenciado, el botón del altavoz sigue ahí. Tócalo para activar el sonido.",
-              "Mejora: mientras espera la conexión, SacShark revisa primero la IA que estás usando, así las notas de reunión continúan antes.",
-              "Corregido: la pantalla de tu computadora no se mostraba bien en la app del teléfono.",
-              "Corregido: si la conexión se cortaba justo al detener la grabación de una reunión, no se corregían las palabras mal entendidas de las últimas líneas.",
-              "Corregido: en una ventana estrecha, el título de la música podía tapar la insignia."
+              "Mejora: cuando el asistente quiere eliminar archivos o apagar la computadora, te lo pregunta por separado, sin mezclarlo con otros pasos. La tarjeta muestra qué archivos se eliminarán y si se pueden recuperar. Como antes, los archivos van a la papelera de forma predeterminada, y las ventanas con “Permitir todo” no muestran tarjetas.",
+              "Mejora: el asistente no vaciará por ti todo el Escritorio, Documentos ni tu carpeta de usuario. Si lo necesitas, hazlo tú.",
+              "Mejora: si hay varias tarjetas de confirmación esperando y dices “sí”, SacShark pregunta a cuál te refieres. Para eliminar archivos o apagar la computadora, usa la tarjeta o di primero el nombre del asistente. También puedes responder por escrito.",
+              "Mejora: “Tecla para hablar” se pausa de forma predeterminada mientras hay un juego con sistema antitrampas en ejecución y se reanuda sola cuando cierras el juego (Windows). Los juegos de un jugador de Steam también cuentan. Para usarla durante los juegos, activa “Tecla para hablar en los juegos” en Configuración → Voz.",
+              "Mejora: si una tarea programada lleva más de 10 minutos de retraso porque la computadora estaba apagada, SacShark pregunta si todavía quieres que la haga. Las que se repiten cada día o cada semana, con más de una hora de retraso, siguen esperando a la próxima vez. Los recordatorios simples no cambian.",
+              "Mejora: cuando el asistente programa una tarea por su cuenta, primero ves una tarjeta. La tarea solo queda programada si eliges Aceptar.",
+              "Mejora: los mensajes que envías desde la ventana de un proyecto sin conexión se quedan en el cuadro de texto y se envían solos cuando se reconecta. Si pasaron más de 10 minutos o no se sabe si un mensaje llegó, tú decides si enviarlo de nuevo.",
+              "Mejora: las ventanas de proyectos con chats largos se abren más rápido. Primero se muestra lo más reciente y, al subir, aparecen los mensajes anteriores.",
+              "Mejora: nuevo diseño de la configuración de voz. “Voz local” ahora se llama “Voces de Iris y SacShark”, y “Voz en línea” y “Gato” son dos botones. Toca uno para cambiar a esa voz y escucharla.",
+              "Mejora: las tareas en cola de la pantalla principal se conservan cuando se reinicia la app, y SacShark pregunta si quieres continuar.",
+              "Mejora: cuando agregas un archivo del curso o una imagen a una reunión, SacShark pregunta primero si parece confidencial. Después de cambiar a otra IA, también pregunta una vez antes de continuar un chat que incluye archivos confidenciales.",
+              "Corregido: preguntas como “¿está bien?” a veces se tomaban como un sí.",
+              "Corregido: a veces no había respuesta a lo que decías después de la activación por voz.",
+              "Corregido: los recordatorios que se repiten podían cambiar de hora con el horario de verano o al pasar a otra zona horaria."
             ]
           }
         ]
       },
       "ja": {
-        "summary": "スマートフォンの接続を1か所にまとめました。Linuxでファイアウォールが原因でつながらないときは、許可する方法を表示します。",
+        "summary": "ファイルの削除とシャットダウンは個別に確認し、削除されるファイルも表示します。プロジェクトのウィンドウで接続が切れている間に送ったメッセージは、つながると自動で送信されます。",
         "groups": [
           {
-            "v": "0.7.4",
+            "v": "0.7.5",
             "items": [
-              "改善：「スマートフォンからアクセス」と「スマートフォンアプリを接続」を、「ツール」の「スマートフォンを接続」にまとめました。開いてから、アプリかブラウザを選べます。",
-              "新機能：Linuxでufwまたはfirewalldが有効な場合、スマートフォンアプリの接続画面に許可用のコマンドを表示します。そのままコピーできます。",
-              "新機能：読み上げの声に「猫の声」を追加しました。文章の代わりに本物の猫が鳴き、承認が必要なときはチャイムが鳴ります。ダウンロード不要。「設定 → 音声」で切り替えられます。",
-              "新機能：雨と雪のお知らせに予備の天気情報を追加しました。通常の提供元につながらないときは、ノルウェー気象研究所に問い合わせます。",
-              "改善：都市が未設定のときは、雨と雪のお知らせでその旨を表示します。予報を取得できなかったときの再試行も早くなりました。",
-              "改善：ミュート中にバッジを開いても、スピーカーのボタンが残るようになりました。タップするとミュートを解除できます。",
-              "改善：ネットワークの復旧を待つとき、使用中のAIを先に確認するため、議事録の作成をより早く再開できます。",
-              "修正：スマートフォンアプリでパソコンの画面が正しく表示されない問題を修正しました。",
-              "修正：会議の記録を停止した瞬間にネットワークが切れると、最後の数行の聞き間違いが直らない問題を修正しました。",
-              "修正：ウィンドウの幅が狭いとき、曲名がバッジに重なる問題を修正しました。"
+              "改善：アシスタントがファイルの削除やシャットダウンをするときは、ほかの操作と混ぜず、個別に確認します。カードには、削除されるファイルと、元に戻せるかどうかを表示します。これまでどおり、ファイルは標準でごみ箱に移動します。「すべて許可」にしたウィンドウでは、これまでどおりカードを表示しません。",
+              "改善：デスクトップ、ドキュメント、ユーザーフォルダーの中身をまるごと削除する操作は、アシスタントが代わりに行いません。必要な場合は、ご自身で削除してください。",
+              "改善：複数の確認カードが待っているときに「はい」と言うと、どのカードのことかを確認します。削除とシャットダウンは、カードのボタンを押すか、先にアシスタントの名前を呼んでから答えてください。文字で返信することもできます。",
+              "改善：アンチチート付きのゲームの起動中は、プッシュトゥトークを標準で一時停止し、ゲームを閉じると自動で再開します（Windows）。Steamの一人用ゲームも対象です。ゲーム中も使うには、「設定 → 音声」で「ゲーム中もプッシュトゥトークを使う」をオンにしてください。",
+              "改善：パソコンの電源が切れていて実行できなかった自動実行の予定は、10分を超えて遅れると、実行するかどうかを先に確認します。毎日や毎週の繰り返しは、これまでどおり、1時間を超えて遅れるとスキップして次の回を待ちます。お知らせだけのリマインダーは対象外です。",
+              "改善：アシスタントが自分の判断で自動実行の予定を入れるときは、先にカードを表示します。「同意」を押すと有効になります。",
+              "改善：プロジェクトのウィンドウで接続が切れている間に送ったメッセージは、入力欄に残り、つながると自動で送信されます。つながるまでに10分を超えたときや、届いたか確認できないときは、もう一度送るかどうかを自分で決められます。",
+              "改善：チャットが長いプロジェクトのウィンドウが、より速く開くようになりました。最新の部分を先に表示し、上にスクロールすると以前のメッセージを続けて表示します。",
+              "改善：音声設定のレイアウトを新しくしました。「ローカル音声」は「IrisとSacSharkの声」に名前が変わり、「オンライン音声」と「猫の声」は2つのボタンになりました。押すとその声に切り替わり、試し聞きできます。",
+              "改善：アプリを再起動しても、ホーム画面で順番待ちのタスクが残るようになりました。続けるかどうかを先に確認します。",
+              "改善：会議に授業資料や画像を追加するとき、機密ファイルの可能性があれば先に確認します。別のAIに切り替えたあと、機密ファイルを読み込んだ会話を続けるときも、一度確認します。",
+              "修正：「いいですか」のような聞き返しが、同意として扱われることがある問題を修正しました。",
+              "修正：「音声で呼び出し」で呼び出したあとの言葉に、反応しないことがある問題を修正しました。",
+              "修正：夏時間の切り替えやタイムゾーンの変更で、繰り返しのリマインダーの時刻がずれる問題を修正しました。"
             ]
           }
         ]
       },
       "ko": {
-        "summary": "휴대폰 연결을 한곳으로 모았습니다. Linux에서 방화벽 때문에 휴대폰 앱이 연결되지 않으면 허용하는 방법을 알려 줍니다.",
+        "summary": "파일 삭제와 컴퓨터 종료는 따로 확인하고, 무엇이 삭제되는지 보여 줍니다. 프로젝트 창의 연결이 끊긴 동안 보낸 메시지는 다시 연결되면 자동으로 전송됩니다.",
         "groups": [
           {
-            "v": "0.7.4",
+            "v": "0.7.5",
             "items": [
-              "개선: '휴대폰에서 접속'과 '휴대폰 앱 연결'을 '도구'의 '휴대폰 연결'로 합쳤습니다. 열어서 휴대폰 앱이나 휴대폰 브라우저를 선택하세요.",
-              "새 기능: Linux에서 ufw나 firewalld가 켜져 있으면 휴대폰 앱 연결 창에 허용 명령이 표시되며, 바로 복사할 수 있습니다.",
-              "새 기능: 답변 음성에 '고양이 소리'를 추가했습니다. 글을 읽는 대신 진짜 고양이 울음소리가 나고, 승인이 필요할 때는 딩동 소리가 납니다. 다운로드가 필요 없으며 '설정 → 음성'에서 바꿀 수 있습니다.",
-              "새 기능: 비와 눈 알림에 예비 날씨 정보를 추가했습니다. 평소 제공처에 연결되지 않으면 노르웨이 기상연구소에 요청합니다.",
-              "개선: 도시를 설정하지 않았으면 비와 눈 알림에서 알려 주고, 예보를 받지 못하면 더 빨리 다시 시도합니다.",
-              "개선: 음소거 상태에서 배지를 열어도 스피커 버튼이 남아 있어, 누르면 음소거가 해제됩니다.",
-              "개선: 네트워크 복구를 기다릴 때 사용 중인 AI를 먼저 확인해 회의록 작성을 더 빨리 이어 갑니다.",
-              "수정: 휴대폰 앱에서 컴퓨터 화면이 제대로 표시되지 않던 문제를 해결했습니다.",
-              "수정: 회의 기록을 멈추는 순간 네트워크가 끊기면 마지막 몇 줄의 잘못 들은 단어가 고쳐지지 않던 문제를 해결했습니다.",
-              "수정: 창이 좁을 때 곡명이 배지를 가리던 문제를 해결했습니다."
+              "개선: 어시스턴트가 파일을 삭제하거나 컴퓨터를 종료하려 할 때는 다른 단계와 섞지 않고 따로 확인합니다. 카드에는 삭제할 파일과 복원할 수 있는지가 표시됩니다. 이전과 같이 파일은 기본적으로 휴지통으로 이동합니다. '모두 허용'을 선택한 창에는 이전처럼 카드가 표시되지 않습니다.",
+              "개선: 바탕 화면, 문서, 사용자 폴더를 통째로 비우는 일은 어시스턴트가 대신 하지 않습니다. 필요하면 직접 삭제하세요.",
+              "개선: 확인 카드 여러 개가 기다리고 있을 때 \"네\"라고 말하면 어느 카드인지 먼저 물어봅니다. 삭제와 종료는 카드에서 누르거나, 어시스턴트의 이름을 먼저 부르고 말해 주세요. 글로 답해도 됩니다.",
+              "개선: 안티치트가 적용된 게임이 실행 중이면 '단축키로 말하기'가 기본적으로 일시 중지되고, 게임을 종료하면 자동으로 다시 시작됩니다(Windows). Steam의 싱글 플레이 게임도 해당됩니다. 게임 중에도 사용하려면 '설정 → 음성'에서 '게임 중에도 단축키로 말하기'를 켜세요.",
+              "개선: 컴퓨터가 꺼져 있어 놓친 예약 작업이 10분 넘게 늦었으면, 지금이라도 할지 먼저 물어봅니다. 매일 또는 매주 반복되는 작업은 이전과 같이 1시간 넘게 늦으면 건너뛰고 다음 차례를 기다립니다. 알려 주기만 하는 미리 알림은 해당되지 않습니다.",
+              "개선: 어시스턴트가 스스로 작업을 예약할 때는 먼저 카드가 표시되며, '동의'를 눌러야 적용됩니다.",
+              "개선: 프로젝트 창의 연결이 끊긴 동안 보낸 메시지는 입력창에 남아 있다가 다시 연결되면 자동으로 전송됩니다. 10분 넘게 지나서 연결되었거나 전달됐는지 확실하지 않으면, 다시 보낼지 직접 정할 수 있습니다.",
+              "개선: 채팅이 긴 프로젝트 창이 더 빨리 열립니다. 최근 내용을 먼저 보여 주고, 위로 스크롤하면 이전 메시지가 이어서 표시됩니다.",
+              "개선: 음성 설정의 배치를 새로 바꿨습니다. '온디바이스 음성'은 'Iris와 SacShark의 목소리'로 이름이 바뀌었고, '온라인 음성'과 '고양이 소리'는 버튼 두 개가 되었습니다. 누르면 그 음성으로 바뀌고 바로 들어 볼 수 있습니다.",
+              "개선: 앱을 다시 시작해도 홈 화면에서 대기 중이던 작업이 남아 있으며, 계속할지 먼저 물어봅니다.",
+              "개선: 회의에 수업 자료나 이미지를 추가할 때 기밀 파일로 보이면 먼저 물어봅니다. 다른 AI로 바꾼 뒤 기밀 파일을 읽은 대화를 이어 갈 때도 한 번 물어봅니다.",
+              "수정: \"해도 될까요?\"처럼 되묻는 말이 가끔 동의로 처리되던 문제를 해결했습니다.",
+              "수정: 음성 호출 후에 한 말에 가끔 반응하지 않던 문제를 해결했습니다.",
+              "수정: 서머타임이 바뀌거나 시간대를 옮기면 반복 알림의 시간이 달라지던 문제를 해결했습니다."
             ]
           }
         ]
       }
     }
   },
-  "sig": "zwhZecriXzNe8X2H9+RbAxPeqecUTg6rsw/kpvOMC+qcXL0Egp/GjSqjXVwHnSWWX9qFslboQZHaLjbRzIKtAg=="
+  "sig": "cvbBR8AE1pEkXFt1yO3rc94KuVntQTJSumjFnC4VFdJlvj9es0RkKv2g7IRPZkGtw8RGiLlkhRvtVTld55txDw=="
 }
