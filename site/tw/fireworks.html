@@ -36,7 +36,13 @@ button:hover,.b:hover{border-color:#ffffff80}button:active{transform:scale(.98)}
 .by{display:flex;align-items:center;gap:14px;margin-top:44px;padding:16px 18px;border-radius:18px;border:1px solid #ffffff1f;background:#0b173366;text-align:left;font-size:14.5px;line-height:1.55;color:#c4d0e8}.by img{flex:none;width:52px;height:52px;border-radius:13px}.by a{color:#ffd98a;white-space:nowrap}
 footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center;font-size:13px;line-height:2.1}footer a{color:#8191b8;text-decoration:none;margin:0 7px;white-space:nowrap}footer a:hover{color:#fff}footer [aria-current]{color:#c4d0e8}
 </style>
-<script>window.SITE_T={"Click to skip the countdown":"點一下跳過倒數","Click to close":"點一下關閉","Sound on":"聲音：開","Sound off":"聲音：關"}</script>
+<script>window.SITE_T={"Click to skip the countdown":"點一下跳過倒數","Click to close":"點一下關閉","Sound on":"聲音：開","Sound off":"聲音：關"};
+  // 看的人自己的语言：手动选过的最先，再按浏览器的语言偏好找第一个我们有的，都没有就用英文
+  window.myLang = function () {
+    var A = ["en","zh","tw","ja","ko","es","fr"], v = null, g = function (k) { try { v = localStorage.getItem(k); } catch (e) { v = null; } return A.indexOf(v) >= 0; }; if (g('giftlang') || g('lang')) return v;
+    v = 'en'; (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).some(function (t) { var c = String(t).toLowerCase().replace(/^zh-(hant|tw|hk|mo).*/, 'tw').split('-')[0]; if (A.indexOf(c) < 0) return false; v = c; return true; }); return v;
+  };
+</script>
 </head>
 <body>
 <canvas id="st" aria-hidden="true"></canvas>
@@ -59,13 +65,14 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
     <div id="r1"><button type="button" class="go" id="open">打開看看</button><p class="hint">有聲音，大約 20 秒</p></div>
     <div id="r2" hidden><div class="row"><button type="button" id="again">再看一次</button><button type="button" class="go" id="back" style="min-height:52px;padding:8px 20px;margin:0;font-size:16px">我也送一場</button></div></div>
   </section>
-  <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>來自 SacShark 口袋鯊魚：免費的 AI 助理，說一聲就幫你搞定電腦上的事。 <a href="/tw">看看它能做什麼</a></span></div>
+  <div class="by"><img src="/icon.png" width="52" height="52" alt=""><span>來自 SacShark 口袋鯊魚：免費的 AI 助理，說一聲就幫你搞定電腦上的事。 <a id="more" href="/tw">看看它能做什麼</a></span></div>
 </main>
 <footer><a href="/fireworks" lang="en" data-l="en">English</a><a href="/zh/fireworks" lang="zh-CN" data-l="zh">简体中文</a><a href="/tw/fireworks" lang="zh-Hant" data-l="tw" aria-current="page">繁體中文</a><a href="/jp/fireworks" lang="ja" data-l="ja">日本語</a><a href="/kr/fireworks" lang="ko" data-l="ko">한국어</a><a href="/es/fireworks" lang="es" data-l="es">Español</a><a href="/fr/fireworks" lang="fr" data-l="fr">Français</a></footer>
 <script src="/gift-names.js"></script>
 <script>
 (function () {
   var T = {"copy":"複製連結","share":"傳給朋友","ok":"已複製，貼給朋友吧","no":"沒有複製成功，請長按上面的連結複製","empty":"先寫上朋友的名字","bad":"換個名字試試","any":"送給你","long":"名字有點長，煙火裡會顯示「{n}」","msg":"{n}，送你一場煙火 🎆","rh":"有人送你一場煙火","back":"我也送一場","ny":"新年\n快樂","done":"{n}，新年快樂","end":"{n}，煙火放完囉"}, $ = function (i) { return document.getElementById(i); };
+  var L = "tw", AT = {"en":["/fireworks","/"],"zh":["/zh/fireworks","/zh"],"tw":["/tw/fireworks","/tw"],"ja":["/jp/fireworks","/jp"],"ko":["/kr/fireworks","/kr"],"es":["/es/fireworks","/es"],"fr":["/fr/fireworks","/fr"]};   // 每种语言的送烟花页和首页
   // 只留文字、数字和几种连接符：名字里塞不进网址和表情；太长就截断：一个汉字算 2，一个字母算 1；有汉字、假名、韩文的最多 16，其余最多 24（放烟花时在空格处分两行），单个词最多 16
   var cut = false;   // 上一次 clean 有没有因为太长截短
   // 名字里的点：Dr. Lee、J.K.、J.-P. 照留；Dr.Lee 补个空格；别的点（evil.com 这种网址）去掉。不用后行断言，旧 iPhone 不认
@@ -92,13 +99,17 @@ footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center
     load().then(function () { return window.fireworks({ sound: true, audio: a, name: x, wish: NY ? (m === 0 && T.ny2 || T.ny) : '', cta: cta }); }).then(function (v) { busy = false; then && then(v); }, function () { busy = false; a && a.close(); });
   }
   // ---- 收到的人 ----
+  // 收到的烟花用送的人那种语言；看完往下走（「我也送一场」、去首页）就换成自己的语言。页脚换语言时带上 #名字，换完还是那场烟花
+  function links() { var h = to ? location.hash : ''; document.querySelectorAll('footer [data-l]').forEach(function (a) { a.href = AT[a.dataset.l][0] + h; }); $('more').href = AT[to ? window.myLang() : L][1]; }
   var seen = false, reply = false;   // reply：是收到以后又来送的
-  function got() { to = dec(location.hash); seen = false; var r = !!to; if (!r) try { reply = reply || sessionStorage.getItem('giftback') === '1'; sessionStorage.removeItem('giftback'); } catch (e) { /* 只影响计数 */ } document.title = r ? "送你一場煙火 🎆" : "口袋鯊魚送煙火：填上名字，送朋友一場煙火"; $('s').hidden = r; $('r').hidden = !r; $('r1').hidden = false; $('r2').hidden = true; if (r) { $('rh').textContent = put('rh', to); load().then(function () { window.fireworks.warm(); }, function () {}); } }
+  function got() { to = dec(location.hash); seen = false; var r = !!to; try { seen = r && sessionStorage.getItem('giftseen') === '1'; sessionStorage.removeItem('giftseen'); } catch (e) { /* 只影响计数 */ } if (!r) try { reply = reply || sessionStorage.getItem('giftback') === '1'; sessionStorage.removeItem('giftback'); } catch (e) { /* 只影响计数 */ } document.title = r ? "送你一場煙火 🎆" : "口袋鯊魚送煙火：填上名字，送朋友一場煙火"; $('s').hidden = r; $('r').hidden = !r; $('r1').hidden = false; $('r2').hidden = true; links(); if (r) { $('rh').textContent = put('rh', to); load().then(function () { window.fireworks.warm(); }, function () {}); } }
   function show() { if (!seen) { seen = true; hit('open'); } fire(no(to) ? T.any : to, function (v) { if (v === 'cta') return mine(); $('rh').textContent = put(NY ? (T.done2 && m === 0 ? 'done2' : 'done') : 'end', to); $('r1').hidden = true; $('r2').hidden = false; }, T.back); }
   $('open').onclick = $('again').onclick = show;
-  function mine() { try { sessionStorage.setItem('giftback', '1'); } catch (e) { /* 只影响计数 */ } if (window.toMine && window.toMine()) return; history.pushState(null, '', base); got(); scrollTo(0, 0); $('n').focus(); }
+  function mine() { try { sessionStorage.setItem('giftback', '1'); } catch (e) { /* 只影响计数 */ } var v = window.myLang(); if (v !== L) { location.href = AT[v][0]; return; } history.pushState(null, '', base); got(); scrollTo(0, 0); $('n').focus(); }
   $('back').onclick = mine;
-  document.querySelector('footer').addEventListener('click', function (e) { var a = e.target.closest('[data-l]'); if (a) try { localStorage.setItem('giftlang', a.dataset.l); } catch (x) { /* 存不了就算了 */ } });   // 手动选过语言，以后就按选的来
+  document.querySelector('footer').addEventListener('click', function (e) { var a = e.target.closest('[data-l]'); if (a) try { localStorage.setItem('giftlang', a.dataset.l); if (to && seen) sessionStorage.setItem('giftseen', '1'); } catch (x) { /* 存不了就算了 */ } });   // 手动选过语言，以后就按选的来；看过了再换语言，不算又打开一场
+  // 在这页手动选过语言的人去首页：首页只看 lang，不写上的话会按浏览器语言又跳走
+  $('more').addEventListener('click', function () { try { var v = localStorage.getItem('giftlang'); if (v && AT[v] && AT[v][1] === this.getAttribute('href')) localStorage.setItem('lang', v); } catch (x) { /* 存不了就算了 */ } });
   addEventListener('hashchange', got); addEventListener('popstate', got);
   // ---- 送的人 ----
   var inp = $('n'), can = !!navigator.share && matchMedia('(pointer:coarse)').matches && !/MicroMessenger|\bQQ\//i.test(navigator.userAgent);   /* 在微信、QQ 里面用系统分享再选它自己会直接退出，改成复制 */ if (can) $('cp').textContent = T.share;
