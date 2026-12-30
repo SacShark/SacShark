@@ -202,7 +202,12 @@ fn shade(s:vec2f,M:mat3x3f)->Hit{
 let ro=vec3f(0.,0.,5.)*M;let rd=normalize(vec3f(s,-5.))*M;var o:Hit;o.a=0.;o.f=0.;var tm=1e9;var side=false;
 let sz=select(-1.,1.,ro.z>0.);let tp=(sz*H-ro.z)/rd.z;let q=ro+rd*tp;if(tp>0.&&dot(q.xy,q.xy)<1.){tm=tp;}
 let A=dot(rd.xy,rd.xy);let B=dot(ro.xy,rd.xy);let D=B*B-A*(dot(ro.xy,ro.xy)-1.);if(D>0.){let ts=(-B-sqrt(D))/A;let z=ro.z+rd.z*ts;if(ts>0.&&ts<tm&&abs(z)<H){tm=ts;side=true;}}
-if(tm>1e8){return o;}
+${GM ? `
+let tl=length(rd.xy)/max(abs(rd.z),1e-4);var nr=false;
+if(sz>0.||tm>1e8){let v=1./(rd+select(vec3f(0.),vec3f(1e-6),abs(rd)<vec3f(1e-6)));let b0=(vec3f(-.61,-.305,.07)-ro)*v;let b1=(vec3f(.57,.58,.165)-ro)*v;let lo=min(b0,b1);let hi=max(b0,b1);let t0=max(max(lo.x,lo.y),max(lo.z,0.));
+if(t0<=min(hi.x,min(hi.y,hi.z))){let mg=.02+.1*tl;var fd=0.;if(mg<.5){fd=fin2(q.xy);}
+if(fd<mg){let gm=gem(ro+rd*max(t0-.01,0.),rd,M);if(gm.a>0.){o.c=gm.rgb;o.a=1.;o.f=.25;return o;}nr=fd<.02||abs(ro.z)<4.3;}}}
+` : ''}  if(tm>1e8){return o;}
 let p=ro+rd*tm;o.a=1.;let r=length(p.xy);let e=p.xy/max(r,.001);let sp=vec2f(s.x,-s.y);var n:vec3f;var lit=1.;
 if(side){let a=atan2(p.y,p.x);let b=p.z/H;n=normalize(vec3f(cos(a),sin(a),b*abs(b)*.75));
 let q=vec2f(.5+(a+1.5707963)/.5,.5-p.z/(H*1.5));if(all(q>vec2f(0.))&&all(q<vec2f(1.))){var k=0.;for(var i=0;i<6;i++){k+=textureSampleLevel(tb,smp,q+vec2f(select(-.0006,.0006,(i&1)==1),(f32(i)-2.5)*.003),0.).b;}lit=mix(1.,.2,smoothstep(.05,.6,k/6.));}
@@ -211,8 +216,8 @@ else if(r>RI){let k=clamp((r-(1.+RI)*.5)/((1.-RI)*.5),-1.,1.);n=vec3f(e*sign(k)*
 else if(sz>0.){
 let m=M*vec3f(0.,0.,1.);let g=studio(vec2f(m.x,-m.y)*1.05+sp*.55);o.c=vec3f(.0002,.0002,.0005)+vec3f(.0022,.0021,.0026)*smoothstep(1.,4.,g);
 o.c*=1.-.6*smoothstep(RI-.05,RI,r);
-${GM ? `    let q2=p.xy;if(q2.y>-.4){let fd=fin2(q2);if(fd<.08){let gm=gem(ro+rd*(tm-.3),rd,M);if(gm.a>0.){o.c=gm.rgb;o.f=.25;return o;}if(fd<.02||abs(ro.z)<4.3){return o;}}}
-else if(q2.y>-.66&&abs(q2.x)<.76){let pv=pave(q2,M);if(pv.a>0.){o.c=pv.rgb;return o;}let w=.026*sin(q2.x*8.6+vec2f(.9,2.2))+vec2f(-.465,-.605);if(min(abs(q2.y-w.x),abs(q2.y-w.y))<.024){return o;}}
+${GM ? `    let q2=p.xy;if(nr){return o;}
+if(q2.y>-.66&&abs(q2.x)<.76){let pv=pave(q2,M);if(pv.a>0.){o.c=pv.rgb;return o;}let w=.026*sin(q2.x*8.6+vec2f(.9,2.2))+vec2f(-.465,-.605);if(min(abs(q2.y-w.x),abs(q2.y-w.y))<.024){return o;}}
 ` : ''}    o.f=step(r,RI-.02);return o;}
 else{let uv=vec2f(-p.x,-p.y)*.5+.5;let x=1.25/${N}.;let h=ht(uv);let g=vec2f(ht(uv+vec2f(x,0.))-ht(uv-vec2f(x,0.)),ht(uv-vec2f(0.,x))-ht(uv+vec2f(0.,x)));
 let q2=vec2f(-p.x,p.y);let br=sin(atan2(q2.y,q2.x)*240.)*.016*(1.-h);var m=normalize(vec3f(-g*2.6+q2*(.05+.16*h)+vec2f(-q2.y,q2.x)*br,1.));n=vec3f(-m.x,m.y,-m.z);
