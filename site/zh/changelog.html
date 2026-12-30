@@ -131,11 +131,12 @@
     function phone(){ if (got) return; got = 1;
       fetch('/changelog-phone.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
         j.versions.forEach(function(x, i){
-          var t = zh ? x.zh : (own && x[own]) || x.en, a = el('article', i ? '' : 'latest'), top = el('div', 'top'), on = el('div', 'on'), ul = el('ul'); a.id = 'phone-v' + x.v;
+          var t = zh ? x.zh : (own && x[own]) || x.en, ip = x.ios || x.tf, an = x.android || x.gp, its = t.items.filter(function(s){ return !s.os || (s.os === 'ios' ? ip : an); }), a = el('article', i ? '' : 'latest'), top = el('div', 'top'), on = el('div', 'on'), ul = el('ul'); a.id = 'phone-v' + x.v;
           top.appendChild(el('h2', '', 'v' + x.v)); a.appendChild(top);
-          if (x.ios) on.appendChild(el('span', '', 'iPhone · ' + when(x.ios))); if (x.android) on.appendChild(el('span', '', L('安卓', 'Android') + ' · ' + when(x.android))); a.appendChild(on);
-          t.items.forEach(function(s){ var li = el('li', '', s.t || s); if (s.os && x.ios && x.android) li.insertBefore(el('small', 'only', s.os === 'ios' ? L('仅 iPhone', 'iPhone only') : L('仅安卓', 'Android only')), li.firstChild); ul.appendChild(li); });   // 两端都上线后，只有一端有的才标
-          if (t.items.length > 5 && i > 1 && location.hash !== '#' + a.id) { var de = el('details'); de.appendChild(el('summary', '', L('更新内容（{0} 项）', "What's new ({0})").replace('{0}', t.items.length))); de.appendChild(ul); a.appendChild(de); } else a.appendChild(ul);
+          if (x.ios) on.appendChild(el('span', '', 'iPhone · ' + when(x.ios))); if (x.tf) on.appendChild(el('span', '', 'iPhone · TestFlight · ' + when(x.tf)));   // tf / gp：只在 TestFlight、Google Play 测试里发过
+          if (x.android) on.appendChild(el('span', '', L('安卓', 'Android') + ' · ' + when(x.android))); if (x.gp) on.appendChild(el('span', '', L('安卓 · Google Play 测试', 'Android · Google Play test') + ' · ' + when(x.gp))); a.appendChild(on);
+          its.forEach(function(s){ var li = el('li', '', s.t || s); if (s.os && ip && an) li.insertBefore(el('small', 'only', s.os === 'ios' ? L('仅 iPhone', 'iPhone only') : L('仅安卓', 'Android only')), li.firstChild); ul.appendChild(li); });   // 两端都上线后，只有一端有的才标
+          if (its.length > 5 && i > 1 && location.hash !== '#' + a.id) { var de = el('details'); de.appendChild(el('summary', '', L('更新内容（{0} 项）', "What's new ({0})").replace('{0}', its.length))); de.appendChild(ul); a.appendChild(de); } else a.appendChild(ul);
           pl.appendChild(a);
         });
         var at = /^#phone-v[\d.]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView();

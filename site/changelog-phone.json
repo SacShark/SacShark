@@ -424,6 +424,520 @@
      "Corrigé : les cartes de confirmation pouvaient afficher du texte en anglais dans les interfaces en espagnol, en japonais et en coréen."
     ]
    }
+  },
+  {
+   "v": "0.7.1",
+   "ios": "2026-12-27",
+   "android": "2026-12-27",
+   "zh": {
+    "items": [
+     "新增：西班牙语界面。可在「设置」里切换，或跟随手机的系统语言。",
+     "新增：西班牙语语音识别和会议纪要，适合一次一个人说话。请核对人名、数字和日期。",
+     "新增：还没连接 AI 服务时，也能直接使用天气、专注计时和提醒。",
+     {
+      "os": "ios",
+      "t": "新增：SacShark 的英文声音可选新版或原版，在「设置 → 语音 → 本机语音」里切换。"
+     },
+     "优化：长时间按住说话时，识别更稳定。",
+     "修复：日语、韩语界面下，提醒无法正常添加和查看。"
+    ]
+   },
+   "en": {
+    "items": [
+     "New: Spanish interface. Switch in Settings, or let it follow your phone's language.",
+     "New: Spanish speech recognition and meeting notes. They work best with one person speaking at a time. Check names, numbers and dates.",
+     "New: weather, focus timer and reminders work right away, before you connect an AI service.",
+     {
+      "os": "ios",
+      "t": "New: choose between the new and original English voice for SacShark in Settings → Voice → On-device voice."
+     },
+     "Improved: speech recognition is more reliable when you hold to talk for a long time.",
+     "Fixed: reminders couldn't be added or viewed properly in Japanese and Korean."
+    ]
+   },
+   "ja": {
+    "items": [
+     "新機能：スペイン語の画面表示。「設定」で切り替えるか、スマートフォンの言語に合わせて表示できます。",
+     "新機能：スペイン語の音声認識と会議メモ。一人ずつ話す場面に向いています。名前、数字、日付はご確認ください。",
+     "新機能：AIサービスに接続する前でも、天気、集中タイマー、リマインダーをすぐに使えます。",
+     {
+      "os": "ios",
+      "t": "新機能：SacSharkの英語音声を、新しい音声と元の音声から選べます。「設定 → 音声 → ローカル音声」で切り替えられます。"
+     },
+     "改善：長く押し続けて話したときの音声認識が安定しました。",
+     "修正：日本語と韓国語の表示で、リマインダーを正しく追加・表示できない問題を修正しました。"
+    ]
+   },
+   "ko": {
+    "items": [
+     "새 기능: 스페인어 화면. '설정'에서 바꾸거나 휴대폰 언어를 따르게 할 수 있습니다.",
+     "새 기능: 스페인어 음성 인식과 회의록. 한 사람씩 말할 때 가장 잘 작동합니다. 이름, 숫자, 날짜를 확인해 주세요.",
+     "새 기능: AI 서비스를 연결하기 전에도 날씨, 집중 타이머, 알림을 바로 사용할 수 있습니다.",
+     {
+      "os": "ios",
+      "t": "새 기능: SacShark의 영어 음성을 새 음성과 기존 음성 중에서 고를 수 있습니다. '설정 → 음성 → 온디바이스 음성'에서 바꿀 수 있습니다."
+     },
+     "개선: 오래 누르고 말할 때 음성 인식이 더 안정적입니다.",
+     "수정: 일본어와 한국어 화면에서 알림을 제대로 추가하거나 볼 수 없던 문제를 해결했습니다."
+    ]
+   },
+   "es": {
+    "items": [
+     "Nuevo: interfaz en español. Cámbiala en Configuración o deja que siga el idioma de tu teléfono.",
+     "Nuevo: reconocimiento de voz y notas de reunión en español. Funcionan mejor cuando habla una persona a la vez. Revisa los nombres, los números y las fechas.",
+     "Nuevo: el clima, el temporizador de concentración y los recordatorios funcionan de inmediato, antes de conectar un servicio de IA.",
+     {
+      "os": "ios",
+      "t": "Nuevo: elige entre la voz nueva y la original de SacShark en inglés en Configuración → Voz → Voz local."
+     },
+     "Mejora: el reconocimiento de voz es más estable cuando mantienes presionado para hablar durante mucho tiempo.",
+     "Corrección: los recordatorios no se podían agregar ni ver bien en japonés y coreano."
+    ]
+   },
+   "tw": {
+    "items": [
+     "新增：西班牙語介面。可在「設定」裡切換，或跟隨手機的系統語言。",
+     "新增：西班牙語語音辨識和會議紀要，適合一次一個人說話。請核對人名、數字和日期。",
+     "新增：還沒連接 AI 服務時，也能直接使用天氣、專注計時和提醒。",
+     {
+      "os": "ios",
+      "t": "新增：SacShark 的英文聲音可選新版或原版，在「設定 → 語音 → 本機語音」裡切換。"
+     },
+     "優化：長時間按住說話時，辨識更穩定。",
+     "修復：日語、韓語介面下，提醒無法正常新增和查看。"
+    ]
+   },
+   "fr": {
+    "items": [
+     "Nouveau : interface en espagnol. Changez de langue dans Settings, ou laissez l’application suivre celle du téléphone.",
+     "Nouveau : reconnaissance vocale et comptes rendus de réunion en espagnol. Ils fonctionnent mieux quand une seule personne parle à la fois. Vérifiez les noms, les chiffres et les dates.",
+     "Nouveau : la météo, le minuteur de concentration et les rappels fonctionnent tout de suite, avant même de connecter un service d’IA.",
+     {
+      "os": "ios",
+      "t": "Nouveau : choisissez entre la nouvelle voix anglaise de SacShark et la voix d’origine dans Settings → Voice → On-device voice."
+     },
+     "Amélioré : la reconnaissance vocale est plus fiable quand vous parlez longtemps en maintenant le bouton.",
+     "Corrigé : les rappels ne pouvaient pas être ajoutés ni affichés correctement en japonais et en coréen."
+    ]
+   }
+  },
+  {
+   "v": "0.7.0",
+   "ios": "2026-12-27",
+   "gp": "2026-12-26",
+   "zh": {
+    "items": [
+     "新增：鲨鱼号。在「设置 → 鲨鱼号」领取专属编号，可分享，也可把备份图存到相册，换手机时用它恢复。",
+     "新增：连接电脑并同步全部内容后，手机和电脑使用同一个鲨鱼号。电脑需更新到 0.7.0。",
+     "新增：收藏品。2027 年 1 月 7 日前使用过 SacShark，即可获得 2027 跨年金币；国际版前 100 位领取鲨鱼号的用户，另获「首批鲨鱼」徽章。",
+     "新增：四款鲨鱼号卡面，以及 2027 新年限定的烟花外圈和思考动画。",
+     "优化：深色模式改为深蓝配色，设置页更简洁。",
+     "优化：说「下周日」「月底」这类日子时，提醒、日程和会议待办会换算成更准确的日期。",
+     "优化：会议纪要第一次没整理好时，会自动再试一次。",
+     "优化：用量页里，百炼改为显示在本应用里用了多少；剩余额度请在百炼官网查看。",
+     "优化：日语和韩语的语音识别结果更整齐，少了多余的空格。",
+     "修复：设置提醒后，「思考中」有时没有及时消失。",
+     {
+      "os": "android",
+      "t": "优化：第一次打开时，会提示大约需要准备多久。"
+     }
+    ]
+   },
+   "en": {
+    "items": [
+     "New: Shark ID. Get your own number in Settings → Shark ID. Share it, or save its backup image to Photos and use it to restore your ID on a new phone.",
+     "New: when your phone is connected to your computer and syncs everything, both use the same Shark ID. The computer needs version 0.7.0.",
+     "New: Collection. Use SacShark by January 7, 2027 to receive the New Year 2027 coin. The first 100 people to get a Shark ID in the international edition also receive the First 100 badge.",
+     "New: four Shark ID card designs, plus a New Year 2027 firework ring and thinking animation.",
+     "Improved: dark mode now uses deep blue, and Settings has a cleaner layout.",
+     "Improved: when you say things like “next Sunday” or “end of the month”, reminders, events and meeting to-dos get more accurate dates.",
+     "Improved: if meeting notes don't come out right the first time, the app tries once more automatically.",
+     "Improved: the Usage page now shows how much of Alibaba Cloud Model Studio you've used in this app. Check the website for what's left.",
+     "Improved: Japanese and Korean speech recognition results are tidier, with fewer stray spaces.",
+     "Fixed: “Thinking…” sometimes stayed on screen after a reminder was set.",
+     {
+      "os": "android",
+      "t": "Improved: the first time you open the app, it tells you about how long setup takes."
+     }
+    ]
+   },
+   "ja": {
+    "items": [
+     "新機能：Shark ID。「設定 → Shark ID」で自分だけの番号を取得できます。共有のほか、バックアップ画像を写真に保存して、機種変更のときに復元できます。",
+     "新機能：パソコンに接続してすべての内容を同期すると、スマートフォンとパソコンで同じShark IDを使えます。パソコン版は0.7.0への更新が必要です。",
+     "新機能：コレクション。2027年1月7日までにSacSharkを使用した方は「2027 新年」コインを獲得できます。国際版で最初にShark IDを取得した100名には「ファースト100」バッジも贈られます。",
+     "新機能：4種類のShark IDカードと、2027 新年限定の花火リング、花火の思考アニメーション。",
+     "改善：ダークモードが濃い青の配色になり、設定画面がすっきりしました。",
+     "改善：「来週の日曜日」「月末」のように話したとき、リマインダー、予定、会議のタスクの日付がより正確になりました。",
+     "改善：会議の要約が一度でうまく作成できなかった場合、自動でもう一度試します。",
+     "改善：使用量のページで、Alibaba Cloud Model Studio はこのアプリでの使用量を表示するようになりました。残量は公式サイトでご確認ください。",
+     "改善：日本語と韓国語の音声認識結果から余分な空白を減らし、読みやすくしました。",
+     "修正：リマインダーを設定したあと、「考え中」の表示が残ることがある問題を修正しました。",
+     {
+      "os": "android",
+      "t": "改善：初めて開いたときに、準備にかかる時間の目安を表示します。"
+     }
+    ]
+   },
+   "ko": {
+    "items": [
+     "신규: Shark ID. ‘설정 → Shark ID’에서 나만의 번호를 받을 수 있습니다. 공유하거나 백업 이미지를 사진에 저장해 두고, 휴대폰을 바꿀 때 복원할 수 있습니다.",
+     "신규: 컴퓨터에 연결해 모든 내용을 동기화하면 휴대폰과 컴퓨터에서 같은 Shark ID를 사용합니다. 컴퓨터는 0.7.0으로 업데이트해야 합니다.",
+     "신규: 컬렉션. 2027년 1월 7일까지 SacShark를 사용하면 ‘2027 새해’ 코인을 받습니다. 국제판에서 Shark ID를 가장 먼저 받은 100명에게는 ‘퍼스트 100’ 배지도 제공됩니다.",
+     "신규: Shark ID 카드 디자인 네 가지와 2027 새해 한정 불꽃 링, 불꽃 생각 애니메이션.",
+     "개선: 다크 모드가 짙은 파란색으로 바뀌고 설정 화면이 더 깔끔해졌습니다.",
+     "개선: ‘다음 주 일요일’, ‘월말’처럼 말해도 미리 알림, 일정, 회의 할 일의 날짜가 더 정확하게 정해집니다.",
+     "개선: 회의 요약이 한 번에 제대로 만들어지지 않으면 자동으로 한 번 더 시도합니다.",
+     "개선: 사용량 페이지에서 Alibaba Cloud Model Studio는 이 앱에서 쓴 양을 보여 줍니다. 남은 양은 공식 사이트에서 확인하세요.",
+     "개선: 일본어와 한국어 음성 인식 결과에서 불필요한 공백을 줄여 더 깔끔해졌습니다.",
+     "수정: 미리 알림을 설정한 뒤 ‘생각 중’ 표시가 남아 있던 문제를 수정했습니다.",
+     {
+      "os": "android",
+      "t": "개선: 앱을 처음 열 때 준비에 걸리는 시간을 알려 줍니다."
+     }
+    ]
+   },
+   "es": {
+    "items": [
+     "Nuevo: Shark ID. Obtén tu propio número en Configuración → Shark ID. Compártelo o guarda su imagen de respaldo en Fotos para recuperarlo en un teléfono nuevo.",
+     "Nuevo: cuando el teléfono está conectado a la computadora y sincroniza todo, ambos usan el mismo Shark ID. La computadora necesita la versión 0.7.0.",
+     "Nuevo: Colección. Usa SacShark a más tardar el 7 de enero de 2027 para recibir la Moneda de Año Nuevo 2027. Las primeras 100 personas en obtener un Shark ID en la edición internacional también reciben la insignia “Primeros 100”.",
+     "Nuevo: cuatro diseños de tarjeta para el Shark ID, además de un anillo de fuegos artificiales y una animación de pensamiento de Año Nuevo 2027.",
+     "Mejora: el modo oscuro ahora usa un azul profundo y la configuración es más clara.",
+     "Mejora: cuando dices “el próximo domingo” o “a fin de mes”, los recordatorios, los eventos y las tareas de las reuniones reciben fechas más precisas.",
+     "Mejora: si las notas de una reunión no salen bien la primera vez, la app lo intenta una vez más automáticamente.",
+     "Mejora: la página Uso ahora muestra cuánto has usado de Alibaba Cloud Model Studio en esta app. Consulta su sitio web para ver lo que te queda.",
+     "Mejora: el reconocimiento de voz en japonés y coreano da textos más limpios, con menos espacios de más.",
+     "Corrección: “Pensando…” a veces seguía en pantalla después de crear un recordatorio.",
+     {
+      "os": "android",
+      "t": "Mejora: la primera vez que abres la app, te dice cuánto tarda aproximadamente la preparación."
+     }
+    ]
+   },
+   "tw": {
+    "items": [
+     "新增：鯊魚號。在「設定 → 鯊魚號」領取專屬編號，可分享，也可把備份圖存到相簿，換手機時用它恢復。",
+     "新增：連接電腦並同步全部內容後，手機和電腦使用同一個鯊魚號。電腦需更新到 0.7.0。",
+     "新增：收藏品。2027 年 1 月 7 日前使用過 SacShark，即可獲得 2027 跨年金幣；國際版前 100 位領取鯊魚號的使用者，另獲「首批鯊魚」徽章。",
+     "新增：四款鯊魚號卡面，以及 2027 新年限定的煙火外圈和思考動畫。",
+     "優化：深色模式改為深藍配色，設定頁更簡潔。",
+     "優化：說「下週日」「月底」這類日子時，提醒、日程和會議待辦會換算成更準確的日期。",
+     "優化：會議紀要第一次沒整理好時，會自動再試一次。",
+     "優化：用量頁裡，百煉改為顯示在本應用程式裡用了多少；剩餘額度請在百煉官網查看。",
+     "優化：日語和韓語的語音辨識結果更整齊，少了多餘的空格。",
+     "修復：設定提醒後，「思考中」有時沒有及時消失。",
+     {
+      "os": "android",
+      "t": "優化：第一次打開時，會提示大約需要準備多久。"
+     }
+    ]
+   },
+   "fr": {
+    "items": [
+     "Nouveau : le Shark ID. Obtenez votre propre numéro dans Settings → Shark ID. Partagez-le, ou enregistrez son image de sauvegarde dans vos photos pour le retrouver sur un nouveau téléphone.",
+     "Nouveau : quand le téléphone est connecté à l’ordinateur et synchronise tout, les deux utilisent le même Shark ID. La version 0.7.0 est nécessaire sur l’ordinateur.",
+     "Nouveau : la collection. Utilisez SacShark avant le 7 janvier 2027 inclus pour recevoir la pièce du Nouvel An 2027. Les 100 premières personnes à obtenir un Shark ID dans l’édition internationale reçoivent aussi le badge « Les 100 premiers ».",
+     "Nouveau : quatre modèles de carte pour le Shark ID, ainsi qu’un anneau de feux d’artifice et une animation de réflexion pour le Nouvel An 2027.",
+     "Amélioré : le mode sombre passe au bleu profond, et les réglages sont plus clairs.",
+     "Amélioré : quand vous dites « dimanche prochain » ou « fin du mois », les rappels, les événements et les tâches de réunion reçoivent une date plus exacte.",
+     "Amélioré : si le compte rendu de réunion n’est pas bon du premier coup, l’application réessaie une fois automatiquement.",
+     "Amélioré : la page Usage indique maintenant ce que vous avez utilisé d’Alibaba Cloud Model Studio dans cette application. Pour connaître le solde restant, consultez son site.",
+     "Amélioré : la reconnaissance vocale en japonais et en coréen donne un texte plus propre, avec moins d’espaces superflus.",
+     "Corrigé : « Thinking… » restait parfois affiché après la création d’un rappel.",
+     {
+      "os": "android",
+      "t": "Amélioré : à la première ouverture, l’application indique combien de temps environ prend la préparation."
+     }
+    ]
+   }
+  },
+  {
+   "v": "0.6.1",
+   "ios": "2026-12-26",
+   "android": "2026-12-27",
+   "zh": {
+    "items": [
+     "新增日语和韩语界面（测试版），可以在「设置」→「显示和语言」里切换。",
+     "「工具」按钮移到主界面顶部，点一下就能打开会议记录、日程、备忘和剪贴板。",
+     "新增停止键：可随时停止正在进行的任务或朗读。",
+     "手机横过来时自动进入全屏，转回竖屏后恢复。双击聊天区域进入全屏时，内容会铺满整个屏幕。",
+     {
+      "os": "ios",
+      "t": "iPhone Duo 外屏新增「单手操作」和「更多内容」两种布局，可以在设置里选择。"
+     },
+     "优化助手等你确认时的判断。"
+    ]
+   },
+   "en": {
+    "items": [
+     "SacShark is now available in Japanese and Korean (beta). Switch under Settings → Display and language.",
+     "The Tools button is now at the top of the home screen, one tap away from meeting notes, schedule, notes and clipboard.",
+     "New Stop button: stop running tasks or reading aloud at any time.",
+     "Turn your phone sideways to go full screen automatically, and turn it back to return. Double-tapping the chat now fills the whole screen.",
+     {
+      "os": "ios",
+      "t": "iPhone Duo: choose between the One-handed and More content layouts for the outer display in Settings."
+     },
+     "Improved how the assistant handles replies while waiting for your confirmation."
+    ]
+   },
+   "ja": {
+    "items": [
+     "日本語と韓国語の表示に対応しました（ベータ版）。「設定」→「表示と言語」で切り替えられます。",
+     "「ツール」ボタンをホーム画面の上部に移しました。会議の記録、予定、メモ、クリップボードをすぐに開けます。",
+     "停止ボタンを追加しました。実行中のタスクや読み上げをいつでも止められます。",
+     "スマートフォンを横向きにすると自動で全画面になり、縦向きに戻すと元に戻ります。チャットをダブルタップしたときは、画面全体に表示されます。",
+     {
+      "os": "ios",
+      "t": "iPhone Duo：外側ディスプレイのレイアウトを、設定で「片手操作」と「表示を広く」から選べます。"
+     },
+     "確認待ちのときの返答の判断を改善しました。"
+    ]
+   },
+   "ko": {
+    "items": [
+     "일본어와 한국어 화면을 지원합니다(베타). '설정' → '화면 및 언어'에서 바꿀 수 있습니다.",
+     "'도구' 버튼을 홈 화면 위쪽으로 옮겼습니다. 회의 기록, 일정, 메모, 클립보드를 바로 열 수 있습니다.",
+     "중지 버튼을 추가했습니다. 진행 중인 작업이나 읽어 주기를 언제든지 멈출 수 있습니다.",
+     "휴대폰을 가로로 돌리면 자동으로 전체 화면이 되고, 세로로 돌리면 원래대로 돌아갑니다. 채팅을 두 번 탭하면 화면 전체에 표시됩니다.",
+     {
+      "os": "ios",
+      "t": "iPhone Duo: 외부 화면 레이아웃을 설정에서 '한 손 조작'과 '넓게 보기' 중에서 선택할 수 있습니다."
+     },
+     "확인을 기다리는 동안 답변을 판단하는 방식을 개선했습니다."
+    ]
+   },
+   "es": {
+    "items": [
+     "SacShark ya está disponible en japonés y coreano (beta). Cambia el idioma en Configuración → Pantalla e idioma.",
+     "El botón Herramientas ahora está en la parte superior de la pantalla principal: con un toque abres las notas de reunión, la agenda, las notas y el portapapeles.",
+     "Nuevo botón para detener: interrumpe en cualquier momento una tarea en curso o la lectura en voz alta.",
+     "Gira el teléfono en horizontal para pasar automáticamente a pantalla completa y vuelve a ponerlo en vertical para salir. Al tocar dos veces el chat, ahora se llena toda la pantalla.",
+     {
+      "os": "ios",
+      "t": "iPhone Duo: elige en Configuración entre las vistas “Con una mano” y “Más contenido” para la pantalla exterior."
+     },
+     "El asistente interpreta mejor tus respuestas mientras espera tu confirmación."
+    ]
+   },
+   "tw": {
+    "items": [
+     "新增日語和韓語介面（測試版），可以在「設定 → 顯示和語言」裡切換。",
+     "「工具」按鈕移到主畫面頂部，點一下就能打開會議記錄、日程、備忘和剪貼簿。",
+     "新增停止鍵：可隨時停止正在進行的任務或朗讀。",
+     "手機橫過來時自動進入全螢幕，轉回直向後恢復。點兩下聊天區域進入全螢幕時，內容會鋪滿整個螢幕。",
+     {
+      "os": "ios",
+      "t": "iPhone Duo 外螢幕新增「單手操作」和「更多內容」兩種版面，可以在設定裡選擇。"
+     },
+     "優化助理等你確認時的判斷。"
+    ]
+   },
+   "fr": {
+    "items": [
+     "Interface disponible en japonais et en coréen (bêta). Changez de langue dans Settings → Display and language.",
+     "Le bouton Tools se trouve maintenant en haut de l’écran principal : un seul geste pour ouvrir les réunions, l’agenda, les notes et le presse-papiers.",
+     "Nouveau bouton d’arrêt : interrompez à tout moment une tâche en cours ou la lecture à voix haute.",
+     "Tournez le téléphone à l’horizontale pour passer automatiquement en plein écran, et remettez-le à la verticale pour revenir. Un double toucher sur la conversation remplit maintenant tout l’écran.",
+     {
+      "os": "ios",
+      "t": "iPhone Duo : choisissez dans les réglages entre les dispositions « One-handed » et « More content » pour l’écran extérieur."
+     },
+     "L’assistant interprète mieux vos réponses quand il attend votre confirmation."
+    ]
+   }
+  },
+  {
+   "v": "0.6.0",
+   "ios": "2026-12-25",
+   "gp": "2026-12-24",
+   "zh": {
+    "items": [
+     "连接电脑：扫码后，在手机上直接使用电脑里的 SacShark。同一个 Wi-Fi 或 Tailscale 都可以，电脑版需要 0.6.0。",
+     "聊天两边同步，合并最近 30 天的内容。清空时可以选择仅清空手机，或同时清空电脑。",
+     "备忘、提醒、日程和记忆自动同步。可以选择同步哪些内容，30 天内可以撤销。",
+     "每台电脑可以单独设置同步范围：全部内容，或仅此电脑的内容。适合公司或共用电脑。",
+     "记录会议时，可以添加笔记、课件和图片。",
+     "手机和电脑上的文件可以互相取，点一下才会传。",
+     "电脑连得上时，任务会优先交给电脑做，结果回到手机聊天里；连不上就由手机做。设为「仅此电脑的内容」的电脑，只在需要用到它时才交给它。可以在「工具」→「我的电脑」里关掉。",
+     "在「我的电脑」里控制电脑的语音唤醒、音量、显示器、锁屏和睡眠。",
+     "剪贴板：保存最近复制的文字，和电脑互通。默认关闭，两边都打开才会互通。",
+     "「收到，我去办」和结果放在同一张卡片里，聊天更短。",
+     "会议页重新排版，「开始记录」更容易找到；离开后也能在主界面看到纪要写到哪一步。",
+     "改善锁屏较久后，打开 App 可能黑屏的问题。"
+    ]
+   },
+   "en": {
+    "items": [
+     "Connect your computer: scan a code to use the SacShark on your computer from your phone, over the same Wi-Fi or Tailscale. Needs version 0.6.0 on your computer.",
+     "Chat syncs both ways, covering the last 30 days. When you clear it, choose just the phone or your computers too.",
+     "Notes, reminders, schedule and memory sync automatically. Choose what to sync, and undo within 30 days.",
+     "Set a sync range for each computer: all content, or this computer only. Useful for work or shared computers.",
+     "Add notes, course files and images while recording a meeting.",
+     "Get files from your computer on your phone, or the other way around. They transfer only when you ask.",
+     "When your computer is reachable, it handles tasks first and the results come back to your phone. Otherwise your phone does them. A computer set to “This computer only” gets a task only when it's needed. You can turn this off under Tools → My computer.",
+     "Control your computer's voice wake-up, volume, display, lock and sleep from My computer.",
+     "Clipboard: keep recently copied text and share it with your computer. Off by default, and shared only when it's on in both places.",
+     "\"Got it, on it\" and the result now share one card, so chats are shorter.",
+     "The meeting page has a new layout, with Start recording easier to find. After you leave, the home screen shows how far along your notes are.",
+     "Improved an issue where the app could open to a black screen after your phone had been locked for a while."
+    ]
+   },
+   "ja": {
+    "items": [
+     "パソコンに接続：コードを読み取ると、パソコンのSacSharkをスマートフォンからそのまま使えます。同じWi-FiまたはTailscaleで接続できます。パソコン側はバージョン0.6.0が必要です。",
+     "チャットを双方向で同期します。対象は直近30日間です。消去するときは、スマートフォンだけか、パソコンも一緒かを選べます。",
+     "メモ、リマインダー、予定、メモリを自動で同期します。同期する項目を選べて、30日以内なら取り消せます。",
+     "パソコンごとに同期範囲を設定できます。「すべての内容」または「このパソコンのみ」から選べ、職場や共用のパソコンに便利です。",
+     "会議の記録中に、メモ、授業資料、画像を追加できます。",
+     "スマートフォンとパソコンのファイルを互いに取り出せます。転送されるのは、タップしたときだけです。",
+     "パソコンに接続できるときは、パソコンが優先してタスクを行い、結果をスマートフォンに返します。接続できないときはスマートフォンが行います。「このパソコンのみ」に設定したパソコンには、必要なときだけ任せます。「ツール」→「マイパソコン」でオフにできます。",
+     "「マイパソコン」から、パソコンの音声起動、音量、ディスプレイ、ロック、スリープを操作できます。",
+     "クリップボード：最近コピーしたテキストを保存し、パソコンと共有できます。初期設定はオフで、両方でオンにしたときだけ共有します。",
+     "「承知しました」という返事と結果を1枚のカードにまとめ、チャットを短くしました。",
+     "会議ページのレイアウトを一新し、「記録を開始」を見つけやすくしました。ページを離れても、議事録の進み具合をホーム画面で確認できます。",
+     "スマートフォンをしばらくロックした後、アプリを開くと画面が黒くなることがある問題を改善しました。"
+    ]
+   },
+   "ko": {
+    "items": [
+     "컴퓨터 연결: 코드를 스캔하면 컴퓨터의 SacShark를 휴대폰에서 바로 사용할 수 있습니다. 같은 Wi-Fi 또는 Tailscale로 연결하며, 컴퓨터에는 0.6.0 버전이 필요합니다.",
+     "채팅이 양쪽에서 동기화됩니다. 최근 30일 내용이 대상입니다. 지울 때는 휴대폰만 지울지 컴퓨터도 함께 지울지 선택할 수 있습니다.",
+     "메모, 미리 알림, 일정, 메모리가 자동으로 동기화됩니다. 동기화할 항목을 선택할 수 있고 30일 안에는 되돌릴 수 있습니다.",
+     "컴퓨터마다 동기화 범위를 설정할 수 있습니다. '모든 내용' 또는 '이 컴퓨터만' 중에서 고를 수 있어 회사나 공용 컴퓨터에 유용합니다.",
+     "회의를 기록하는 동안 메모, 강의 자료, 이미지를 추가할 수 있습니다.",
+     "휴대폰과 컴퓨터의 파일을 서로 가져올 수 있습니다. 직접 누를 때만 전송됩니다.",
+     "컴퓨터에 연결되면 컴퓨터가 먼저 작업을 처리하고 결과를 휴대폰으로 보냅니다. 연결되지 않으면 휴대폰이 처리합니다. '이 컴퓨터만'으로 설정한 컴퓨터에는 필요할 때만 작업을 맡깁니다. '도구' → '내 컴퓨터'에서 끌 수 있습니다.",
+     "'내 컴퓨터'에서 컴퓨터의 음성 호출, 음량, 디스플레이, 잠금, 절전을 제어할 수 있습니다.",
+     "클립보드: 최근 복사한 텍스트를 보관하고 컴퓨터와 공유합니다. 기본값은 꺼짐이며 양쪽에서 모두 켠 경우에만 공유됩니다.",
+     "'알겠습니다'라는 답과 결과를 카드 하나에 담아 채팅이 더 짧아졌습니다.",
+     "회의 페이지의 레이아웃을 새롭게 바꿔 '기록 시작'을 더 쉽게 찾을 수 있습니다. 페이지를 벗어나도 회의록 진행 상황을 홈 화면에서 볼 수 있습니다.",
+     "휴대폰을 오래 잠가 둔 뒤 앱을 열면 검은 화면이 나타날 수 있던 문제를 개선했습니다."
+    ]
+   },
+   "es": {
+    "items": [
+     "Conecta tu computadora: escanea un código para usar desde el teléfono el SacShark de tu computadora, por la misma red Wi-Fi o con Tailscale. La computadora necesita la versión 0.6.0.",
+     "El chat se sincroniza en ambos sentidos y abarca los últimos 30 días. Al borrarlo, elige solo el teléfono o también las computadoras.",
+     "Las notas, los recordatorios, la agenda y la memoria se sincronizan automáticamente. Elige qué sincronizar y deshazlo si quieres en un plazo de 30 días.",
+     "Define el alcance de la sincronización de cada computadora: todo el contenido o solo esta computadora. Útil para computadoras del trabajo o compartidas.",
+     "Agrega notas, materiales de clase e imágenes mientras grabas una reunión.",
+     "Pasa archivos de la computadora al teléfono, o al revés. Solo se transfieren cuando lo pides.",
+     "Cuando se puede conectar con la computadora, ella hace primero las tareas y los resultados vuelven al chat del teléfono. Si no, las hace el teléfono. Una computadora con la opción “Solo esta computadora” recibe una tarea únicamente cuando hace falta. Puedes desactivarlo en Herramientas → Mi computadora.",
+     "Controla desde Mi computadora la activación por voz, el volumen, la pantalla, el bloqueo y la suspensión de tu computadora.",
+     "Portapapeles: guarda los textos copiados hace poco y compártelos con la computadora. Está desactivado de forma predeterminada y solo se comparte si está activado en ambos lados.",
+     "El aviso de que se encarga de la tarea y el resultado ahora van en una sola tarjeta, así que los chats son más cortos.",
+     "La página de reuniones tiene un nuevo diseño y es más fácil encontrar el botón para empezar a grabar. Al salir, la pantalla principal muestra cuánto falta para terminar las notas.",
+     "Mejora en un problema por el que la app podía abrirse con la pantalla en negro después de tener el teléfono bloqueado mucho tiempo."
+    ]
+   },
+   "tw": {
+    "items": [
+     "連接電腦：掃碼後，在手機上直接使用電腦裡的 SacShark。同一個 Wi-Fi 或 Tailscale 都可以，電腦版需要 0.6.0。",
+     "聊天兩邊同步，合併最近 30 天的內容。清空時可以選擇僅清空手機，或同時清空電腦。",
+     "備忘、提醒、日程和記憶自動同步。可以選擇同步哪些內容，30 天內可以復原。",
+     "每台電腦可以單獨設定同步範圍：全部內容，或僅此電腦的內容。適合公司或共用電腦。",
+     "記錄會議時，可以加入筆記、課件和圖片。",
+     "手機和電腦上的檔案可以互相取，點一下才會傳。",
+     "電腦連得上時，任務會優先交給電腦做，結果回到手機聊天裡；連不上就由手機做。設為「僅此電腦的內容」的電腦，只在需要用到它時才交給它。可以在「工具 → 我的電腦」裡關掉。",
+     "在「我的電腦」裡控制電腦的語音喚醒、音量、螢幕、鎖定和睡眠。",
+     "剪貼簿：保存最近複製的文字，和電腦互通。預設關閉，兩邊都打開才會互通。",
+     "「收到，我去辦」和結果放在同一張卡片裡，聊天更短。",
+     "會議頁重新排版，「開始記錄」更容易找到；離開後也能在主畫面看到紀要寫到哪一步。",
+     "改善鎖定較久後，打開 App 可能黑屏的問題。"
+    ]
+   },
+   "fr": {
+    "items": [
+     "Connexion à l’ordinateur : scannez un code pour utiliser depuis votre téléphone le SacShark de votre ordinateur, sur le même réseau Wi-Fi ou avec Tailscale. La version 0.6.0 est nécessaire sur l’ordinateur.",
+     "Les conversations se synchronisent dans les deux sens, sur les 30 derniers jours. Quand vous les effacez, choisissez le téléphone seul ou aussi les ordinateurs.",
+     "Les notes, les rappels, l’agenda et la mémoire se synchronisent automatiquement. Choisissez ce qui est synchronisé, et annulez si besoin dans les 30 jours.",
+     "Réglez l’étendue de la synchronisation pour chaque ordinateur : tout le contenu, ou cet ordinateur uniquement. Pratique pour un ordinateur professionnel ou partagé.",
+     "Ajoutez des notes, des documents de cours et des images pendant l’enregistrement d’une réunion.",
+     "Récupérez sur le téléphone des fichiers de l’ordinateur, et inversement. Ils ne sont transférés que si vous le demandez.",
+     "Quand l’ordinateur est joignable, il s’occupe des tâches en priorité et les résultats reviennent dans la conversation du téléphone. Sinon, le téléphone s’en charge. Un ordinateur réglé sur « This computer only » ne reçoit une tâche que si elle le nécessite. Vous pouvez désactiver cette option dans Tools → My computer.",
+     "Contrôlez l’activation vocale, le volume, l’écran, le verrouillage et la mise en veille de l’ordinateur depuis My computer.",
+     "Presse-papiers : conservez les textes copiés récemment et partagez-les avec l’ordinateur. Désactivé par défaut, et partagé seulement s’il est activé des deux côtés.",
+     "« Got it, on it » et le résultat tiennent maintenant sur une seule carte : les conversations sont plus courtes.",
+     "La page des réunions est réorganisée, et « Start recording » est plus facile à trouver. Quand vous la quittez, l’écran principal indique où en est le compte rendu.",
+     "L’application s’ouvre moins souvent sur un écran noir après un long verrouillage du téléphone."
+    ]
+   }
+  },
+  {
+   "v": "0.4.8",
+   "tf": "2026-12-24",
+   "zh": {
+    "items": [
+     "从电脑同步 Key：电脑上已经接好 AI 的话，扫码就能拿过来。",
+     "聊天字号可以调整，默认改为 15px。",
+     "屏幕上的回复和朗读的内容分开写，看的更完整，听的更简短。",
+     "可以导出和导入数据，换手机时带走聊天和文件。",
+     "声音和语音识别模型下载完会提示。",
+     "修复：先用其他 AI，再换到 Claude 时连不上。"
+    ]
+   },
+   "en": {
+    "items": [
+     "Copy keys from your computer: if AI is already set up there, scan a code to bring your keys over.",
+     "Change the chat text size. The default is now 15px.",
+     "Replies on screen and replies read aloud are written separately: fuller to read, shorter to hear.",
+     "Export and import your data to take chats and files to another phone.",
+     "You are told when voice and speech recognition models finish downloading.",
+     "Fixed: switching to Claude after using another AI could fail to connect."
+    ]
+   },
+   "ja": {
+    "items": [
+     "パソコンからキーをコピー：パソコンでAIを設定済みなら、コードを読み取るだけでキーを取り込めます。",
+     "チャットの文字サイズを変更できます。標準は15pxになりました。",
+     "画面の返信と読み上げる内容を分けて作成します。画面では詳しく、音声では短く伝えます。",
+     "データの書き出しと読み込みに対応し、機種変更のときにチャットとファイルを引き継げます。",
+     "音声モデルと音声認識モデルのダウンロードが終わるとお知らせします。",
+     "修正：ほかのAIを使ったあとClaudeに切り替えると、接続できないことがある問題を修正しました。"
+    ]
+   },
+   "ko": {
+    "items": [
+     "컴퓨터에서 키 복사: 컴퓨터에 AI가 이미 설정되어 있으면 코드를 스캔해 키를 가져올 수 있습니다.",
+     "채팅 글자 크기를 바꿀 수 있습니다. 이제 기본값은 15px입니다.",
+     "화면에 표시되는 답변과 읽어 주는 내용을 따로 작성합니다. 화면에서는 더 자세하게, 음성으로는 더 짧게 전합니다.",
+     "데이터를 내보내고 가져올 수 있어 휴대폰을 바꿀 때 채팅과 파일을 옮길 수 있습니다.",
+     "음성 모델과 음성 인식 모델의 다운로드가 끝나면 알려 줍니다.",
+     "수정: 다른 AI를 사용한 뒤 Claude로 바꾸면 연결되지 않을 수 있던 문제를 고쳤습니다."
+    ]
+   },
+   "es": {
+    "items": [
+     "Copia las claves desde tu computadora: si la IA ya está configurada allí, escanea un código para traer tus claves.",
+     "Cambia el tamaño del texto del chat. Ahora es de 15 px de forma predeterminada.",
+     "Las respuestas en pantalla y las que se leen en voz alta se redactan por separado: más completas para leer y más breves para escuchar.",
+     "Exporta e importa tus datos para llevar los chats y los archivos a otro teléfono.",
+     "La app te avisa cuando terminan de descargarse los modelos de voz y de reconocimiento de voz.",
+     "Corrección: al cambiar a Claude después de usar otra IA, la conexión podía fallar."
+    ]
+   },
+   "tw": {
+    "items": [
+     "從電腦同步 Key：電腦上已經接好 AI 的話，掃碼就能拿過來。",
+     "聊天字級可以調整，預設改為 15px。",
+     "螢幕上的回覆和朗讀的內容分開寫，看的更完整，聽的更簡短。",
+     "可以匯出和匯入資料，換手機時帶走聊天和檔案。",
+     "聲音和語音辨識模型下載完會提示。",
+     "修復：先用其他 AI，再換到 Claude 時連不上。"
+    ]
+   },
+   "fr": {
+    "items": [
+     "Copie des clés depuis l’ordinateur : si l’IA y est déjà configurée, scannez un code pour récupérer vos clés.",
+     "La taille du texte des conversations est réglable. Elle est maintenant de 15 px par défaut.",
+     "Les réponses affichées et les réponses lues à voix haute sont rédigées séparément : plus complètes à lire, plus courtes à écouter.",
+     "Exportez et importez vos données pour emporter vos conversations et vos fichiers sur un autre téléphone.",
+     "Un message vous prévient quand les modèles de voix et de reconnaissance vocale sont téléchargés.",
+     "Corrigé : la connexion pouvait échouer en passant à Claude après avoir utilisé une autre IA."
+    ]
+   }
   }
  ]
 }
