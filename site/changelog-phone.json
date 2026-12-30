@@ -1,62 +1,368 @@
 {
  "versions": [
   {
-   "v": "0.7.5",
+   "v": "0.8.0",
    "android": "2026-12-30",
    "zh": {
     "items": [
-     "新增：跨年倒计时。12 月 31 日 23:50 起在通知里倒数，点开能看烟花。默认关闭，在「设置 → 通知与提醒」里打开；没打开的话，零点会收到一句「新年快乐」。",
-     "新增：雨雪倒计时。快下雨下雪时，通知里显示还有多久开始、几点停。默认关闭，在同一个地方打开。",
-     "新增：「点一下就说话」和「点一下就开始录」，可以放到桌面小组件或下拉快捷按钮里，不用打开 App。",
-     "优化：录会议时，通知里显示录了多久，可以直接暂停、继续和结束。"
+     "新增：新助手「麻薯」。文字回答照常，用猫叫回应，不用下载语音。",
+     "新增：记账。说或输入「午饭 20」就能记上，也可以发小票照片，金额在手机上识别。",
+     "新增：「进度」。连接电脑后，可以看电脑上的训练、渲染和下载到哪了，支持的可以暂停和继续。需要电脑版 0.8.0。",
+     "新增：连接电脑后，电脑顶部卡片里的数字会显示在手机上，比如鼠标、键盘的电量。",
+     "新增：会议里拍的照片，可以识别上面的文字，在手机上完成。",
+     "新增：说「帮我写周报」，根据这一周的备忘、会议纪要和日程写一份，可以修改和复制。",
+     "优化：录音很短或没有声音时，会先问你要不要保留，不会直接用 AI 写纪要。",
+     "优化：顶部卡片改成两行，内容显示完整；长按可以拖动换位置。",
+     "优化：日程页可以一次看两个月，带节假日。",
+     "优化：备忘和收到的文件放在一起，直接问就能找到。",
+     "优化：确认卡片用更直白的说法说明要做什么。"
     ]
    },
    "en": {
     "items": [
-     "New: New Year countdown. Counts down in a notification from 11:50 pm on December 31; tap it for the fireworks. It's off until you turn it on in Settings → Notifications. If it's off, you'll get a short Happy New Year at midnight.",
-     "New: Rain countdown. Shows how long until rain or snow starts and when it should stop. Turn it on in the same place.",
-     "New: Tap to talk and Tap to record, as home screen widgets or Quick Settings buttons. No need to open the app.",
-     "Improved: While recording a meeting, the notification shows the elapsed time and lets you pause, resume or stop."
+     "New: Mochi, a new assistant. Answers in text as usual and responds with cat sounds. No voice download needed.",
+     "New: Expenses. Say or type “lunch 12” to log it, or send a photo of a receipt. The amount is read on your phone.",
+     "New: Progress. Once connected, see how far training, rendering and downloads on your computer have got, and pause or resume the ones that support it. Requires SacShark 0.8.0 on the computer.",
+     "New: Numbers from the cards at the top of your computer now show on your phone, such as mouse and keyboard batteries.",
+     "New: Text in photos you take during a meeting can be recognized, right on your phone.",
+     "New: Say “write my weekly report” to get a draft from the week's notes, meeting summaries and schedule. You can edit and copy it.",
+     "Improved: If a recording is very short or silent, you'll be asked whether to keep it before AI writes any notes.",
+     "Improved: Cards at the top now use two lines so nothing is cut off. Touch and hold a card to move it.",
+     "Improved: The schedule shows two months at a time, with public holidays.",
+     "Improved: Notes and received files are in one place. Just ask to find something.",
+     "Improved: Approval cards explain in plainer words what is about to happen."
     ]
    },
    "es": {
     "items": [
-     "Nuevo: cuenta regresiva de Año Nuevo. Empieza en una notificación a las 23:50 del 31 de diciembre; tócala para ver los fuegos artificiales. Está desactivada hasta que la actives en las notificaciones de Ajustes. Si no la activas, recibirás un breve Feliz Año Nuevo a medianoche.",
-     "Nuevo: cuenta regresiva de lluvia. Muestra cuánto falta para que llueva o nieve y cuándo parará. Se activa en el mismo lugar.",
-     "Nuevo: «Toca para hablar» y «Toca para grabar», como widgets o botones de Ajustes rápidos, sin abrir la app.",
-     "Mejora: al grabar una reunión, la notificación muestra el tiempo transcurrido y permite pausar, reanudar o detener."
+     "Nuevo: Mochi, un nuevo asistente. Responde por escrito como siempre y reacciona con sonidos de gato. No hay que descargar ninguna voz.",
+     "Nuevo: gastos. Di o escribe «almuerzo 12» para registrarlo, o envía la foto de un recibo. El importe se lee en el teléfono.",
+     "Nuevo: Progreso. Con la computadora conectada, consulta cómo van los entrenamientos, renderizados y descargas, y pausa o reanuda los que lo permitan. Requiere SacShark 0.8.0 en la computadora.",
+     "Nuevo: los datos de las tarjetas superiores de la computadora también aparecen en el teléfono, como la batería del ratón y del teclado.",
+     "Nuevo: el texto de las fotos que tomas en una reunión se puede reconocer en el propio teléfono.",
+     "Nuevo: di «escribe mi informe semanal» para obtener un borrador a partir de las notas, los resúmenes de reuniones y la agenda de la semana. Puedes editarlo y copiarlo.",
+     "Mejora: si una grabación es muy corta o no tiene voz, se te preguntará si quieres conservarla antes de que la IA escriba el resumen.",
+     "Mejora: las tarjetas superiores ahora usan dos líneas y no se corta nada. Mantén pulsada una tarjeta para moverla.",
+     "Mejora: la agenda muestra dos meses a la vez, con los días festivos.",
+     "Mejora: las notas y los archivos recibidos están en un solo lugar. Pregunta y los encontrarás.",
+     "Mejora: las tarjetas de confirmación explican con palabras más claras lo que se va a hacer."
     ]
    },
    "ja": {
     "items": [
-     "新機能：年越しカウントダウン。12 月 31 日 23:50 から通知でカウントダウンし、タップすると花火を見られます。初期設定ではオフです。設定の通知の項目でオンにできます。オフの場合は、0 時に「あけましておめでとう」の通知が届きます。",
-     "新機能：雨・雪のカウントダウン。降り始めまでの時間と止む時刻を通知に表示します。同じ場所でオンにできます。",
-     "新機能：「タップして話す」「タップして録音」をホーム画面のウィジェットとクイック設定に追加しました。アプリを開く必要はありません。",
-     "改善：会議の録音中、通知に経過時間を表示し、一時停止、再開、停止ができるようになりました。"
+     "新機能：新しいアシスタント「もち」。返信は文字で表示し、猫の鳴き声で応えます。音声のダウンロードは不要です。",
+     "新機能：支出の記録。「ランチ 1200」と話すか入力するだけで記録できます。レシートの写真を送ることもでき、金額はスマートフォン内で読み取ります。",
+     "新機能：「進行状況」。パソコンに接続すると、学習、レンダリング、ダウンロードの進み具合を確認できます。対応しているものは一時停止と再開ができます。パソコン版 0.8.0 が必要です。",
+     "新機能：接続したパソコンの上部カードの数値を、スマートフォンにも表示します。マウスやキーボードのバッテリー残量などを確認できます。",
+     "新機能：会議中に撮った写真の文字を、スマートフォン内で認識できます。",
+     "新機能：「週報を書いて」と話すと、その週のメモ、議事録、予定から下書きを作成します。編集やコピーもできます。",
+     "改善：録音がとても短い場合や音声がない場合は、AI で議事録を作る前に、残すかどうかを確認します。",
+     "改善：上部のカードを 2 行表示にして、内容が途切れないようにしました。長押しすると並べ替えられます。",
+     "改善：予定ページで 2 か月分と祝日を一度に確認できます。",
+     "改善：メモと受け取ったファイルを 1 か所にまとめました。質問するだけで探せます。",
+     "改善：確認カードで、これから行う内容をよりわかりやすく説明します。"
     ]
    },
    "ko": {
     "items": [
-     "신규: 새해 카운트다운. 12월 31일 23:50부터 알림에서 카운트다운하며, 탭하면 불꽃놀이를 볼 수 있습니다. 기본적으로 꺼져 있으며 설정의 알림 항목에서 켤 수 있습니다. 꺼져 있으면 자정에 새해 인사 알림이 한 번 옵니다.",
-     "신규: 비·눈 카운트다운. 언제 내리기 시작하고 그치는지 알림에 표시합니다. 같은 곳에서 켤 수 있습니다.",
-     "신규: ‘탭하여 말하기’와 ‘탭하여 녹음’을 홈 화면 위젯과 빠른 설정에 추가했습니다. 앱을 열 필요가 없습니다.",
-     "개선: 회의를 녹음하는 동안 알림에 녹음 시간이 표시되고, 바로 일시 정지, 재개, 중지할 수 있습니다."
+     "신규: 새 어시스턴트 ‘모찌’. 답변은 평소처럼 글로 표시하고 고양이 소리로 반응합니다. 음성을 다운로드할 필요가 없습니다.",
+     "신규: 지출 기록. “점심 9000”이라고 말하거나 입력하면 기록됩니다. 영수증 사진을 보내도 되며, 금액은 휴대폰에서 인식합니다.",
+     "신규: ‘진행률’. 컴퓨터에 연결하면 학습, 렌더링, 다운로드가 얼마나 진행됐는지 볼 수 있고, 지원하는 작업은 일시 정지하거나 재개할 수 있습니다. 컴퓨터용 0.8.0이 필요합니다.",
+     "신규: 연결한 컴퓨터의 상단 카드 수치가 휴대폰에도 표시됩니다. 마우스와 키보드 배터리 등을 확인할 수 있습니다.",
+     "신규: 회의 중 찍은 사진의 글자를 휴대폰에서 바로 인식할 수 있습니다.",
+     "신규: “주간 보고서 써 줘”라고 말하면 한 주의 메모, 회의록, 일정을 바탕으로 초안을 작성합니다. 수정하고 복사할 수 있습니다.",
+     "개선: 녹음이 아주 짧거나 소리가 없으면 AI로 회의록을 쓰기 전에 보관할지 먼저 묻습니다.",
+     "개선: 상단 카드를 두 줄로 바꿔 내용이 잘리지 않습니다. 길게 눌러 순서를 바꿀 수 있습니다.",
+     "개선: 일정 페이지에서 두 달과 공휴일을 한 번에 볼 수 있습니다.",
+     "개선: 메모와 받은 파일을 한곳에 모았습니다. 물어보기만 하면 찾을 수 있습니다.",
+     "개선: 확인 카드가 어떤 작업을 할지 더 쉽게 설명합니다."
     ]
    },
    "tw": {
     "items": [
-     "新增：跨年倒數。12 月 31 日 23:50 起在通知裡倒數，點開能看煙火。預設關閉，在「設定 → 通知與提醒」裡打開；沒打開的話，零點會收到一句「新年快樂」。",
-     "新增：雨雪倒數。快下雨下雪時，通知裡顯示還有多久開始、幾點停。預設關閉，在同一個地方打開。",
-     "新增：「點一下就說話」和「點一下就開始錄」，可以放到主畫面小工具或快速設定按鈕裡，不用打開 App。",
-     "優化：錄會議時，通知裡顯示錄了多久，可以直接暫停、繼續和結束。"
+     "新增：新助理「麻薯」。文字回答照常，用貓叫回應，不用下載語音。",
+     "新增：記帳。說或輸入「午飯 20」就能記上，也可以傳收據照片，金額在手機上辨識。",
+     "新增：「進度」。連接電腦後，可以看電腦上的訓練、算圖和下載到哪了，支援的可以暫停和繼續。需要電腦版 0.8.0。",
+     "新增：連接電腦後，電腦頂部卡片裡的數字會顯示在手機上，比如滑鼠、鍵盤的電量。",
+     "新增：會議裡拍的照片，可以辨識上面的文字，在手機上完成。",
+     "新增：說「幫我寫週報」，根據這一週的備忘、會議紀要和日程寫一份，可以修改和複製。",
+     "優化：錄音很短或沒有聲音時，會先問你要不要保留，不會直接用 AI 寫紀要。",
+     "優化：頂部卡片改成兩行，內容顯示完整；長按可以拖動換位置。",
+     "優化：日程頁可以一次看兩個月，帶節假日。",
+     "優化：備忘和收到的檔案放在一起，直接問就能找到。",
+     "優化：確認卡片用更直白的說法說明要做什麼。"
     ]
    },
    "fr": {
     "items": [
-     "Nouveau : compte à rebours du Nouvel An. Il s’affiche dans une notification à partir de 23 h 50 le 31 décembre ; touchez-la pour voir le feu d’artifice. Désactivé par défaut, il s’active dans Settings → Notifications. S’il est désactivé, vous recevez un court message de bonne année à minuit.",
-     "Nouveau : compte à rebours de la pluie. La notification indique dans combien de temps la pluie ou la neige commence et quand elle devrait s’arrêter. Il s’active au même endroit.",
-     "Nouveau : « Tap to talk » et « Tap to record », en widgets sur l’écran d’accueil ou en boutons des réglages rapides, sans ouvrir l’application.",
-     "Amélioré : pendant l’enregistrement d’une réunion, la notification affiche la durée et permet de mettre en pause, de reprendre ou d’arrêter."
+     "Nouveau : Mochi, un nouvel assistant. Il répond par écrit comme d’habitude et réagit en miaulant. Aucune voix à télécharger.",
+     "Nouveau : les dépenses. Dites ou écrivez « lunch 12 » pour en noter une, ou envoyez la photo d’un reçu. Le montant est lu sur votre téléphone.",
+     "Nouveau : « Progress ». Une fois l’ordinateur connecté, voyez où en sont ses entraînements, ses rendus et ses téléchargements, et mettez en pause ou reprenez ceux qui le permettent. Nécessite SacShark 0.8.0 sur l’ordinateur.",
+     "Nouveau : les chiffres des cartes en haut de l’écran de l’ordinateur s’affichent aussi sur le téléphone, comme la batterie de la souris et du clavier.",
+     "Nouveau : le texte des photos prises pendant une réunion peut être reconnu directement sur votre téléphone.",
+     "Nouveau : dites « write my weekly report » pour obtenir un brouillon à partir des notes, des comptes rendus de réunion et des événements de la semaine. Vous pouvez le modifier et le copier.",
+     "Amélioré : si un enregistrement est très court ou silencieux, l’application demande si vous voulez le garder avant que l’IA rédige un compte rendu.",
+     "Amélioré : les cartes du haut passent sur deux lignes et rien n’est coupé. Appuyez longuement sur une carte pour la déplacer.",
+     "Amélioré : la page « Schedule » affiche deux mois à la fois, avec les jours fériés.",
+     "Amélioré : les notes et les fichiers reçus sont au même endroit. Il suffit de demander pour les retrouver.",
+     "Amélioré : les cartes de confirmation expliquent en mots plus simples ce qui va se passer."
+    ]
+   }
+  },
+  {
+   "v": "0.7.5",
+   "ios": "2026-12-30",
+   "android": "2026-12-30",
+   "zh": {
+    "items": [
+     {
+      "os": "ios",
+      "t": "新增：跨年倒计时。零点前最后 10 秒在灵动岛和锁屏倒数，零点放烟花；点进 App 会接着放。需要 iOS 26 或更新版本，关闭「节日装扮」后不显示。"
+     },
+     {
+      "os": "ios",
+      "t": "新增：雨雪倒计时。快下雨下雪时，灵动岛和锁屏显示几点开始、几点停。可以在「设置 → 通知与提醒」里关闭。"
+     },
+     {
+      "os": "ios",
+      "t": "新增：「点一下就说话」和「点一下就开始录」，可以放到桌面小组件、控制中心或操作按钮上。iOS 18 起不用打开 App。"
+     },
+     {
+      "os": "ios",
+      "t": "新增：录会议时，灵动岛和锁屏显示录了多久，可以直接暂停、继续和结束。"
+     },
+     {
+      "os": "android",
+      "t": "新增：跨年倒计时。12 月 31 日 23:50 起在通知里倒数，点开能看烟花。默认关闭，在「设置 → 通知与提醒」里打开；没打开的话，零点会收到一句「新年快乐」。"
+     },
+     {
+      "os": "android",
+      "t": "新增：雨雪倒计时。快下雨下雪时，通知里显示还有多久开始、几点停。默认关闭，在同一个地方打开。"
+     },
+     {
+      "os": "android",
+      "t": "新增：「点一下就说话」和「点一下就开始录」，可以放到桌面小组件或下拉快捷按钮里，不用打开 App。"
+     },
+     {
+      "os": "android",
+      "t": "优化：录会议时，通知里显示录了多久，可以直接暂停、继续和结束。"
+     }
+    ]
+   },
+   "en": {
+    "items": [
+     {
+      "os": "ios",
+      "t": "New: New Year countdown. The last 10 seconds count down in the Dynamic Island and on the Lock Screen, with fireworks at midnight. Open the app and the show continues. Requires iOS 26 or later; hidden when Holiday look is off."
+     },
+     {
+      "os": "ios",
+      "t": "New: Rain countdown. See when rain or snow starts and stops in the Dynamic Island and on the Lock Screen. You can turn it off in Settings → Notifications."
+     },
+     {
+      "os": "ios",
+      "t": "New: Tap to talk and Tap to record, for Home Screen widgets, Control Center and the Action button. On iOS 18 and later, there's no need to open the app."
+     },
+     {
+      "os": "ios",
+      "t": "New: While recording a meeting, the Dynamic Island and Lock Screen show the elapsed time and let you pause, resume or stop."
+     },
+     {
+      "os": "android",
+      "t": "New: New Year countdown. Counts down in a notification from 11:50 pm on December 31; tap it for the fireworks. It's off until you turn it on in Settings → Notifications. If it's off, you'll get a short Happy New Year at midnight."
+     },
+     {
+      "os": "android",
+      "t": "New: Rain countdown. Shows how long until rain or snow starts and when it should stop. Turn it on in the same place."
+     },
+     {
+      "os": "android",
+      "t": "New: Tap to talk and Tap to record, as home screen widgets or Quick Settings buttons. No need to open the app."
+     },
+     {
+      "os": "android",
+      "t": "Improved: While recording a meeting, the notification shows the elapsed time and lets you pause, resume or stop."
+     }
+    ]
+   },
+   "es": {
+    "items": [
+     {
+      "os": "ios",
+      "t": "Nuevo: cuenta atrás de Año Nuevo. Los últimos 10 segundos se cuentan en la Dynamic Island y en la pantalla de bloqueo, con fuegos artificiales a medianoche. Al abrir la app, el espectáculo continúa. Requiere iOS 26 o posterior; no aparece si la decoración festiva está desactivada."
+     },
+     {
+      "os": "ios",
+      "t": "Nuevo: cuenta atrás de lluvia. Muestra a qué hora empieza y termina la lluvia o la nieve en la Dynamic Island y en la pantalla de bloqueo. Puedes desactivarla en Ajustes, en el apartado de notificaciones."
+     },
+     {
+      "os": "ios",
+      "t": "Nuevo: Toca para hablar y Toca para grabar, en widgets de la pantalla de inicio, el centro de control y el botón de acción. En iOS 18 y versiones posteriores no hace falta abrir la app."
+     },
+     {
+      "os": "ios",
+      "t": "Nuevo: al grabar una reunión, la Dynamic Island y la pantalla de bloqueo muestran el tiempo transcurrido y permiten pausar, reanudar o detener."
+     },
+     {
+      "os": "android",
+      "t": "Nuevo: cuenta regresiva de Año Nuevo. Empieza en una notificación a las 23:50 del 31 de diciembre; tócala para ver los fuegos artificiales. Está desactivada hasta que la actives en las notificaciones de Ajustes. Si no la activas, recibirás un breve Feliz Año Nuevo a medianoche."
+     },
+     {
+      "os": "android",
+      "t": "Nuevo: cuenta regresiva de lluvia. Muestra cuánto falta para que llueva o nieve y cuándo parará. Se activa en el mismo lugar."
+     },
+     {
+      "os": "android",
+      "t": "Nuevo: «Toca para hablar» y «Toca para grabar», como widgets o botones de Ajustes rápidos, sin abrir la app."
+     },
+     {
+      "os": "android",
+      "t": "Mejora: al grabar una reunión, la notificación muestra el tiempo transcurrido y permite pausar, reanudar o detener."
+     }
+    ]
+   },
+   "ja": {
+    "items": [
+     {
+      "os": "ios",
+      "t": "新機能：年越しカウントダウン。最後の 10 秒を Dynamic Island とロック画面でカウントダウンし、0 時に花火が上がります。アプリを開くと続きを見られます。iOS 26 以降が必要です。ホリデー装飾をオフにすると表示されません。"
+     },
+     {
+      "os": "ios",
+      "t": "新機能：雨・雪のカウントダウン。降り始める時刻と止む時刻を Dynamic Island とロック画面に表示します。設定の通知の項目でオフにできます。"
+     },
+     {
+      "os": "ios",
+      "t": "新機能：「タップして話す」「タップして録音」をホーム画面のウィジェット、コントロールセンター、アクションボタンに追加できます。iOS 18 以降ではアプリを開く必要はありません。"
+     },
+     {
+      "os": "ios",
+      "t": "新機能：会議の録音中、経過時間を Dynamic Island とロック画面に表示し、一時停止、再開、停止ができます。"
+     },
+     {
+      "os": "android",
+      "t": "新機能：年越しカウントダウン。12 月 31 日 23:50 から通知でカウントダウンし、タップすると花火を見られます。初期設定ではオフです。設定の通知の項目でオンにできます。オフの場合は、0 時に「あけましておめでとう」の通知が届きます。"
+     },
+     {
+      "os": "android",
+      "t": "新機能：雨・雪のカウントダウン。降り始めまでの時間と止む時刻を通知に表示します。同じ場所でオンにできます。"
+     },
+     {
+      "os": "android",
+      "t": "新機能：「タップして話す」「タップして録音」をホーム画面のウィジェットとクイック設定に追加しました。アプリを開く必要はありません。"
+     },
+     {
+      "os": "android",
+      "t": "改善：会議の録音中、通知に経過時間を表示し、一時停止、再開、停止ができるようになりました。"
+     }
+    ]
+   },
+   "ko": {
+    "items": [
+     {
+      "os": "ios",
+      "t": "신규: 새해 카운트다운. 자정 전 마지막 10초를 다이내믹 아일랜드와 잠금 화면에서 세고, 자정에 불꽃놀이가 펼쳐집니다. 앱을 열면 이어서 볼 수 있습니다. iOS 26 이상이 필요하며, 홀리데이 장식을 끄면 표시되지 않습니다."
+     },
+     {
+      "os": "ios",
+      "t": "신규: 비·눈 카운트다운. 비나 눈이 시작되고 그치는 시각을 다이내믹 아일랜드와 잠금 화면에 표시합니다. 설정의 알림 항목에서 끌 수 있습니다."
+     },
+     {
+      "os": "ios",
+      "t": "신규: ‘탭하여 말하기’와 ‘탭하여 녹음’을 홈 화면 위젯, 제어 센터, 동작 버튼에 추가할 수 있습니다. iOS 18 이상에서는 앱을 열 필요가 없습니다."
+     },
+     {
+      "os": "ios",
+      "t": "신규: 회의를 녹음하는 동안 다이내믹 아일랜드와 잠금 화면에 경과 시간이 표시되며, 일시 정지, 다시 시작, 종료할 수 있습니다."
+     },
+     {
+      "os": "android",
+      "t": "신규: 새해 카운트다운. 12월 31일 23:50부터 알림에서 카운트다운하며, 탭하면 불꽃놀이를 볼 수 있습니다. 기본적으로 꺼져 있으며 설정의 알림 항목에서 켤 수 있습니다. 꺼져 있으면 자정에 새해 인사 알림이 한 번 옵니다."
+     },
+     {
+      "os": "android",
+      "t": "신규: 비·눈 카운트다운. 언제 내리기 시작하고 그치는지 알림에 표시합니다. 같은 곳에서 켤 수 있습니다."
+     },
+     {
+      "os": "android",
+      "t": "신규: ‘탭하여 말하기’와 ‘탭하여 녹음’을 홈 화면 위젯과 빠른 설정에 추가했습니다. 앱을 열 필요가 없습니다."
+     },
+     {
+      "os": "android",
+      "t": "개선: 회의를 녹음하는 동안 알림에 녹음 시간이 표시되고, 바로 일시 정지, 재개, 중지할 수 있습니다."
+     }
+    ]
+   },
+   "tw": {
+    "items": [
+     {
+      "os": "ios",
+      "t": "新增：跨年倒數。零點前最後 10 秒在動態島和鎖定畫面倒數，零點放煙火；點進 App 會接著放。需要 iOS 26 或更新版本，關閉「節日裝扮」後不顯示。"
+     },
+     {
+      "os": "ios",
+      "t": "新增：雨雪倒數。快下雨下雪時，動態島和鎖定畫面顯示幾點開始、幾點停。可以在「設定 → 通知與提醒」裡關閉。"
+     },
+     {
+      "os": "ios",
+      "t": "新增：「點一下就說話」和「點一下就開始錄」，可以放到主畫面小工具、控制中心或動作按鈕上。iOS 18 起不用打開 App。"
+     },
+     {
+      "os": "ios",
+      "t": "新增：錄會議時，動態島和鎖定畫面顯示錄了多久，可以直接暫停、繼續和結束。"
+     },
+     {
+      "os": "android",
+      "t": "新增：跨年倒數。12 月 31 日 23:50 起在通知裡倒數，點開能看煙火。預設關閉，在「設定 → 通知與提醒」裡打開；沒打開的話，零點會收到一句「新年快樂」。"
+     },
+     {
+      "os": "android",
+      "t": "新增：雨雪倒數。快下雨下雪時，通知裡顯示還有多久開始、幾點停。預設關閉，在同一個地方打開。"
+     },
+     {
+      "os": "android",
+      "t": "新增：「點一下就說話」和「點一下就開始錄」，可以放到主畫面小工具或快速設定按鈕裡，不用打開 App。"
+     },
+     {
+      "os": "android",
+      "t": "優化：錄會議時，通知裡顯示錄了多久，可以直接暫停、繼續和結束。"
+     }
+    ]
+   },
+   "fr": {
+    "items": [
+     {
+      "os": "ios",
+      "t": "Nouveau : compte à rebours du Nouvel An. Les 10 dernières secondes s’affichent dans la Dynamic Island et sur l’écran verrouillé, avec un feu d’artifice à minuit. Ouvrez l’application pour voir la suite. Nécessite iOS 26 ou une version ultérieure ; masqué si « Holiday look » est désactivé."
+     },
+     {
+      "os": "ios",
+      "t": "Nouveau : compte à rebours de la pluie. La Dynamic Island et l’écran verrouillé indiquent quand la pluie ou la neige commence et s’arrête. Vous pouvez le désactiver dans Settings → Notifications."
+     },
+     {
+      "os": "ios",
+      "t": "Nouveau : « Tap to talk » et « Tap to record », en widgets sur l’écran d’accueil, dans le centre de contrôle ou sur le bouton Action. À partir d’iOS 18, inutile d’ouvrir l’application."
+     },
+     {
+      "os": "ios",
+      "t": "Nouveau : pendant l’enregistrement d’une réunion, la Dynamic Island et l’écran verrouillé affichent la durée et permettent de mettre en pause, de reprendre ou d’arrêter."
+     },
+     {
+      "os": "android",
+      "t": "Nouveau : compte à rebours du Nouvel An. Il s’affiche dans une notification à partir de 23 h 50 le 31 décembre ; touchez-la pour voir le feu d’artifice. Désactivé par défaut, il s’active dans Settings → Notifications. S’il est désactivé, vous recevez un court message de bonne année à minuit."
+     },
+     {
+      "os": "android",
+      "t": "Nouveau : compte à rebours de la pluie. La notification indique dans combien de temps la pluie ou la neige commence et quand elle devrait s’arrêter. Il s’active au même endroit."
+     },
+     {
+      "os": "android",
+      "t": "Nouveau : « Tap to talk » et « Tap to record », en widgets sur l’écran d’accueil ou en boutons des réglages rapides, sans ouvrir l’application."
+     },
+     {
+      "os": "android",
+      "t": "Amélioré : pendant l’enregistrement d’une réunion, la notification affiche la durée et permet de mettre en pause, de reprendre ou d’arrêter."
+     }
     ]
    }
   },
