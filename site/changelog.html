@@ -38,8 +38,15 @@
   .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
   .home img { width:34px; height:34px; }
   h1 { font-size:34px; line-height:1.25; margin:36px 0 8px; }
-  .lead { color:var(--dim); margin:0; }
+  .lead { color:var(--dim); margin:14px 0 0; }
   .lead b { color:var(--fg); font-weight:600; }
+  .which { display:inline-flex; gap:4px; margin:22px 0 0; padding:4px; border:1px solid var(--pill); border-radius:999px; }
+  .which button { background:transparent; color:var(--dim); border:0; border-radius:999px; padding:7px 20px; cursor:pointer; font:inherit; font-size:15px; font-weight:600; }
+  .which button[aria-pressed=true] { background:var(--btn); color:var(--btn-fg); }
+  main:not(.phone) .ph, main.phone .pc { display:none !important; }
+  .on { display:flex; flex-wrap:wrap; gap:6px 8px; margin:10px 0 0; }
+  .on span { background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
+  .only { display:inline-block; border:1px solid var(--pill); border-radius:6px; padding:0 7px; margin-right:7px; font-size:12.5px; line-height:1.55; }
   article { padding:28px 0; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
   .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
   h2 { font-size:22px; line-height:1.3; margin:0; }
@@ -76,9 +83,14 @@
   <a class="home" href="/"><img src="logo.png" alt="">SacShark<span class="zh">口袋鲨鱼</span></a>
   <h1 class="en">Release notes and downloads</h1>
   <h1 class="zh">更新记录与历史版本</h1>
-  <p class="lead en">Installers are kept for recent versions. From 0.2.3 on, an older version updates itself to the latest after you install it. <b>To go back to the version you had before, use Settings → Version in the app instead.</b></p>
-  <p class="lead zh">最近几个版本提供安装包。从 0.2.3 开始，旧版本装好后会自动更新到最新版。<b>只是想退回之前用的版本，请在软件的「设置 → 版本」里回滚。</b></p>
-  <div id="list" aria-live="polite"></div>
+  <div class="which" role="group"><button data-w=""><span class="en">Computer</span><span class="zh">电脑版</span></button><button data-w="phone"><span class="en">Phone</span><span class="zh">手机版</span></button></div>
+  <p class="lead en pc">Installers are kept for recent versions. From 0.2.3 on, an older version updates itself to the latest after you install it. <b>To go back to the version you had before, use Settings → Version in the app instead.</b></p>
+  <p class="lead zh pc">最近几个版本提供安装包。从 0.2.3 开始，旧版本装好后会自动更新到最新版。<b>只是想退回之前用的版本，请在软件的「设置 → 版本」里回滚。</b></p>
+  <p class="lead en ph">For iPhone, iPad and Android. Phone and computer versions are numbered separately, so the same number can mean different changes.</p>
+  <p class="lead zh ph">适用于 iPhone、iPad 和安卓。手机版和电脑版的版本号各走各的，号码一样，内容也可能不同。</p>
+  <div class="get ph"><a href="/ios"><span class="en">iPhone and iPad</span><span class="zh">iPhone 和 iPad 版</span></a><a href="/android"><span class="en">Android</span><span class="zh">安卓版</span></a></div>
+  <div id="list" class="pc" aria-live="polite"></div>
+  <div id="plist" class="ph" aria-live="polite"></div>
   <p class="gone"><a href="mailto:feedback@sacshark.com" data-feedback><span class="en">Problem with a version? Tell us</span><span class="zh">某个版本有问题？告诉我们</span></a></p>
 </main>
 <script src="feedback.js" defer></script>
@@ -115,6 +127,25 @@
       });
       var at = /^#v[\d.]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView();
     }).catch(function(){ box.appendChild(el('p', 'gone', L('更新记录没有加载出来，请刷新重试。', "The release notes didn't load. Please refresh and try again."))); });
+    // 手机版：内容来自 changelog-phone.json。ios / android 是各自上架的日期，没上架的不写
+    var main = document.querySelector('main'), pl = document.getElementById('plist'), got = 0;
+    function when(d){ return new Date(d + 'T12:00:00').toLocaleDateString(zh ? 'zh-CN' : own ? document.documentElement.lang : 'en-US', { month: 'long', day: 'numeric' }); }
+    function phone(){ if (got) return; got = 1;
+      fetch('/changelog-phone.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+        j.versions.forEach(function(x, i){
+          var t = zh ? x.zh : (own && x[own]) || x.en, a = el('article', i ? '' : 'latest'), top = el('div', 'top'), on = el('div', 'on'), ul = el('ul'); a.id = 'phone-v' + x.v;
+          top.appendChild(el('h2', '', 'v' + x.v)); a.appendChild(top);
+          if (x.ios) on.appendChild(el('span', '', 'iPhone · ' + when(x.ios))); if (x.android) on.appendChild(el('span', '', L('安卓', 'Android') + ' · ' + when(x.android))); a.appendChild(on);
+          t.items.forEach(function(s){ var li = el('li', '', s.t || s); if (s.os && x.ios && x.android) li.insertBefore(el('small', 'only', s.os === 'ios' ? L('仅 iPhone', 'iPhone only') : L('仅安卓', 'Android only')), li.firstChild); ul.appendChild(li); });   // 两端都上线后，只有一端有的才标
+          if (t.items.length > 5 && i > 1 && location.hash !== '#' + a.id) { var de = el('details'); de.appendChild(el('summary', '', L('更新内容（{0} 项）', "What's new ({0})").replace('{0}', t.items.length))); de.appendChild(ul); a.appendChild(de); } else a.appendChild(ul);
+          pl.appendChild(a);
+        });
+        var at = /^#phone-v[\d.]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView();
+      }).catch(function(){ got = 0; pl.textContent = ''; pl.appendChild(el('p', 'gone', L('更新记录没有加载出来，请刷新重试。', "The release notes didn't load. Please refresh and try again."))); });
+    }
+    function pick(w){ main.classList.toggle('phone', w === 'phone'); document.querySelectorAll('.which button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.w === w); }); if (w) phone(); }
+    document.querySelectorAll('.which button').forEach(function(b){ b.onclick = function(){ history.replaceState(null, '', b.dataset.w ? '#phone' : location.pathname + location.search); pick(b.dataset.w); }; });
+    function fromHash(){ pick(/^#phone/.test(location.hash) ? 'phone' : ''); } addEventListener('hashchange', fromHash); fromHash();
   })();
 </script>
 </body>

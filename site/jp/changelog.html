@@ -38,8 +38,15 @@
   .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
   .home img { width:34px; height:34px; }
   h1 { font-size:34px; line-height:1.25; margin:36px 0 8px; }
-  .lead { color:var(--dim); margin:0; }
+  .lead { color:var(--dim); margin:14px 0 0; }
   .lead b { color:var(--fg); font-weight:600; }
+  .which { display:inline-flex; gap:4px; margin:22px 0 0; padding:4px; border:1px solid var(--pill); border-radius:999px; }
+  .which button { background:transparent; color:var(--dim); border:0; border-radius:999px; padding:7px 20px; cursor:pointer; font:inherit; font-size:15px; font-weight:600; }
+  .which button[aria-pressed=true] { background:var(--btn); color:var(--btn-fg); }
+  main:not(.phone) .ph, main.phone .pc { display:none !important; }
+  .on { display:flex; flex-wrap:wrap; gap:6px 8px; margin:10px 0 0; }
+  .on span { background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
+  .only { display:inline-block; border:1px solid var(--pill); border-radius:6px; padding:0 7px; margin-right:7px; font-size:12.5px; line-height:1.55; }
   article { padding:28px 0; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
   .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
   h2 { font-size:22px; line-height:1.3; margin:0; }
@@ -67,7 +74,7 @@
   // 这页由 scripts/site-lang.mjs 生成，别直接改
   (function(){ document.documentElement.className = 'en ja'; var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
 </script>
-<script>window.SITE_LANG='ja';window.SITE_T={"Close":"閉じる","Feedback":"フィードバック","Trouble installing, something broken, or a feature you want? Just say it.":"インストールできない、動きがおかしい、こんな機能がほしいなど、何でもお寄せください。","Your feedback":"フィードバックの内容","Write here. If you saw an error, please include what it said":"こちらにご記入ください。エラーが表示された場合は、エラーメッセージもご記入ください。","Contact":"連絡先","Email or other contact (optional)":"メールアドレスなど（任意）","Send":"送信","Include your system and browser to help track down problems: ":"原因を調べるため、OSとブラウザーの情報を添える：",", ":"、","English":"日本語","Please write something first":"フィードバックを入力してください","Sending…":"送信中…","✓ Sent. Thank you!":"✓ 送信しました。ありがとうございます","Too many messages. Try again in a minute":"送信回数が多すぎます。1分ほどたってからお試しください","Couldn't send. ":"送信できませんでした。","SacShark feedback":"SacSharkのフィードバック","Email it instead":"メールで送る","Click to skip the countdown":"クリックでカウントダウンをスキップ","Click to close":"クリックで閉じる","Sound on":"サウンド：オン","Sound off":"サウンド：オフ","New Year countdown":"年越しカウントダウン","Happy New Year":"あけましておめでとう","Fireworks":"花火を上げる","Send fireworks":"花火を贈る","Turn off":"飾りをオフ","Holiday look":"ホリデーの飾り","Windows":"Windows版","Mac":"Mac版","Latest":"最新版","The installer for this version is no longer available.":"このバージョンのインストーラーは配布を終了しました。","What's new ({0})":"変更点（{0}件）","The release notes didn't load. Please refresh and try again.":"リリースノートを読み込めませんでした。ページを再読み込みしてください。"}</script>
+<script>window.SITE_LANG='ja';window.SITE_T={"iPhone only":"iPhoneのみ","Android only":"Androidのみ","Close":"閉じる","Feedback":"フィードバック","Trouble installing, something broken, or a feature you want? Just say it.":"インストールできない、動きがおかしい、こんな機能がほしいなど、何でもお寄せください。","Your feedback":"フィードバックの内容","Write here. If you saw an error, please include what it said":"こちらにご記入ください。エラーが表示された場合は、エラーメッセージもご記入ください。","Contact":"連絡先","Email or other contact (optional)":"メールアドレスなど（任意）","Send":"送信","Include your system and browser to help track down problems: ":"原因を調べるため、OSとブラウザーの情報を添える：",", ":"、","English":"日本語","Please write something first":"フィードバックを入力してください","Sending…":"送信中…","✓ Sent. Thank you!":"✓ 送信しました。ありがとうございます","Too many messages. Try again in a minute":"送信回数が多すぎます。1分ほどたってからお試しください","Couldn't send. ":"送信できませんでした。","SacShark feedback":"SacSharkのフィードバック","Email it instead":"メールで送る","Click to skip the countdown":"クリックでカウントダウンをスキップ","Click to close":"クリックで閉じる","Sound on":"サウンド：オン","Sound off":"サウンド：オフ","New Year countdown":"年越しカウントダウン","Happy New Year":"あけましておめでとう","Fireworks":"花火を上げる","Send fireworks":"花火を贈る","Turn off":"飾りをオフ","Holiday look":"ホリデーの飾り","Windows":"Windows版","Mac":"Mac版","Latest":"最新版","The installer for this version is no longer available.":"このバージョンのインストーラーは配布を終了しました。","What's new ({0})":"変更点（{0}件）","The release notes didn't load. Please refresh and try again.":"リリースノートを読み込めませんでした。ページを再読み込みしてください。"}</script>
 </head>
 <body>
 <div class="langsw"><button class="theme" id="themeBtn"></button></div>
@@ -76,9 +83,14 @@
   <a class="home" href="/jp"><img src="/logo.png" alt="">SacShark</a>
   <h1 class="en">リリースノートとダウンロード</h1>
   
-  <p class="lead en">最近リリースされたバージョンのインストーラーを配布しています。バージョン0.2.3以降は、旧バージョンをインストールしても自動的に最新版に更新されます。<b>元のバージョンに戻すには、アプリの「設定」→「バージョン」を選択してください。</b></p>
+  <div class="which" role="group"><button data-w=""><span class="en">パソコン版</span></button><button data-w="phone"><span class="en">スマートフォン版</span></button></div>
+  <p class="lead en pc">最近リリースされたバージョンのインストーラーを配布しています。バージョン0.2.3以降は、旧バージョンをインストールしても自動的に最新版に更新されます。<b>元のバージョンに戻すには、アプリの「設定」→「バージョン」を選択してください。</b></p>
   
-  <div id="list" aria-live="polite"></div>
+  <p class="lead en ph">iPhone・iPad・Android向けです。スマートフォン版とパソコン版のバージョン番号は別々のため、同じ番号でも内容が異なることがあります。</p>
+  
+  <div class="get ph"><a href="/jp/ios"><span class="en">iPhone・iPad版</span></a><a href="/jp/android"><span class="en">Android版</span></a></div>
+  <div id="list" class="pc" aria-live="polite"></div>
+  <div id="plist" class="ph" aria-live="polite"></div>
   <p class="gone"><a href="mailto:feedback@sacshark.com" data-feedback><span class="en">バージョンに問題があったら、お知らせください</span></a></p>
 </main>
 <script src="/feedback.js" defer></script>
@@ -115,6 +127,25 @@
       });
       var at = /^#v[\d.]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView();
     }).catch(function(){ box.appendChild(el('p', 'gone', L('更新记录没有加载出来，请刷新重试。', "The release notes didn't load. Please refresh and try again."))); });
+    // 手机版：内容来自 changelog-phone.json。ios / android 是各自上架的日期，没上架的不写
+    var main = document.querySelector('main'), pl = document.getElementById('plist'), got = 0;
+    function when(d){ return new Date(d + 'T12:00:00').toLocaleDateString(zh ? 'zh-CN' : own ? document.documentElement.lang : 'en-US', { month: 'long', day: 'numeric' }); }
+    function phone(){ if (got) return; got = 1;
+      fetch('/changelog-phone.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+        j.versions.forEach(function(x, i){
+          var t = zh ? x.zh : (own && x[own]) || x.en, a = el('article', i ? '' : 'latest'), top = el('div', 'top'), on = el('div', 'on'), ul = el('ul'); a.id = 'phone-v' + x.v;
+          top.appendChild(el('h2', '', 'v' + x.v)); a.appendChild(top);
+          if (x.ios) on.appendChild(el('span', '', 'iPhone · ' + when(x.ios))); if (x.android) on.appendChild(el('span', '', L('安卓', 'Android') + ' · ' + when(x.android))); a.appendChild(on);
+          t.items.forEach(function(s){ var li = el('li', '', s.t || s); if (s.os && x.ios && x.android) li.insertBefore(el('small', 'only', s.os === 'ios' ? L('仅 iPhone', 'iPhone only') : L('仅安卓', 'Android only')), li.firstChild); ul.appendChild(li); });   // 两端都上线后，只有一端有的才标
+          if (t.items.length > 5 && i > 1 && location.hash !== '#' + a.id) { var de = el('details'); de.appendChild(el('summary', '', L('更新内容（{0} 项）', "What's new ({0})").replace('{0}', t.items.length))); de.appendChild(ul); a.appendChild(de); } else a.appendChild(ul);
+          pl.appendChild(a);
+        });
+        var at = /^#phone-v[\d.]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView();
+      }).catch(function(){ got = 0; pl.textContent = ''; pl.appendChild(el('p', 'gone', L('更新记录没有加载出来，请刷新重试。', "The release notes didn't load. Please refresh and try again."))); });
+    }
+    function pick(w){ main.classList.toggle('phone', w === 'phone'); document.querySelectorAll('.which button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.w === w); }); if (w) phone(); }
+    document.querySelectorAll('.which button').forEach(function(b){ b.onclick = function(){ history.replaceState(null, '', b.dataset.w ? '#phone' : location.pathname + location.search); pick(b.dataset.w); }; });
+    function fromHash(){ pick(/^#phone/.test(location.hash) ? 'phone' : ''); } addEventListener('hashchange', fromHash); fromHash();
   })();
 </script>
 </body>

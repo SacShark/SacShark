@@ -1,0 +1,429 @@
+{
+ "versions": [
+  {
+   "v": "0.7.5",
+   "android": "2026-12-30",
+   "zh": {
+    "items": [
+     "新增：跨年倒计时。12 月 31 日 23:50 起在通知里倒数，点开能看烟花。默认关闭，在「设置 → 通知与提醒」里打开；没打开的话，零点会收到一句「新年快乐」。",
+     "新增：雨雪倒计时。快下雨下雪时，通知里显示还有多久开始、几点停。默认关闭，在同一个地方打开。",
+     "新增：「点一下就说话」和「点一下就开始录」，可以放到桌面小组件或下拉快捷按钮里，不用打开 App。",
+     "优化：录会议时，通知里显示录了多久，可以直接暂停、继续和结束。"
+    ]
+   },
+   "en": {
+    "items": [
+     "New: New Year countdown. Counts down in a notification from 11:50 pm on December 31; tap it for the fireworks. It's off until you turn it on in Settings → Notifications. If it's off, you'll get a short Happy New Year at midnight.",
+     "New: Rain countdown. Shows how long until rain or snow starts and when it should stop. Turn it on in the same place.",
+     "New: Tap to talk and Tap to record, as home screen widgets or Quick Settings buttons. No need to open the app.",
+     "Improved: While recording a meeting, the notification shows the elapsed time and lets you pause, resume or stop."
+    ]
+   },
+   "es": {
+    "items": [
+     "Nuevo: cuenta regresiva de Año Nuevo. Empieza en una notificación a las 23:50 del 31 de diciembre; tócala para ver los fuegos artificiales. Está desactivada hasta que la actives en las notificaciones de Ajustes. Si no la activas, recibirás un breve Feliz Año Nuevo a medianoche.",
+     "Nuevo: cuenta regresiva de lluvia. Muestra cuánto falta para que llueva o nieve y cuándo parará. Se activa en el mismo lugar.",
+     "Nuevo: «Toca para hablar» y «Toca para grabar», como widgets o botones de Ajustes rápidos, sin abrir la app.",
+     "Mejora: al grabar una reunión, la notificación muestra el tiempo transcurrido y permite pausar, reanudar o detener."
+    ]
+   },
+   "ja": {
+    "items": [
+     "新機能：年越しカウントダウン。12 月 31 日 23:50 から通知でカウントダウンし、タップすると花火を見られます。初期設定ではオフです。設定の通知の項目でオンにできます。オフの場合は、0 時に「あけましておめでとう」の通知が届きます。",
+     "新機能：雨・雪のカウントダウン。降り始めまでの時間と止む時刻を通知に表示します。同じ場所でオンにできます。",
+     "新機能：「タップして話す」「タップして録音」をホーム画面のウィジェットとクイック設定に追加しました。アプリを開く必要はありません。",
+     "改善：会議の録音中、通知に経過時間を表示し、一時停止、再開、停止ができるようになりました。"
+    ]
+   },
+   "ko": {
+    "items": [
+     "신규: 새해 카운트다운. 12월 31일 23:50부터 알림에서 카운트다운하며, 탭하면 불꽃놀이를 볼 수 있습니다. 기본적으로 꺼져 있으며 설정의 알림 항목에서 켤 수 있습니다. 꺼져 있으면 자정에 새해 인사 알림이 한 번 옵니다.",
+     "신규: 비·눈 카운트다운. 언제 내리기 시작하고 그치는지 알림에 표시합니다. 같은 곳에서 켤 수 있습니다.",
+     "신규: ‘탭하여 말하기’와 ‘탭하여 녹음’을 홈 화면 위젯과 빠른 설정에 추가했습니다. 앱을 열 필요가 없습니다.",
+     "개선: 회의를 녹음하는 동안 알림에 녹음 시간이 표시되고, 바로 일시 정지, 재개, 중지할 수 있습니다."
+    ]
+   },
+   "tw": {
+    "items": [
+     "新增：跨年倒數。12 月 31 日 23:50 起在通知裡倒數，點開能看煙火。預設關閉，在「設定 → 通知與提醒」裡打開；沒打開的話，零點會收到一句「新年快樂」。",
+     "新增：雨雪倒數。快下雨下雪時，通知裡顯示還有多久開始、幾點停。預設關閉，在同一個地方打開。",
+     "新增：「點一下就說話」和「點一下就開始錄」，可以放到主畫面小工具或快速設定按鈕裡，不用打開 App。",
+     "優化：錄會議時，通知裡顯示錄了多久，可以直接暫停、繼續和結束。"
+    ]
+   },
+   "fr": {
+    "items": [
+     "Nouveau : compte à rebours du Nouvel An. Il s’affiche dans une notification à partir de 23 h 50 le 31 décembre ; touchez-la pour voir le feu d’artifice. Désactivé par défaut, il s’active dans Settings → Notifications. S’il est désactivé, vous recevez un court message de bonne année à minuit.",
+     "Nouveau : compte à rebours de la pluie. La notification indique dans combien de temps la pluie ou la neige commence et quand elle devrait s’arrêter. Il s’active au même endroit.",
+     "Nouveau : « Tap to talk » et « Tap to record », en widgets sur l’écran d’accueil ou en boutons des réglages rapides, sans ouvrir l’application.",
+     "Amélioré : pendant l’enregistrement d’une réunion, la notification affiche la durée et permet de mettre en pause, de reprendre ou d’arrêter."
+    ]
+   }
+  },
+  {
+   "v": "0.7.4",
+   "ios": "2026-12-29",
+   "android": "2026-12-29",
+   "zh": {
+    "items": [
+     "新增：不方便扫码时，在手机上输入电脑显示的 6 位数字就能连接，不用再填地址。手机和电脑要在同一个 Wi-Fi，需要电脑版 0.7.4 或更高版本。",
+     "优化：项目窗口断线时发的话会留在输入框里，连上后自动发出去。隔了 10 分钟以上才连上，或者不确定有没有送到的，由你决定要不要再发。",
+     "优化：聊天很长的项目窗口打开更快。先显示最近一段，往上翻会接着显示更早的内容。",
+     "优化：助手要删除文件时，会单独请你确认，并列出会删哪些。",
+     "优化：几张确认卡片同时等着时，说「可以」会先问你是哪一张。",
+     "优化：因为当时没有打开 App 而错过的定时任务，晚了 10 分钟以上会先问你还做不做。只提醒一声的不受影响。",
+     "优化：助手自己安排到点自动去办的事时，会先出一张卡片，你点「同意」才生效。",
+     "优化：App 重新打开后，排队的任务还在，会先问你要不要接着做。",
+     "优化：在会议里添加课件或图片时，看起来像机密文件的会先问你。",
+     "修复：「可是」「没问题吧」这类话，有时会被当成同意。",
+     "修复：夏令时切换或换了时区后，重复提醒的时间会变。",
+     "修复：魔搭免费额度的说明不对。每天登录一次魔搭网站才会发放，用量页可以直接打开领取页。",
+     {
+      "os": "android",
+      "t": "修复：从官网安装的版本，更新下载完后，卡片有时一直停在「正在后台下载」。"
+     }
+    ]
+   },
+   "en": {
+    "items": [
+     "New: can't scan the code? Enter the 6 digits shown on your computer. You no longer need to type its address. Your phone and computer must be on the same Wi-Fi, with SacShark 0.7.4 or later on the computer.",
+     "Improved: messages you send from a project window while disconnected stay in the text box and are sent once it reconnects. If more than 10 minutes have passed, or it isn't clear whether a message arrived, you decide whether to send it again.",
+     "Improved: project windows with long chats open faster. The latest part shows first, and earlier messages load as you scroll up.",
+     "Improved: when the assistant wants to delete files, it asks you separately and lists what will be deleted.",
+     "Improved: if several confirmation cards are waiting and you say \"OK\", SacShark asks which one you mean.",
+     "Improved: if a scheduled task is more than 10 minutes late because the app wasn't open, SacShark asks whether you still want it done. Simple reminders are not affected.",
+     "Improved: when the assistant schedules a task on its own, you get a card first. The task is set only after you choose Agree.",
+     "Improved: tasks waiting in line are kept when the app reopens, and SacShark asks whether to continue.",
+     "Improved: when you add a course file or picture to a meeting, SacShark asks first if it looks confidential.",
+     "Fixed: phrases such as \"is it OK?\" were sometimes taken as a yes.",
+     "Fixed: repeating reminders could shift to a different time after a clock change or a move to another time zone.",
+     "Fixed: the note about ModelScope's free credits was wrong. You get them by signing in to its website once a day, and the usage page now links to it.",
+     {
+      "os": "android",
+      "t": "Fixed: in the version from our website, the card sometimes stayed on \"Downloading in the background\" after an update had finished downloading."
+     }
+    ]
+   },
+   "es": {
+    "items": [
+     "Nuevo: si no puedes escanear el código, escribe los 6 dígitos que aparecen en la computadora. Ya no hace falta escribir la dirección. El teléfono y la computadora deben estar en la misma red Wi-Fi, con SacShark 0.7.4 o posterior en la computadora.",
+     "Mejorado: los mensajes que envías desde una ventana de proyecto sin conexión se quedan en el cuadro de texto y se envían al reconectarse. Si pasaron más de 10 minutos, o no está claro si un mensaje llegó, tú decides si se vuelve a enviar.",
+     "Mejorado: las ventanas de proyecto con chats largos se abren más rápido. Primero aparece la parte más reciente y, al desplazarte hacia arriba, se carga lo anterior.",
+     "Mejorado: cuando el asistente quiere eliminar archivos, te lo pregunta por separado y muestra la lista de lo que se eliminará.",
+     "Mejorado: si hay varias tarjetas de confirmación en espera y dices “sí”, SacShark pregunta a cuál te refieres.",
+     "Mejorado: si una tarea programada se retrasa más de 10 minutos porque la app no estaba abierta, SacShark pregunta si aún quieres hacerla. Los recordatorios simples no cambian.",
+     "Mejorado: cuando el asistente programa una tarea por su cuenta, primero aparece una tarjeta. La tarea se activa solo cuando la aceptas.",
+     "Mejorado: las tareas en cola se conservan al volver a abrir la app, y SacShark pregunta si quieres continuar.",
+     "Mejorado: al agregar un archivo de clase o una imagen a una reunión, SacShark pregunta primero si parece confidencial.",
+     "Corregido: frases como “¿está bien?” a veces se tomaban como un sí.",
+     "Corregido: los recordatorios repetidos podían cambiar de hora con el horario de verano o al pasar a otra zona horaria.",
+     "Corregido: la explicación de los créditos gratuitos de ModelScope era incorrecta. Se reciben al iniciar sesión en su sitio web una vez al día, y ahora puedes abrirlo desde la página de uso.",
+     {
+      "os": "android",
+      "t": "Corregido: en la versión de nuestro sitio web, a veces la tarjeta seguía en “Descargando en segundo plano” cuando la actualización ya se había descargado."
+     }
+    ]
+   },
+   "ja": {
+    "items": [
+     "新機能：コードを読み取れないときは、パソコンに表示される6桁の数字を入力するだけで接続できます。アドレスの入力は不要です。スマートフォンとパソコンを同じWi-Fiにつないでください。パソコン版0.7.4以降が必要です。",
+     "改善：プロジェクト画面で接続が切れている間に送ったメッセージは入力欄に残り、再接続すると自動で送信されます。10分以上たっている場合や、届いたかどうか分からない場合は、もう一度送るかどうかを選べます。",
+     "改善：長いチャットのプロジェクト画面が速く開くようになりました。最新の部分を先に表示し、上にスクロールすると以前の内容を読み込みます。",
+     "改善：アシスタントがファイルを削除するときは、対象の一覧を示して個別に確認します。",
+     "改善：複数の確認カードが待っているときに「いいよ」と言うと、どのカードのことかを確認します。",
+     "改善：アプリを開いていなかったために10分以上遅れた予定の作業は、実行するかどうかを先に確認します。お知らせだけのリマインダーは対象外です。",
+     "改善：アシスタントが自分で作業を予約するときは、先にカードを表示します。「同意」を押すと有効になります。",
+     "改善：アプリを開き直しても順番待ちの作業は残り、続けるかどうかを確認します。",
+     "改善：会議に資料や画像を追加するとき、機密と思われるものは先に確認します。",
+     "修正：「大丈夫かな？」のような言葉が、同意と受け取られることがある問題を修正しました。",
+     "修正：夏時間の切り替えやタイムゾーンの変更後に、繰り返しリマインダーの時刻がずれる問題を修正しました。",
+     "修正：ModelScopeの無料クレジットの説明が誤っていました。サイトに1日1回ログインすると付与されます。使用状況の画面から受け取りページを開けます。",
+     {
+      "os": "android",
+      "t": "修正：公式サイト版で、更新のダウンロードが終わってもカードが「バックグラウンドでダウンロードしています」のままになることがある問題を修正しました。"
+     }
+    ]
+   },
+   "ko": {
+    "items": [
+     "새 기능: 코드를 스캔하기 어려우면 컴퓨터에 표시된 숫자 6자리만 입력해 연결할 수 있습니다. 주소는 입력하지 않아도 됩니다. 휴대폰과 컴퓨터가 같은 Wi-Fi에 있어야 하며, 컴퓨터용 0.7.4 이상이 필요합니다.",
+     "개선: 프로젝트 창에서 연결이 끊긴 동안 보낸 메시지는 입력란에 남아 있다가 다시 연결되면 자동으로 전송됩니다. 10분 넘게 지났거나 전달됐는지 확실하지 않으면 다시 보낼지 직접 선택합니다.",
+     "개선: 대화가 긴 프로젝트 창이 더 빨리 열립니다. 최근 부분을 먼저 표시하고, 위로 스크롤하면 이전 내용을 불러옵니다.",
+     "개선: 어시스턴트가 파일을 삭제할 때는 삭제할 항목을 보여 주고 따로 확인합니다.",
+     "개선: 확인 카드가 여러 장 기다리고 있을 때 '좋아'라고 말하면 어느 카드인지 먼저 묻습니다.",
+     "개선: 앱이 열려 있지 않아 10분 넘게 늦어진 예약 작업은 지금 할지 먼저 묻습니다. 단순 알림에는 적용되지 않습니다.",
+     "개선: 어시스턴트가 스스로 작업을 예약할 때는 먼저 카드를 표시합니다. '동의'를 눌러야 적용됩니다.",
+     "개선: 앱을 다시 열어도 대기 중인 작업이 남아 있으며, 계속할지 먼저 묻습니다.",
+     "개선: 회의에 자료나 사진을 추가할 때 기밀로 보이면 먼저 확인합니다.",
+     "수정: '괜찮을까?' 같은 말이 동의로 처리되는 경우가 있던 문제를 고쳤습니다.",
+     "수정: 서머타임이 바뀌거나 시간대를 옮기면 반복 알림 시간이 달라지던 문제를 고쳤습니다.",
+     "수정: ModelScope 무료 크레딧 안내가 잘못되어 있었습니다. 웹사이트에 하루 한 번 로그인하면 지급되며, 사용량 화면에서 바로 열 수 있습니다.",
+     {
+      "os": "android",
+      "t": "수정: 공식 사이트에서 설치한 버전에서 업데이트 다운로드가 끝난 뒤에도 카드가 '백그라운드에서 다운로드하고 있습니다'에 머무는 경우가 있던 문제를 고쳤습니다."
+     }
+    ]
+   },
+   "tw": {
+    "items": [
+     "新增：不方便掃碼時，在手機上輸入電腦顯示的 6 位數字就能連接，不用再填位址。手機和電腦要在同一個 Wi-Fi，需要電腦版 0.7.4 或更新版本。",
+     "優化：專案視窗斷線時傳送的話會留在輸入框裡，連上後自動送出。隔了 10 分鐘以上才連上，或不確定有沒有送到的，由你決定要不要再傳送。",
+     "優化：聊天很長的專案視窗打開更快。先顯示最近一段，往上捲會接著顯示更早的內容。",
+     "優化：助理要刪除檔案時，會單獨請你確認，並列出會刪哪些。",
+     "優化：幾張確認卡片同時等著時，說「可以」會先問你是哪一張。",
+     "優化：因為當時沒有打開 App 而錯過的定時任務，晚了 10 分鐘以上會先問你還做不做。只提醒一聲的不受影響。",
+     "優化：助理自己安排到點自動去辦的事時，會先出一張卡片，你點「同意」才生效。",
+     "優化：App 重新打開後，排隊的任務還在，會先問你要不要接著做。",
+     "優化：在會議裡加入課件或圖片時，看起來像機密檔案的會先問你。",
+     "修復：「可是」「沒問題吧」這類話，有時會被當成同意。",
+     "修復：日光節約時間切換或換了時區後，重複提醒的時間會變。",
+     "修復：魔搭免費額度的說明不對。每天登入一次魔搭網站才會發放，用量頁可以直接打開領取頁。",
+     {
+      "os": "android",
+      "t": "修復：從官網安裝的版本，更新下載完後，卡片有時一直停在「正在背景下載」。"
+     }
+    ]
+   },
+   "fr": {
+    "items": [
+     "Nouveau : impossible de scanner le code ? Saisissez les 6 chiffres affichés sur votre ordinateur. Vous n’avez plus à taper son adresse. Le téléphone et l’ordinateur doivent être sur le même réseau Wi-Fi, avec SacShark 0.7.4 ou une version ultérieure sur l’ordinateur.",
+     "Amélioré : les messages envoyés hors connexion depuis une fenêtre de projet restent dans la zone de texte et partent dès la reconnexion. Si plus de 10 minutes se sont écoulées, ou s’il n’est pas certain qu’un message soit arrivé, c’est vous qui décidez de le renvoyer ou non.",
+     "Amélioré : les fenêtres de projet avec de longues conversations s’ouvrent plus vite. Les derniers messages s’affichent d’abord, et les plus anciens apparaissent quand vous remontez.",
+     "Amélioré : quand l’assistant veut supprimer des fichiers, il vous le demande séparément et indique ce qui sera supprimé.",
+     "Amélioré : si plusieurs cartes de confirmation sont en attente et que vous dites « OK », SacShark demande de laquelle il s’agit.",
+     "Amélioré : si une tâche programmée a plus de 10 minutes de retard parce que l’application n’était pas ouverte, SacShark demande si vous voulez toujours la faire. Les simples rappels ne changent pas.",
+     "Amélioré : quand l’assistant programme une tâche de lui-même, une carte s’affiche d’abord. La tâche n’est programmée que si vous l’acceptez.",
+     "Amélioré : les tâches en attente sont conservées quand vous rouvrez l’application, et SacShark demande s’il faut continuer.",
+     "Amélioré : quand vous ajoutez un document de cours ou une image à une réunion, SacShark vous demande d’abord votre accord si le contenu semble confidentiel.",
+     "Corrigé : des questions comme « is it OK? » étaient parfois prises pour un oui.",
+     "Corrigé : les rappels répétés pouvaient changer d’heure lors du passage à l’heure d’été ou d’hiver, ou après un changement de fuseau horaire.",
+     "Corrigé : l’explication des crédits gratuits de ModelScope était fausse. Ils sont accordés en vous connectant à son site une fois par jour, et la page d’utilisation permet maintenant de l’ouvrir directement.",
+     {
+      "os": "android",
+      "t": "Corrigé : dans la version installée depuis notre site, la carte de mise à jour restait parfois sur « Téléchargement en arrière-plan » une fois le téléchargement terminé."
+     }
+    ]
+   }
+  },
+  {
+   "v": "0.7.3",
+   "ios": "2026-12-28",
+   "android": "2026-12-28",
+   "zh": {
+    "items": [
+     "新增：可以连接多台电脑，并选一台作为主电脑。聊天、备忘和提醒只和主电脑同步；其他电脑可以查看状态和任务，或打开它的界面。在「工具 → 我的电脑」里可以随时更换。",
+     "新增：不方便扫码时，可以输入电脑上显示的地址和配对码。需要电脑版 0.7.4 或更高版本。",
+     "新增：锁屏时也能收到雨雪和明天天气的提醒。每次打开软件时，会按最新预报安排好之后一天的提醒。需要先设置城市，并允许通知。",
+     "新增：朗读的声音多了「猫叫」。用真猫的叫声代替念文字，需要批准时响「叮咚」。可以在「设置 → 语音」里换。",
+     {
+      "os": "android",
+      "t": "新增：在电脑上做的小页面会同步到手机，没有网络也能打开。"
+     },
+     "优化：没取到天气预报时，会更快重试；还没设置城市时，会说明原因。",
+     "修复：在手机上打开电脑界面时，无法正常显示。",
+     "修复：停止会议记录时刚好断网，最后几句里听错的字没有修正。"
+    ]
+   },
+   "en": {
+    "items": [
+     "New: connect more than one computer and choose one as your main computer. Chats, notes and reminders sync only with the main one. For the others, you can check their status and tasks or open their screen. Change the main computer anytime in Tools → My computer.",
+     "New: can't scan the code? Enter the address and pairing code shown on your computer. Requires SacShark 0.7.4 or later on the computer.",
+     "New: reminders about rain, snow and tomorrow's weather now arrive on the lock screen. Each time you open the app, it schedules the next day's reminders from the latest forecast. Set your city and allow notifications first.",
+     "New: a cat voice. Real cat sounds instead of words, and a chime when it needs your OK. Switch to it in Settings → Voice.",
+     {
+      "os": "android",
+      "t": "New: small pages you make on your computer sync to your phone and open without a connection."
+     },
+     "Improved: the forecast retries sooner if it doesn't load, and you are told when no city is set.",
+     "Fixed: your computer's screen didn't display correctly when opened on the phone.",
+     "Fixed: if the network dropped just as you stopped a meeting recording, misheard words in the last few lines were not fixed."
+    ]
+   },
+   "es": {
+    "items": [
+     "Nuevo: conecta más de una computadora y elige una como principal. Los chats, las notas y los recordatorios se sincronizan solo con la principal. En las demás puedes ver el estado y las tareas o abrir su pantalla. Cambia la principal cuando quieras en Herramientas → Mi computadora.",
+     "Nuevo: si no puedes escanear el código, escribe la dirección y el código de vinculación que aparecen en la computadora. Requiere SacShark 0.7.4 o posterior en la computadora.",
+     "Nuevo: los avisos de lluvia, nieve y del tiempo de mañana llegan también a la pantalla de bloqueo. Cada vez que abres la app, se programan los avisos del día siguiente con el pronóstico más reciente. Antes, configura tu ciudad y permite las notificaciones.",
+     "Nuevo: voz de gato. Sonidos de gatos reales en lugar de palabras y un timbre cuando se necesita tu aprobación. Actívala en Configuración → Voz.",
+     {
+      "os": "android",
+      "t": "Nuevo: las páginas pequeñas que creas en la computadora se sincronizan con el teléfono y se abren sin conexión."
+     },
+     "Mejorado: si el pronóstico no carga, se vuelve a intentar antes. También se avisa cuando no hay una ciudad configurada.",
+     "Corregido: la pantalla de la computadora no se mostraba correctamente al abrirla en el teléfono.",
+     "Corregido: si se cortaba la conexión justo al detener la grabación de una reunión, no se corregían las palabras mal escuchadas de las últimas líneas."
+    ]
+   },
+   "ja": {
+    "items": [
+     "新機能：複数のパソコンに接続し、1台をメインのパソコンに選べます。チャット、メモ、リマインダーはメインのパソコンとだけ同期します。ほかのパソコンは、状態やタスクを確認したり、画面を開いたりできます。メインは「ツール → マイパソコン」でいつでも変更できます。",
+     "新機能：コードを読み取れないときは、パソコンに表示されるアドレスとペアリングコードを入力して接続できます。パソコン版0.7.4以降が必要です。",
+     "新機能：雨、雪、明日の天気のお知らせがロック画面にも届きます。アプリを開くたびに、最新の予報から1日先までのお知らせを設定します。先に都市を設定し、通知を許可してください。",
+     "新機能：読み上げの声に「猫の声」を追加しました。文章の代わりに本物の猫が鳴き、承認が必要なときはチャイムが鳴ります。「設定 → 音声」で切り替えられます。",
+     {
+      "os": "android",
+      "t": "新機能：パソコンで作った小さなページがスマートフォンに同期され、オフラインでも開けます。"
+     },
+     "改善：天気予報を取得できなかったときの再試行が早くなりました。都市が未設定のときは、その旨を表示します。",
+     "修正：スマートフォンでパソコンの画面を開くと、正しく表示されない問題を修正しました。",
+     "修正：会議の記録を停止した瞬間に接続が切れると、最後の数行の聞き間違いが直らない問題を修正しました。"
+    ]
+   },
+   "ko": {
+    "items": [
+     "새 기능: 여러 대의 컴퓨터에 연결하고 그중 한 대를 주 컴퓨터로 선택할 수 있습니다. 채팅, 메모, 알림은 주 컴퓨터와만 동기화됩니다. 다른 컴퓨터는 상태와 작업을 확인하거나 화면을 열 수 있습니다. 주 컴퓨터는 '도구 → 내 컴퓨터'에서 언제든지 바꿀 수 있습니다.",
+     "새 기능: 코드를 스캔하기 어려우면 컴퓨터에 표시된 주소와 페어링 코드를 입력해 연결할 수 있습니다. 컴퓨터용 0.7.4 이상이 필요합니다.",
+     "새 기능: 비, 눈, 내일 날씨 알림을 잠금 화면에서도 받을 수 있습니다. 앱을 열 때마다 최신 예보로 다음 하루의 알림을 예약합니다. 먼저 도시를 설정하고 알림을 허용해 주세요.",
+     "새 기능: 읽어 주는 목소리에 '고양이 소리'를 추가했습니다. 글을 읽는 대신 진짜 고양이 소리가 나고, 승인이 필요할 때는 알림음이 울립니다. '설정 → 음성'에서 바꿀 수 있습니다.",
+     {
+      "os": "android",
+      "t": "새 기능: 컴퓨터에서 만든 작은 페이지가 휴대폰에 동기화되며, 인터넷 없이도 열 수 있습니다."
+     },
+     "개선: 날씨 예보를 가져오지 못하면 더 빨리 다시 시도하고, 도시가 설정되지 않았으면 알려 줍니다.",
+     "수정: 휴대폰에서 컴퓨터 화면을 열면 제대로 표시되지 않던 문제를 고쳤습니다.",
+     "수정: 회의 기록을 멈추는 순간 네트워크가 끊기면 마지막 몇 줄의 잘못 들은 단어가 고쳐지지 않던 문제를 고쳤습니다."
+    ]
+   },
+   "tw": {
+    "items": [
+     "新增：可以連接多台電腦，並選一台作為主電腦。聊天、備忘和提醒只和主電腦同步；其他電腦可以查看狀態和任務，或打開它的畫面。在「工具 → 我的電腦」裡可以隨時更換。",
+     "新增：不方便掃碼時，可以輸入電腦上顯示的位址和配對碼。需要電腦版 0.7.4 或更新版本。",
+     "新增：鎖定畫面時也能收到雨雪和明天天氣的提醒。每次打開軟體時，會按最新預報安排好之後一天的提醒。需要先設定城市，並允許通知。",
+     "新增：朗讀的聲音多了「貓叫」。用真貓的叫聲代替唸文字，需要批准時響「叮咚」。可以在「設定 → 語音」裡更換。",
+     {
+      "os": "android",
+      "t": "新增：在電腦上做的小頁面會同步到手機，沒有網路也能打開。"
+     },
+     "優化：沒取到天氣預報時，會更快重試；還沒設定城市時，會說明原因。",
+     "修復：在手機上打開電腦畫面時，無法正常顯示。",
+     "修復：停止會議記錄時剛好斷網，最後幾句裡聽錯的字沒有修正。"
+    ]
+   },
+   "fr": {
+    "items": [
+     "Nouveau : connectez plusieurs ordinateurs et choisissez votre ordinateur principal. Les conversations, les notes et les rappels ne se synchronisent qu’avec lui. Pour les autres, vous pouvez voir leur état et leurs tâches, ou ouvrir leur écran. Vous pouvez en changer à tout moment dans Tools → My computer.",
+     "Nouveau : impossible de scanner le code ? Saisissez l’adresse et le code d’association affichés sur votre ordinateur. SacShark 0.7.4 ou une version ultérieure est nécessaire sur l’ordinateur.",
+     "Nouveau : les rappels de pluie, de neige et de la météo du lendemain arrivent sur l’écran verrouillé. À chaque ouverture, l’application programme les rappels du jour suivant d’après les dernières prévisions. Indiquez d’abord votre ville et autorisez les notifications.",
+     "Nouveau : une voix de chat. De vrais miaulements à la place des mots, et un carillon quand votre accord est nécessaire. À choisir dans Settings → Voice.",
+     {
+      "os": "android",
+      "t": "Nouveau : les petites pages créées sur votre ordinateur se synchronisent avec votre téléphone et s’ouvrent sans connexion."
+     },
+     "Amélioré : si les prévisions ne se chargent pas, une nouvelle tentative a lieu plus tôt, et un message vous prévient si aucune ville n’est indiquée.",
+     "Corrigé : l’écran de l’ordinateur ne s’affichait pas correctement sur le téléphone.",
+     "Corrigé : si le réseau était coupé au moment où vous arrêtiez l’enregistrement d’une réunion, les mots mal compris des dernières lignes n’étaient pas corrigés."
+    ]
+   }
+  },
+  {
+   "v": "0.7.2",
+   "ios": "2026-12-28",
+   "android": "2026-12-27",
+   "zh": {
+    "items": [
+     "新增：生成会议纪要时，显示进度和预计时间。",
+     "新增：生成纪要时网络中断，会先停下，恢复后自动接着写。文字都已保存，重新打开软件也会继续。",
+     "新增：在收藏品里打开徽章，可以生成分享链接和图片。朋友打开链接能看到 3D 徽章，页面会显示你的鲨鱼号。",
+     "新增：打开徽章时有背景音乐，跟随软件的音量和静音，也可以单独关闭。",
+     "新增：长会议记录的底部有「回到顶部」。",
+     "修复：点「修正文字并重写纪要」后，听错的字可能仍未修正。现在会换用写纪要的模型继续修正，仍不成功时会说明原因。",
+     {
+      "os": "android",
+      "t": "修复：新版本下载完成后，更新卡片仍显示「正在后台下载」。"
+     },
+     "修复：西班牙语、日语和韩语界面里，确认操作的卡片会出现英文说明。"
+    ]
+   },
+   "en": {
+    "items": [
+     "New: progress and estimated time while meeting notes are being written.",
+     "New: if the network drops while notes are being written, SacShark pauses and continues once you are back online. The transcript is saved, and writing also continues after you reopen the app.",
+     "New: open a badge in your collection to create a share link and image. Friends who open the link see the badge in 3D, along with your Shark ID.",
+     "New: badges play music when opened. It follows the app's volume and mute, and you can turn it off separately.",
+     "New: a \"Back to top\" button at the end of long meeting records.",
+     "Fixed: \"Fix and rewrite notes\" could leave misheard words unfixed. SacShark now continues with the model that writes your notes, and tells you why if it still can't finish.",
+     {
+      "os": "android",
+      "t": "Fixed: the update card kept saying it was downloading after the download had finished."
+     },
+     "Fixed: confirmation cards could show English text in the Spanish, Japanese and Korean interfaces."
+    ]
+   },
+   "es": {
+    "items": [
+     "Nuevo: progreso y tiempo estimado mientras se escriben las notas de reunión.",
+     "Nuevo: si se corta la conexión mientras se escriben las notas, SacShark se detiene y continúa cuando vuelve. La transcripción está guardada y también continúa si vuelves a abrir la app.",
+     "Nuevo: abre una insignia de tu colección para crear un enlace y una imagen para compartir. Quien abra el enlace verá la insignia en 3D y tu Shark ID.",
+     "Nuevo: las insignias tienen música al abrirlas. Sigue el volumen y el silencio de la app, y puedes apagarla por separado.",
+     "Nuevo: botón para volver arriba al final de los registros largos.",
+     "Corregido: al corregir el texto y reescribir las notas, algunas palabras mal escuchadas podían quedar igual. Ahora SacShark continúa con el modelo que escribe las notas y, si aun así no puede terminar, te dice por qué.",
+     {
+      "os": "android",
+      "t": "Corregido: la tarjeta de actualización seguía mostrando la descarga después de terminar."
+     },
+     "Corregido: las tarjetas de confirmación podían mostrar texto en inglés en las interfaces en español, japonés y coreano."
+    ]
+   },
+   "ja": {
+    "items": [
+     "新機能：議事録の作成中に、進み具合と所要時間の目安を表示します。",
+     "新機能：議事録の作成中にネットワークが切れた場合は一時停止し、接続が戻ると自動で再開します。文字起こしは保存済みで、アプリを開き直しても続きから作成します。",
+     "新機能：コレクションのバッジを開くと、共有用のリンクと画像を作成できます。リンクを開いた人には、3DのバッジとあなたのShark IDが表示されます。",
+     "新機能：バッジを開くと音楽が流れます。音量とミュートはアプリの設定に従い、音楽だけをオフにすることもできます。",
+     "新機能：長い会議記録の一番下に「トップに戻る」を追加しました。",
+     "修正：「修正して議事録を作り直す」を実行しても、聞き間違いが直らないことがありました。議事録を作成するモデルで修正を続け、それでも完了できない場合は理由を表示します。",
+     {
+      "os": "android",
+      "t": "修正：新しいバージョンのダウンロードが終わっても、更新カードに「ダウンロード中」と表示され続ける問題を修正しました。"
+     },
+     "修正：スペイン語、日本語、韓国語の表示で、確認カードに英語が混ざることがある問題を修正しました。"
+    ]
+   },
+   "ko": {
+    "items": [
+     "새 기능: 회의록을 작성하는 동안 진행 상황과 예상 시간을 보여 줍니다.",
+     "새 기능: 회의록 작성 중 네트워크가 끊기면 잠시 멈췄다가, 연결이 복구되면 자동으로 이어서 작성합니다. 녹취록은 저장되어 있으며, 앱을 다시 열어도 이어집니다.",
+     "새 기능: 컬렉션에서 배지를 열면 공유 링크와 이미지를 만들 수 있습니다. 링크를 연 친구에게는 3D 배지와 내 Shark ID가 표시됩니다.",
+     "새 기능: 배지를 열면 음악이 나옵니다. 앱의 음량과 음소거 설정을 따르며, 음악만 따로 끌 수도 있습니다.",
+     "새 기능: 긴 회의 기록 아래에 '맨 위로' 버튼이 있습니다.",
+     "수정: ‘수정하고 회의록 다시 작성’을 눌러도 잘못 들은 단어가 그대로 남을 수 있던 문제를 고쳤습니다. 회의록을 작성하는 모델로 이어서 수정하며, 그래도 안 되면 이유를 알려 줍니다.",
+     {
+      "os": "android",
+      "t": "수정: 새 버전 다운로드가 끝난 뒤에도 업데이트 카드에 '다운로드 중'으로 표시되던 문제를 고쳤습니다."
+     },
+     "수정: 스페인어, 일본어, 한국어 화면의 확인 카드에 영어가 섞여 나오던 문제를 고쳤습니다."
+    ]
+   },
+   "tw": {
+    "items": [
+     "新增：產生會議紀要時，顯示進度和預計時間。",
+     "新增：產生紀要時網路中斷，會先停下，恢復後自動接著寫。文字都已儲存，重新打開軟體也會繼續。",
+     "新增：在收藏品裡打開徽章，可以產生分享連結和圖片。朋友打開連結能看到 3D 徽章，頁面會顯示你的鯊魚號。",
+     "新增：打開徽章時有背景音樂，跟隨軟體的音量和靜音，也可以單獨關閉。",
+     "新增：長會議記錄的底部有「回到頂部」。",
+     "修復：點「修正文字並重寫紀要」後，聽錯的字可能仍未修正。現在會換用寫紀要的模型繼續修正，仍不成功時會說明原因。",
+     {
+      "os": "android",
+      "t": "修復：新版本下載完成後，更新卡片仍顯示「正在背景下載」。"
+     },
+     "修復：西班牙語、日語和韓語介面裡，確認操作的卡片會出現英文說明。"
+    ]
+   },
+   "fr": {
+    "items": [
+     "Nouveau : la progression et la durée estimée s’affichent pendant la rédaction du compte rendu de réunion.",
+     "Nouveau : si le réseau est coupé pendant la rédaction, SacShark s’arrête, puis reprend une fois la connexion rétablie. La transcription est enregistrée, et la rédaction reprend aussi quand vous rouvrez l’application.",
+     "Nouveau : ouvrez un badge de votre collection pour créer un lien et une image à partager. Vos amis voient le badge en 3D, avec votre Shark ID.",
+     "Nouveau : une musique accompagne l’ouverture des badges. Elle suit le volume et le mode muet de l’application, et peut être coupée séparément.",
+     "Nouveau : un bouton « Back to top » à la fin des longs comptes rendus.",
+     "Corrigé : « Fix and rewrite notes » laissait parfois des mots mal compris. SacShark poursuit maintenant avec le modèle qui rédige vos comptes rendus, et vous explique pourquoi s’il n’y arrive toujours pas.",
+     {
+      "os": "android",
+      "t": "Corrigé : la carte de mise à jour indiquait encore un téléchargement en cours alors qu’il était terminé."
+     },
+     "Corrigé : les cartes de confirmation pouvaient afficher du texte en anglais dans les interfaces en espagnol, en japonais et en coréen."
+    ]
+   }
+  }
+ ]
+}

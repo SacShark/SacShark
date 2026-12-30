@@ -38,8 +38,15 @@
   .home { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; }
   .home img { width:34px; height:34px; }
   h1 { font-size:34px; line-height:1.25; margin:36px 0 8px; }
-  .lead { color:var(--dim); margin:0; }
+  .lead { color:var(--dim); margin:14px 0 0; }
   .lead b { color:var(--fg); font-weight:600; }
+  .which { display:inline-flex; gap:4px; margin:22px 0 0; padding:4px; border:1px solid var(--pill); border-radius:999px; }
+  .which button { background:transparent; color:var(--dim); border:0; border-radius:999px; padding:7px 20px; cursor:pointer; font:inherit; font-size:15px; font-weight:600; }
+  .which button[aria-pressed=true] { background:var(--btn); color:var(--btn-fg); }
+  main:not(.phone) .ph, main.phone .pc { display:none !important; }
+  .on { display:flex; flex-wrap:wrap; gap:6px 8px; margin:10px 0 0; }
+  .on span { background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
+  .only { display:inline-block; border:1px solid var(--pill); border-radius:6px; padding:0 7px; margin-right:7px; font-size:12.5px; line-height:1.55; }
   article { padding:28px 0; border-bottom:1px solid var(--line); scroll-margin-top:12px; }
   .top { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
   h2 { font-size:22px; line-height:1.3; margin:0; }
@@ -67,7 +74,7 @@
   // 这页由 scripts/site-lang.mjs 生成，别直接改
   (function(){ document.documentElement.className = 'en ko'; var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
 </script>
-<script>window.SITE_LANG='ko';window.SITE_T={"Close":"닫기","Feedback":"의견 보내기","Trouble installing, something broken, or a feature you want? Just say it.":"설치가 안 되거나, 문제가 생겼거나, 필요한 기능이 있다면 편하게 알려 주세요.","Your feedback":"의견 내용","Write here. If you saw an error, please include what it said":"여기에 적어 주세요. 오류가 나타났다면 메시지 내용도 함께 적어 주세요","Contact":"연락처","Email or other contact (optional)":"이메일 또는 기타 연락처(선택)","Send":"보내기","Include your system and browser to help track down problems: ":"문제의 원인을 파악하기 위해 시스템 및 브라우저 정보 함께 보내기: ",", ":", ","English":"한국어","Please write something first":"먼저 내용을 입력하세요","Sending…":"보내는 중…","✓ Sent. Thank you!":"✓ 보냈습니다. 감사합니다!","Too many messages. Try again in a minute":"메시지를 너무 많이 보냈습니다. 1분 후 다시 시도하세요","Couldn't send. ":"보내지 못했습니다. ","SacShark feedback":"SacShark에 대한 의견","Email it instead":"이메일로 보내기","Click to skip the countdown":"클릭하면 카운트다운을 건너뜁니다","Click to close":"클릭하면 닫힙니다","Sound on":"소리 켜짐","Sound off":"소리 꺼짐","New Year countdown":"새해 카운트다운","Happy New Year":"새해 복 많이 받으세요","Fireworks":"불꽃놀이","Send fireworks":"불꽃놀이 선물","Turn off":"장식 끄기","Holiday look":"연말연시 장식","Windows":"Windows용","Mac":"Mac용","Latest":"최신","The installer for this version is no longer available.":"이 버전의 설치 파일은 더 이상 제공하지 않습니다.","What's new ({0})":"변경 사항({0}개)","The release notes didn't load. Please refresh and try again.":"업데이트 내역을 불러오지 못했습니다. 페이지를 새로 고친 후 다시 시도하세요."}</script>
+<script>window.SITE_LANG='ko';window.SITE_T={"iPhone only":"iPhone 전용","Android only":"Android 전용","Close":"닫기","Feedback":"의견 보내기","Trouble installing, something broken, or a feature you want? Just say it.":"설치가 안 되거나, 문제가 생겼거나, 필요한 기능이 있다면 편하게 알려 주세요.","Your feedback":"의견 내용","Write here. If you saw an error, please include what it said":"여기에 적어 주세요. 오류가 나타났다면 메시지 내용도 함께 적어 주세요","Contact":"연락처","Email or other contact (optional)":"이메일 또는 기타 연락처(선택)","Send":"보내기","Include your system and browser to help track down problems: ":"문제의 원인을 파악하기 위해 시스템 및 브라우저 정보 함께 보내기: ",", ":", ","English":"한국어","Please write something first":"먼저 내용을 입력하세요","Sending…":"보내는 중…","✓ Sent. Thank you!":"✓ 보냈습니다. 감사합니다!","Too many messages. Try again in a minute":"메시지를 너무 많이 보냈습니다. 1분 후 다시 시도하세요","Couldn't send. ":"보내지 못했습니다. ","SacShark feedback":"SacShark에 대한 의견","Email it instead":"이메일로 보내기","Click to skip the countdown":"클릭하면 카운트다운을 건너뜁니다","Click to close":"클릭하면 닫힙니다","Sound on":"소리 켜짐","Sound off":"소리 꺼짐","New Year countdown":"새해 카운트다운","Happy New Year":"새해 복 많이 받으세요","Fireworks":"불꽃놀이","Send fireworks":"불꽃놀이 선물","Turn off":"장식 끄기","Holiday look":"연말연시 장식","Windows":"Windows용","Mac":"Mac용","Latest":"최신","The installer for this version is no longer available.":"이 버전의 설치 파일은 더 이상 제공하지 않습니다.","What's new ({0})":"변경 사항({0}개)","The release notes didn't load. Please refresh and try again.":"업데이트 내역을 불러오지 못했습니다. 페이지를 새로 고친 후 다시 시도하세요."}</script>
 </head>
 <body>
 <div class="langsw"><button class="theme" id="themeBtn"></button></div>
@@ -76,9 +83,14 @@
   <a class="home" href="/kr"><img src="/logo.png" alt="">SacShark</a>
   <h1 class="en">업데이트 내역 및 다운로드</h1>
   
-  <p class="lead en">최근 버전의 설치 파일을 제공합니다. 0.2.3부터는 이전 버전을 설치해도 최신 버전으로 자동 업데이트됩니다. <b>전에 쓰던 버전으로 되돌리려면 앱의 '설정 > 버전'을 이용하세요.</b></p>
+  <div class="which" role="group"><button data-w=""><span class="en">컴퓨터 버전</span></button><button data-w="phone"><span class="en">휴대폰 버전</span></button></div>
+  <p class="lead en pc">최근 버전의 설치 파일을 제공합니다. 0.2.3부터는 이전 버전을 설치해도 최신 버전으로 자동 업데이트됩니다. <b>전에 쓰던 버전으로 되돌리려면 앱의 '설정 > 버전'을 이용하세요.</b></p>
   
-  <div id="list" aria-live="polite"></div>
+  <p class="lead en ph">iPhone, iPad, Android용입니다. 휴대폰 버전과 컴퓨터 버전은 번호를 따로 매기므로, 번호가 같아도 내용이 다를 수 있습니다.</p>
+  
+  <div class="get ph"><a href="/kr/ios"><span class="en">iPhone 및 iPad</span></a><a href="/kr/android"><span class="en">Android</span></a></div>
+  <div id="list" class="pc" aria-live="polite"></div>
+  <div id="plist" class="ph" aria-live="polite"></div>
   <p class="gone"><a href="mailto:feedback@sacshark.com" data-feedback><span class="en">특정 버전에 문제가 있나요? 알려 주세요</span></a></p>
 </main>
 <script src="/feedback.js" defer></script>
@@ -115,6 +127,25 @@
       });
       var at = /^#v[\d.]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView();
     }).catch(function(){ box.appendChild(el('p', 'gone', L('更新记录没有加载出来，请刷新重试。', "The release notes didn't load. Please refresh and try again."))); });
+    // 手机版：内容来自 changelog-phone.json。ios / android 是各自上架的日期，没上架的不写
+    var main = document.querySelector('main'), pl = document.getElementById('plist'), got = 0;
+    function when(d){ return new Date(d + 'T12:00:00').toLocaleDateString(zh ? 'zh-CN' : own ? document.documentElement.lang : 'en-US', { month: 'long', day: 'numeric' }); }
+    function phone(){ if (got) return; got = 1;
+      fetch('/changelog-phone.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+        j.versions.forEach(function(x, i){
+          var t = zh ? x.zh : (own && x[own]) || x.en, a = el('article', i ? '' : 'latest'), top = el('div', 'top'), on = el('div', 'on'), ul = el('ul'); a.id = 'phone-v' + x.v;
+          top.appendChild(el('h2', '', 'v' + x.v)); a.appendChild(top);
+          if (x.ios) on.appendChild(el('span', '', 'iPhone · ' + when(x.ios))); if (x.android) on.appendChild(el('span', '', L('安卓', 'Android') + ' · ' + when(x.android))); a.appendChild(on);
+          t.items.forEach(function(s){ var li = el('li', '', s.t || s); if (s.os && x.ios && x.android) li.insertBefore(el('small', 'only', s.os === 'ios' ? L('仅 iPhone', 'iPhone only') : L('仅安卓', 'Android only')), li.firstChild); ul.appendChild(li); });   // 两端都上线后，只有一端有的才标
+          if (t.items.length > 5 && i > 1 && location.hash !== '#' + a.id) { var de = el('details'); de.appendChild(el('summary', '', L('更新内容（{0} 项）', "What's new ({0})").replace('{0}', t.items.length))); de.appendChild(ul); a.appendChild(de); } else a.appendChild(ul);
+          pl.appendChild(a);
+        });
+        var at = /^#phone-v[\d.]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView();
+      }).catch(function(){ got = 0; pl.textContent = ''; pl.appendChild(el('p', 'gone', L('更新记录没有加载出来，请刷新重试。', "The release notes didn't load. Please refresh and try again."))); });
+    }
+    function pick(w){ main.classList.toggle('phone', w === 'phone'); document.querySelectorAll('.which button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.w === w); }); if (w) phone(); }
+    document.querySelectorAll('.which button').forEach(function(b){ b.onclick = function(){ history.replaceState(null, '', b.dataset.w ? '#phone' : location.pathname + location.search); pick(b.dataset.w); }; });
+    function fromHash(){ pick(/^#phone/.test(location.hash) ? 'phone' : ''); } addEventListener('hashchange', fromHash); fromHash();
   })();
 </script>
 </body>
