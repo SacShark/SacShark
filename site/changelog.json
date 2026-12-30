@@ -1,6 +1,99 @@
 {
  "versions": [
   {
+   "v": "0.8.1",
+   "date": "2026-12-30",
+   "zh": {
+    "summary": "Mac 上也能用 GitHub Copilot 账号了，还有几处小优化和修复。",
+    "items": [
+     "新增：可以用 GitHub Copilot 账号作为 AI 服务（测试版），现在 Mac 也支持（仅 Mac）。",
+     "优化：小票照片拍歪时，金额识别得更准（仅 Mac）。",
+     "优化：哪些操作要先请你确认，判断得更准（仅 Mac）。",
+     "优化：Copilot 的缓存改放在 SacShark 的数据文件夹里，下载前显示的占用空间也更准确。",
+     "优化：日语和韩语里，查看存过的内容时，说法更自然。",
+     "修复：退出软件时，同时进行的其他任务可能没有一起结束。",
+     "修复：没装中文字体时，「麻薯」的名字显示成方块；设置里不再显示 Linux 用不了的开关（仅 Linux）。"
+    ]
+   },
+   "en": {
+    "summary": "You can now use a GitHub Copilot account on Mac too, plus a few small improvements and fixes.",
+    "items": [
+     "New: use your GitHub Copilot account as the AI service (beta), now on Mac too (Mac only).",
+     "Improved: amounts are read more accurately from receipt photos taken at an angle (Mac only).",
+     "Improved: SacShark is more accurate about which actions need your approval first (Mac only).",
+     "Improved: Copilot's cache is now kept in SacShark's data folder, and the disk space shown before you download it is more accurate.",
+     "Improved: more natural wording in Japanese and Korean when you look up what you saved.",
+     "Fixed: other tasks running at the same time might not have stopped when you quit the app.",
+     "Fixed: Mochi's Chinese name showed as boxes when no Chinese font was installed, and Settings no longer shows switches that don't work on Linux (Linux only)."
+    ]
+   },
+   "es": {
+    "summary": "Ahora también puedes usar una cuenta de GitHub Copilot en Mac. Además, hay pequeñas mejoras y correcciones.",
+    "items": [
+     "Novedad: usar tu cuenta de GitHub Copilot como servicio de IA (beta) ahora también funciona en Mac (solo en Mac).",
+     "Mejora: el importe se lee con más precisión en fotos de recibos tomadas inclinadas (solo en Mac).",
+     "Mejora: SacShark distingue con más precisión qué acciones necesitan antes tu aprobación (solo en Mac).",
+     "Mejora: la caché de Copilot ahora se guarda en la carpeta de datos de SacShark, y el espacio en disco que se indica antes de descargarlo es más preciso.",
+     "Mejora: textos más naturales en japonés y coreano al consultar lo que guardaste.",
+     "Corrección: al salir de la aplicación, otras tareas en curso podían no detenerse.",
+     "Corrección: el nombre chino de Mochi aparecía como cuadros si no había una fuente china instalada, y Ajustes ya no muestra interruptores que no funcionan en Linux (solo en Linux)."
+    ]
+   },
+   "ja": {
+    "summary": "Mac でも GitHub Copilot のアカウントを使えるようになりました。ほかにも細かな改善と修正があります。",
+    "items": [
+     "新機能：GitHub Copilot のアカウントを AI サービスとして使う機能（ベータ版）が、Mac にも対応しました（Mac のみ）。",
+     "改善：傾いて撮影したレシートの写真でも、金額をより正確に読み取れるようにしました（Mac のみ）。",
+     "改善：先に確認が必要な操作を、より正確に判断するようにしました（Mac のみ）。",
+     "改善：Copilot のキャッシュを SacShark のデータフォルダーに保存するようにし、ダウンロード前に表示する必要な容量もより正確にしました。",
+     "改善：保存したものを確認するときの日本語と韓国語の表現を、より自然にしました。",
+     "修正：アプリを終了したとき、同時に実行中のほかの作業が一緒に終了しないことがある問題を修正しました。",
+     "修正：中国語フォントがない環境で「もち」の中国語名が四角で表示される問題を修正し、Linux で使えないスイッチを設定に表示しないようにしました（Linux のみ）。"
+    ]
+   },
+   "ko": {
+    "summary": "이제 Mac에서도 GitHub Copilot 계정을 사용할 수 있습니다. 그 밖에 작은 개선과 수정이 있습니다.",
+    "items": [
+     "새 기능: GitHub Copilot 계정을 AI 서비스로 사용하는 기능(베타)이 Mac도 지원합니다(Mac만).",
+     "개선: 비스듬히 찍은 영수증 사진에서도 금액을 더 정확하게 인식합니다(Mac만).",
+     "개선: 먼저 확인이 필요한 작업을 더 정확하게 판단합니다(Mac만).",
+     "개선: Copilot 캐시를 SacShark 데이터 폴더에 저장하고, 다운로드 전에 표시하는 필요 용량도 더 정확해졌습니다.",
+     "개선: 저장한 내용을 확인할 때 일본어와 한국어 표현이 더 자연스러워졌습니다.",
+     "수정: 앱을 종료할 때 동시에 진행 중이던 다른 작업이 함께 끝나지 않을 수 있던 문제를 고쳤습니다.",
+     "수정: 중국어 글꼴이 없을 때 '모찌'의 중국어 이름이 네모로 표시되던 문제를 고쳤고, Linux에서 쓸 수 없는 스위치를 설정에서 숨겼습니다(Linux만)."
+    ]
+   },
+   "tw": {
+    "summary": "Mac 上也能用 GitHub Copilot 帳號了，還有幾處小優化和修復。",
+    "items": [
+     "新增：可以用 GitHub Copilot 帳號作為 AI 服務（測試版），現在 Mac 也支援（僅 Mac）。",
+     "優化：收據照片拍歪時，金額辨識得更準（僅 Mac）。",
+     "優化：哪些操作要先請你確認，判斷得更準（僅 Mac）。",
+     "優化：Copilot 的快取改放在 SacShark 的資料夾裡，下載前顯示的佔用空間也更準確。",
+     "優化：日文和韓文裡，查看存過的內容時，說法更自然。",
+     "修復：結束軟體時，同時進行的其他任務可能沒有一起結束。",
+     "修復：沒裝中文字型時，「麻薯」的名字顯示成方塊；設定裡不再顯示 Linux 用不了的開關（僅 Linux）。"
+    ]
+   },
+   "fr": {
+    "summary": "Vous pouvez désormais utiliser un compte GitHub Copilot sur Mac aussi, avec quelques petites améliorations et corrections.",
+    "items": [
+     "Nouveau : utiliser votre compte GitHub Copilot comme service d’IA (bêta) fonctionne désormais aussi sur Mac (Mac uniquement).",
+     "Amélioré : le montant est lu plus précisément sur les photos de reçus prises de travers (Mac uniquement).",
+     "Amélioré : SacShark détermine plus précisément quelles actions nécessitent d’abord votre accord (Mac uniquement).",
+     "Amélioré : le cache de Copilot est désormais conservé dans le dossier de données de SacShark, et l’espace disque indiqué avant le téléchargement est plus précis.",
+     "Amélioré : des formulations plus naturelles en japonais et en coréen quand vous consultez ce que vous avez enregistré.",
+     "Corrigé : d’autres tâches en cours pouvaient ne pas s’arrêter quand vous quittiez l’application.",
+     "Corrigé : le nom chinois de Mochi s’affichait sous forme de carrés sans police chinoise installée, et les réglages n’affichent plus les options qui ne fonctionnent pas sous Linux (Linux uniquement)."
+    ]
+   },
+   "size": {
+    "win": 273058296,
+    "mac": 331589475
+   },
+   "zhDate": "2026-12-31"
+  },
+  {
    "v": "0.8.0",
    "date": "2026-12-30",
    "zh": {

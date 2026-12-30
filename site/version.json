@@ -119,9 +119,9 @@
   },
   "next": {
     "page": "https://sacshark.com/",
-    "version": "0.8.0",
+    "version": "0.8.1",
     "date": "2026-12-30",
-    "notes_url": "https://sacshark.com/changelog#v0.8.0",
+    "notes_url": "https://sacshark.com/changelog#v0.8.1",
     "downloads": {
       "win-x64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-Setup-0.7.2.exe",
       "mac-arm64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-0.7.2-arm64.dmg",
@@ -129,200 +129,125 @@
     },
     "app": {
       "win-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.8.0-win-x64.json",
-        "manifestSha": "e59a8fcf64b5d018c7547cb74bba11bd1864cae66486fa6d55e319130ee3a7b9",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.8.1-win-x64.json",
+        "manifestSha": "059dd0e0e1ce8b3b52b4ac6236e0e9c00c3ba202b253b3ce63398ea06c5f2b39",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.8.0/SacShark-Setup-0.8.0.exe",
-          "sha256": "9317f14287d74c504a5478e1fe559ccb7afb95e5aff7f92f38458ee46213c9d2",
-          "size": 273024712
+          "url": "https://dl.sacshark.com/releases/v0.8.1/SacShark-Setup-0.8.1.exe",
+          "sha256": "ae7d7bea45416e750a0e1daad75e7497f6606662a263436a91ba35bb92b7badd",
+          "size": 273058296
         }
       },
       "mac-arm64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.8.0-mac-arm64.json",
-        "manifestSha": "ac82784a53d72ad72720e32bb19bddb9be546c190fbaf7fd96ef9a4d92851d17",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.8.1-mac-arm64.json",
+        "manifestSha": "7a860ece42ab14861385c689685c238b95fb3c0b4516c6630af40cc1e41fbdba",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.8.0/SacShark-0.8.0-arm64.dmg",
-          "sha256": "ffbfc4ebda74e98b27202e42507b9411c29f6550d0be0575c87bbb12777f46ad",
-          "size": 331576547
+          "url": "https://dl.sacshark.com/releases/v0.8.1/SacShark-0.8.1-arm64.dmg",
+          "sha256": "7633203cb20c625f467b28fccec03bf15012a65761e8be6a2241534776a94d2c",
+          "size": 331589475
         }
       },
       "linux-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.8.0-linux-x64.json",
-        "manifestSha": "c79b28e2f55d0d4047c27bee202d961de932b3fd3a287b8a27772a905e5dd767",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.8.1-linux-x64.json",
+        "manifestSha": "e2f4e62b82981242c72b63264eba7988a5eb81eeb96ad5d280de4e060c6008fb",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "appimage": {
-          "url": "https://dl.sacshark.com/releases/v0.8.0/SacShark-0.8.0-x86_64.AppImage",
-          "sha256": "0e696666b9510213195d98f4f8a5433176dbfa4bd903d084ba0a74664895957e",
-          "size": 328533000
+          "url": "https://dl.sacshark.com/releases/v0.8.1/SacShark-0.8.1-x86_64.AppImage",
+          "sha256": "5099c7bd8a0ebdd7d3da599d02d24ccc16d1baba3be9c361094ba00191aa93c7",
+          "size": 328565761
         }
       }
     },
     "notes": {
-      "zh": "新助手麻薯；点一下就能说话，也能像打电话一样一直聊；说一句就能记账、画图表、存下整个网页。",
-      "en": "Meet Mochi, a new assistant. Click once to talk, or stay on a call and keep chatting. Log expenses, make charts and save whole web pages just by asking."
+      "zh": "Mac 上也能用 GitHub Copilot 账号了，还有几处小优化和修复。",
+      "en": "You can now use a GitHub Copilot account on Mac too, plus a few small improvements and fixes."
     },
     "patch": {
       "zh": {
-        "summary": "新助手麻薯；点一下就能说话，也能像打电话一样一直聊；说一句就能记账、画图表、存下整个网页。",
+        "summary": "Mac 上也能用 GitHub Copilot 账号了，还有几处小优化和修复。",
         "groups": [
           {
-            "v": "0.8.0",
+            "v": "0.8.1",
             "items": [
-              "新增：新助手「麻薯」。文字回答照常，用猫叫回应，不用下载语音，头像会跟着它在做的事变。",
-              "新增：电脑上点一下「说话」就能开始，再点一下或按回车结束，停 15 秒会自动结束。旁边的电话按钮可以一直聊，不用每句都点；45 秒没人说话会自动挂断，助手在干活时不会。",
-              "新增：说话按钮旁边有停止按钮，可以让助手停下正在做的事。挂断通话不会影响它干活。",
-              "新增：语音唤醒多了更好念的叫法。Iris 可以叫 Ris，麻薯可以叫「麻薯」或 Mochi，SacShark 可以叫「小鲨小鲨」，其他语言叫 Sharkie。语音唤醒默认关闭。",
-              "新增：「进度」页。Steam 和浏览器下载、ComfyUI，以及你自己的训练、渲染脚本，都能看到做到哪了，支持的可以暂停和继续。在页面里选择要看哪些。",
-              "新增：说一句就能记账，比如「午饭 20」。也可以拖进小票照片，金额在这台电脑上识别（照片识别支持 Windows 和 Mac）。",
-              "新增：说「画成图表」，把屏幕上的数字画成图；说「做成思维导图」，整理刚存的内容或当前页面（Windows 和 Mac）。",
-              "新增：「把这个存下来」现在能存整个网页、表格、图片或其中一段（Windows 和 Mac）。存过的内容和收到的文件都在「备忘和资料」里，直接问就能找到。",
-              "新增：说「帮我写周报」，根据这一周的备忘、会议纪要和日程写一份，可以修改、复制或下载 Word。看起来机密的备忘默认不放进去。",
-              "新增：问「某某发新视频了吗」，会去 YouTube 查；也可以让它在有更新时告诉你。",
-              "新增：可以用 GitHub Copilot 账号作为 AI 服务（测试版，仅 Windows）。",
-              "新增：顶部卡片可以拖动排序。鼠标、键盘等设备的电量会显示在一张卡片里（Windows 和 Mac）。",
-              "优化：普通步骤直接说「可以」就能同意，不用先叫名字。删除和关机仍要在卡片上点，或叫着名字说；叫的是短名字时，会再跟你确认一遍。",
-              "优化：确认卡片和步骤用大白话说明要做什么、会不会改动内容。",
-              "优化：很长的聊天会在后台整理，不用重新开始。",
-              "优化：录音很短或没有声音时，会先问你要不要用 AI 写纪要。",
-              "优化：日程页可以一次看两个月，带节假日。",
-              "优化：界面更新提示改成大白话，写清楚和你自己改过的地方有没有冲突。",
-              "优化：「资源」面板显示整台电脑现在有多忙。",
-              "优化：Mac 上有反作弊的游戏在运行时，操作电脑、滚动、截屏和按键说话会先暂停，关掉游戏后恢复。",
-              "修复：锁屏后会核对是否真的锁上了。",
-              "修复：听到一长串笑声或语气词时，软件可能会卡住。"
+              "新增：可以用 GitHub Copilot 账号作为 AI 服务（测试版），现在 Mac 也支持（仅 Mac）。",
+              "优化：小票照片拍歪时，金额识别得更准（仅 Mac）。",
+              "优化：哪些操作要先请你确认，判断得更准（仅 Mac）。",
+              "优化：Copilot 的缓存改放在 SacShark 的数据文件夹里，下载前显示的占用空间也更准确。",
+              "优化：日语和韩语里，查看存过的内容时，说法更自然。",
+              "修复：退出软件时，同时进行的其他任务可能没有一起结束。",
+              "修复：没装中文字体时，「麻薯」的名字显示成方块；设置里不再显示 Linux 用不了的开关（仅 Linux）。"
             ]
           }
         ]
       },
       "en": {
-        "summary": "Meet Mochi, a new assistant. Click once to talk, or stay on a call and keep chatting. Log expenses, make charts and save whole web pages just by asking.",
+        "summary": "You can now use a GitHub Copilot account on Mac too, plus a few small improvements and fixes.",
         "groups": [
           {
-            "v": "0.8.0",
+            "v": "0.8.1",
             "items": [
-              "New: meet Mochi, a new assistant. Answers appear on screen as usual, and it responds with meows, so there's no voice to download. Its picture changes with what it's doing.",
-              "New: on a computer, click Talk once to start, then click again or press Enter to finish. It also finishes on its own after 15 seconds of silence. The phone button next to it keeps the conversation going without a click for each sentence. It hangs up after 45 seconds of silence, but not while the assistant is working.",
-              "New: a stop button next to Talk stops what the assistant is doing. Hanging up a call doesn't interrupt its work.",
-              "New: easier names for voice wake-up. You can say \"Ris\" for Iris, \"Mochi\" for Mochi, and \"Sharkie\" for SacShark. Voice wake-up is off by default.",
-              "New: a Progress page. See how far along your Steam and browser downloads, ComfyUI, and your own training or render scripts are, and pause or resume the ones that support it. Choose what to show on the page.",
-              "New: log an expense by saying it, like \"lunch 12\". You can also drop in a photo of a receipt; the amount is read on this computer (photos: Windows and Mac).",
-              "New: say \"make a chart\" to turn the numbers on screen into a chart, or \"make a mind map\" to organize what you just saved or the current page (Windows and Mac).",
-              "New: \"save this\" can now save a whole web page, a table, a picture or just one part (Windows and Mac). Everything you've saved and the files you've received are in Notes & Files, and you can find them just by asking.",
-              "New: say \"write my weekly report\" to get a draft based on this week's notes, meeting notes and events. You can edit it, copy it or download it as a Word file. Notes that look confidential are left out by default.",
-              "New: ask whether someone has posted a new video and SacShark checks YouTube. It can also tell you when there's something new.",
-              "New: you can use your GitHub Copilot account as the AI service (beta, Windows only).",
-              "New: drag the cards at the top to reorder them. Battery levels for your mouse, keyboard and other devices appear on one card (Windows and Mac).",
-              "Improved: for ordinary steps, just say \"yes\"; you don't need to say the assistant's name first. For deleting and shutting down, you still tap the card or say its name. If you use a short name, it asks you once more.",
-              "Improved: confirmation cards and steps say in plain words what will happen and whether anything will change.",
-              "Improved: very long chats are tidied up in the background, so you don't have to start over.",
-              "Improved: if a recording is very short or silent, you're asked before AI is used to write notes.",
-              "Improved: the Schedule page can show two months at once, with public holidays.",
-              "Improved: interface update messages are in plain words and say whether the update conflicts with your own changes.",
-              "Improved: the Resources panel shows how busy the whole computer is right now.",
-              "Improved: on Mac, while a game with anti-cheat is running, computer control, scrolling, screenshots and push to talk pause, and resume when you close the game.",
-              "Fixed: after locking the screen, SacShark now checks that it's really locked.",
-              "Fixed: a long run of laughter or filler sounds could make the app stop responding."
+              "New: use your GitHub Copilot account as the AI service (beta), now on Mac too (Mac only).",
+              "Improved: amounts are read more accurately from receipt photos taken at an angle (Mac only).",
+              "Improved: SacShark is more accurate about which actions need your approval first (Mac only).",
+              "Improved: Copilot's cache is now kept in SacShark's data folder, and the disk space shown before you download it is more accurate.",
+              "Improved: more natural wording in Japanese and Korean when you look up what you saved.",
+              "Fixed: other tasks running at the same time might not have stopped when you quit the app.",
+              "Fixed: Mochi's Chinese name showed as boxes when no Chinese font was installed, and Settings no longer shows switches that don't work on Linux (Linux only)."
             ]
           }
         ]
       },
       "es": {
-        "summary": "Conoce a Mochi, un asistente nuevo. Haz clic una vez para hablar o sigue conversando como en una llamada. Anota gastos, crea gráficos y guarda páginas web completas con solo pedirlo.",
+        "summary": "Ahora también puedes usar una cuenta de GitHub Copilot en Mac. Además, hay pequeñas mejoras y correcciones.",
         "groups": [
           {
-            "v": "0.8.0",
+            "v": "0.8.1",
             "items": [
-              "Novedad: conoce a Mochi, un asistente nuevo. Las respuestas aparecen en pantalla como siempre y contesta con maullidos, así que no hay que descargar ninguna voz. Su imagen cambia según lo que esté haciendo.",
-              "Novedad: en la computadora, haz clic una vez en Hablar para empezar y otra vez, o pulsa Intro, para terminar. También termina solo tras 15 segundos de silencio. Con el botón de teléfono de al lado puedes seguir conversando sin hacer clic en cada frase. Cuelga tras 45 segundos de silencio, pero no mientras el asistente trabaja.",
-              "Novedad: junto a Hablar hay un botón para detener lo que el asistente está haciendo. Colgar una llamada no interrumpe su trabajo.",
-              "Novedad: nombres más fáciles para la activación por voz. Puedes decir “Ris” para Iris, “Mochi” para Mochi y “Sharkie” para SacShark. La activación por voz está desactivada de forma predeterminada.",
-              "Novedad: página Progreso. Mira cómo van tus descargas de Steam y del navegador, ComfyUI y tus propios scripts de entrenamiento o renderizado, y pausa o reanuda los que lo permitan. Elige en la página qué quieres ver.",
-              "Novedad: anota un gasto con solo decirlo, por ejemplo “almuerzo 12”. También puedes arrastrar la foto de un recibo; el importe se lee en esta computadora (fotos: Windows y Mac).",
-              "Novedad: di “haz un gráfico” para convertir en gráfico los números de la pantalla, o “haz un mapa mental” para organizar lo que acabas de guardar o la página actual (Windows y Mac).",
-              "Novedad: “guarda esto” ahora puede guardar una página web completa, una tabla, una imagen o solo una parte (Windows y Mac). Todo lo que guardaste y los archivos que recibiste están en Notas y archivos, y basta con preguntar para encontrarlos.",
-              "Novedad: di “escribe mi informe semanal” y tendrás un borrador basado en las notas, las notas de reunión y los eventos de la semana. Puedes editarlo, copiarlo o descargarlo en Word. Las notas que parecen confidenciales no se incluyen de forma predeterminada.",
-              "Novedad: pregunta si alguien publicó un video nuevo y SacShark lo busca en YouTube. También puede avisarte cuando haya novedades.",
-              "Novedad: puedes usar tu cuenta de GitHub Copilot como servicio de IA (beta, solo en Windows).",
-              "Novedad: arrastra las tarjetas de arriba para ordenarlas. La batería del ratón, el teclado y otros dispositivos aparece en una sola tarjeta (Windows y Mac).",
-              "Mejora: para los pasos normales basta con decir “sí”, sin decir antes el nombre del asistente. Para eliminar archivos o apagar la computadora, sigue haciendo falta tocar la tarjeta o decir su nombre. Si usas un nombre corto, te lo pregunta una vez más.",
-              "Mejora: las tarjetas de confirmación y los pasos explican con palabras sencillas qué se va a hacer y si algo va a cambiar.",
-              "Mejora: los chats muy largos se ordenan en segundo plano, así que no tienes que empezar de nuevo.",
-              "Mejora: si una grabación es muy corta o no tiene sonido, se te pregunta antes de usar la IA para escribir las notas.",
-              "Mejora: la página Agenda puede mostrar dos meses a la vez, con los días festivos.",
-              "Mejora: los avisos de actualización de la interfaz usan palabras sencillas y dicen si hay conflicto con tus propios cambios.",
-              "Mejora: el panel Recursos muestra lo ocupada que está toda la computadora en este momento.",
-              "Mejora: en Mac, mientras hay un juego con antitrampas en ejecución, el control de la computadora, el desplazamiento, las capturas de pantalla y pulsar para hablar se pausan, y vuelven al cerrar el juego.",
-              "Corrección: después de bloquear la pantalla, SacShark comprueba que de verdad quedó bloqueada.",
-              "Corrección: una serie larga de risas o muletillas podía hacer que la app dejara de responder."
+              "Novedad: usar tu cuenta de GitHub Copilot como servicio de IA (beta) ahora también funciona en Mac (solo en Mac).",
+              "Mejora: el importe se lee con más precisión en fotos de recibos tomadas inclinadas (solo en Mac).",
+              "Mejora: SacShark distingue con más precisión qué acciones necesitan antes tu aprobación (solo en Mac).",
+              "Mejora: la caché de Copilot ahora se guarda en la carpeta de datos de SacShark, y el espacio en disco que se indica antes de descargarlo es más preciso.",
+              "Mejora: textos más naturales en japonés y coreano al consultar lo que guardaste.",
+              "Corrección: al salir de la aplicación, otras tareas en curso podían no detenerse.",
+              "Corrección: el nombre chino de Mochi aparecía como cuadros si no había una fuente china instalada, y Ajustes ya no muestra interruptores que no funcionan en Linux (solo en Linux)."
             ]
           }
         ]
       },
       "ja": {
-        "summary": "新しいアシスタント「もち」が加わりました。1 回クリックするだけで話せ、電話のように話し続けることもできます。支出の記録、グラフ作成、ウェブページ全体の保存も、ひと言でできます。",
+        "summary": "Mac でも GitHub Copilot のアカウントを使えるようになりました。ほかにも細かな改善と修正があります。",
         "groups": [
           {
-            "v": "0.8.0",
+            "v": "0.8.1",
             "items": [
-              "新機能：新しいアシスタント「もち」が加わりました。返事はこれまでどおり画面に表示され、声は猫の鳴き声なので、音声のダウンロードは不要です。していることに合わせて画像が変わります。",
-              "新機能：パソコンでは「話す」を1回クリックすると始まり、もう一度クリックするか Enter キーで終わります。15 秒間静かだと自動で終わります。隣の電話ボタンを使うと、ひと言ごとにクリックせずに話し続けられます。45 秒間だれも話さないと自動で切れますが、アシスタントの作業中は切れません。",
-              "新機能：「話す」の隣に停止ボタンが付き、アシスタントが今している作業を止められます。通話を切っても作業は続きます。",
-              "新機能：「音声で呼び出し」に、言いやすい呼び方が増えました。Iris は「Ris」、もちは「もち」か「Mochi」、SacShark は「シャーキー」でも呼べます。「音声で呼び出し」は標準ではオフです。",
-              "新機能：「進行状況」ページ。Steam とブラウザーのダウンロード、ComfyUI、自分の学習やレンダリングのスクリプトがどこまで進んだかを確認でき、対応しているものは一時停止と再開ができます。表示するものはページで選べます。",
-              "新機能：「ランチ 1200」のように言うだけで支出を記録できます。レシートの写真をドラッグしても記録でき、金額はこのパソコンで読み取ります（写真は Windows と Mac のみ）。",
-              "新機能：「グラフにして」と言うと画面の数字をグラフにし、「マインドマップにして」と言うと、保存したばかりの内容や今のページを整理します（Windows と Mac）。",
-              "新機能：「これを保存して」で、ウェブページ全体、表、画像、その一部も保存できるようになりました（Windows と Mac）。保存した内容と受け取ったファイルは「メモとファイル」にあり、聞くだけで見つかります。",
-              "新機能：「週報を書いて」と言うと、その週のメモ、会議の記録、予定をもとに下書きを作ります。編集、コピー、Word でのダウンロードができます。機密の可能性があるメモは、標準では含めません。",
-              "新機能：「〇〇は新しい動画を出した？」と聞くと YouTube で確認します。更新があったときに知らせることもできます。",
-              "新機能：GitHub Copilot のアカウントを AI サービスとして使えます（ベータ版、Windows のみ）。",
-              "新機能：上部のカードをドラッグして並べ替えられます。マウスやキーボードなどのバッテリー残量は 1 枚のカードに表示します（Windows と Mac）。",
-              "改善：ふだんの操作は、名前を呼ばずに「はい」と言うだけで進められます。削除とシャットダウンは、これまでどおりカードを押すか、名前を呼んで答えてください。短い呼び方のときは、もう一度確認します。",
-              "改善：確認カードと操作の説明で、何をするか、内容が変わるかをわかりやすい言葉で示します。",
-              "改善：とても長いチャットはバックグラウンドで整理するので、最初からやり直す必要はありません。",
-              "改善：録音がとても短いときや音声がないときは、AI でメモを作る前に確認します。",
-              "改善：「予定」ページで 2 か月分をまとめて表示でき、祝日も表示します。",
-              "改善：画面の更新のお知らせをわかりやすい言葉にし、自分で変えたところとぶつかるかどうかを示します。",
-              "改善：「リソース」パネルで、パソコン全体の今の忙しさがわかります。",
-              "改善：Mac でアンチチートのあるゲームが動いている間は、パソコンの操作、スクロール、スクリーンショット、キーを押して話す機能を一時停止し、ゲームを閉じると再開します。",
-              "修正：画面をロックした後、本当にロックされたかを確認するようにしました。",
-              "修正：笑い声や「えーと」のような声が長く続くと、アプリが反応しなくなることがある問題を修正しました。"
+              "新機能：GitHub Copilot のアカウントを AI サービスとして使う機能（ベータ版）が、Mac にも対応しました（Mac のみ）。",
+              "改善：傾いて撮影したレシートの写真でも、金額をより正確に読み取れるようにしました（Mac のみ）。",
+              "改善：先に確認が必要な操作を、より正確に判断するようにしました（Mac のみ）。",
+              "改善：Copilot のキャッシュを SacShark のデータフォルダーに保存するようにし、ダウンロード前に表示する必要な容量もより正確にしました。",
+              "改善：保存したものを確認するときの日本語と韓国語の表現を、より自然にしました。",
+              "修正：アプリを終了したとき、同時に実行中のほかの作業が一緒に終了しないことがある問題を修正しました。",
+              "修正：中国語フォントがない環境で「もち」の中国語名が四角で表示される問題を修正し、Linux で使えないスイッチを設定に表示しないようにしました（Linux のみ）。"
             ]
           }
         ]
       },
       "ko": {
-        "summary": "새 어시스턴트 '모찌'가 생겼습니다. 한 번 클릭하면 바로 말할 수 있고, 전화처럼 계속 대화할 수도 있습니다. 지출 기록, 차트 만들기, 웹페이지 전체 저장도 말 한마디면 됩니다.",
+        "summary": "이제 Mac에서도 GitHub Copilot 계정을 사용할 수 있습니다. 그 밖에 작은 개선과 수정이 있습니다.",
         "groups": [
           {
-            "v": "0.8.0",
+            "v": "0.8.1",
             "items": [
-              "새 기능: 새 어시스턴트 '모찌'가 생겼습니다. 답변은 평소처럼 화면에 표시되고 소리는 고양이 울음이라 음성을 내려받지 않아도 됩니다. 하고 있는 일에 따라 그림이 바뀝니다.",
-              "새 기능: 컴퓨터에서 '말하기'를 한 번 클릭하면 시작되고, 다시 클릭하거나 Enter 키를 누르면 끝납니다. 15초 동안 조용하면 자동으로 끝납니다. 옆의 전화 버튼을 누르면 말할 때마다 클릭하지 않고 계속 대화할 수 있습니다. 45초 동안 아무도 말하지 않으면 자동으로 끊기지만, 어시스턴트가 일하는 중에는 끊기지 않습니다.",
-              "새 기능: '말하기' 옆의 중지 버튼으로 어시스턴트가 하던 일을 멈출 수 있습니다. 통화를 끊어도 하던 일은 계속됩니다.",
-              "새 기능: 음성 호출에 더 부르기 쉬운 이름이 생겼습니다. Iris는 'Ris', 모찌는 '모찌'나 'Mochi', SacShark는 '샤키'로도 부를 수 있습니다. 음성 호출은 기본적으로 꺼져 있습니다.",
-              "새 기능: '진행률' 페이지. Steam과 브라우저 다운로드, ComfyUI, 직접 만든 학습·렌더링 스크립트가 어디까지 진행됐는지 볼 수 있고, 지원하는 항목은 일시 정지하고 다시 시작할 수 있습니다. 무엇을 볼지는 페이지에서 고르세요.",
-              "새 기능: '점심 12000'처럼 말만 하면 지출이 기록됩니다. 영수증 사진을 끌어다 놓아도 되며, 금액은 이 컴퓨터에서 인식합니다(사진 인식은 Windows와 Mac만 지원).",
-              "새 기능: '차트로 만들어 줘'라고 하면 화면의 숫자를 차트로 만들고, '마인드맵으로 만들어 줘'라고 하면 방금 저장한 내용이나 현재 페이지를 정리합니다(Windows와 Mac).",
-              "새 기능: '이거 저장해 줘'로 이제 웹페이지 전체, 표, 그림 또는 일부만 저장할 수 있습니다(Windows와 Mac). 저장한 내용과 받은 파일은 '메모와 파일'에 있으며, 물어보기만 하면 찾아 줍니다.",
-              "새 기능: '주간 보고 써 줘'라고 하면 이번 주 메모, 회의 기록, 일정을 바탕으로 초안을 씁니다. 수정하거나 복사하고 Word로 내려받을 수 있습니다. 기밀로 보이는 메모는 기본적으로 넣지 않습니다.",
-              "새 기능: 누가 새 영상을 올렸는지 물으면 YouTube에서 확인합니다. 새 소식이 있을 때 알려 달라고 할 수도 있습니다.",
-              "새 기능: GitHub Copilot 계정을 AI 서비스로 사용할 수 있습니다(베타, Windows만).",
-              "새 기능: 위쪽 카드를 끌어서 순서를 바꿀 수 있습니다. 마우스, 키보드 등의 배터리 잔량은 카드 하나에 표시됩니다(Windows와 Mac).",
-              "개선: 일반 단계는 이름을 부르지 않고 \"네\"라고만 해도 진행됩니다. 삭제와 종료는 지금처럼 카드에서 누르거나 이름을 부르고 말해 주세요. 짧은 이름으로 부르면 한 번 더 확인합니다.",
-              "개선: 확인 카드와 단계 설명에서 무엇을 하는지, 내용이 바뀌는지를 쉬운 말로 알려 줍니다.",
-              "개선: 아주 긴 대화는 백그라운드에서 정리되므로 새로 시작할 필요가 없습니다.",
-              "개선: 녹음이 아주 짧거나 소리가 없으면 AI로 회의록을 쓰기 전에 먼저 물어봅니다.",
-              "개선: 일정 페이지에서 두 달을 한 번에 볼 수 있고 공휴일도 표시됩니다.",
-              "개선: 화면 업데이트 안내를 쉬운 말로 바꾸고, 직접 바꾼 부분과 충돌하는지 알려 줍니다.",
-              "개선: '리소스' 패널에서 컴퓨터 전체가 지금 얼마나 바쁜지 보여 줍니다.",
-              "개선: Mac에서 안티치트가 있는 게임이 실행 중이면 컴퓨터 조작, 스크롤, 화면 캡처, 키를 눌러 말하기가 일시 정지되고, 게임을 닫으면 다시 시작됩니다.",
-              "수정: 화면을 잠근 뒤 정말 잠겼는지 확인합니다.",
-              "수정: 웃음소리나 추임새가 길게 이어지면 앱이 응답하지 않을 수 있던 문제를 고쳤습니다."
+              "새 기능: GitHub Copilot 계정을 AI 서비스로 사용하는 기능(베타)이 Mac도 지원합니다(Mac만).",
+              "개선: 비스듬히 찍은 영수증 사진에서도 금액을 더 정확하게 인식합니다(Mac만).",
+              "개선: 먼저 확인이 필요한 작업을 더 정확하게 판단합니다(Mac만).",
+              "개선: Copilot 캐시를 SacShark 데이터 폴더에 저장하고, 다운로드 전에 표시하는 필요 용량도 더 정확해졌습니다.",
+              "개선: 저장한 내용을 확인할 때 일본어와 한국어 표현이 더 자연스러워졌습니다.",
+              "수정: 앱을 종료할 때 동시에 진행 중이던 다른 작업이 함께 끝나지 않을 수 있던 문제를 고쳤습니다.",
+              "수정: 중국어 글꼴이 없을 때 '모찌'의 중국어 이름이 네모로 표시되던 문제를 고쳤고, Linux에서 쓸 수 없는 스위치를 설정에서 숨겼습니다(Linux만)."
             ]
           }
         ]
@@ -336,5 +261,5 @@
       "phoneCode"
     ]
   },
-  "sig": "x/yVQ6JX7mJkmS8CBIEYbsM+I14Axe0Q4ZwVgyPjjIUgnRQBsMGWlDUI0H33aobS4bxHeuuoQ/gmGYSJ1VmRCA=="
+  "sig": "w64NfvZE4e0BtMv/so16kcJdagXoZ5I+qxPk59OL/mM3aFfWOUUr6BxFAjv+SUhwBhu6PBA/bJEH698uJI2eBg=="
 }
