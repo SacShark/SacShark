@@ -289,5 +289,12 @@
       }
     }
   },
-  "sig": "cvbBR8AE1pEkXFt1yO3rc94KuVntQTJSumjFnC4VFdJlvj9es0RkKv2g7IRPZkGtw8RGiLlkhRvtVTld55txDw=="
+  "catalog": {
+    "n": 1,
+    "providers": {},
+    "on": [
+      "phoneCode"
+    ]
+  },
+  "sig": "0kqmWIRDisen5dvglE7CkUCbjtgA1l9FeJejBOBXCjt5+ftdt7JHfn/XZmDgx5QSs2v/SpiYifpBTj/MsZPRBA=="
 }
