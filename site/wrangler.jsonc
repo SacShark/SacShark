@@ -11,10 +11,11 @@
   "workers_dev": true,
   "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "send_email": [{ "name": "EMAIL", "destination_address": "feedback@sacshark.com" }],
-  "durable_objects": { "bindings": [{ "name": "CARDS", "class_name": "Cards" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Cards"] }],   // 只能往后加，不能改也不能删
-  // 另外要在 Cloudflare 后台给这个 Worker 加一个机密变量 CARD_KEY（scripts/card-key.mjs 生成），没有它就不发编号
+  "durable_objects": { "bindings": [{ "name": "CARDS", "class_name": "Cards" }, { "name": "TUBE", "class_name": "Tube" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Cards"] }, { "tag": "v2", "new_sqlite_classes": ["Tube"] }],   // 只能往后加，不能改也不能删
+  // 另外要在 Cloudflare 后台给这个 Worker 加一个机密变量 CARD_KEY（scripts/card-key.mjs 生成），没有它就不发编号；YT_KEY（谷歌云里建的 YouTube Data API v3 的 Key），没有它 /api/tube 回 503
   "ratelimits": [
+    { "name": "TUBE_IP", "namespace_id": "3105", "simple": { "limit": 30, "period": 60 } },
     { "name": "CARD_IP", "namespace_id": "3103", "simple": { "limit": 5, "period": 60 } },
     { "name": "CARD_ALL", "namespace_id": "3104", "simple": { "limit": 120, "period": 60 } },
     { "name": "PER_IP", "namespace_id": "3101", "simple": { "limit": 3, "period": 60 } },

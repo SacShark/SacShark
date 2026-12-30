@@ -6,6 +6,9 @@
 // 反馈不存数据库、不写日志内容；发件人的 IP 只用来限流，不写进邮件。
 // POST /api/card：领鲨鱼号。只存「发到第几号」、每个活动发了多少枚、哪些预留号已经领走，不存谁领的；IP 只在内存里用来限流。卡的格式见软件里的 card.js。
 // 1–99 和几个好记的号是预留的，公开领取从 100 开始；预留号要带领取码（scripts/sign.mjs code 生成），一个码只能用一次。
+// POST /api/tube：查 YouTube 频道有没有新视频，见 tube.js。
+import { tube, Tube } from './tube.js';
+export { Tube };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const clean = (s, n) => String(s ?? '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, n);   // 留换行，去掉其他控制字符
 const line = (s, n) => clean(s, n).replace(/\s+/g, ' ');
@@ -155,6 +158,7 @@ export default {
     const p = new URL(req.url).pathname;
     if (p === '/api/feedback') return feedback(req, env);
     if (p === '/api/card') return card(req, env);
+    if (p === '/api/tube') return tube(req, env);
     if (p === '/api/card/link') return cardLink(req, env);
     const lk = /^\/c\/([^/]+)\/?$/.exec(p); if (lk) return linkPage(req, env, lk[1]);
     if (p === '/api/card/stat') return cardStat(req, env);
