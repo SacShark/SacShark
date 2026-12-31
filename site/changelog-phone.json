@@ -2,6 +2,7 @@
  "versions": [
   {
    "v": "0.8.0",
+   "ios": "2026-12-31",
    "android": "2026-12-30",
    "zh": {
     "items": [
@@ -9,8 +10,24 @@
      "新增：记账。说或输入「午饭 20」就能记上，也可以发小票照片，金额在手机上识别。",
      "新增：「进度」。连接电脑后，可以看电脑上的训练、渲染和下载到哪了，支持的可以暂停和继续。需要电脑版 0.8.0。",
      "新增：连接电脑后，电脑顶部卡片里的数字会显示在手机上，比如鼠标、键盘的电量。",
-     "新增：会议里拍的照片，可以识别上面的文字，在手机上完成。",
+     "新增：安卓版也能识别会议照片上的文字，在手机上完成。iPhone 版之前已经支持。",
      "新增：说「帮我写周报」，根据这一周的备忘、会议纪要和日程写一份，可以修改和复制。",
+     {
+      "os": "ios",
+      "t": "新增：连接电脑后，可以在控制中心、操作按钮或快捷指令里锁定电脑。需要 iOS 18 或更新版本；电脑是 Mac 时，建议用电脑版 0.8.0 或更新版本。"
+     },
+     {
+      "os": "ios",
+      "t": "优化：桌面小组件换了新样子，点一下会亮起来，录音时能看到时间。"
+     },
+     {
+      "os": "ios",
+      "t": "优化：不打开 App 说话时，AI 繁忙或用量到上限会直接说明原因。"
+     },
+     {
+      "os": "ios",
+      "t": "优化：连接电脑后，可以直接从电脑复制 AI 服务的 Key，不用再扫一次码。"
+     },
      "优化：录音很短或没有声音时，会先问你要不要保留，不会直接用 AI 写纪要。",
      "优化：顶部卡片改成两行，内容显示完整；长按可以拖动换位置。",
      "优化：日程页可以一次看两个月，带节假日。",
@@ -24,8 +41,24 @@
      "New: Expenses. Say or type “lunch 12” to log it, or send a photo of a receipt. The amount is read on your phone.",
      "New: Progress. Once connected, see how far training, rendering and downloads on your computer have got, and pause or resume the ones that support it. Requires SacShark 0.8.0 on the computer.",
      "New: Numbers from the cards at the top of your computer now show on your phone, such as mouse and keyboard batteries.",
-     "New: Text in photos you take during a meeting can be recognized, right on your phone.",
+     "New on Android: Text in photos you take during a meeting can be recognized, right on your phone. iPhone already had this.",
      "New: Say “write my weekly report” to get a draft from the week's notes, meeting summaries and schedule. You can edit and copy it.",
+     {
+      "os": "ios",
+      "t": "New: Once connected, lock your computer from Control Center, the Action button or Shortcuts. Requires iOS 18 or later. For a Mac, SacShark 0.8.0 or later on the computer is recommended."
+     },
+     {
+      "os": "ios",
+      "t": "Improved: The Home Screen widgets have a new look. They light up when you tap, and show the time while recording."
+     },
+     {
+      "os": "ios",
+      "t": "Improved: When you talk without opening the app, you're told why if the AI is busy or you've reached a usage limit."
+     },
+     {
+      "os": "ios",
+      "t": "Improved: Once connected, copy your AI service key straight from the computer. No second scan needed."
+     },
      "Improved: If a recording is very short or silent, you'll be asked whether to keep it before AI writes any notes.",
      "Improved: Cards at the top now use two lines so nothing is cut off. Touch and hold a card to move it.",
      "Improved: The schedule shows two months at a time, with public holidays.",
@@ -39,8 +72,24 @@
      "Nuevo: gastos. Di o escribe «almuerzo 12» para registrarlo, o envía la foto de un recibo. El importe se lee en el teléfono.",
      "Nuevo: Progreso. Con la computadora conectada, consulta cómo van los entrenamientos, renderizados y descargas, y pausa o reanuda los que lo permitan. Requiere SacShark 0.8.0 en la computadora.",
      "Nuevo: los datos de las tarjetas superiores de la computadora también aparecen en el teléfono, como la batería del ratón y del teclado.",
-     "Nuevo: el texto de las fotos que tomas en una reunión se puede reconocer en el propio teléfono.",
+     "Nuevo en Android: el texto de las fotos que tomas en una reunión se puede reconocer en el propio teléfono. En el iPhone ya estaba disponible.",
      "Nuevo: di «escribe mi informe semanal» para obtener un borrador a partir de las notas, los resúmenes de reuniones y la agenda de la semana. Puedes editarlo y copiarlo.",
+     {
+      "os": "ios",
+      "t": "Nuevo: con la computadora conectada, bloquéala desde el centro de control, el botón de acción o Atajos. Requiere iOS 18 o posterior. Si es una Mac, se recomienda SacShark 0.8.0 o posterior en la computadora."
+     },
+     {
+      "os": "ios",
+      "t": "Mejora: los widgets de la pantalla de inicio tienen un nuevo diseño. Se iluminan al tocarlos y muestran el tiempo durante la grabación."
+     },
+     {
+      "os": "ios",
+      "t": "Mejora: al hablar sin abrir la app, se te indica el motivo si la IA está ocupada o alcanzaste un límite de uso."
+     },
+     {
+      "os": "ios",
+      "t": "Mejora: con la computadora conectada, copia la clave de tu servicio de IA directamente. No hace falta escanear otra vez."
+     },
      "Mejora: si una grabación es muy corta o no tiene voz, se te preguntará si quieres conservarla antes de que la IA escriba el resumen.",
      "Mejora: las tarjetas superiores ahora usan dos líneas y no se corta nada. Mantén pulsada una tarjeta para moverla.",
      "Mejora: la agenda muestra dos meses a la vez, con los días festivos.",
@@ -54,8 +103,24 @@
      "新機能：支出の記録。「ランチ 1200」と話すか入力するだけで記録できます。レシートの写真を送ることもでき、金額はスマートフォン内で読み取ります。",
      "新機能：「進行状況」。パソコンに接続すると、学習、レンダリング、ダウンロードの進み具合を確認できます。対応しているものは一時停止と再開ができます。パソコン版 0.8.0 が必要です。",
      "新機能：接続したパソコンの上部カードの数値を、スマートフォンにも表示します。マウスやキーボードのバッテリー残量などを確認できます。",
-     "新機能：会議中に撮った写真の文字を、スマートフォン内で認識できます。",
+     "新機能：Android 版でも、会議中に撮った写真の文字をスマートフォン内で認識できるようになりました。iPhone 版ではすでに対応しています。",
      "新機能：「週報を書いて」と話すと、その週のメモ、議事録、予定から下書きを作成します。編集やコピーもできます。",
+     {
+      "os": "ios",
+      "t": "新機能：パソコンに接続すると、コントロールセンター、アクションボタン、ショートカットからパソコンをロックできます。iOS 18 以降が必要です。Mac の場合は、パソコン版 0.8.0 以降をおすすめします。"
+     },
+     {
+      "os": "ios",
+      "t": "改善：ホーム画面のウィジェットを新しいデザインにしました。タップすると明るくなり、録音中は時間を表示します。"
+     },
+     {
+      "os": "ios",
+      "t": "改善：アプリを開かずに話すとき、AI が混み合っている場合や利用上限に達した場合は、その理由を表示します。"
+     },
+     {
+      "os": "ios",
+      "t": "改善：パソコンに接続すると、AI サービスのキーをそのままコピーできます。もう一度読み取る必要はありません。"
+     },
      "改善：録音がとても短い場合や音声がない場合は、AI で議事録を作る前に、残すかどうかを確認します。",
      "改善：上部のカードを 2 行表示にして、内容が途切れないようにしました。長押しすると並べ替えられます。",
      "改善：予定ページで 2 か月分と祝日を一度に確認できます。",
@@ -69,8 +134,24 @@
      "신규: 지출 기록. “점심 9000”이라고 말하거나 입력하면 기록됩니다. 영수증 사진을 보내도 되며, 금액은 휴대폰에서 인식합니다.",
      "신규: ‘진행률’. 컴퓨터에 연결하면 학습, 렌더링, 다운로드가 얼마나 진행됐는지 볼 수 있고, 지원하는 작업은 일시 정지하거나 재개할 수 있습니다. 컴퓨터용 0.8.0이 필요합니다.",
      "신규: 연결한 컴퓨터의 상단 카드 수치가 휴대폰에도 표시됩니다. 마우스와 키보드 배터리 등을 확인할 수 있습니다.",
-     "신규: 회의 중 찍은 사진의 글자를 휴대폰에서 바로 인식할 수 있습니다.",
+     "신규: 이제 Android에서도 회의 중 찍은 사진의 글자를 휴대폰에서 바로 인식할 수 있습니다. iPhone에서는 이미 지원하고 있습니다.",
      "신규: “주간 보고서 써 줘”라고 말하면 한 주의 메모, 회의록, 일정을 바탕으로 초안을 작성합니다. 수정하고 복사할 수 있습니다.",
+     {
+      "os": "ios",
+      "t": "신규: 컴퓨터에 연결하면 제어 센터, 동작 버튼, 단축어에서 컴퓨터를 잠글 수 있습니다. iOS 18 이상이 필요합니다. Mac에서는 컴퓨터용 0.8.0 이상을 권장합니다."
+     },
+     {
+      "os": "ios",
+      "t": "개선: 홈 화면 위젯의 디자인을 새롭게 바꿨습니다. 탭하면 밝아지고 녹음 중에는 시간이 표시됩니다."
+     },
+     {
+      "os": "ios",
+      "t": "개선: 앱을 열지 않고 말할 때 AI가 혼잡하거나 사용 한도에 도달하면 이유를 알려 줍니다."
+     },
+     {
+      "os": "ios",
+      "t": "개선: 컴퓨터에 연결하면 AI 서비스 키를 바로 복사할 수 있습니다. 다시 스캔할 필요가 없습니다."
+     },
      "개선: 녹음이 아주 짧거나 소리가 없으면 AI로 회의록을 쓰기 전에 보관할지 먼저 묻습니다.",
      "개선: 상단 카드를 두 줄로 바꿔 내용이 잘리지 않습니다. 길게 눌러 순서를 바꿀 수 있습니다.",
      "개선: 일정 페이지에서 두 달과 공휴일을 한 번에 볼 수 있습니다.",
@@ -84,8 +165,24 @@
      "新增：記帳。說或輸入「午飯 20」就能記上，也可以傳收據照片，金額在手機上辨識。",
      "新增：「進度」。連接電腦後，可以看電腦上的訓練、算圖和下載到哪了，支援的可以暫停和繼續。需要電腦版 0.8.0。",
      "新增：連接電腦後，電腦頂部卡片裡的數字會顯示在手機上，比如滑鼠、鍵盤的電量。",
-     "新增：會議裡拍的照片，可以辨識上面的文字，在手機上完成。",
+     "新增：安卓版也能辨識會議照片上的文字，在手機上完成。iPhone 版之前已經支援。",
      "新增：說「幫我寫週報」，根據這一週的備忘、會議紀要和日程寫一份，可以修改和複製。",
+     {
+      "os": "ios",
+      "t": "新增：連接電腦後，可以在控制中心、動作按鈕或捷徑裡鎖定電腦。需要 iOS 18 或更新版本；電腦是 Mac 時，建議用電腦版 0.8.0 或更新版本。"
+     },
+     {
+      "os": "ios",
+      "t": "優化：主畫面小工具換了新樣子，點一下會亮起來，錄音時能看到時間。"
+     },
+     {
+      "os": "ios",
+      "t": "優化：不打開 App 說話時，AI 忙碌或用量到上限會直接說明原因。"
+     },
+     {
+      "os": "ios",
+      "t": "優化：連接電腦後，可以直接從電腦複製 AI 服務的 Key，不用再掃一次碼。"
+     },
      "優化：錄音很短或沒有聲音時，會先問你要不要保留，不會直接用 AI 寫紀要。",
      "優化：頂部卡片改成兩行，內容顯示完整；長按可以拖動換位置。",
      "優化：日程頁可以一次看兩個月，帶節假日。",
@@ -99,8 +196,24 @@
      "Nouveau : les dépenses. Dites ou écrivez « lunch 12 » pour en noter une, ou envoyez la photo d’un reçu. Le montant est lu sur votre téléphone.",
      "Nouveau : « Progress ». Une fois l’ordinateur connecté, voyez où en sont ses entraînements, ses rendus et ses téléchargements, et mettez en pause ou reprenez ceux qui le permettent. Nécessite SacShark 0.8.0 sur l’ordinateur.",
      "Nouveau : les chiffres des cartes en haut de l’écran de l’ordinateur s’affichent aussi sur le téléphone, comme la batterie de la souris et du clavier.",
-     "Nouveau : le texte des photos prises pendant une réunion peut être reconnu directement sur votre téléphone.",
+     "Nouveau sur Android : le texte des photos prises pendant une réunion peut être reconnu directement sur votre téléphone. L’iPhone le proposait déjà.",
      "Nouveau : dites « write my weekly report » pour obtenir un brouillon à partir des notes, des comptes rendus de réunion et des événements de la semaine. Vous pouvez le modifier et le copier.",
+     {
+      "os": "ios",
+      "t": "Nouveau : une fois l’ordinateur connecté, verrouillez-le depuis le centre de contrôle, le bouton Action ou Raccourcis. Nécessite iOS 18 ou une version ultérieure. Pour un Mac, SacShark 0.8.0 ou une version ultérieure est recommandé sur l’ordinateur."
+     },
+     {
+      "os": "ios",
+      "t": "Amélioré : les widgets de l’écran d’accueil ont un nouveau design. Ils s’illuminent quand vous les touchez et affichent la durée pendant l’enregistrement."
+     },
+     {
+      "os": "ios",
+      "t": "Amélioré : quand vous parlez sans ouvrir l’application, elle vous indique la raison si l’IA est occupée ou si vous avez atteint une limite d’utilisation."
+     },
+     {
+      "os": "ios",
+      "t": "Amélioré : une fois l’ordinateur connecté, copiez directement la clé de votre service d’IA. Inutile de scanner à nouveau."
+     },
      "Amélioré : si un enregistrement est très court ou silencieux, l’application demande si vous voulez le garder avant que l’IA rédige un compte rendu.",
      "Amélioré : les cartes du haut passent sur deux lignes et rien n’est coupé. Appuyez longuement sur une carte pour la déplacer.",
      "Amélioré : la page « Schedule » affiche deux mois à la fois, avec les jours fériés.",
