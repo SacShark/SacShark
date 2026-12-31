@@ -8,7 +8,7 @@
     "items": [
      "新增：说「打开微信」「打开 YouTube」「打开下载文件夹」，会马上打开，不用等 AI 判断（Windows）。",
      "新增：当地搜索。查外国的事时，需要的话会多看当地语言的网站再汇总，比如查首尔的餐馆时看韩语网站。会多用一点时间和额度，可以在设置里关闭。",
-     "新增：英文界面自带一个英文声音，不用下载。你现在用的声音不会变。",
+     "新增：英文界面的默认声音，从微软在线语音换成了自带的小声音。它基于开源项目 Tiny Voca，只占约 4.5 MB，不联网、不用显卡，在电脑上直接就能念，反应很快。如果你已经在用微软语音，更新后不会变。",
      "新增：「进度」页能看到 ComfyUI 的全部排队任务；装了 Queue Manager 扩展的，还能暂停和继续。",
      "优化：换界面语言后，会问你语音识别要不要一起换；缺识别模型时直接给下载按钮。",
      "优化：没选「在线语音」时，要念的文字不会再发给微软；念不了时用提示音代替。原来就在用在线语音的不受影响。",
@@ -25,7 +25,7 @@
     "items": [
      "New: say \"open Calculator\", \"open YouTube\" or \"open my Downloads folder\" and it opens right away, without waiting for the AI (Windows).",
      "New: Local-language search. When you ask about another country, SacShark also looks at websites in the local language if that helps, and sums up what it finds. For restaurants in Seoul, for example, it checks Korean websites. It uses a little more time and quota, and you can turn it off in Settings.",
-     "New: the English interface comes with a built-in English voice, with nothing to download. The voice you use now stays the same.",
+     "New: the default voice in the English interface is now a small built-in one instead of Microsoft's online voice. It's based on the open-source project Tiny Voca, takes up only about 4.5 MB, and speaks right on your computer, quickly, with no internet or graphics card needed. If you already use the Microsoft voice, it stays the same.",
      "New: the Progress page shows every job in the ComfyUI queue. With the Queue Manager extension installed, you can also pause and resume.",
      "Improved: after you change the interface language, SacShark asks whether to switch speech recognition too. If a speech model is missing, you get a download button right away.",
      "Improved: if you haven't chosen Online voice, the text to be read aloud is no longer sent to Microsoft. When something can't be read, you hear a short sound instead. If you already use the online voice, nothing changes.",
@@ -42,7 +42,7 @@
     "items": [
      "Novedad: di “abre la calculadora”, “abre YouTube” o “abre la carpeta de descargas” y se abre al momento, sin esperar a la IA (Windows).",
      "Novedad: Búsqueda en idiomas locales. Cuando preguntas por otro país, SacShark también consulta sitios en el idioma local si hace falta y te resume lo que encuentra. Por ejemplo, para restaurantes en Seúl mira sitios en coreano. Consume algo más de tiempo y cuota, y puedes desactivarla en Configuración.",
-     "Novedad: la interfaz en inglés incluye una voz en inglés que no hay que descargar. La voz que usas ahora no cambia.",
+     "Novedad: la voz predeterminada de la interfaz en inglés ya no es la voz en línea de Microsoft, sino una pequeña voz incluida. Se basa en el proyecto de código abierto Tiny Voca, ocupa solo unos 4.5 MB y lee directamente en tu computadora, con rapidez, sin internet ni tarjeta gráfica. Si ya usas la voz de Microsoft, no cambia nada.",
      "Novedad: la página Progreso muestra todos los trabajos en cola de ComfyUI. Si tienes instalada la extensión Queue Manager, también puedes pausarlos y reanudarlos.",
      "Mejora: al cambiar el idioma de la interfaz, SacShark te pregunta si quieres cambiar también el del reconocimiento de voz. Si falta un modelo de reconocimiento, aparece directamente el botón para descargarlo.",
      "Mejora: si no has elegido Voz en línea, el texto que se va a leer ya no se envía a Microsoft. Cuando algo no se puede leer, suena un aviso corto en su lugar. Si ya usas la voz en línea, no cambia nada.",
@@ -59,7 +59,7 @@
     "items": [
      "新機能：「電卓を開いて」「YouTube を開いて」「ダウンロードフォルダーを開いて」と言うと、AI の判断を待たずにすぐ開きます（Windows）。",
      "新機能：現地検索。海外について調べるとき、必要に応じて現地の言語のサイトも調べてまとめます。たとえばソウルのレストランなら、韓国語のサイトも確認します。時間と利用枠を少し多く使います。設定でオフにできます。",
-     "新機能：英語の画面に、ダウンロード不要の英語の音声を内蔵しました。今お使いの音声は変わりません。",
+     "新機能：英語の画面の標準の音声を、Microsoftのオンライン音声から、内蔵の小さな音声に変えました。オープンソースの「Tiny Voca」をもとにしたもので、サイズは約4.5 MBです。インターネットもグラフィックボードも使わず、パソコン上ですばやく読み上げます。すでにMicrosoftの音声をお使いの場合は、そのまま変わりません。",
      "新機能：「進行状況」ページで、ComfyUI の待機中のジョブをすべて確認できます。拡張機能 Queue Manager を入れている場合は、一時停止と再開もできます。",
      "改善：表示言語を変えると、音声認識の言語も一緒に変えるかどうかを確認します。認識モデルがないときは、すぐにダウンロードボタンを表示します。",
      "改善：「オンライン音声」を選んでいない場合、読み上げる文章が Microsoft に送信されなくなりました。読み上げられないときは、代わりに短い音でお知らせします。すでにオンライン音声を使っている場合は、これまでどおりです。",
@@ -76,7 +76,7 @@
     "items": [
      "새 기능: '계산기 열어 줘', '유튜브 열어 줘', '다운로드 폴더 열어 줘'라고 하면 AI의 판단을 기다리지 않고 바로 엽니다(Windows).",
      "새 기능: 현지 검색. 해외에 관한 내용을 찾을 때 필요하면 현지 언어 웹사이트도 살펴보고 정리해 줍니다. 예를 들어 도쿄의 식당을 찾을 때는 일본어 웹사이트도 확인합니다. 시간과 사용량이 조금 더 들며, 설정에서 끌 수 있습니다.",
-     "새 기능: 영어 화면에 다운로드가 필요 없는 영어 음성이 기본으로 들어 있습니다. 지금 쓰는 음성은 바뀌지 않습니다.",
+     "새 기능: 영어 화면의 기본 음성이 Microsoft 온라인 음성에서 작은 내장 음성으로 바뀌었습니다. 오픈 소스 프로젝트 Tiny Voca를 바탕으로 만들었으며, 크기는 약 4.5MB입니다. 인터넷이나 그래픽 카드 없이 컴퓨터에서 바로 빠르게 읽어 줍니다. 이미 Microsoft 음성을 쓰고 있다면 그대로 유지됩니다.",
      "새 기능: '진행률' 페이지에서 ComfyUI 대기열의 모든 작업을 볼 수 있습니다. Queue Manager 확장이 설치되어 있으면 일시 중지와 재개도 할 수 있습니다.",
      "개선: 표시 언어를 바꾸면 음성 인식 언어도 함께 바꿀지 물어봅니다. 인식 모델이 없으면 바로 다운로드 버튼을 보여 줍니다.",
      "개선: '온라인 음성'을 선택하지 않았다면 읽어 줄 텍스트를 더 이상 Microsoft로 보내지 않습니다. 읽을 수 없을 때는 짧은 알림음으로 대신합니다. 이미 온라인 음성을 쓰고 있다면 그대로 유지됩니다.",
@@ -93,7 +93,7 @@
     "items": [
      "新增：說「打開小算盤」「打開 YouTube」「打開下載資料夾」，會馬上打開，不用等 AI 判斷（Windows）。",
      "新增：當地搜尋。查國外的事時，需要的話會多看當地語言的網站再彙整，比如查首爾的餐廳時看韓文網站。會多用一點時間和額度，可以在設定裡關閉。",
-     "新增：英文介面內建一個英文語音，不用下載。你現在用的語音不會變。",
+     "新增：英文介面的預設語音，從 Microsoft 線上語音換成了內建的小語音。它以開源專案 Tiny Voca 為基礎，只占約 4.5 MB，不用連網、不用顯示卡，直接在電腦上就能唸，反應很快。如果你已經在用 Microsoft 語音，更新後不會變。",
      "新增：「進度」頁能看到 ComfyUI 的全部排隊任務；裝了 Queue Manager 擴充功能的，還能暫停和繼續。",
      "優化：換介面語言後，會問你語音辨識要不要一起換；缺辨識模型時直接給下載按鈕。",
      "優化：沒選「線上語音」時，要唸的文字不會再傳給 Microsoft；唸不了時用提示音代替。原來就在用線上語音的不受影響。",
@@ -110,7 +110,7 @@
     "items": [
      "Nouveau : dites « open Calculator », « open YouTube » ou « open my Downloads folder », et l’ouverture est immédiate, sans attendre l’IA (Windows).",
      "Nouveau : « Local-language search ». Pour une question sur un autre pays, SacShark consulte aussi, si c’est utile, des sites dans la langue locale et résume ce qu’il trouve. Pour des restaurants à Séoul, par exemple, il regarde des sites en coréen. Cela demande un peu plus de temps et de quota ; vous pouvez désactiver cette option dans les réglages.",
-     "Nouveau : l’interface en anglais intègre une voix anglaise, sans rien à télécharger. La voix que vous utilisez actuellement ne change pas.",
+     "Nouveau : la voix par défaut de l’interface en anglais est désormais une petite voix intégrée, au lieu de la voix en ligne de Microsoft. Basée sur le projet open source Tiny Voca, elle n’occupe qu’environ 4,5 Mo et lit directement sur votre ordinateur, rapidement, sans Internet ni carte graphique. Si vous utilisez déjà la voix de Microsoft, rien ne change.",
      "Nouveau : la page « Progress » affiche toutes les tâches en attente dans ComfyUI. Si l’extension Queue Manager est installée, vous pouvez aussi mettre en pause et reprendre.",
      "Amélioré : quand vous changez la langue de l’interface, SacShark vous demande s’il faut aussi changer celle de la reconnaissance vocale. S’il manque un modèle de reconnaissance, un bouton de téléchargement s’affiche directement.",
      "Amélioré : si vous n’avez pas choisi « Online voice », le texte à lire n’est plus envoyé à Microsoft. Quand la lecture est impossible, un bref signal sonore la remplace. Si vous utilisez déjà la voix en ligne, rien ne change.",
