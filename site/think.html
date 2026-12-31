@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>思考动画对比</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<meta name="description" content="SacShark 思考动画的几种样子，左边深色、右边浅色。">
+<meta property="og:title" content="思考动画对比 · SacShark">
+<meta property="og:description" content="帮我们看看哪一种更好看">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#1769e0;color:#fff;font:16px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;overflow-x:clip}
+header,h2,.note{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding-block:28px 20px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.1}
+h2{font-size:22px;line-height:1.25;padding-block:22px 12px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+button{min-height:44px;padding:0 18px;border:2px solid #fff;border-radius:22px;background:none;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#fff;color:#1769e0}
+button:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.side{padding:18px 20px 22px}.dark{background:#000;color:#c9d1d9;padding-left:max(20px,calc((100vw - 1240px)/2 + 20px))}.light{background:#fff;color:#3d4a60}
+.cell{padding:10px 0}.cell+.cell{border-top:1px solid #8883}
+.lab{font-size:14px}.lab b{font-size:16px;margin-right:6px}.dark .lab b{color:#fff}.light .lab b{color:#0b1c3d}
+/* 下面这段和软件里的一样 */
+.think{display:flex;align-items:center;gap:16px;padding:14px 4px 8px;font-size:13px;zoom:var(--z,1)}
+.think canvas{width:44px;height:44px;margin:-12px -7px -12px -10px;border-radius:50%;flex:none}.light canvas{background:#000}
+.think span{white-space:nowrap;--gm:1;transition:opacity .22s;--m:#0009;-webkit-mask-image:linear-gradient(90deg,var(--m) 0% 25%,#000 60%,var(--m) 75% 100%);mask-image:linear-gradient(90deg,var(--m) 0% 25%,#000 60%,var(--m) 75% 100%);-webkit-mask-size:200% 100%;mask-size:200% 100%;-webkit-mask-position:150% 0;mask-position:150% 0}
+.think:not(.steady) span{opacity:0}
+.dark{--low:#4da3ff;--medium:#81d8d0;--high:#dc0012}.light{--low:#1769e0;--medium:#0c857b;--high:#cf0011}
+.low span{color:var(--low)}.medium span{color:var(--medium);--gm:.75}.high span{color:var(--high);--gm:.5}
+.fest span{--m:#000000d9}.dark .now.high span{color:#ff4850}
+.note{padding-block:18px 32px;font-size:15px;max-width:1240px}
+@media(max-width:560px){.side{padding:14px 12px 18px}.dark{padding-left:16px}.think{gap:12px}.zoom .pair{grid-template-columns:minmax(0,1fr)}.zoom .side{padding-left:16px}}
+</style></head><body>
+<header><h1>思考动画对比</h1><div class="ctl"><button id="again" type="button">重新播放</button><button id="big" type="button" aria-pressed="false">放大两倍</button></div></header>
+<h2>高强度的红字，三种选一</h2><div class="pair" id="red"></div>
+<h2>节日彩灯：低、中、高</h2><div class="pair" id="lit"></div>
+<h2>蜂群三眼：低、中、高</h2><div class="pair" id="eye"></div>
+<p class="note">默认是软件里的实际大小。彩灯的颜色不分强度，看亮了几颗和文字颜色；三眼的颜色和文字一致。</p>
+<script>
+{
+// 从软件里原样取出的动画代码
+const ThinkOrb={speed:1};
+ThinkOrb.pipe=(dev,code)=>{const m=dev._pipes||(dev._pipes=new Map());if(!m.has(code)){const mod=dev.createShaderModule({code});m.set(code,dev.createRenderPipelineAsync({layout:'auto',vertex:{module:mod,entryPoint:'vs'},fragment:{module:mod,entryPoint:'fs',targets:[{format:'rgba16float'}]},primitive:{topology:'triangle-list'}}))}return m.get(code)};
+ThinkOrb.device=()=>ThinkOrb._dev||(ThinkOrb._dev=(async()=>{try{if(!navigator.gpu)return null;const a=await navigator.gpu.requestAdapter();const d=a?await a.requestDevice():null;if(d)d.lost.then(()=>{ThinkOrb._dev=null});return d}catch(e){return null}})());   // 显卡重置后，下次要用时重新申请
+function EyeOrb(cv,lights=()=>false){
+  const COLS={low:[.302,.639,1],medium:[.506,.847,.816],high:[.863*.75,0,.071*.75],flag:[.95,.68,.2]}, PEAK=4.5, TAU=Math.PI*2;
+  const RISES={low:1.4,medium:1,high:.65,flag:1}, DARK=.5, SPLIT=.55, OUT_T=.55, SIZE=.82;   // SIZE：每只眼比单个光点小一点，挤在一起才分得清
+  const HOME=[0,1,2].map(i=>[.2*Math.cos(TAU*i/3-TAU/4),.2*Math.sin(TAU*i/3-TAU/4)+.03]);
+  const cl=x=>Math.min(1,Math.max(0,x)), ease=x=>1-Math.pow(1-cl(x),3), sm=x=>{x=cl(x);return x*x*(3-2*x)}, back=x=>{x=cl(x)-1;return 1+2.4*x*x*x+1.4*x*x};
+  let mode='off',raf=0,last=0,tt=0,tA=0,onOut=null,riseT=1.4,lit=true,nextT=0,litV=.15,steady=false,col=COLS.low.slice(),gpu=null,c2=null,from=null;
+  const gz={x:0,y:0,tx:0,ty:0,next:0,blink:9,one:-1};   // 视线：现在看哪、要看哪、什么时候再动；眨眼时间；one>=0 表示只有那一只眨
+  // 圣诞装扮：弹开后三只眼换成红、绿、金，亮几颗就是几档（低 1、中 2、高 3，轮流亮）；升起时还是档位原来的颜色。Fable 三颗全金
+  const XMAS=[[1,.2,.16],[.12,.85,.42],[1,.72,.16]], LIT={low:1,medium:2,high:3,flag:3}, STEP={low:.9,medium:.75,high:.6,flag:.6};
+  const xmas=lights; let mix=0; const own=[0,0,0].map(()=>[0,0,0]);
+  const bulb=(te,i,v)=>{if(!xmas()||v<=0)return v;const l=level(),n=LIT[l],q=te/STEP[l]; if(n===3)return v*(.86+.22*Math.sin(TAU*(q/3-i/3)));   // 三颗都亮，只轻轻起伏
+    const at=k=>((i+k)%3)<n?1:.16, k=Math.floor(q), f=sm((q-k-.7)/.3); return v*(at(k)*(1-f)+at(k+1)*f)};
+  const paint=()=>{for(let i=0;i<3;i++)for(let c=0;c<3;c++)own[i][c]=col[c]+(XMAS[i][c]-col[c])*mix;return own};
+  function level(){const b=document.body;return COLS[cv.dataset.level]?cv.dataset.level:b.classList.contains('working')&&b.dataset.flag==='1'?'flag':b.classList.contains('working')&&COLS[b.dataset.effort]?b.dataset.effort:'low'}
+  // 每只眼 [x, y, 亮度, 光晕大小]；te = 常亮了多久
+  function eyes(te,dt){
+    if(te>=gz.next){const c=Math.random()<.3;gz.tx=c?0:(Math.random()-.5)*.34;gz.ty=c?0:(Math.random()-.5)*.2;gz.next=te+.55+Math.random()*1.1;
+      if(Math.random()<.42){gz.blink=te+.12;gz.one=Math.random()<.35?Math.floor(Math.random()*3):-1}}
+    const s=Math.min(1,dt*16);gz.x+=(gz.tx-gz.x)*s;gz.y+=(gz.ty-gz.y)*s;
+    return HOME.map((h,i)=>{const b=te-gz.blink-(gz.one<0?i*.03:0),shut=(gz.one<0||gz.one===i)&&b>0&&b<.13;
+      return [h[0]+gz.x,h[1]+gz.y,shut?0:bulb(te,i,.85),.85+(level()==='high'?.3:.18)*Math.sin(te*2.6)]});
+  }
+  function state(dt){
+    const e=tt-tA,T=COLS[level()],fest=xmas()&&level()!=='flag'&&mode==='on'||xmas()&&level()!=='flag'&&mode==='in'&&e>riseT+DARK+.12;mix+=((fest?1:0)-mix)*Math.min(1,dt*9);for(let i=0;i<3;i++)col[i]+=(T[i]-col[i])*Math.min(1,dt*6);
+    const one=(y,v)=>[[0,y,v,1],[0,y,0,1],[0,y,0,1]];
+    if(mode==='in'||mode==='on'){
+      const R=riseT;
+      if(e<R){const r=e/R;   // 升起：和单个光点一样的频闪
+        if(tt>=nextT){lit=!lit;nextT=tt+Math.max(1/60,(.35+1.3*Math.random())/(2*(40-36*Math.pow(r,2.2))));litV=(.15+.75*ease(r))*(.65+.55*Math.random())}
+        return {a:sm(e/.25),k:1,L:one(.42*(1-ease(r)),lit?litV:0)}}
+      if(e<R+DARK) return {a:1,k:1,L:one(0,0)};
+      const te=e-R-DARK,A=eyes(Math.max(0,te-SPLIT),dt);
+      if(te<SPLIT){const q=te<.12?0:back((te-.12)/(SPLIT-.12)),m=sm((te-.2)/(SPLIT-.2));   // 先亮一下，再弹开成三只眼
+        return {a:1,k:1+(SIZE-1)*sm(q),L:A.map((l,i)=>[l[0]*q,l[1]*q,(q===0?(i?0:1.3):.75)*(1-m)+l[2]*m,(1+.25*Math.exp(-te*6))*(1-m)+l[3]*m])}}
+      if(!steady){steady=true;mode='on';cv.dispatchEvent(new Event('orbsteady'))}
+      from=A;return {a:1,k:SIZE,L:A};
+    }
+    const r=cl(e/OUT_T),q=sm(r/.5),fl=from?Math.exp(-Math.pow((r-.52)/.1,2)):0;   // 合拢，碰到一起亮一下，再熄灭
+    return {a:1-sm((r-.58)/.42),k:SIZE,done:r>=1,L:(from||one(0,.6)).map(l=>[l[0]*(1-q),l[1]*(1-q),l[2]*(1-.55*q)+.25*fl,l[3]+.4*fl])};
+  }
+  const WGSL=`struct U{res:vec2f,a:f32,peak:f32,col:vec3f,k:f32,L:array<vec4f,3>,C:array<vec4f,3>};
+@group(0) @binding(0) var<uniform> u:U;
+@vertex fn vs(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{let p=array(vec2f(-1,-1),vec2f(3,-1),vec2f(-1,3));return vec4f(p[i],0,1);}
+@fragment fn fs(@builtin(position) fc:vec4f)->@location(0) vec4f{
+  var c=vec3f(0.);let o=(fc.xy-.5*u.res)/u.res.y;
+  for(var i=0;i<3;i++){let l=u.L[i];let p=(o-l.xy)/u.k;let d=length(p);let sp=l.w;
+    let core=exp(-d*d/(2.*.02*.02));let hot=exp(-d*d/(2.*.009*.009));
+    let halo=.85*pow(1.+pow(d/(.065*sp),2.),-1.5)+.26*exp(-pow(d/(.17*sp),2.));
+    let flare=exp(-abs(p.y)/.006)*exp(-abs(p.x)/(.13*sp))*.8+exp(-abs(p.x)/.006)*exp(-abs(p.y)/(.08*sp))*.4;
+    c+=(u.C[i].rgb*(halo+flare+core*u.peak)+vec3f(1.)*hot*u.peak*.45)*l.z;}
+  c*=u.a*(1.-smoothstep(.34,.5,length(o)));return vec4f(c,clamp(max(c.r,max(c.g,c.b)),0.,1.));}`;
+  async function initGPU(){
+    const dev=await ThinkOrb.device();if(!dev)return false;
+    const ctx=cv.getContext('webgpu');if(!ctx)return false;
+    try{ctx.configure({device:dev,format:'rgba16float',alphaMode:'premultiplied',toneMapping:{mode:'extended'},colorSpace:'srgb'})}catch(e){return false}
+    const pipe=await ThinkOrb.pipe(dev,WGSL);
+    const buf=dev.createBuffer({size:128,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
+    gpu={dev,ctx,pipe,buf,bg:dev.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:buf}}]}),peak:matchMedia('(dynamic-range: high)').matches?PEAK:1.4};
+    return true;
+  }
+  function draw(s){
+    if(gpu){const {dev,ctx,pipe,buf,bg,peak}=gpu;
+      dev.queue.writeBuffer(buf,0,new Float32Array([cv.width,cv.height,s.a,peak,col[0],col[1],col[2],s.k,...s.L.flat(),...paint().flatMap(c=>[...c,1])]));
+      const enc=dev.createCommandEncoder(),pass=enc.beginRenderPass({colorAttachments:[{view:ctx.getCurrentTexture().createView(),loadOp:'clear',clearValue:{r:0,g:0,b:0,a:0},storeOp:'store'}]});
+      pass.setPipeline(pipe);pass.setBindGroup(0,bg);pass.draw(3);pass.end();dev.queue.submit([enc.finish()]);return}
+    if(!c2)return;
+    const W=cv.width,H=cv.height,k=H*s.k,g2=c2,C=paint();let cc=col;const rgb=a=>`rgba(${cc.map(v=>Math.round(v*255)).join(',')},${a})`;
+    g2.clearRect(0,0,W,H);if(s.a<=0)return;g2.globalCompositeOperation='lighter';g2.globalAlpha=s.a;
+    for(const [n,[lx,ly,v,sp]] of s.L.entries()){cc=C[n];const I=Math.min(1,v);if(I<=0)continue;const x=W/2+lx*H,y=H/2+ly*H;
+      let g=g2.createRadialGradient(x,y,0,x,y,k*.34*sp);g.addColorStop(0,rgb(.75*I));g.addColorStop(.14,rgb(.35*I));g.addColorStop(.45,rgb(.08*I));g.addColorStop(1,rgb(0));g2.fillStyle=g;g2.fillRect(0,0,W,H);
+      g=g2.createLinearGradient(x-k*.22*sp,0,x+k*.22*sp,0);g.addColorStop(0,rgb(0));g.addColorStop(.5,rgb(.8*I));g.addColorStop(1,rgb(0));g2.fillStyle=g;g2.fillRect(0,y-Math.max(.6,k*.008),W,Math.max(1.2,k*.016));
+      g=g2.createRadialGradient(x,y,0,x,y,Math.max(1.5,k*.05));g.addColorStop(0,`rgba(255,255,255,${I})`);g.addColorStop(.5,rgb(I));g.addColorStop(1,rgb(0));g2.fillStyle=g;g2.fillRect(0,0,W,H)}
+    g2.globalCompositeOperation='source-over';g2.globalAlpha=1;
+  }
+  function size(){const d=devicePixelRatio||1,S=cv.clientWidth||44;cv.width=cv.height=Math.round(S*d)}
+  function frame(ts){
+    raf=requestAnimationFrame(frame);
+    const dt=Math.min(.1,(ts-last)/1000)*(cv._spd||ThinkOrb.speed||1);last=ts;tt+=dt;const s=state(dt);draw(s);
+    if(s.done){cancelAnimationFrame(raf);raf=0;mode='off';draw({a:0,k:1,L:[[0,0,0,1],[0,0,0,1],[0,0,0,1]]});const cb=onOut;onOut=null;cb&&cb()}
+  }
+  let ready=null;   // 第一次要用时才准备
+  return {
+    start(){if(mode==='in'||mode==='on')return;
+      ready=ready||(async()=>{if(!(await initGPU().catch(()=>false)))c2=cv.getContext('2d')})();
+      if(mode==='off'){tt=0;lit=true;nextT=0;from=null;mix=0;gz.next=0;gz.blink=9;cv.parentElement&&cv.parentElement.classList.remove('steady');col=COLS[level()].slice();riseT=RISES[level()];
+        ready.then(()=>{if(!raf&&mode!=='off'){size();last=performance.now();raf=requestAnimationFrame(frame)}})}
+      steady=false;mode='in';tA=tt;onOut=null},
+    stop(cb){if(mode==='off'){cb&&cb();return}onOut=cb||onOut;if(mode!=='out'){mode='out';tA=tt}}};
+}
+function shimmerRun(e){
+  if(!e||!e.isConnected) return;
+  const W=e.getBoundingClientRect().width, M=parseFloat(e.style.getPropertyValue('--gt'))||2*W;
+  const D=(parseFloat(e.style.getPropertyValue('--gd'))||1)*(parseFloat(getComputedStyle(e).getPropertyValue('--gm'))||1);
+  const k=x=>({maskPosition:x+'px 0',webkitMaskPosition:x+'px 0'});
+  if(e._sh) e._sh.cancel();
+  e._sh=e.animate([{...k(-1.75*M),offset:0},{...k(-.75*M),offset:D/(D+1)},{...k(-.75*M),offset:1}],{duration:(D+1)*1000,iterations:Infinity});
+}
+
+const SPD={low:.8,medium:1,high:1.2};
+const RED=[['A 原来','平时六成亮','high'],['B 现在','平时八成五亮，深色下换亮一点的红','high fest now'],['C 正红','颜色不变，只提到八成五亮','high fest']].map(x=>[...x,'正在点亮夜空…',1]);
+const LIT=[['低','蓝字，亮 1 颗','low fest now','正在点亮彩灯…',1],['中','青字，亮 2 颗','medium fest now','正在迎接新年…',1],['高','红字，亮 3 颗','high fest now','正在准备烟花…',1]];
+const EYE=[['低','蓝','low','正在执行…',0],['中','青','medium','正在执行…',0],['高','红','high','正在狩猎…',0]];
+const orbs=[];
+function fill(id,list){
+  const box=document.getElementById(id);
+  box.innerHTML=['dark','light'].map(t=>`<div class="side ${t}">${list.map(([a,b,c,w])=>`<div class="cell"><div class="lab"><b>${a}</b>${b}</div><div class="think ${c}"><canvas></canvas><span>${w}</span></div></div>`).join('')}</div>`).join('');
+  box.querySelectorAll('.think').forEach((row,i)=>{const cv=row.firstChild,lv=row.classList[1],lights=!!list[i%list.length][4];
+    cv.dataset.level=lv;cv._spd=SPD[lv];cv.addEventListener('orbsteady',()=>{row.classList.add('steady');shimmerRun(row.lastChild)});
+    orbs.push([row,EyeOrb(cv,()=>lights)])});
+}
+fill('red',RED);fill('lit',LIT);fill('eye',EYE);
+const play=()=>orbs.forEach(([,o])=>o.start());
+document.getElementById('again').onclick=()=>orbs.forEach(([row,o])=>{row.classList.remove('steady');o.stop(()=>setTimeout(()=>o.start(),250))});
+document.getElementById('big').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);
+  document.body.style.setProperty('--z',on?2:1);document.body.classList.toggle('zoom',on);orbs.forEach(([row,o])=>{row.classList.remove('steady');o.stop(()=>setTimeout(()=>o.start(),250))})};
+play();
+}
+</script></body></html>
