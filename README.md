@@ -23,7 +23,7 @@ She answers in a second or two and gets the work done through Claude Code or Cod
 - **Reminders and scheduled tasks.** Say "remind me to turn off the stove in 20 minutes" or "check the weather every morning at 8." You get a notification, a spoken reminder and a push to your phone.
 - **Looks out for you.** A heads-up before it rains, when you've been sitting too long, when it's later than you usually stay up, or when an app crashes; a few times a day at most. Anything based on your computer use is off until you turn it on.
 - **Help with single-player games.** Ask her to make a single-player game easier. Saves are backed up first and can be restored at any time. Games with anti-cheat, online PvP or online verification are never modified.
-- **On-device speech recognition.** Hold to talk; the transcript lands in the input box so you can edit before sending. Recognition runs locally and audio never leaves your computer. Replies can be read aloud.
+- **On-device speech recognition.** Hold to talk; the transcript lands in the input box so you can edit before sending. Recognition runs locally with [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), and audio never leaves your computer. Replies can be read aloud.
 - **Remote control from your phone.** Scan a QR code to use the same interface on your phone. Get push notifications when a task finishes or needs your approval, and send files between your phone and computer.
 - **Auto mode.** Routine steps run automatically. Deleting or moving files and anything involving passwords or keys still asks you first. Double-click the avatar to toggle.
 - **Undoable changes.** Files are backed up before they're modified. While an Office document is open, every save also keeps a version history.
@@ -109,6 +109,10 @@ Open **📱 Phone access** from the **Tasks** menu in the top-right corner and s
   - **First use of voice input** — the speech recognition model is downloaded from HuggingFace (or a mirror in China).
 - Speech recognition runs on-device; audio is never uploaded.
 
+## Acknowledgements
+
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) powers on-device speech recognition on Windows, macOS and Linux.
+
 ## Support
 
 - Bugs and feature requests: Settings → Feedback in the app, feedback@sacshark.com, or [open an issue](https://github.com/SacShark/SacShark/issues)
@@ -155,7 +159,7 @@ npm run dist:mac   # build the macOS dmg (run on a Mac)
 | `codexlogin.js` / `keyguide.js` | First-time setup: ChatGPT sign-in, free key guide |
 | `remind.js` / `care.js` / `games.js` | Reminders and scheduled tasks, companion reminders, single-player game help |
 | `websearch.js` | Search and page reading for providers without web access |
-| `voice.js` | Speech recognition and text-to-speech |
+| `voice.js` / `voice_asr_worker.js` | Speech recognition (sherpa-onnx) and text-to-speech |
 | `tunnel.js` / `files.js` / `webpush.js` | Phone access, file transfer, push notifications |
 | `officekeep.js` | Office auto-archive |
 | `migrate.js` | Data backup and migration on upgrade |

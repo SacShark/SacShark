@@ -23,7 +23,7 @@
 - **提醒与定时任务**：直接说「20 分钟后提醒我关火」「每天早上 8 点查天气」，到点后弹出通知、朗读，并推送到手机。
 - **陪伴提醒**：降雨前、久坐、过晚未休息或程序异常退出时提醒，每天最多几次。涉及使用时间的提醒默认关闭，由你决定是否开启。
 - **单机游戏助手**：可协助降低单机游戏难度，修改前自动备份存档，随时恢复。带有反作弊、在线对战或联网验证的游戏一律不修改。
-- **本地语音识别**：按住说话，识别结果进入输入框，可编辑后再发送。识别在本机完成，录音不会上传。支持朗读回复。
+- **本地语音识别**：按住说话，识别结果进入输入框，可编辑后再发送。识别由 [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 在本机完成，录音不会上传。支持朗读回复。
 - **手机远程控制**：扫码即可在手机上使用同一界面。任务完成或需要确认时推送到手机；支持电脑与手机之间互传文件。
 - **自动模式**：常规操作自动执行；删除或移动文件、涉及密码与密钥等敏感操作仍需你确认。双击头像即可开关。
 - **可撤销的修改**：修改文件前自动备份；Office 文档打开期间，每次保存都会另存历史版本。
@@ -108,6 +108,10 @@ SacShark 为独立项目，与 Anthropic、OpenAI 及其他服务商无任何关
   - **首次使用语音**：从 HuggingFace（或国内镜像）下载语音识别模型。
 - 语音识别在本机完成，录音不会上传。
 
+## 致谢
+
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)：为 Windows、macOS 和 Linux 版提供本机语音识别。
+
 ## 支持与反馈
 
 - 问题与建议：在软件的「设置 → 问题和建议」中直接发送，或发邮件至 feedback@sacshark.com，或在 GitHub [提交 Issue](https://github.com/SacShark/SacShark/issues)
@@ -154,7 +158,7 @@ npm run dist:mac   # 构建 macOS dmg（需在 Mac 上运行）
 | `codexlogin.js` / `keyguide.js` | 首次设置：ChatGPT 登录、免费 Key 开通引导 |
 | `remind.js` / `care.js` / `games.js` | 提醒与定时任务、陪伴提醒、单机游戏助手 |
 | `websearch.js` | 为不支持联网的服务提供搜索与网页读取 |
-| `voice.js` | 语音识别与语音合成 |
+| `voice.js` / `voice_asr_worker.js` | 语音识别（sherpa-onnx）与语音合成 |
 | `tunnel.js` / `files.js` / `webpush.js` | 手机访问、文件传输、推送通知 |
 | `officekeep.js` | Office 自动存档 |
 | `migrate.js` | 升级时的数据备份与格式迁移 |
