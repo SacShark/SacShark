@@ -119,9 +119,9 @@
   },
   "next": {
     "page": "https://sacshark.com/",
-    "version": "0.8.1",
-    "date": "2026-12-30",
-    "notes_url": "https://sacshark.com/changelog#v0.8.1",
+    "version": "0.8.2",
+    "date": "2026-12-31",
+    "notes_url": "https://sacshark.com/changelog#v0.8.2",
     "downloads": {
       "win-x64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-Setup-0.7.2.exe",
       "mac-arm64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-0.7.2-arm64.dmg",
@@ -129,125 +129,150 @@
     },
     "app": {
       "win-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.8.1-win-x64.json",
-        "manifestSha": "059dd0e0e1ce8b3b52b4ac6236e0e9c00c3ba202b253b3ce63398ea06c5f2b39",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.8.2-win-x64.json",
+        "manifestSha": "df0524b4d93b82d30b923a8c96f4fb1f70738bb39536bd3dfff04fcf48d12ecc",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.8.1/SacShark-Setup-0.8.1.exe",
-          "sha256": "ae7d7bea45416e750a0e1daad75e7497f6606662a263436a91ba35bb92b7badd",
-          "size": 273058296
+          "url": "https://dl.sacshark.com/releases/v0.8.2/SacShark-Setup-0.8.2.exe",
+          "sha256": "25f69dd73c2c11077be79207596b0be176caf6f81b88d442b6b0fd1846427175",
+          "size": 278815432
         }
       },
       "mac-arm64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.8.1-mac-arm64.json",
-        "manifestSha": "7a860ece42ab14861385c689685c238b95fb3c0b4516c6630af40cc1e41fbdba",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.8.2-mac-arm64.json",
+        "manifestSha": "d6f8bfdc0dea2d9fd5de0d40193f998c4b92ad4595706c0645505a8a1da2e515",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.8.1/SacShark-0.8.1-arm64.dmg",
-          "sha256": "7633203cb20c625f467b28fccec03bf15012a65761e8be6a2241534776a94d2c",
-          "size": 331589475
+          "url": "https://dl.sacshark.com/releases/v0.8.2/SacShark-0.8.2-arm64.dmg",
+          "sha256": "6a616c806900f31d22bb314fc5b933c08f3d02a04797bd4f01c2fb8497a1956f",
+          "size": 337282519
         }
       },
       "linux-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.8.1-linux-x64.json",
-        "manifestSha": "e2f4e62b82981242c72b63264eba7988a5eb81eeb96ad5d280de4e060c6008fb",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.8.2-linux-x64.json",
+        "manifestSha": "44dcfe6f05645ccf469827f673a0d37946c89510ef10de8c4d889295fffd8bc7",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "appimage": {
-          "url": "https://dl.sacshark.com/releases/v0.8.1/SacShark-0.8.1-x86_64.AppImage",
-          "sha256": "5099c7bd8a0ebdd7d3da599d02d24ccc16d1baba3be9c361094ba00191aa93c7",
-          "size": 328565761
+          "url": "https://dl.sacshark.com/releases/v0.8.2/SacShark-0.8.2-x86_64.AppImage",
+          "sha256": "1de3fdf5bcb338db7365e6b79b690a830f9afb6bd8036ac330cfc22f225eed85",
+          "size": 334383657
         }
       }
     },
     "notes": {
-      "zh": "Mac 上也能用 GitHub Copilot 账号了，还有几处小优化和修复。",
-      "en": "You can now use a GitHub Copilot account on Mac too, plus a few small improvements and fixes."
+      "zh": "说一声就能打开软件和网站；查外国的事会多看当地语言的网站；英文界面自带一个离线声音。",
+      "en": "Open apps and websites just by asking. Questions about other countries draw on more local-language websites. The English interface now has a built-in offline voice."
     },
     "patch": {
       "zh": {
-        "summary": "Mac 上也能用 GitHub Copilot 账号了，还有几处小优化和修复。",
+        "summary": "说一声就能打开软件和网站；查外国的事会多看当地语言的网站；英文界面自带一个离线声音。",
         "groups": [
           {
-            "v": "0.8.1",
+            "v": "0.8.2",
             "items": [
-              "新增：可以用 GitHub Copilot 账号作为 AI 服务（测试版），现在 Mac 也支持（仅 Mac）。",
-              "优化：小票照片拍歪时，金额识别得更准（仅 Mac）。",
-              "优化：哪些操作要先请你确认，判断得更准（仅 Mac）。",
-              "优化：Copilot 的缓存改放在 SacShark 的数据文件夹里，下载前显示的占用空间也更准确。",
-              "优化：日语和韩语里，查看存过的内容时，说法更自然。",
-              "修复：退出软件时，同时进行的其他任务可能没有一起结束。",
-              "修复：没装中文字体时，「麻薯」的名字显示成方块；设置里不再显示 Linux 用不了的开关（仅 Linux）。"
+              "新增：说「打开微信」「打开 YouTube」「打开下载文件夹」，会马上打开，不用等 AI 判断（Windows）。",
+              "新增：当地搜索。查外国的事时，需要的话会多看当地语言的网站再汇总，比如查首尔的餐馆时看韩语网站。会多用一点时间和额度，可以在设置里关闭。",
+              "新增：英文界面自带一个英文声音，不用下载。你现在用的声音不会变。",
+              "新增：「进度」页能看到 ComfyUI 的全部排队任务；装了 Queue Manager 扩展的，还能暂停和继续。",
+              "优化：换界面语言后，会问你语音识别要不要一起换；缺识别模型时直接给下载按钮。",
+              "优化：没选「在线语音」时，要念的文字不会再发给微软；念不了时用提示音代替。原来就在用在线语音的不受影响。",
+              "优化：用 OpenRouter 免费模型办事时，优先用 GLM。",
+              "优化：「资源」面板显示显卡占用的变化（Mac）。",
+              "优化：设置里可以查看用到的开源组件和许可。",
+              "修复：Mac 上说「把这个存下来」，现在能存整个网页、图片和网址了。",
+              "修复：按住说话键时又按了 Shift 或点了鼠标，会误开始通话（Mac）。",
+              "修复：「首批鲨鱼」徽章转到侧面时，钻石会变黑或缺一块。"
             ]
           }
         ]
       },
       "en": {
-        "summary": "You can now use a GitHub Copilot account on Mac too, plus a few small improvements and fixes.",
+        "summary": "Open apps and websites just by asking. Questions about other countries draw on more local-language websites. The English interface now has a built-in offline voice.",
         "groups": [
           {
-            "v": "0.8.1",
+            "v": "0.8.2",
             "items": [
-              "New: use your GitHub Copilot account as the AI service (beta), now on Mac too (Mac only).",
-              "Improved: amounts are read more accurately from receipt photos taken at an angle (Mac only).",
-              "Improved: SacShark is more accurate about which actions need your approval first (Mac only).",
-              "Improved: Copilot's cache is now kept in SacShark's data folder, and the disk space shown before you download it is more accurate.",
-              "Improved: more natural wording in Japanese and Korean when you look up what you saved.",
-              "Fixed: other tasks running at the same time might not have stopped when you quit the app.",
-              "Fixed: Mochi's Chinese name showed as boxes when no Chinese font was installed, and Settings no longer shows switches that don't work on Linux (Linux only)."
+              "New: say \"open Calculator\", \"open YouTube\" or \"open my Downloads folder\" and it opens right away, without waiting for the AI (Windows).",
+              "New: Local-language search. When you ask about another country, SacShark also looks at websites in the local language if that helps, and sums up what it finds. For restaurants in Seoul, for example, it checks Korean websites. It uses a little more time and quota, and you can turn it off in Settings.",
+              "New: the English interface comes with a built-in English voice, with nothing to download. The voice you use now stays the same.",
+              "New: the Progress page shows every job in the ComfyUI queue. With the Queue Manager extension installed, you can also pause and resume.",
+              "Improved: after you change the interface language, SacShark asks whether to switch speech recognition too. If a speech model is missing, you get a download button right away.",
+              "Improved: if you haven't chosen Online voice, the text to be read aloud is no longer sent to Microsoft. When something can't be read, you hear a short sound instead. If you already use the online voice, nothing changes.",
+              "Improved: tasks that use OpenRouter's free models now try GLM first.",
+              "Improved: the Resources panel shows how GPU use changes over time (Mac).",
+              "Improved: Settings now lists the open-source components SacShark uses, with their licenses.",
+              "Fixed: on Mac, \"save this\" can now save whole web pages, pictures and web addresses.",
+              "Fixed: pressing Shift or clicking the mouse while holding the talk key could start a call by mistake (Mac).",
+              "Fixed: the diamond on the First 100 badge turned dark or lost a piece when the badge was seen from the side."
             ]
           }
         ]
       },
       "es": {
-        "summary": "Ahora también puedes usar una cuenta de GitHub Copilot en Mac. Además, hay pequeñas mejoras y correcciones.",
+        "summary": "Abre aplicaciones y sitios web con solo pedirlo. Al preguntar por otros países, SacShark consulta más sitios en el idioma local. La interfaz en inglés ya incluye una voz sin conexión.",
         "groups": [
           {
-            "v": "0.8.1",
+            "v": "0.8.2",
             "items": [
-              "Novedad: usar tu cuenta de GitHub Copilot como servicio de IA (beta) ahora también funciona en Mac (solo en Mac).",
-              "Mejora: el importe se lee con más precisión en fotos de recibos tomadas inclinadas (solo en Mac).",
-              "Mejora: SacShark distingue con más precisión qué acciones necesitan antes tu aprobación (solo en Mac).",
-              "Mejora: la caché de Copilot ahora se guarda en la carpeta de datos de SacShark, y el espacio en disco que se indica antes de descargarlo es más preciso.",
-              "Mejora: textos más naturales en japonés y coreano al consultar lo que guardaste.",
-              "Corrección: al salir de la aplicación, otras tareas en curso podían no detenerse.",
-              "Corrección: el nombre chino de Mochi aparecía como cuadros si no había una fuente china instalada, y Ajustes ya no muestra interruptores que no funcionan en Linux (solo en Linux)."
+              "Novedad: di “abre la calculadora”, “abre YouTube” o “abre la carpeta de descargas” y se abre al momento, sin esperar a la IA (Windows).",
+              "Novedad: Búsqueda en idiomas locales. Cuando preguntas por otro país, SacShark también consulta sitios en el idioma local si hace falta y te resume lo que encuentra. Por ejemplo, para restaurantes en Seúl mira sitios en coreano. Consume algo más de tiempo y cuota, y puedes desactivarla en Configuración.",
+              "Novedad: la interfaz en inglés incluye una voz en inglés que no hay que descargar. La voz que usas ahora no cambia.",
+              "Novedad: la página Progreso muestra todos los trabajos en cola de ComfyUI. Si tienes instalada la extensión Queue Manager, también puedes pausarlos y reanudarlos.",
+              "Mejora: al cambiar el idioma de la interfaz, SacShark te pregunta si quieres cambiar también el del reconocimiento de voz. Si falta un modelo de reconocimiento, aparece directamente el botón para descargarlo.",
+              "Mejora: si no has elegido Voz en línea, el texto que se va a leer ya no se envía a Microsoft. Cuando algo no se puede leer, suena un aviso corto en su lugar. Si ya usas la voz en línea, no cambia nada.",
+              "Mejora: las tareas que usan los modelos gratuitos de OpenRouter ahora prueban primero con GLM.",
+              "Mejora: el panel Recursos muestra cómo cambia el uso de la GPU (Mac).",
+              "Mejora: en Configuración puedes ver los componentes de código abierto que usa SacShark y sus licencias.",
+              "Corrección: en Mac, “guarda esto” ya puede guardar páginas web completas, imágenes y direcciones web.",
+              "Corrección: pulsar Mayús o hacer clic con el ratón mientras mantenías la tecla para hablar podía iniciar una llamada por error (Mac).",
+              "Corrección: el diamante de la insignia Primeros 100 se veía negro o incompleto al girarla de lado."
             ]
           }
         ]
       },
       "ja": {
-        "summary": "Mac でも GitHub Copilot のアカウントを使えるようになりました。ほかにも細かな改善と修正があります。",
+        "summary": "ひと言でアプリやウェブサイトを開けます。海外についての質問では、現地の言語のサイトも調べます。英語の画面には、オフラインで使える音声を内蔵しました。",
         "groups": [
           {
-            "v": "0.8.1",
+            "v": "0.8.2",
             "items": [
-              "新機能：GitHub Copilot のアカウントを AI サービスとして使う機能（ベータ版）が、Mac にも対応しました（Mac のみ）。",
-              "改善：傾いて撮影したレシートの写真でも、金額をより正確に読み取れるようにしました（Mac のみ）。",
-              "改善：先に確認が必要な操作を、より正確に判断するようにしました（Mac のみ）。",
-              "改善：Copilot のキャッシュを SacShark のデータフォルダーに保存するようにし、ダウンロード前に表示する必要な容量もより正確にしました。",
-              "改善：保存したものを確認するときの日本語と韓国語の表現を、より自然にしました。",
-              "修正：アプリを終了したとき、同時に実行中のほかの作業が一緒に終了しないことがある問題を修正しました。",
-              "修正：中国語フォントがない環境で「もち」の中国語名が四角で表示される問題を修正し、Linux で使えないスイッチを設定に表示しないようにしました（Linux のみ）。"
+              "新機能：「電卓を開いて」「YouTube を開いて」「ダウンロードフォルダーを開いて」と言うと、AI の判断を待たずにすぐ開きます（Windows）。",
+              "新機能：現地検索。海外について調べるとき、必要に応じて現地の言語のサイトも調べてまとめます。たとえばソウルのレストランなら、韓国語のサイトも確認します。時間と利用枠を少し多く使います。設定でオフにできます。",
+              "新機能：英語の画面に、ダウンロード不要の英語の音声を内蔵しました。今お使いの音声は変わりません。",
+              "新機能：「進行状況」ページで、ComfyUI の待機中のジョブをすべて確認できます。拡張機能 Queue Manager を入れている場合は、一時停止と再開もできます。",
+              "改善：表示言語を変えると、音声認識の言語も一緒に変えるかどうかを確認します。認識モデルがないときは、すぐにダウンロードボタンを表示します。",
+              "改善：「オンライン音声」を選んでいない場合、読み上げる文章が Microsoft に送信されなくなりました。読み上げられないときは、代わりに短い音でお知らせします。すでにオンライン音声を使っている場合は、これまでどおりです。",
+              "改善：OpenRouter の無料モデルで作業するとき、GLM を優先して使うようにしました。",
+              "改善：「リソース」パネルに、GPU 使用率の変化を表示します（Mac）。",
+              "改善：使用しているオープンソースコンポーネントとライセンスを、設定で確認できます。",
+              "修正：Mac で「これを保存して」と言うと、ウェブページ全体、画像、URL も保存できるようになりました。",
+              "修正：話すキーを押しながら Shift を押したりマウスをクリックしたりすると、誤って通話が始まることがある問題を修正しました（Mac）。",
+              "修正：「ファースト100」バッジを横から見ると、ダイヤモンドが黒くなったり一部が欠けたりする問題を修正しました。"
             ]
           }
         ]
       },
       "ko": {
-        "summary": "이제 Mac에서도 GitHub Copilot 계정을 사용할 수 있습니다. 그 밖에 작은 개선과 수정이 있습니다.",
+        "summary": "말 한마디로 앱과 웹사이트를 열 수 있습니다. 해외에 관한 질문에는 현지 언어 웹사이트도 더 찾아봅니다. 영어 화면에는 오프라인 음성이 기본으로 들어 있습니다.",
         "groups": [
           {
-            "v": "0.8.1",
+            "v": "0.8.2",
             "items": [
-              "새 기능: GitHub Copilot 계정을 AI 서비스로 사용하는 기능(베타)이 Mac도 지원합니다(Mac만).",
-              "개선: 비스듬히 찍은 영수증 사진에서도 금액을 더 정확하게 인식합니다(Mac만).",
-              "개선: 먼저 확인이 필요한 작업을 더 정확하게 판단합니다(Mac만).",
-              "개선: Copilot 캐시를 SacShark 데이터 폴더에 저장하고, 다운로드 전에 표시하는 필요 용량도 더 정확해졌습니다.",
-              "개선: 저장한 내용을 확인할 때 일본어와 한국어 표현이 더 자연스러워졌습니다.",
-              "수정: 앱을 종료할 때 동시에 진행 중이던 다른 작업이 함께 끝나지 않을 수 있던 문제를 고쳤습니다.",
-              "수정: 중국어 글꼴이 없을 때 '모찌'의 중국어 이름이 네모로 표시되던 문제를 고쳤고, Linux에서 쓸 수 없는 스위치를 설정에서 숨겼습니다(Linux만)."
+              "새 기능: '계산기 열어 줘', '유튜브 열어 줘', '다운로드 폴더 열어 줘'라고 하면 AI의 판단을 기다리지 않고 바로 엽니다(Windows).",
+              "새 기능: 현지 검색. 해외에 관한 내용을 찾을 때 필요하면 현지 언어 웹사이트도 살펴보고 정리해 줍니다. 예를 들어 도쿄의 식당을 찾을 때는 일본어 웹사이트도 확인합니다. 시간과 사용량이 조금 더 들며, 설정에서 끌 수 있습니다.",
+              "새 기능: 영어 화면에 다운로드가 필요 없는 영어 음성이 기본으로 들어 있습니다. 지금 쓰는 음성은 바뀌지 않습니다.",
+              "새 기능: '진행률' 페이지에서 ComfyUI 대기열의 모든 작업을 볼 수 있습니다. Queue Manager 확장이 설치되어 있으면 일시 중지와 재개도 할 수 있습니다.",
+              "개선: 표시 언어를 바꾸면 음성 인식 언어도 함께 바꿀지 물어봅니다. 인식 모델이 없으면 바로 다운로드 버튼을 보여 줍니다.",
+              "개선: '온라인 음성'을 선택하지 않았다면 읽어 줄 텍스트를 더 이상 Microsoft로 보내지 않습니다. 읽을 수 없을 때는 짧은 알림음으로 대신합니다. 이미 온라인 음성을 쓰고 있다면 그대로 유지됩니다.",
+              "개선: OpenRouter 무료 모델로 작업할 때 GLM을 먼저 사용합니다.",
+              "개선: '리소스' 패널에서 GPU 사용률의 변화를 보여 줍니다(Mac).",
+              "개선: SacShark가 사용하는 오픈소스 구성 요소와 라이선스를 설정에서 볼 수 있습니다.",
+              "수정: Mac에서 '이거 저장해 줘'라고 하면 이제 웹페이지 전체, 그림, 웹 주소도 저장할 수 있습니다.",
+              "수정: 말하기 키를 누른 채 Shift를 누르거나 마우스를 클릭하면 통화가 잘못 시작될 수 있던 문제를 고쳤습니다(Mac).",
+              "수정: '퍼스트 100' 배지를 옆에서 보면 다이아몬드가 검게 변하거나 일부가 잘려 보이던 문제를 고쳤습니다."
             ]
           }
         ]
@@ -261,5 +286,5 @@
       "phoneCode"
     ]
   },
-  "sig": "w64NfvZE4e0BtMv/so16kcJdagXoZ5I+qxPk59OL/mM3aFfWOUUr6BxFAjv+SUhwBhu6PBA/bJEH698uJI2eBg=="
+  "sig": "dXEApACVwz9/0lFwh2p7jcqrTDFiyesa45sCdzAX6wBpniR64vdUEPcdOHQb89kYDyW0ZWKhg774UEJcjTYAAw=="
 }
