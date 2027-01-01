@@ -119,9 +119,9 @@
   },
   "next": {
     "page": "https://sacshark.com/",
-    "version": "0.8.3",
-    "date": "2026-12-31",
-    "notes_url": "https://sacshark.com/changelog#v0.8.3",
+    "version": "0.8.4",
+    "date": "2027-01-01",
+    "notes_url": "https://sacshark.com/changelog#v0.8.4",
     "downloads": {
       "win-x64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-Setup-0.7.2.exe",
       "mac-arm64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-0.7.2-arm64.dmg",
@@ -129,115 +129,145 @@
     },
     "app": {
       "win-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.8.3-win-x64.json",
-        "manifestSha": "61bff5b35e9665274f072d0b46848b03aa41d6dcbfd2b462a3bcddaad4e15bbf",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.8.4-win-x64.json",
+        "manifestSha": "c13e08246d966af5857651802f44208c1bec2ed6dd9e8606afcd5b42337d81e7",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.8.3/SacShark-Setup-0.8.3.exe",
-          "sha256": "a2d4ef1ca553a3566b1a73f0f3eeb8a483f692086e310d8cacdc68b0009844fc",
-          "size": 278926560
+          "url": "https://dl.sacshark.com/releases/v0.8.4/SacShark-Setup-0.8.4.exe",
+          "sha256": "db5edcae3779932b5d3f3124f9708726e0c6a13aff88f4d82b98d3b62c6b6576",
+          "size": 304653976
         }
       },
       "mac-arm64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.8.3-mac-arm64.json",
-        "manifestSha": "bac06c36b4c1e52d10fb1ec78f12a874bc1b6998b3f306e2c861330eb100016a",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.8.4-mac-arm64.json",
+        "manifestSha": "6b91269ccfd9a096832c29b2e2ef3f8486e95cdcbc8ab26805821f05c7f8f646",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.8.3/SacShark-0.8.3-arm64.dmg",
-          "sha256": "a5d332914197d522c41475c309dab103b37507089d945b6e3eab4abc67855d42",
-          "size": 337464911
+          "url": "https://dl.sacshark.com/releases/v0.8.4/SacShark-0.8.4-arm64.dmg",
+          "sha256": "750f544069493c9e895818ac0ebd9c5d0b964244ae0536d5131d3768963cafd9",
+          "size": 363625423
         }
       },
       "linux-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.8.3-linux-x64.json",
-        "manifestSha": "d1f520042866c5c0f68eb64880fab93dd0172de558a56d3598ffddb53002ad76",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.8.4-linux-x64.json",
+        "manifestSha": "4a1637c5cbe8ca64b02cd6118d6d12f53df2542c63092487940270585aca1ea0",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "appimage": {
-          "url": "https://dl.sacshark.com/releases/v0.8.3/SacShark-0.8.3-x86_64.AppImage",
-          "sha256": "650a1dd8bd493634b2060804dcef6f54b65868d83804e0eb0d92cbe456a74979",
-          "size": 334506725
+          "url": "https://dl.sacshark.com/releases/v0.8.4/SacShark-0.8.4-x86_64.AppImage",
+          "sha256": "4d6a9e8a25d2d43d7c88ede832e9aa895797ba4c5f4e5d18751a72ed6f621550",
+          "size": 360626030
         }
       }
     },
     "notes": {
-      "zh": "可以连上邮箱，让助手查邮件、整理邮件；还能每天定时说几条重要的新闻。",
-      "en": "Connect your mailbox and let the assistant find and organize email. You can also get a few important news stories each day at a time you choose."
+      "zh": "可以接上电脑里的本机模型，聊天不出电脑；放 PPT 时动口就能翻页；还能搜聊天记录、帮你写邮件。",
+      "en": "Connect a local model so chats stay on your computer, turn slides with your voice, search your chat history, and get help writing email."
     },
     "patch": {
       "zh": {
-        "summary": "可以连上邮箱，让助手查邮件、整理邮件；还能每天定时说几条重要的新闻。",
+        "summary": "可以接上电脑里的本机模型，聊天不出电脑；放 PPT 时动口就能翻页；还能搜聊天记录、帮你写邮件。",
         "groups": [
           {
-            "v": "0.8.3",
+            "v": "0.8.4",
             "items": [
-              "新增：连接邮箱。支持 Gmail、iCloud、QQ、网易、Yahoo 等，可以连接多个，跟着小窗一步步连好，就能让助手找邮件、读邮件和整理邮件。要移到垃圾箱的，会先列出每一封让你勾选，之后也能放回去。助手不能发邮件，也不能彻底删除。在「设置 → AI 与助手 → 邮箱」里打开。",
-              "新增：每日新闻。每天在你定的时间说一次，最多 5 条，没有重要的就不说。可以加上感兴趣的话题，也可以说「以后别说娱乐新闻」。想看本地新闻，可以选择共享城市。默认关闭，在「设置 → 通知与提醒」里打开。",
-              "新增：用 ChatGPT 账号时，可以用你在 ChatGPT 里连接的应用（如 GitHub、Gmail）。读取和改动前都会先问你。",
-              "优化：Claude 意外关闭时，会用一句话说明任务中断了，不再显示一串技术信息。",
-              "修复：会议要用另一种语言的识别模型时，正在用的语言可能排不上下载。"
+              "新增：接入本机模型（Ollama、LM Studio）。在「设置 → 隐私」里可以选择全部留在本地、只用不拿聊天去训练的服务，或者发送前替换敏感信息，还能看到数据发给了谁。默认关闭。",
+              "新增：私密会话和私密文件夹，可以限定只用不训练的 AI，或只用本机模型。",
+              "新增：动口翻 PPT。放映 PowerPoint 或 Keynote 时，叫一声名字，再说「下一页」「翻到第 5 页」「黑屏」。想不叫名字直接说，可以在「设置 → 语音」里打开。Linux 暂不支持。",
+              "新增：搜聊天记录。点顶上的放大镜，或按 Ctrl+F（Mac 是 ⌘F）。",
+              "新增：帮你写邮件。草稿可以直接改，日语会按对方身份用敬语，也能存进邮箱的草稿箱（默认关闭）。助手不会替你发送。",
+              "新增：从别的 AI 导入记忆，也能把记忆导出成文本。",
+              "新增：会议记录可以分辨说话人（测试版）。默认关闭，打开前请先告诉在场的人。声音只在这台电脑上比对，记完就丢弃。",
+              "新增：只认我的声音（测试版）。能减少误叫醒，但不能当门锁用。关闭就会删除声音特征。",
+              "新增：气压变化提醒、经期记录、考前早点睡。默认关闭。",
+              "优化：永久删除、格式化、关机前，任何模式都会先问你。说「做完以后关机」，一开始就会问好。识别可能有遗漏，重要文件请先备份。",
+              "优化：语音唤醒不容易被自己的声音或电影台词带跑。"
             ]
           }
         ]
       },
       "en": {
-        "summary": "Connect your mailbox and let the assistant find and organize email. You can also get a few important news stories each day at a time you choose.",
+        "summary": "Connect a local model so chats stay on your computer, turn slides with your voice, search your chat history, and get help writing email.",
         "groups": [
           {
-            "v": "0.8.3",
+            "v": "0.8.4",
             "items": [
-              "New: Connect your mailbox. Gmail, iCloud, QQ, NetEase, Yahoo, and other providers are supported. You can connect multiple mailboxes. A small window guides you through each step. Once you're connected, the assistant can find, read, and organize your email. Before moving any messages to the trash, the assistant lists them individually so you can check the ones you want to move. You can restore them later. The assistant can't send email or permanently delete messages. Turn it on in Settings → AI and assistant → Email.",
-              "New: Daily news. Get up to 5 stories once a day at a time you choose. If there's no important news, the assistant skips the briefing. Add topics you're interested in, or say \"no more celebrity news.\" For local news, you can choose to share your city. Off by default. Turn it on in Settings → Notifications.",
-              "New: with a ChatGPT account, the assistant can use apps you connected in ChatGPT, such as GitHub or Gmail. It asks before reading or changing anything.",
-              "Improved: when Claude closes unexpectedly, you see one plain sentence saying the task was interrupted, not a string of technical details.",
-              "Fixed: When a meeting required a speech recognition model for another language, the model for the language you were using might not get queued for download."
+              "New: local models (Ollama and LM Studio). In Settings → Privacy, you can keep everything local, use only services that don't train on your chats, or replace sensitive details before sending. You can also see where your data went. Off by default.",
+              "New: private sessions and private folders. Limit them to AI that doesn't train on your data, or to a local model only.",
+              "New: turn slides with your voice. During a PowerPoint or Keynote slide show, say the assistant's name, then \"next slide,\" \"slide 5,\" or \"black screen.\" To skip the name, turn that on in Settings → Voice. Not available on Linux yet.",
+              "New: search your chat history. Click the magnifying glass at the top, or press Ctrl+F (⌘F on Mac).",
+              "New: help writing email. Edit the draft right on the card; Japanese drafts use the right level of politeness for the person you're writing to. You can also save drafts to your mailbox (off by default). The assistant never sends them for you.",
+              "New: import memories from another AI, or export yours as text.",
+              "New: meeting notes can tell speakers apart (beta). Off by default. Let everyone in the room know before you turn it on. Voices are compared only on this computer and discarded when the recording ends.",
+              "New: wake only for my voice (beta). It reduces accidental wake-ups, but it isn't a security lock. Turning it off deletes your voice profile.",
+              "New: air pressure alerts, period tracking, and earlier nights before exams. All off by default.",
+              "Improved: every mode now asks before permanent deletion, formatting a disk, or shutting down. If you say \"shut down when you're done,\" it asks right at the start. This check may miss some actions, so back up important files.",
+              "Improved: voice wake-up is less likely to be thrown off by its own voice or by film dialogue."
             ]
           }
         ]
       },
       "es": {
-        "summary": "Puedes conectar tu correo para que el asistente busque y organice tus mensajes. También puede contarte algunas noticias importantes cada día a la hora que elijas.",
+        "summary": "Conecta un modelo local para que tus chats no salgan de tu equipo, pasa diapositivas con la voz, busca en tu historial de chats y pide ayuda para escribir correos.",
         "groups": [
           {
-            "v": "0.8.3",
+            "v": "0.8.4",
             "items": [
-              "Novedad: conecta tu correo. Funciona con Gmail, iCloud, QQ, NetEase, Yahoo y otros servicios de correo. Puedes conectar varias cuentas. Una ventana pequeña te guía paso a paso y, una vez que termines, el asistente podrá buscar, leer y organizar tus correos. Antes de mover correos a la papelera, te muestra una lista para que marques los que quieres mover. Después puedes restaurarlos. El asistente no puede enviar correos ni eliminarlos de forma permanente. Activa esta función en Configuración → IA y asistente → Correo.",
-              "Novedad: noticias diarias. Una vez al día, a la hora que elijas, el asistente te cuenta hasta 5 noticias. Si no hay nada importante, no te cuenta ninguna. Puedes añadir temas que te interesen o decirle “no más noticias de famosos”. Para ver noticias locales, puedes elegir compartir tu ciudad. Esta función está desactivada de forma predeterminada. Actívala en Configuración → Notificaciones.",
-              "Novedad: con una cuenta de ChatGPT, el asistente puede usar las apps que conectaste en ChatGPT, como GitHub o Gmail. Te pregunta antes de leer o cambiar algo.",
-              "Mejora: cuando Claude se cierra de forma inesperada, ahora se te avisa en una sola frase que la tarea se interrumpió y ya no se muestra una serie de datos técnicos.",
-              "Corrección: cuando una reunión requería un modelo de reconocimiento de voz para otro idioma, era posible que el modelo del idioma que estabas usando no se agregara a la cola de descargas."
+              "Novedad: modelos locales (Ollama y LM Studio). En “Configuración → Privacidad” puedes mantener todo en este equipo, usar solo servicios que no entrenan con tus chats o reemplazar datos sensibles antes de enviar. También puedes ver a dónde fueron tus datos. Desactivado de forma predeterminada.",
+              "Novedad: sesiones y carpetas privadas. Puedes limitarlas a una IA que no entrena con tus datos o solo a un modelo local.",
+              "Novedad: pasa diapositivas con la voz. Durante una presentación de PowerPoint o Keynote, di el nombre del asistente y luego “siguiente diapositiva”, “diapositiva 5” o “pantalla negra”. Para no decir el nombre, actívalo en “Configuración → Voz”. Aún no está disponible en Linux.",
+              "Novedad: busca en tu historial de chats. Haz clic en la lupa de arriba o pulsa Ctrl+F (⌘F en Mac).",
+              "Novedad: ayuda para escribir correos. Puedes editar el borrador ahí mismo, y en japonés usa el nivel de cortesía adecuado para cada persona. También puedes guardarlo en los borradores de tu correo (desactivado de forma predeterminada). El asistente nunca los envía por ti.",
+              "Novedad: importa recuerdos de otra IA o exporta los tuyos como texto.",
+              "Novedad: las notas de reuniones pueden distinguir a quienes hablan (beta). Desactivado de forma predeterminada. Avisa a las personas presentes antes de activarlo. Las voces se comparan solo en este equipo y se descartan al terminar.",
+              "Novedad: activar solo con mi voz (beta). Reduce las activaciones por error, pero no sirve como cerradura. Al desactivarlo se elimina tu perfil de voz.",
+              "Novedad: avisos de cambios de presión, registro del periodo y dormir antes en época de exámenes. Todo desactivado de forma predeterminada.",
+              "Mejora: todos los modos preguntan antes de eliminar para siempre, formatear un disco o apagar el equipo. Si dices “apaga el equipo cuando termines”, pregunta desde el principio. Puede que no detecte algunas acciones, así que haz copia de tus archivos importantes.",
+              "Mejora: la activación por voz se confunde menos con su propia voz o con los diálogos de películas."
             ]
           }
         ]
       },
       "ja": {
-        "summary": "メールアカウントを接続して、アシスタントにメールの検索や整理を任せられます。毎日決まった時刻に、重要なニュースをいくつかお知らせすることもできます。",
+        "summary": "ローカルモデルをつないで、会話をパソコンの中だけで処理できます。スライドを声でめくったり、チャット履歴を検索したり、メールの下書きを任せたりすることもできます。",
         "groups": [
           {
-            "v": "0.8.3",
+            "v": "0.8.4",
             "items": [
-              "新機能：メールアカウントの接続。Gmail、iCloud、QQ、NetEase、Yahooなどに対応し、複数のアカウントを接続できます。小さなウィンドウの案内に沿って接続すると、アシスタントがメールを探したり、読んだり、整理したりできます。ゴミ箱に移す前に候補のメールが一覧で表示されるので、移したいメールに1通ずつチェックを入れてください。後から元に戻すこともできます。アシスタントがメールを送信したり、完全に削除したりすることはできません。「設定 → AIとアシスタント → メール」でオンにできます。",
-              "新機能：毎日のニュース。指定した時刻に1日1回、最大5件のニュースをお知らせします。重要なニュースがない日はお知らせしません。関心のある話題を追加したり、「芸能ニュースはもういらない」と伝えたりできます。地域のニュースを見たい場合は、都市を共有できます。初期設定ではオフです。「設定 → 通知」でオンにできます。",
-              "新機能：ChatGPTアカウントを使っている場合、ChatGPTで接続したアプリ（GitHubやGmailなど）を利用できます。読み取りや変更の前に毎回確認します。",
-              "改善：Claudeが予期せず終了したとき、技術的な情報を並べる代わりに、作業が中断したことを一文でお知らせします。",
-              "修正：会議で別の言語の認識モデルが必要になると、使用中の言語のモデルがダウンロード待ちのキューに追加されないことがある問題を修正しました。"
+              "新機能：ローカルモデル（Ollama、LM Studio）に対応しました。「設定 → プライバシー」で、すべてこのパソコン内で処理する、会話を学習に使わないサービスだけを使う、送信前に個人情報を置き換える、から選べます。データの送信先も確認できます。初期設定ではオフです。",
+              "新機能：プライベートセッションとプライベートフォルダ。学習に使わない AI だけ、またはローカルモデルだけに限定できます。",
+              "新機能：声でスライドをめくれます。PowerPoint や Keynote のスライドショー中に、名前を呼んでから「次のスライド」「5ページ目」「画面を黒くして」と話してください。名前を呼ばずに使うには「設定 → 音声」でオンにします。Linux にはまだ対応していません。",
+              "新機能：チャット履歴の検索。上部の虫めがねをクリックするか、Ctrl+F（Mac は ⌘F）を押してください。",
+              "新機能：メールの下書き。下書きはその場で直せます。日本語では、相手に合わせた敬語で書きます。メールの下書きフォルダーにも保存できます（初期設定ではオフ）。アシスタントが代わりに送信することはありません。",
+              "新機能：ほかの AI から記憶をインポートできます。テキストとして書き出すこともできます。",
+              "新機能：会議の記録で話者を区別できます（ベータ版）。初期設定ではオフです。オンにする前に、その場にいる人へ伝えてください。声はこのパソコンの中だけで比べ、記録が終わると破棄します。",
+              "新機能：自分の声だけに反応（ベータ版）。誤って起動することを減らせますが、鍵の代わりにはなりません。オフにすると、声の特徴データは削除されます。",
+              "新機能：気圧の変化のお知らせ、生理の記録、試験前の早寝。いずれも初期設定ではオフです。",
+              "改善：完全な削除、ディスクのフォーマット、シャットダウンの前に、どのモードでも確認します。「終わったらシャットダウンして」と頼むと、最初に確認します。検出できない場合もあるため、大切なファイルは事前にバックアップしてください。",
+              "改善：音声での呼び出しが、アシスタント自身の声や映画のセリフに反応しにくくなりました。"
             ]
           }
         ]
       },
       "ko": {
-        "summary": "이메일을 연결하면 비서가 메일을 찾고 정리해 줍니다. 매일 정한 시간에 중요한 뉴스 몇 가지를 알려 줄 수도 있습니다.",
+        "summary": "로컬 모델을 연결해 대화를 컴퓨터 안에서만 처리할 수 있습니다. 말로 슬라이드를 넘기고, 대화 기록을 검색하고, 메일 초안도 맡길 수 있습니다.",
         "groups": [
           {
-            "v": "0.8.3",
+            "v": "0.8.4",
             "items": [
-              "새 기능: 이메일 연결. Gmail, iCloud, QQ, NetEase, Yahoo 등을 지원하며 여러 이메일 계정을 연결할 수 있습니다. 작은 창의 안내에 따라 연결하면 비서가 이메일을 찾고, 읽고, 정리할 수 있습니다. 휴지통으로 옮길 이메일은 먼저 목록으로 보여 주므로 하나씩 선택할 수 있으며, 나중에 복원할 수도 있습니다. 비서는 이메일을 보내거나 영구 삭제할 수 없습니다. '설정 → AI 및 비서 → 이메일'에서 켤 수 있습니다.",
-              "새 기능: 매일 뉴스. 정한 시간에 하루 한 번, 최대 5개의 소식을 알려 줍니다. 중요한 소식이 없으면 알리지 않습니다. 관심 있는 주제를 추가하거나 '연예 뉴스는 그만'이라고 말할 수 있습니다. 지역 뉴스를 보려면 도시를 공유하면 됩니다. 기본적으로 꺼져 있으며, '설정 → 알림'에서 켤 수 있습니다.",
-              "새 기능: ChatGPT 계정을 사용하면 ChatGPT에 연결한 앱(GitHub, Gmail 등)을 이용할 수 있습니다. 읽거나 변경하기 전에 먼저 물어봅니다.",
-              "개선: Claude가 예기치 않게 종료되면 기술 정보를 길게 보여 주는 대신 작업이 중단되었다고 한 문장으로 알려 줍니다.",
-              "수정: 회의에 다른 언어의 인식 모델이 필요할 때 사용 중인 언어의 모델이 다운로드 대기열에 추가되지 않을 수 있던 문제를 고쳤습니다."
+              "새 기능: 로컬 모델(Ollama, LM Studio)을 연결할 수 있습니다. '설정 → 개인정보'에서 모두 이 컴퓨터에서 처리하기, 대화를 학습에 쓰지 않는 서비스만 사용하기, 보내기 전에 민감한 정보 바꾸기를 선택할 수 있고, 데이터가 어디로 갔는지도 볼 수 있습니다. 기본적으로 꺼져 있습니다.",
+              "새 기능: 비공개 세션과 비공개 폴더. 학습에 쓰지 않는 AI만, 또는 로컬 모델만 사용하도록 제한할 수 있습니다.",
+              "새 기능: 말로 슬라이드 넘기기. PowerPoint나 Keynote로 발표할 때 이름을 부른 다음 '다음 슬라이드', '5페이지', '검은 화면'이라고 말하세요. 이름을 부르지 않고 쓰려면 '설정 → 음성'에서 켜면 됩니다. Linux는 아직 지원하지 않습니다.",
+              "새 기능: 대화 기록 검색. 위쪽의 돋보기를 누르거나 Ctrl+F(Mac은 ⌘F)를 누르세요.",
+              "새 기능: 메일 쓰기 도움. 초안을 바로 고칠 수 있고, 일본어 메일은 상대에 맞는 높임말로 씁니다. 메일 임시보관함에 저장할 수도 있습니다(기본적으로 꺼짐). 비서가 대신 보내지는 않습니다.",
+              "새 기능: 다른 AI에서 기억을 가져올 수 있습니다. 텍스트로 내보낼 수도 있습니다.",
+              "새 기능: 회의 기록에서 말한 사람을 구분할 수 있습니다(베타). 기본적으로 꺼져 있습니다. 켜기 전에 함께 있는 사람들에게 먼저 알려 주세요. 목소리는 이 컴퓨터에서만 비교하고, 기록이 끝나면 버립니다.",
+              "새 기능: 내 목소리에만 반응(베타). 잘못 깨어나는 일을 줄여 주지만 잠금장치를 대신할 수는 없습니다. 끄면 목소리 특징 데이터가 삭제됩니다.",
+              "새 기능: 기압 변화 알림, 생리 기록, 시험 전 일찍 자기. 모두 기본적으로 꺼져 있습니다.",
+              "개선: 영구 삭제, 디스크 포맷, 컴퓨터 종료 전에 어떤 모드에서든 먼저 확인합니다. '다 끝나면 컴퓨터 꺼 줘'라고 하면 처음에 확인합니다. 일부 작업은 놓칠 수 있으니 중요한 파일은 미리 백업하세요.",
+              "개선: 음성 호출이 비서 자신의 목소리나 영화 대사에 덜 반응합니다."
             ]
           }
         ]
@@ -251,5 +281,5 @@
       "phoneCode"
     ]
   },
-  "sig": "5tQ7vC6IBueX9u5dKiXZBMmDxhmXPwAj58hVtE69baYuqk2wxJOGTj1rl4AzHQ+62/gcrfCIgJWrw4jacPoRCg=="
+  "sig": "8MpULl5wIUpQ+LSyR398mXZ+otpXjPbuf13F2O4s42S91J4jlx+Rv4KdFYx+LA06Dd7OZYQAqfGfgnvX4S6ZDA=="
 }

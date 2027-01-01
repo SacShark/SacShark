@@ -1,6 +1,225 @@
 {
  "versions": [
   {
+   "v": "0.8.4",
+   "date": "2027-01-01",
+   "zh": {
+    "summary": "可以接上电脑里的本机模型，聊天不出电脑；放 PPT 时动口就能翻页；还能搜聊天记录、帮你写邮件。",
+    "items": [
+     "新增：接入本机模型（Ollama、LM Studio）。在「设置 → 隐私」里可以选择全部留在本地、只用不拿聊天去训练的服务，或者发送前替换敏感信息，还能看到数据发给了谁。默认关闭。",
+     "新增：私密会话和私密文件夹，可以限定只用不训练的 AI，或只用本机模型。",
+     "新增：动口翻 PPT。放映 PowerPoint 或 Keynote 时，叫一声名字，再说「下一页」「翻到第 5 页」「黑屏」。想不叫名字直接说，可以在「设置 → 语音」里打开。Linux 暂不支持。",
+     "新增：搜聊天记录。点顶上的放大镜，或按 Ctrl+F（Mac 是 ⌘F）。",
+     "新增：帮你写邮件。草稿可以直接改，日语会按对方身份用敬语，也能存进邮箱的草稿箱（默认关闭）。助手不会替你发送。",
+     "新增：从别的 AI 导入记忆，也能把记忆导出成文本。",
+     "新增：会议记录可以分辨说话人（测试版）。默认关闭，打开前请先告诉在场的人。声音只在这台电脑上比对，记完就丢弃。",
+     "新增：只认我的声音（测试版）。能减少误叫醒，但不能当门锁用。关闭就会删除声音特征。",
+     "新增：气压变化提醒、经期记录、考前早点睡。默认关闭。",
+     "优化：永久删除、格式化、关机前，任何模式都会先问你。说「做完以后关机」，一开始就会问好。识别可能有遗漏，重要文件请先备份。",
+     "优化：语音唤醒不容易被自己的声音或电影台词带跑。"
+    ],
+    "top": [
+     [
+      "本机模型和隐私",
+      "接上 Ollama 或 LM Studio，聊天可以全部留在电脑里。默认关闭。"
+     ],
+     [
+      "动口翻 PPT",
+      "放映时说「下一页」「翻到第 5 页」「黑屏」。Windows 和 Mac 都能用。"
+     ],
+     [
+      "搜聊天记录",
+      "按词找、按日期找，直接跳到那一句。"
+     ]
+    ]
+   },
+   "en": {
+    "summary": "Connect a local model so chats stay on your computer, turn slides with your voice, search your chat history, and get help writing email.",
+    "items": [
+     "New: local models (Ollama and LM Studio). In Settings → Privacy, you can keep everything local, use only services that don't train on your chats, or replace sensitive details before sending. You can also see where your data went. Off by default.",
+     "New: private sessions and private folders. Limit them to AI that doesn't train on your data, or to a local model only.",
+     "New: turn slides with your voice. During a PowerPoint or Keynote slide show, say the assistant's name, then \"next slide,\" \"slide 5,\" or \"black screen.\" To skip the name, turn that on in Settings → Voice. Not available on Linux yet.",
+     "New: search your chat history. Click the magnifying glass at the top, or press Ctrl+F (⌘F on Mac).",
+     "New: help writing email. Edit the draft right on the card; Japanese drafts use the right level of politeness for the person you're writing to. You can also save drafts to your mailbox (off by default). The assistant never sends them for you.",
+     "New: import memories from another AI, or export yours as text.",
+     "New: meeting notes can tell speakers apart (beta). Off by default. Let everyone in the room know before you turn it on. Voices are compared only on this computer and discarded when the recording ends.",
+     "New: wake only for my voice (beta). It reduces accidental wake-ups, but it isn't a security lock. Turning it off deletes your voice profile.",
+     "New: air pressure alerts, period tracking, and earlier nights before exams. All off by default.",
+     "Improved: every mode now asks before permanent deletion, formatting a disk, or shutting down. If you say \"shut down when you're done,\" it asks right at the start. This check may miss some actions, so back up important files.",
+     "Improved: voice wake-up is less likely to be thrown off by its own voice or by film dialogue."
+    ],
+    "top": [
+     [
+      "Local models and privacy",
+      "Connect Ollama or LM Studio to keep your chats on your computer. Off by default."
+     ],
+     [
+      "Turn slides with your voice",
+      "Say \"next slide,\" \"slide 5,\" or \"black screen\" while presenting. Works on Windows and Mac."
+     ],
+     [
+      "Search your chats",
+      "Search by word or date and jump straight to that message."
+     ]
+    ]
+   },
+   "es": {
+    "summary": "Conecta un modelo local para que tus chats no salgan de tu equipo, pasa diapositivas con la voz, busca en tu historial de chats y pide ayuda para escribir correos.",
+    "items": [
+     "Novedad: modelos locales (Ollama y LM Studio). En “Configuración → Privacidad” puedes mantener todo en este equipo, usar solo servicios que no entrenan con tus chats o reemplazar datos sensibles antes de enviar. También puedes ver a dónde fueron tus datos. Desactivado de forma predeterminada.",
+     "Novedad: sesiones y carpetas privadas. Puedes limitarlas a una IA que no entrena con tus datos o solo a un modelo local.",
+     "Novedad: pasa diapositivas con la voz. Durante una presentación de PowerPoint o Keynote, di el nombre del asistente y luego “siguiente diapositiva”, “diapositiva 5” o “pantalla negra”. Para no decir el nombre, actívalo en “Configuración → Voz”. Aún no está disponible en Linux.",
+     "Novedad: busca en tu historial de chats. Haz clic en la lupa de arriba o pulsa Ctrl+F (⌘F en Mac).",
+     "Novedad: ayuda para escribir correos. Puedes editar el borrador ahí mismo, y en japonés usa el nivel de cortesía adecuado para cada persona. También puedes guardarlo en los borradores de tu correo (desactivado de forma predeterminada). El asistente nunca los envía por ti.",
+     "Novedad: importa recuerdos de otra IA o exporta los tuyos como texto.",
+     "Novedad: las notas de reuniones pueden distinguir a quienes hablan (beta). Desactivado de forma predeterminada. Avisa a las personas presentes antes de activarlo. Las voces se comparan solo en este equipo y se descartan al terminar.",
+     "Novedad: activar solo con mi voz (beta). Reduce las activaciones por error, pero no sirve como cerradura. Al desactivarlo se elimina tu perfil de voz.",
+     "Novedad: avisos de cambios de presión, registro del periodo y dormir antes en época de exámenes. Todo desactivado de forma predeterminada.",
+     "Mejora: todos los modos preguntan antes de eliminar para siempre, formatear un disco o apagar el equipo. Si dices “apaga el equipo cuando termines”, pregunta desde el principio. Puede que no detecte algunas acciones, así que haz copia de tus archivos importantes.",
+     "Mejora: la activación por voz se confunde menos con su propia voz o con los diálogos de películas."
+    ],
+    "top": [
+     [
+      "Modelos locales y privacidad",
+      "Conecta Ollama o LM Studio para que tus chats se queden en tu equipo. Desactivado de forma predeterminada."
+     ],
+     [
+      "Pasa diapositivas con la voz",
+      "Di “siguiente diapositiva”, “diapositiva 5” o “pantalla negra” al presentar. En Windows y Mac."
+     ],
+     [
+      "Busca en tus chats",
+      "Busca por palabra o fecha y ve directo a ese mensaje."
+     ]
+    ]
+   },
+   "ja": {
+    "summary": "ローカルモデルをつないで、会話をパソコンの中だけで処理できます。スライドを声でめくったり、チャット履歴を検索したり、メールの下書きを任せたりすることもできます。",
+    "items": [
+     "新機能：ローカルモデル（Ollama、LM Studio）に対応しました。「設定 → プライバシー」で、すべてこのパソコン内で処理する、会話を学習に使わないサービスだけを使う、送信前に個人情報を置き換える、から選べます。データの送信先も確認できます。初期設定ではオフです。",
+     "新機能：プライベートセッションとプライベートフォルダ。学習に使わない AI だけ、またはローカルモデルだけに限定できます。",
+     "新機能：声でスライドをめくれます。PowerPoint や Keynote のスライドショー中に、名前を呼んでから「次のスライド」「5ページ目」「画面を黒くして」と話してください。名前を呼ばずに使うには「設定 → 音声」でオンにします。Linux にはまだ対応していません。",
+     "新機能：チャット履歴の検索。上部の虫めがねをクリックするか、Ctrl+F（Mac は ⌘F）を押してください。",
+     "新機能：メールの下書き。下書きはその場で直せます。日本語では、相手に合わせた敬語で書きます。メールの下書きフォルダーにも保存できます（初期設定ではオフ）。アシスタントが代わりに送信することはありません。",
+     "新機能：ほかの AI から記憶をインポートできます。テキストとして書き出すこともできます。",
+     "新機能：会議の記録で話者を区別できます（ベータ版）。初期設定ではオフです。オンにする前に、その場にいる人へ伝えてください。声はこのパソコンの中だけで比べ、記録が終わると破棄します。",
+     "新機能：自分の声だけに反応（ベータ版）。誤って起動することを減らせますが、鍵の代わりにはなりません。オフにすると、声の特徴データは削除されます。",
+     "新機能：気圧の変化のお知らせ、生理の記録、試験前の早寝。いずれも初期設定ではオフです。",
+     "改善：完全な削除、ディスクのフォーマット、シャットダウンの前に、どのモードでも確認します。「終わったらシャットダウンして」と頼むと、最初に確認します。検出できない場合もあるため、大切なファイルは事前にバックアップしてください。",
+     "改善：音声での呼び出しが、アシスタント自身の声や映画のセリフに反応しにくくなりました。"
+    ],
+    "top": [
+     [
+      "ローカルモデルとプライバシー",
+      "Ollama や LM Studio をつなぐと、会話をすべてパソコンの中で処理できます。初期設定はオフ。"
+     ],
+     [
+      "声でスライドをめくる",
+      "発表中に「次のスライド」「5ページ目」「画面を黒くして」と話すだけ。Windows と Mac に対応。"
+     ],
+     [
+      "チャット履歴の検索",
+      "言葉や日付で探して、その発言へすぐに移動できます。"
+     ]
+    ]
+   },
+   "ko": {
+    "summary": "로컬 모델을 연결해 대화를 컴퓨터 안에서만 처리할 수 있습니다. 말로 슬라이드를 넘기고, 대화 기록을 검색하고, 메일 초안도 맡길 수 있습니다.",
+    "items": [
+     "새 기능: 로컬 모델(Ollama, LM Studio)을 연결할 수 있습니다. '설정 → 개인정보'에서 모두 이 컴퓨터에서 처리하기, 대화를 학습에 쓰지 않는 서비스만 사용하기, 보내기 전에 민감한 정보 바꾸기를 선택할 수 있고, 데이터가 어디로 갔는지도 볼 수 있습니다. 기본적으로 꺼져 있습니다.",
+     "새 기능: 비공개 세션과 비공개 폴더. 학습에 쓰지 않는 AI만, 또는 로컬 모델만 사용하도록 제한할 수 있습니다.",
+     "새 기능: 말로 슬라이드 넘기기. PowerPoint나 Keynote로 발표할 때 이름을 부른 다음 '다음 슬라이드', '5페이지', '검은 화면'이라고 말하세요. 이름을 부르지 않고 쓰려면 '설정 → 음성'에서 켜면 됩니다. Linux는 아직 지원하지 않습니다.",
+     "새 기능: 대화 기록 검색. 위쪽의 돋보기를 누르거나 Ctrl+F(Mac은 ⌘F)를 누르세요.",
+     "새 기능: 메일 쓰기 도움. 초안을 바로 고칠 수 있고, 일본어 메일은 상대에 맞는 높임말로 씁니다. 메일 임시보관함에 저장할 수도 있습니다(기본적으로 꺼짐). 비서가 대신 보내지는 않습니다.",
+     "새 기능: 다른 AI에서 기억을 가져올 수 있습니다. 텍스트로 내보낼 수도 있습니다.",
+     "새 기능: 회의 기록에서 말한 사람을 구분할 수 있습니다(베타). 기본적으로 꺼져 있습니다. 켜기 전에 함께 있는 사람들에게 먼저 알려 주세요. 목소리는 이 컴퓨터에서만 비교하고, 기록이 끝나면 버립니다.",
+     "새 기능: 내 목소리에만 반응(베타). 잘못 깨어나는 일을 줄여 주지만 잠금장치를 대신할 수는 없습니다. 끄면 목소리 특징 데이터가 삭제됩니다.",
+     "새 기능: 기압 변화 알림, 생리 기록, 시험 전 일찍 자기. 모두 기본적으로 꺼져 있습니다.",
+     "개선: 영구 삭제, 디스크 포맷, 컴퓨터 종료 전에 어떤 모드에서든 먼저 확인합니다. '다 끝나면 컴퓨터 꺼 줘'라고 하면 처음에 확인합니다. 일부 작업은 놓칠 수 있으니 중요한 파일은 미리 백업하세요.",
+     "개선: 음성 호출이 비서 자신의 목소리나 영화 대사에 덜 반응합니다."
+    ],
+    "top": [
+     [
+      "로컬 모델과 개인정보",
+      "Ollama나 LM Studio를 연결하면 대화를 모두 컴퓨터 안에서 처리할 수 있습니다. 기본값은 꺼짐."
+     ],
+     [
+      "말로 슬라이드 넘기기",
+      "발표 중에 '다음 슬라이드', '5페이지', '검은 화면'이라고 말하세요. Windows와 Mac에서 쓸 수 있습니다."
+     ],
+     [
+      "대화 기록 검색",
+      "단어나 날짜로 찾아 그 말이 있는 곳으로 바로 이동합니다."
+     ]
+    ]
+   },
+   "tw": {
+    "summary": "可以接上電腦裡的本機模型，聊天不出電腦；放映簡報時動口就能翻頁；還能搜尋聊天記錄、幫你寫郵件。",
+    "items": [
+     "新增：接入本機模型（Ollama、LM Studio）。在「設定 → 隱私」裡可以選擇全部留在本機、只用不拿聊天去訓練的服務，或者傳送前替換敏感資訊，還能看到資料傳給了誰。預設關閉。",
+     "新增：私密對話和私密資料夾，可以限定只用不訓練的 AI，或只用本機模型。",
+     "新增：動口翻簡報。放映 PowerPoint 或 Keynote 時，叫一聲名字，再說「下一頁」「翻到第 5 頁」「黑屏」。想不叫名字直接說，可以在「設定 → 語音」裡開啟。Linux 暫不支援。",
+     "新增：搜尋聊天記錄。點頂端的放大鏡，或按 Ctrl+F（Mac 是 ⌘F）。",
+     "新增：幫你寫郵件。草稿可以直接改，日文會依對方身分用敬語，也能存進信箱的草稿匣（預設關閉）。助手不會替你寄出。",
+     "新增：從別的 AI 匯入記憶，也能把記憶匯出成文字。",
+     "新增：會議記錄可以分辨說話的人（測試版）。預設關閉，開啟前請先告訴在場的人。聲音只在這台電腦上比對，記完就丟棄。",
+     "新增：只認我的聲音（測試版）。能減少誤喚醒，但不能當門鎖用。關閉就會刪除聲音特徵。",
+     "新增：氣壓變化提醒、經期記錄、考前早點睡。預設關閉。",
+     "優化：永久刪除、格式化、關機前，任何模式都會先問你。說「做完以後關機」，一開始就會問好。辨識可能有遺漏，重要檔案請先備份。",
+     "優化：語音喚醒不容易被自己的聲音或電影台詞帶跑。"
+    ],
+    "top": [
+     [
+      "本機模型和隱私",
+      "接上 Ollama 或 LM Studio，聊天可以全部留在電腦裡。預設關閉。"
+     ],
+     [
+      "動口翻簡報",
+      "放映時說「下一頁」「翻到第 5 頁」「黑屏」。Windows 和 Mac 都能用。"
+     ],
+     [
+      "搜尋聊天記錄",
+      "按詞找、按日期找，直接跳到那一句。"
+     ]
+    ]
+   },
+   "fr": {
+    "summary": "Connectez un modèle local pour que vos conversations restent sur votre ordinateur, faites défiler vos diapositives à la voix, cherchez dans vos anciennes conversations et faites-vous aider pour écrire vos e-mails.",
+    "items": [
+     "Nouveau : modèles locaux (Ollama et LM Studio). Dans Settings → Privacy, vous pouvez tout garder sur votre ordinateur, n’utiliser que des services qui ne s’entraînent pas sur vos conversations, ou remplacer les informations sensibles avant l’envoi. Vous voyez aussi où vos données ont été envoyées. Désactivé par défaut.",
+     "Nouveau : sessions et dossiers privés. Vous pouvez les réserver aux IA qui ne s’entraînent pas sur vos données, ou à un modèle local uniquement.",
+     "Nouveau : faites défiler vos diapositives à la voix. Pendant un diaporama PowerPoint ou Keynote, dites le nom de l’assistant, puis « next slide », « slide 5 » ou « black screen ». Pour vous passer du nom, activez l’option dans Settings → Voice. Pas encore disponible sous Linux.",
+     "Nouveau : recherche dans vos conversations. Cliquez sur la loupe en haut, ou appuyez sur Ctrl+F (⌘F sur Mac).",
+     "Nouveau : aide à la rédaction d’e-mails. Le brouillon se modifie directement ; en japonais, le niveau de politesse s’adapte au destinataire. Vous pouvez aussi l’enregistrer dans les brouillons de votre boîte mail (désactivé par défaut). L’assistant n’envoie jamais rien à votre place.",
+     "Nouveau : importez des souvenirs depuis une autre IA, ou exportez les vôtres en texte.",
+     "Nouveau : les notes de réunion peuvent distinguer les personnes qui parlent (bêta). Désactivé par défaut. Prévenez les personnes présentes avant de l’activer. Les voix sont comparées uniquement sur cet ordinateur, puis effacées à la fin.",
+     "Nouveau : réveil avec ma voix uniquement (bêta). Cela réduit les réveils accidentels, mais ne remplace pas un verrou. Désactiver l’option supprime votre profil vocal.",
+     "Nouveau : alertes de pression atmosphérique, suivi du cycle et coucher plus tôt avant les examens. Désactivés par défaut.",
+     "Amélioration : tous les modes demandent confirmation avant une suppression définitive, un formatage ou un arrêt de l’ordinateur. Si vous demandez d’éteindre l’ordinateur une fois le travail terminé, la question est posée dès le début. Certaines actions peuvent passer inaperçues : sauvegardez vos fichiers importants.",
+     "Amélioration : le réveil vocal se laisse moins tromper par sa propre voix ou par les dialogues de films."
+    ],
+    "top": [
+     [
+      "Modèles locaux et confidentialité",
+      "Connectez Ollama ou LM Studio pour garder vos conversations sur votre ordinateur. Désactivé par défaut."
+     ],
+     [
+      "Vos diapositives à la voix",
+      "Dites « next slide », « slide 5 » ou « black screen » pendant la présentation. Sous Windows et Mac."
+     ],
+     [
+      "Recherche dans vos conversations",
+      "Cherchez par mot ou par date et allez droit au message."
+     ]
+    ]
+   },
+   "size": {
+    "win": 304653976,
+    "mac": 363625423
+   },
+   "zhDate": "2027-01-02"
+  },
+  {
    "v": "0.8.3",
    "date": "2026-12-31",
    "zh": {
@@ -1782,11 +2001,6 @@
      "改善：Mac 上捲動、放大和操作其他軟體需要的權限，會依你的 macOS 版本顯示對應的名稱和步驟。"
     ]
    },
-   "size": {
-    "win": 249436512,
-    "mac": 317478771
-   },
-   "zhDate": "2026-12-26",
    "fr": {
     "summary": "Votre contenu est enregistré de façon plus fiable, et vous reprenez là où vous en étiez après un redémarrage.",
     "items": [
@@ -1798,7 +2012,12 @@
      "Corrigé : sur certains ordinateurs Windows, la langue du premier lancement n’était pas celle du système.",
      "Amélioré : sur Mac, les autorisations nécessaires pour faire défiler, zoomer et contrôler d’autres applications s’affichent avec les noms et les étapes propres à votre version de macOS."
     ]
-   }
+   },
+   "size": {
+    "win": 249436512,
+    "mac": 317478771
+   },
+   "zhDate": "2026-12-26"
   },
   {
    "v": "0.6.4",
@@ -1971,11 +2190,6 @@
      ]
     ]
    },
-   "size": {
-    "win": 249426912,
-    "mac": 317850150
-   },
-   "zhDate": "2026-12-26",
    "fr": {
     "summary": "Des notes de réunion plus fiables, et un aperçu des modifications de l’assistant avant de les utiliser.",
     "items": [
@@ -2003,7 +2217,12 @@
       "SacShark indique à qui votre contenu sera envoyé et attend votre feu vert."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 249426912,
+    "mac": 317850150
+   },
+   "zhDate": "2026-12-26"
   },
   {
    "v": "0.6.3",
@@ -2044,17 +2263,17 @@
      "改善：助理等你確認時，如果你反問，會再問你一次。說「可以」才會做，說「不要」就跳過。"
     ]
    },
-   "size": {
-    "win": 249085648,
-    "mac": 317557642
-   },
-   "zhDate": "2026-12-25",
    "fr": {
     "summary": "SacShark comprend mieux si vous avez donné votre accord ou non.",
     "items": [
      "Amélioré : quand SacShark attend votre accord et que vous répondez par une question, il vous le redemande. Dites « go ahead » pour accepter ou « no » pour passer."
     ]
-   }
+   },
+   "size": {
+    "win": 249085648,
+    "mac": 317557642
+   },
+   "zhDate": "2026-12-25"
   },
   {
    "v": "0.6.2",
@@ -2245,11 +2464,6 @@
      ]
     ]
    },
-   "size": {
-    "win": 249084640,
-    "mac": 317556686
-   },
-   "zhDate": "2026-12-25",
    "fr": {
     "summary": "Des discussions temporaires qui ne laissent pas d’historique, le japonais et le coréen (bêta), une commande d’arrêt qui fonctionne même quand l’IA est occupée, et une façon expérimentale d’utiliser d’autres applications.",
     "items": [
@@ -2280,7 +2494,12 @@
       "Même quand l’IA est occupée ou que vous êtes hors ligne."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 249084640,
+    "mac": 317556686
+   },
+   "zhDate": "2026-12-25"
   },
   {
    "v": "0.6.1",
@@ -2327,18 +2546,18 @@
      "修正：連接 OpenRouter 時，如果第一個免費模型正好用不了，可能連不上。現在會接著試其他免費模型。"
     ]
    },
-   "size": {
-    "win": 245569624,
-    "mac": 313985579
-   },
-   "zhDate": "2026-12-25",
    "fr": {
     "summary": "Corrige les discussions qui échouaient à chaque fois avec les modèles gratuits d’OpenRouter.",
     "items": [
      "Corrigé : quand OpenRouter désactivait l’un de ses modèles gratuits, SacShark ne passait pas au suivant et toutes les discussions échouaient. Il ignore maintenant les modèles qui ne fonctionnent pas et utilise le suivant.",
      "Corrigé : la connexion à OpenRouter pouvait échouer si le premier modèle gratuit était indisponible à ce moment-là. SacShark essaie maintenant aussi les autres modèles gratuits."
     ]
-   }
+   },
+   "size": {
+    "win": 245569624,
+    "mac": 313985579
+   },
+   "zhDate": "2026-12-25"
   },
   {
    "v": "0.6.0",
@@ -2541,11 +2760,6 @@
      ]
     ]
    },
-   "size": {
-    "win": 245568968,
-    "mac": 313984818
-   },
-   "zhDate": "2026-12-24",
    "fr": {
     "summary": "Ajoutez diapositives, images et notes à vos réunions et à vos cours, enregistrez à la voix ce que vous regardez. L’application de bureau se prépare aussi à la synchronisation avec votre téléphone.",
     "items": [
@@ -2578,7 +2792,12 @@
       "Discussions, notes, rappels et agenda restent identiques des deux côtés."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 245568968,
+    "mac": 313984818
+   },
+   "zhDate": "2026-12-24"
   },
   {
    "v": "0.5.3",
@@ -2621,17 +2840,17 @@
      "單說「晚上」不會捲動，要連說兩遍，或者 15 秒內捲動過才算。"
     ]
    },
-   "size": {
-    "win": 245161528,
-    "mac": 313480919
-   },
-   "zhDate": "2026-12-24",
    "fr": {
     "summary": "« Zoom in » et « scroll up » sont mieux reconnus en chinois.",
     "items": [
      "Corrigé : après le nom, les commandes chinoises pour « zoom in » et « scroll up » étaient parfois confondues avec des mots de sonorité proche, et rien ne se passait. SacShark les reconnaît maintenant, sous Windows comme sur Mac."
     ]
-   }
+   },
+   "size": {
+    "win": 245161528,
+    "mac": 313480919
+   },
+   "zhDate": "2026-12-24"
   },
   {
    "v": "0.5.2",
@@ -2732,10 +2951,6 @@
      ]
     ]
    },
-   "size": {
-    "win": 245161000
-   },
-   "zhDate": "2026-12-24",
    "fr": {
     "summary": "Faites défiler et zoomez à la voix sur Mac aussi, avec un zoom qui s’ajuste au texte principal.",
     "items": [
@@ -2751,7 +2966,11 @@
       "Dites « scroll down » ou « zoom in », sans toucher à la souris."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 245161000
+   },
+   "zhDate": "2026-12-24"
   },
   {
    "v": "0.5.1",
@@ -2918,10 +3137,6 @@
      ]
     ]
    },
-   "size": {
-    "win": 245088144
-   },
-   "zhDate": "2026-12-24",
    "fr": {
     "summary": "Dites un nom pour parler, prenez des notes à la voix et profitez d’une meilleure reconnaissance vocale du chinois.",
     "items": [
@@ -2948,7 +3163,11 @@
       "Il suffit de le dire. Les notes avec une heure vous sont rappelées."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 245088144
+   },
+   "zhDate": "2026-12-24"
   },
   {
    "v": "0.5.0",
@@ -3055,11 +3274,6 @@
      ]
     ]
    },
-   "size": {
-    "win": 244986144,
-    "mac": 313319357
-   },
-   "zhDate": "2026-12-23",
    "fr": {
     "summary": "L’assistant peut utiliser les applications de votre ordinateur, et la saisie et l’enregistrement des clés API fonctionnent mieux.",
     "items": [
@@ -3076,7 +3290,12 @@
       "Il demande avant d’envoyer, de payer ou de supprimer, et vous pouvez l’arrêter à tout moment. Désactivé par défaut."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 244986144,
+    "mac": 313319357
+   },
+   "zhDate": "2026-12-23"
   },
   {
    "v": "0.4.9",
@@ -3127,33 +3346,29 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "可以開機自動啟動，改錯字更快，還會提前一晚告訴你明天的雨雪。",
+   "es": {
+    "summary": "Se abre al iniciar sesión, corrige más rápido lo que dictas y te avisa la noche anterior si va a llover o nevar.",
     "items": [
-     "新增「開機自動啟動」：登入電腦後在背景啟動，手機隨時能連上。預設關閉，在「設定 → 通用」裡開啟。",
-     "「使用入門」新增會議和上課記錄、按住說話、調低遊戲難度。以前關閉過使用入門的，會看到「新功能」，只列新增的內容。",
-     "語音自動改錯字更快：按下說話時提前準備，並為每家 AI 換用更快的設定。",
-     "晚上 8 點後，如果明天有雨雪、大風、明顯降溫或極端氣溫，會提前告訴你。可以在「設定 → 通知與提醒」裡關閉。",
-     "有雨雪時，天氣會直接顯示雨雪情況，更新也更及時。",
-     "Mac 第一次關閉視窗時，會提示軟體仍在背景執行、從哪裡開啟。",
-     "修正：英語辨識把“between one hundred and fifty and two hundred”這類範圍的數字寫錯。",
-     "修正：Mac 剛開啟軟體就自動更新時，可能跳出「啟動失敗」而停住。重新下載安裝後生效。"
+     "Nuevo: abrir al iniciar sesión. SacShark se inicia en segundo plano cuando entras a tu computadora, así tu teléfono siempre puede conectarse. Está desactivado de forma predeterminada; actívalo en Configuración → General.",
+     "“Primeros pasos” ahora incluye las notas de reuniones y clases, mantener presionado para hablar y cómo hacer más fácil un juego. Si ya lo habías cerrado, verás “Funciones nuevas” solo con lo que se agregó.",
+     "Corrección de voz más rápida: se prepara mientras todavía estás hablando y usa ajustes más rápidos para cada servicio de IA.",
+     "Después de las 8 p. m., SacShark te avisa si para mañana se espera lluvia, nieve, viento fuerte, una baja brusca de temperatura o temperaturas extremas. Puedes desactivarlo en Configuración → Notificaciones.",
+     "La tarjeta del clima muestra la lluvia y la nieve cuando las hay, y se actualiza antes.",
+     "En Mac, la primera vez que cierras la ventana, se te avisa que SacShark sigue en ejecución y desde dónde abrirlo.",
+     "Corrección: el reconocimiento de voz en inglés escribía mal los números en rangos como “between one hundred and fifty and two hundred”.",
+     "Corrección: en Mac, una actualización justo después de abrir la app podía quedarse en “No se pudo iniciar”. Se aplica cuando descargas e instalas la app de nuevo."
     ],
     "top": [
      [
-      "明天下雨，今晚就告訴你",
-      "雨雪、大風、降溫都會提前說。"
+      "¿Mañana llueve? Te avisa hoy",
+      "También si habrá nieve, viento fuerte o frío repentino."
      ],
      [
-      "開機自動啟動",
-      "手機隨時能連上電腦。預設關閉。"
+      "Se abre al iniciar sesión",
+      "Así tu teléfono siempre puede conectarse. Desactivado de forma predeterminada."
      ]
     ]
    },
-   "size": {
-    "win": 244886064
-   },
-   "zhDate": "2026-12-23",
    "ja": {
     "summary": "サインイン時の自動起動に対応しました。音声入力の聞き間違いの修正が速くなり、翌日の雨や雪を前の晩にお知らせします。",
     "items": [
@@ -3200,26 +3415,26 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Se abre al iniciar sesión, corrige más rápido lo que dictas y te avisa la noche anterior si va a llover o nevar.",
+   "tw": {
+    "summary": "可以開機自動啟動，改錯字更快，還會提前一晚告訴你明天的雨雪。",
     "items": [
-     "Nuevo: abrir al iniciar sesión. SacShark se inicia en segundo plano cuando entras a tu computadora, así tu teléfono siempre puede conectarse. Está desactivado de forma predeterminada; actívalo en Configuración → General.",
-     "“Primeros pasos” ahora incluye las notas de reuniones y clases, mantener presionado para hablar y cómo hacer más fácil un juego. Si ya lo habías cerrado, verás “Funciones nuevas” solo con lo que se agregó.",
-     "Corrección de voz más rápida: se prepara mientras todavía estás hablando y usa ajustes más rápidos para cada servicio de IA.",
-     "Después de las 8 p. m., SacShark te avisa si para mañana se espera lluvia, nieve, viento fuerte, una baja brusca de temperatura o temperaturas extremas. Puedes desactivarlo en Configuración → Notificaciones.",
-     "La tarjeta del clima muestra la lluvia y la nieve cuando las hay, y se actualiza antes.",
-     "En Mac, la primera vez que cierras la ventana, se te avisa que SacShark sigue en ejecución y desde dónde abrirlo.",
-     "Corrección: el reconocimiento de voz en inglés escribía mal los números en rangos como “between one hundred and fifty and two hundred”.",
-     "Corrección: en Mac, una actualización justo después de abrir la app podía quedarse en “No se pudo iniciar”. Se aplica cuando descargas e instalas la app de nuevo."
+     "新增「開機自動啟動」：登入電腦後在背景啟動，手機隨時能連上。預設關閉，在「設定 → 通用」裡開啟。",
+     "「使用入門」新增會議和上課記錄、按住說話、調低遊戲難度。以前關閉過使用入門的，會看到「新功能」，只列新增的內容。",
+     "語音自動改錯字更快：按下說話時提前準備，並為每家 AI 換用更快的設定。",
+     "晚上 8 點後，如果明天有雨雪、大風、明顯降溫或極端氣溫，會提前告訴你。可以在「設定 → 通知與提醒」裡關閉。",
+     "有雨雪時，天氣會直接顯示雨雪情況，更新也更及時。",
+     "Mac 第一次關閉視窗時，會提示軟體仍在背景執行、從哪裡開啟。",
+     "修正：英語辨識把“between one hundred and fifty and two hundred”這類範圍的數字寫錯。",
+     "修正：Mac 剛開啟軟體就自動更新時，可能跳出「啟動失敗」而停住。重新下載安裝後生效。"
     ],
     "top": [
      [
-      "¿Mañana llueve? Te avisa hoy",
-      "También si habrá nieve, viento fuerte o frío repentino."
+      "明天下雨，今晚就告訴你",
+      "雨雪、大風、降溫都會提前說。"
      ],
      [
-      "Se abre al iniciar sesión",
-      "Así tu teléfono siempre puede conectarse. Desactivado de forma predeterminada."
+      "開機自動啟動",
+      "手機隨時能連上電腦。預設關閉。"
      ]
     ]
    },
@@ -3245,7 +3460,11 @@
       "Pour que votre téléphone puisse toujours se connecter. Désactivé par défaut."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 244886064
+   },
+   "zhDate": "2026-12-23"
   },
   {
    "v": "0.4.8",
@@ -3302,37 +3521,32 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "語音輸入更準：自動改正聽錯的字，不再漏掉最後一個詞。",
+   "es": {
+    "summary": "Entrada de voz más precisa: corrige las palabras mal entendidas y ya no se pierde la última palabra.",
     "items": [
-     "放開後自動改正聽錯的字詞，不滿意可以點「還原」。辨識出的文字會在傳送前先傳給你選擇的 AI 服務；可以在設定裡關閉「自動修正錯字」。",
-     "放開後多錄 0.3 秒，說完立刻放開也不容易漏掉最後一個詞。",
-     "辨識語言選「英語」時，可以使用更準的英語模型（130 MB），按住說話和會議都能用。以前下載過模型的，在「設定 → 語音」裡點下載即可更換。",
-     "Mac 也可以按鍵說話，預設關閉，在設定裡開啟。Windows 和 Mac 都可以自己選按哪個鍵。",
-     "手機連上後，主介面頂部會顯示這台手機是否線上。",
-     "為手機 App 做好準備：App 上線後，可以把電腦上存的 Key 加密同步過去，要先在電腦上確認。",
-     "Mac 收檔案時，不再因為系統詢問「下載」權限而卡住。",
-     "修正：Mac 上匯入有些錄音筆的 WAV 錄音會失敗。",
-     "修正：同時收到幾個同名檔案時，可能互相覆蓋。",
-     "修正：會議提醒裡，聽錯的英文名字有時沒有改過來。",
-     "修正：英文介面裡有幾處文字沒有翻譯。"
+     "Las palabras mal entendidas se corrigen cuando sueltas, y “Deshacer” recupera el texto original. El texto reconocido se envía al servicio de IA que elegiste antes de que mandes el mensaje. Puedes desactivar la corrección automática en Configuración.",
+     "La grabación sigue 0.3 segundos después de soltar, así es más difícil que se pierda la última palabra.",
+     "Si el idioma de reconocimiento es inglés, puedes usar un modelo de inglés más preciso (130 MB) al mantener presionado para hablar y en las reuniones. Si ya tienes un modelo de voz, descarga el nuevo en Configuración → Voz para cambiar.",
+     "“Tecla para hablar” ahora funciona en Mac. Está desactivada de forma predeterminada; actívala en Configuración. Tanto en Windows como en Mac puedes elegir qué tecla mantener presionada.",
+     "Cuando hay un teléfono conectado, la parte superior de la pantalla principal muestra si está en línea.",
+     "Todo listo para la app del teléfono: cuando salga, podrás sincronizar con ella las claves de API guardadas en tu computadora, cifradas y después de confirmarlo en la computadora.",
+     "En Mac, la app ya no se congela al recibir archivos mientras macOS pide acceso a Descargas.",
+     "Corrección: en Mac no se podían importar los archivos WAV de algunas grabadoras de voz.",
+     "Corrección: los archivos con el mismo nombre recibidos al mismo tiempo podían sobrescribirse entre sí.",
+     "Corrección: en las alertas de reunión, a veces quedaban sin corregir los nombres en inglés mal entendidos.",
+     "Corrección: algunos textos sin traducir en la interfaz en inglés."
     ],
     "top": [
      [
-      "聽錯的字自動改正",
-      "不滿意點「還原」。"
+      "Las palabras mal oídas se corrigen solas",
+      "Presiona «Deshacer» para recuperar el original."
      ],
      [
-      "最後一個字不再漏掉",
-      "放開後多錄 0.3 秒。"
+      "No se pierde la última palabra",
+      "La grabación sigue 0.3 segundos después de soltar."
      ]
     ]
    },
-   "size": {
-    "win": 244877024,
-    "mac": 313196721
-   },
-   "zhDate": "2026-12-23",
    "ja": {
     "summary": "音声入力がより正確になりました。聞き間違いを自動で直し、最後の言葉が途切れにくくなりました。",
     "items": [
@@ -3385,29 +3599,29 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Entrada de voz más precisa: corrige las palabras mal entendidas y ya no se pierde la última palabra.",
+   "tw": {
+    "summary": "語音輸入更準：自動改正聽錯的字，不再漏掉最後一個詞。",
     "items": [
-     "Las palabras mal entendidas se corrigen cuando sueltas, y “Deshacer” recupera el texto original. El texto reconocido se envía al servicio de IA que elegiste antes de que mandes el mensaje. Puedes desactivar la corrección automática en Configuración.",
-     "La grabación sigue 0.3 segundos después de soltar, así es más difícil que se pierda la última palabra.",
-     "Si el idioma de reconocimiento es inglés, puedes usar un modelo de inglés más preciso (130 MB) al mantener presionado para hablar y en las reuniones. Si ya tienes un modelo de voz, descarga el nuevo en Configuración → Voz para cambiar.",
-     "“Tecla para hablar” ahora funciona en Mac. Está desactivada de forma predeterminada; actívala en Configuración. Tanto en Windows como en Mac puedes elegir qué tecla mantener presionada.",
-     "Cuando hay un teléfono conectado, la parte superior de la pantalla principal muestra si está en línea.",
-     "Todo listo para la app del teléfono: cuando salga, podrás sincronizar con ella las claves de API guardadas en tu computadora, cifradas y después de confirmarlo en la computadora.",
-     "En Mac, la app ya no se congela al recibir archivos mientras macOS pide acceso a Descargas.",
-     "Corrección: en Mac no se podían importar los archivos WAV de algunas grabadoras de voz.",
-     "Corrección: los archivos con el mismo nombre recibidos al mismo tiempo podían sobrescribirse entre sí.",
-     "Corrección: en las alertas de reunión, a veces quedaban sin corregir los nombres en inglés mal entendidos.",
-     "Corrección: algunos textos sin traducir en la interfaz en inglés."
+     "放開後自動改正聽錯的字詞，不滿意可以點「還原」。辨識出的文字會在傳送前先傳給你選擇的 AI 服務；可以在設定裡關閉「自動修正錯字」。",
+     "放開後多錄 0.3 秒，說完立刻放開也不容易漏掉最後一個詞。",
+     "辨識語言選「英語」時，可以使用更準的英語模型（130 MB），按住說話和會議都能用。以前下載過模型的，在「設定 → 語音」裡點下載即可更換。",
+     "Mac 也可以按鍵說話，預設關閉，在設定裡開啟。Windows 和 Mac 都可以自己選按哪個鍵。",
+     "手機連上後，主介面頂部會顯示這台手機是否線上。",
+     "為手機 App 做好準備：App 上線後，可以把電腦上存的 Key 加密同步過去，要先在電腦上確認。",
+     "Mac 收檔案時，不再因為系統詢問「下載」權限而卡住。",
+     "修正：Mac 上匯入有些錄音筆的 WAV 錄音會失敗。",
+     "修正：同時收到幾個同名檔案時，可能互相覆蓋。",
+     "修正：會議提醒裡，聽錯的英文名字有時沒有改過來。",
+     "修正：英文介面裡有幾處文字沒有翻譯。"
     ],
     "top": [
      [
-      "Las palabras mal oídas se corrigen solas",
-      "Presiona «Deshacer» para recuperar el original."
+      "聽錯的字自動改正",
+      "不滿意點「還原」。"
      ],
      [
-      "No se pierde la última palabra",
-      "La grabación sigue 0.3 segundos después de soltar."
+      "最後一個字不再漏掉",
+      "放開後多錄 0.3 秒。"
      ]
     ]
    },
@@ -3436,7 +3650,12 @@
       "L’enregistrement continue 0,3 seconde après que vous avez relâché."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 244877024,
+    "mac": 313196721
+   },
+   "zhDate": "2026-12-23"
   },
   {
    "v": "0.4.7",
@@ -3471,26 +3690,21 @@
      "The terms and privacy policy now cover the iPhone and iPad app."
     ]
    },
-   "tw": {
-    "summary": "跨年煙火更完整：10 秒倒數、真實煙火聲和音樂。",
+   "es": {
+    "summary": "Un espectáculo de Año Nuevo más completo: cuenta regresiva de diez segundos, sonidos reales de fuegos artificiales y música.",
     "items": [
-     "12 月 31 日 23:59:49 左右自動開始 10 秒倒數，零點放煙火；1 月 1 日到 7 日還會拼出 2027。",
-     "煙火更長，加了煙火聲和音樂，右上角可以開關聲音。跨年自動放的那場先靜音，軟體靜音時也不出聲。",
-     "回覆裡可以舉報不合適的內容：點一下回覆，會出現「舉報」。",
-     "靜音時點「朗讀」不再突然出聲，會先提示已靜音，再點一下才開啟聲音。",
-     "節日彩燈和小雪改為保留到 1 月 7 日。",
-     "修正：手機上點回覆看時間，時間被擠到螢幕外。",
-     "修正：手機鍵盤開著時放煙火，畫面被拉長。",
-     "修正：開啟主介面時，聊天記錄偶爾空白。",
-     "修正：結束程式後，提示裡出現亂碼。",
-     "使用條款和隱私權政策補充了 iPhone 和 iPad 版的內容。"
+     "El 31 de diciembre, alrededor de las 23:59:49, empieza sola una cuenta regresiva de diez segundos, con fuegos artificiales a medianoche. Del 1 al 7 de enero, el espectáculo también forma el número 2027.",
+     "Los fuegos artificiales duran más y ahora tienen sonido y música, con un botón arriba a la derecha para activarlos o silenciarlos. El espectáculo automático de medianoche empieza en silencio, igual que cualquier otro mientras SacShark está silenciado.",
+     "Puedes reportar una respuesta inapropiada: selecciónala y aparecerá “Reportar”.",
+     "“Leer en voz alta” ya no suena de repente cuando el sonido está silenciado. Primero te avisa, y con un segundo clic se activa el sonido.",
+     "Las luces navideñas y la nieve ahora se quedan hasta el 7 de enero.",
+     "Corrección: en el teléfono, la hora que aparece al tocar una respuesta se salía de la pantalla.",
+     "Corrección: los fuegos artificiales se veían estirados cuando el teclado del teléfono estaba abierto.",
+     "Corrección: a veces el chat aparecía en blanco al abrir la pantalla principal.",
+     "Corrección: texto ilegible en el mensaje que aparece después de cerrar un programa.",
+     "Los términos y la política de privacidad ahora incluyen la app para iPhone y iPad."
     ]
    },
-   "size": {
-    "win": 244839016,
-    "mac": 313121316
-   },
-   "zhDate": "2026-12-23",
    "ja": {
     "summary": "新年の花火がより本格的になりました。10秒のカウントダウン、本物の花火の音、音楽が加わりました。",
     "items": [
@@ -3521,19 +3735,19 @@
      "이용약관과 개인정보 처리방침에 iPhone 및 iPad 앱에 관한 내용을 추가했습니다."
     ]
    },
-   "es": {
-    "summary": "Un espectáculo de Año Nuevo más completo: cuenta regresiva de diez segundos, sonidos reales de fuegos artificiales y música.",
+   "tw": {
+    "summary": "跨年煙火更完整：10 秒倒數、真實煙火聲和音樂。",
     "items": [
-     "El 31 de diciembre, alrededor de las 23:59:49, empieza sola una cuenta regresiva de diez segundos, con fuegos artificiales a medianoche. Del 1 al 7 de enero, el espectáculo también forma el número 2027.",
-     "Los fuegos artificiales duran más y ahora tienen sonido y música, con un botón arriba a la derecha para activarlos o silenciarlos. El espectáculo automático de medianoche empieza en silencio, igual que cualquier otro mientras SacShark está silenciado.",
-     "Puedes reportar una respuesta inapropiada: selecciónala y aparecerá “Reportar”.",
-     "“Leer en voz alta” ya no suena de repente cuando el sonido está silenciado. Primero te avisa, y con un segundo clic se activa el sonido.",
-     "Las luces navideñas y la nieve ahora se quedan hasta el 7 de enero.",
-     "Corrección: en el teléfono, la hora que aparece al tocar una respuesta se salía de la pantalla.",
-     "Corrección: los fuegos artificiales se veían estirados cuando el teclado del teléfono estaba abierto.",
-     "Corrección: a veces el chat aparecía en blanco al abrir la pantalla principal.",
-     "Corrección: texto ilegible en el mensaje que aparece después de cerrar un programa.",
-     "Los términos y la política de privacidad ahora incluyen la app para iPhone y iPad."
+     "12 月 31 日 23:59:49 左右自動開始 10 秒倒數，零點放煙火；1 月 1 日到 7 日還會拼出 2027。",
+     "煙火更長，加了煙火聲和音樂，右上角可以開關聲音。跨年自動放的那場先靜音，軟體靜音時也不出聲。",
+     "回覆裡可以舉報不合適的內容：點一下回覆，會出現「舉報」。",
+     "靜音時點「朗讀」不再突然出聲，會先提示已靜音，再點一下才開啟聲音。",
+     "節日彩燈和小雪改為保留到 1 月 7 日。",
+     "修正：手機上點回覆看時間，時間被擠到螢幕外。",
+     "修正：手機鍵盤開著時放煙火，畫面被拉長。",
+     "修正：開啟主介面時，聊天記錄偶爾空白。",
+     "修正：結束程式後，提示裡出現亂碼。",
+     "使用條款和隱私權政策補充了 iPhone 和 iPad 版的內容。"
     ]
    },
    "fr": {
@@ -3550,7 +3764,12 @@
      "Corrigé : caractères illisibles dans le message affiché après l’arrêt d’une application.",
      "Les conditions d’utilisation et la politique de confidentialité couvrent maintenant l’application pour iPhone et iPad."
     ]
-   }
+   },
+   "size": {
+    "win": 244839016,
+    "mac": 313121316
+   },
+   "zhDate": "2026-12-23"
   },
   {
    "v": "0.4.6",
@@ -3609,37 +3828,33 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "節日裝飾上線：聖誕帽、彩燈和小雪，跨年零點放煙火。",
+   "es": {
+    "summary": "Decoración festiva: gorro de Santa, luces navideñas y una nevada ligera, además de fuegos artificiales a medianoche en Fin de Año.",
     "items": [
-     "每年 12 月 21 日到元旦，主介面自動掛上彩燈和小雪；26 日及之前還有聖誕帽。",
-     "節日期間，思考動畫換成彩燈：亮 1、2、3 顆，對應低、中、高強度。",
-     "跨年零點放一場煙火；零點時沒開啟的話，元旦當天開啟會補放。支援 HDR 螢幕。",
-     "對助理說「放煙火」隨時能看，點一下或開始打字就會收起。",
-     "在「設定 → 顯示與語言 → 節日裝飾」裡可以選自動、一直開或關閉。",
-     "會議摘要可以下載成 Word 文件：待辦排成表格，全文另起一頁。以前的記錄也能下載，.md 仍然保留。",
-     "SacShark 這個角色說中文有了新版聲音，更利落。用 SacShark 時第一次下載本機語音，會自動裝上；已經裝過的，先選 SacShark，再到「設定 → 語音 → 本機語音」裡點「改用新版」，下載約 80 MB。原版會保留，隨時可以換回。",
-     "修正：Windows 使用者名或資料資料夾裡有中文時，本機語音無法啟動。"
+     "Cada año, del 21 de diciembre al día de Año Nuevo, la pantalla principal se decora con luces navideñas y una nevada ligera, y hasta el 26 también con un gorro de Santa.",
+     "Durante las fiestas, la animación al pensar se convierte en luces: 1, 2 o 3 luces encendidas indican razonamiento bajo, medio o alto.",
+     "La noche de Fin de Año hay fuegos artificiales a medianoche. Si la app no está abierta en ese momento, los verás cuando la abras el día de Año Nuevo. Compatible con pantallas HDR.",
+     "Di “show me fireworks” (en inglés) para verlos cuando quieras. Haz clic o empieza a escribir para cerrarlos.",
+     "Elige Automático, Siempre o Desactivado en Configuración → Pantalla e idioma → Decoración festiva.",
+     "Las notas de reunión se pueden descargar como documento de Word, con los pendientes en una tabla y la transcripción en una página aparte. También funciona con los registros anteriores, y el formato .md sigue disponible.",
+     "El asistente SacShark tiene una voz nueva y más nítida en chino. Se instala sola si SacShark está seleccionado cuando descargas la voz local por primera vez. Si ya tienes la voz local, elige SacShark y luego selecciona “Usar la nueva” en Configuración → Voz → Voz local (unos 80 MB). La original se conserva y puedes volver a ella cuando quieras.",
+     "Corrección: la voz local no podía iniciarse si el nombre de usuario de Windows o la carpeta de datos tenía caracteres chinos."
     ],
     "top": [
      [
-      "聖誕裝扮",
-      "彩燈、小雪和聖誕帽，節日自動掛上。"
+      "Decorado para las fiestas",
+      "Luces navideñas, nevada ligera y gorro de Santa."
      ],
      [
-      "說「放煙火」",
-      "跨年零點也會自動放一場。"
+      "Di «show me fireworks»",
+      "También aparecen solos a medianoche en Fin de Año."
      ],
      [
-      "會議紀要下載成 Word",
-      "待辦排成表格，全文另起一頁。"
+      "Notas de reunión en Word",
+      "Con los pendientes en una tabla."
      ]
     ]
    },
-   "size": {
-    "win": 244262640
-   },
-   "zhDate": "2026-12-23",
    "ja": {
     "summary": "ホリデーの飾り付けが登場しました。サンタ帽、電飾、小雪が画面を彩り、大晦日から新年に変わる午前0時には花火が上がります。",
     "items": [
@@ -3694,30 +3909,30 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Decoración festiva: gorro de Santa, luces navideñas y una nevada ligera, además de fuegos artificiales a medianoche en Fin de Año.",
+   "tw": {
+    "summary": "節日裝飾上線：聖誕帽、彩燈和小雪，跨年零點放煙火。",
     "items": [
-     "Cada año, del 21 de diciembre al día de Año Nuevo, la pantalla principal se decora con luces navideñas y una nevada ligera, y hasta el 26 también con un gorro de Santa.",
-     "Durante las fiestas, la animación al pensar se convierte en luces: 1, 2 o 3 luces encendidas indican razonamiento bajo, medio o alto.",
-     "La noche de Fin de Año hay fuegos artificiales a medianoche. Si la app no está abierta en ese momento, los verás cuando la abras el día de Año Nuevo. Compatible con pantallas HDR.",
-     "Di “show me fireworks” (en inglés) para verlos cuando quieras. Haz clic o empieza a escribir para cerrarlos.",
-     "Elige Automático, Siempre o Desactivado en Configuración → Pantalla e idioma → Decoración festiva.",
-     "Las notas de reunión se pueden descargar como documento de Word, con los pendientes en una tabla y la transcripción en una página aparte. También funciona con los registros anteriores, y el formato .md sigue disponible.",
-     "El asistente SacShark tiene una voz nueva y más nítida en chino. Se instala sola si SacShark está seleccionado cuando descargas la voz local por primera vez. Si ya tienes la voz local, elige SacShark y luego selecciona “Usar la nueva” en Configuración → Voz → Voz local (unos 80 MB). La original se conserva y puedes volver a ella cuando quieras.",
-     "Corrección: la voz local no podía iniciarse si el nombre de usuario de Windows o la carpeta de datos tenía caracteres chinos."
+     "每年 12 月 21 日到元旦，主介面自動掛上彩燈和小雪；26 日及之前還有聖誕帽。",
+     "節日期間，思考動畫換成彩燈：亮 1、2、3 顆，對應低、中、高強度。",
+     "跨年零點放一場煙火；零點時沒開啟的話，元旦當天開啟會補放。支援 HDR 螢幕。",
+     "對助理說「放煙火」隨時能看，點一下或開始打字就會收起。",
+     "在「設定 → 顯示與語言 → 節日裝飾」裡可以選自動、一直開或關閉。",
+     "會議摘要可以下載成 Word 文件：待辦排成表格，全文另起一頁。以前的記錄也能下載，.md 仍然保留。",
+     "SacShark 這個角色說中文有了新版聲音，更利落。用 SacShark 時第一次下載本機語音，會自動裝上；已經裝過的，先選 SacShark，再到「設定 → 語音 → 本機語音」裡點「改用新版」，下載約 80 MB。原版會保留，隨時可以換回。",
+     "修正：Windows 使用者名或資料資料夾裡有中文時，本機語音無法啟動。"
     ],
     "top": [
      [
-      "Decorado para las fiestas",
-      "Luces navideñas, nevada ligera y gorro de Santa."
+      "聖誕裝扮",
+      "彩燈、小雪和聖誕帽，節日自動掛上。"
      ],
      [
-      "Di «show me fireworks»",
-      "También aparecen solos a medianoche en Fin de Año."
+      "說「放煙火」",
+      "跨年零點也會自動放一場。"
      ],
      [
-      "Notas de reunión en Word",
-      "Con los pendientes en una tabla."
+      "會議紀要下載成 Word",
+      "待辦排成表格，全文另起一頁。"
      ]
     ]
    },
@@ -3747,7 +3962,11 @@
       "Avec les tâches dans un tableau."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 244262640
+   },
+   "zhDate": "2026-12-23"
   },
   {
    "v": "0.4.5",
@@ -3782,25 +4001,21 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "會議記錄可以匯入錄音，自動轉成文字並產生摘要。",
+   "es": {
+    "summary": "Las notas de reunión pueden importar grabaciones, convertirlas en texto y redactar las notas.",
     "items": [
-     "會議頁新增「匯入錄音」：支援 m4a、mp3、wav 等常見格式，在電腦上轉成文字，再修正錯字、寫摘要。1 小時的錄音，轉文字大約需要 3 分鐘。",
-     "也可以在手機頁面上傳錄音。大檔案會分段上傳，顯示進度，可以取消；網路中斷後接著傳。單個檔案最大 2 GB。",
-     "辨識完成後，SacShark 會刪除自己複製的那份錄音，只儲存文字；你原來的檔案不會改動。",
-     "條款裡的信箱連結現在可以點開。"
+     "Nuevo botón “Importar grabaciones” en la página de reuniones. Acepta m4a, mp3, wav y otros formatos comunes, los convierte en texto en tu computadora y luego corrige los errores y redacta las notas. Una hora de audio tarda unos 3 minutos en convertirse en texto.",
+     "También puedes subir grabaciones desde el teléfono. Los archivos grandes se envían por partes, con progreso y opción de cancelar, y continúan si se corta la conexión. Hasta 2 GB por archivo.",
+     "Al terminar, SacShark elimina su propia copia de la grabación y conserva solo el texto. Tu archivo original no cambia.",
+     "El enlace de correo de los términos ahora se abre."
     ],
     "top": [
      [
-      "匯入錄音",
-      "1 小時的錄音，約 3 分鐘轉成文字，再寫好紀要。"
+      "Importa grabaciones",
+      "Una hora de audio pasa a texto en unos 3 minutos, y luego a notas."
      ]
     ]
    },
-   "size": {
-    "win": 244225888
-   },
-   "zhDate": "2026-12-22",
    "ja": {
     "summary": "会議の記録に録音をインポートし、文字起こしから議事録の作成までできるようになりました。",
     "items": [
@@ -3831,18 +4046,18 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Las notas de reunión pueden importar grabaciones, convertirlas en texto y redactar las notas.",
+   "tw": {
+    "summary": "會議記錄可以匯入錄音，自動轉成文字並產生摘要。",
     "items": [
-     "Nuevo botón “Importar grabaciones” en la página de reuniones. Acepta m4a, mp3, wav y otros formatos comunes, los convierte en texto en tu computadora y luego corrige los errores y redacta las notas. Una hora de audio tarda unos 3 minutos en convertirse en texto.",
-     "También puedes subir grabaciones desde el teléfono. Los archivos grandes se envían por partes, con progreso y opción de cancelar, y continúan si se corta la conexión. Hasta 2 GB por archivo.",
-     "Al terminar, SacShark elimina su propia copia de la grabación y conserva solo el texto. Tu archivo original no cambia.",
-     "El enlace de correo de los términos ahora se abre."
+     "會議頁新增「匯入錄音」：支援 m4a、mp3、wav 等常見格式，在電腦上轉成文字，再修正錯字、寫摘要。1 小時的錄音，轉文字大約需要 3 分鐘。",
+     "也可以在手機頁面上傳錄音。大檔案會分段上傳，顯示進度，可以取消；網路中斷後接著傳。單個檔案最大 2 GB。",
+     "辨識完成後，SacShark 會刪除自己複製的那份錄音，只儲存文字；你原來的檔案不會改動。",
+     "條款裡的信箱連結現在可以點開。"
     ],
     "top": [
      [
-      "Importa grabaciones",
-      "Una hora de audio pasa a texto en unos 3 minutos, y luego a notas."
+      "匯入錄音",
+      "1 小時的錄音，約 3 分鐘轉成文字，再寫好紀要。"
      ]
     ]
    },
@@ -3860,7 +4075,11 @@
       "Une heure d’audio devient du texte en 3 minutes environ, puis un compte rendu."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 244225888
+   },
+   "zhDate": "2026-12-22"
   },
   {
    "v": "0.4.4",
@@ -3881,18 +4100,14 @@
      "If you have already agreed, you won't be asked again."
     ]
    },
-   "tw": {
-    "summary": "使用條款重新寫過，更清楚好懂；首次確認時可以直接在軟體裡看全文。",
+   "es": {
+    "summary": "Reescribimos los términos de uso para que sean más claros, y puedes leerlos completos dentro de la app.",
     "items": [
-     "確認使用條款時，全文直接顯示在卡片裡，也可以切換成法文。",
-     "使用條款重新編排，更清楚好懂，也說明了原始碼可以怎麼用。",
-     "已經同意過的，不需要再確認一次。"
+     "Los términos completos ahora aparecen en la propia tarjeta, también en francés si lo prefieres.",
+     "Los términos están reorganizados, son más fáciles de leer y ahora explican qué puedes hacer con el código fuente.",
+     "Si ya los aceptaste, no se te volverán a mostrar."
     ]
    },
-   "size": {
-    "win": 244213512
-   },
-   "zhDate": "2026-12-22",
    "ja": {
     "summary": "利用規約をわかりやすく書き直し、アプリ内で全文を読めるようにしました。",
     "items": [
@@ -3909,12 +4124,12 @@
      "이미 동의했다면 다시 묻지 않습니다."
     ]
    },
-   "es": {
-    "summary": "Reescribimos los términos de uso para que sean más claros, y puedes leerlos completos dentro de la app.",
+   "tw": {
+    "summary": "使用條款重新寫過，更清楚好懂；首次確認時可以直接在軟體裡看全文。",
     "items": [
-     "Los términos completos ahora aparecen en la propia tarjeta, también en francés si lo prefieres.",
-     "Los términos están reorganizados, son más fáciles de leer y ahora explican qué puedes hacer con el código fuente.",
-     "Si ya los aceptaste, no se te volverán a mostrar."
+     "確認使用條款時，全文直接顯示在卡片裡，也可以切換成法文。",
+     "使用條款重新編排，更清楚好懂，也說明了原始碼可以怎麼用。",
+     "已經同意過的，不需要再確認一次。"
     ]
    },
    "fr": {
@@ -3924,7 +4139,11 @@
      "Les conditions sont réorganisées et plus faciles à lire, et expliquent maintenant ce que vous pouvez faire du code source.",
      "Si vous les avez déjà acceptées, on ne vous le redemandera pas."
     ]
-   }
+   },
+   "size": {
+    "win": 244213512
+   },
+   "zhDate": "2026-12-22"
   },
   {
    "v": "0.4.3",
@@ -3967,29 +4186,25 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "會議記錄可以暫停了；修正部分使用者在會議中連不上 AI 的問題；首次使用需要同意使用條款。",
+   "es": {
+    "summary": "Las notas de reunión se pueden pausar, las reuniones ya no se quedan sin IA cuando se agotan los modelos rápidos y hay nuevos términos de uso que aceptar.",
     "items": [
-     "會議記錄新增「暫停」：暫停時關閉麥克風，點「繼續記錄」接著記，還是同一份記錄。也可以對助理說「暫停記錄」「繼續記錄」。",
-     "暫停 15 分鐘會提醒一次，超過 3 小時自動結束並產生摘要。",
-     "修正會議中連不上 AI：幾個快模型的免費額度用完後，自動換用其他還有額度的模型。",
-     "會議用的快模型出錯或沒有回應時，自動改用主介面的模型。",
-     "新增使用條款。更新後會顯示一次，同意後即可繼續使用。",
-     "「全部允許」等處的說明改得更準確：部分改動可能無法復原，重要檔案請先備份。",
-     "確認刪除時，如果可能涉及多個檔案，或者刪除後不進資源回收筒，會提醒你先備份。",
-     "中國大陸下載語音辨識和本機語音的模型不再先等連不上的網站；太慢或中斷時自動換下載來源，接著已下載的部分繼續。"
+     "Las notas de reunión tienen un botón Pausar. Apaga el micrófono, y Reanudar continúa en el mismo registro. También puedes decirle al asistente “pausa la grabación” o “reanuda la grabación”.",
+     "Recibes un recordatorio tras 15 minutos en pausa. Después de 3 horas, la grabación termina y se redactan las notas.",
+     "Corrección: algunas reuniones no podían conectarse con la IA. Ahora, cuando se agota la cuota gratuita de los modelos rápidos, siguen otros modelos que todavía tienen cuota.",
+     "Si el modelo rápido que se usa en las reuniones falla o no responde, se usa el modelo de la pantalla principal.",
+     "Nuevos términos de uso. Aparecen una vez después de actualizar; acéptalos para continuar.",
+     "Explicaciones más claras en “Permitir todo” y opciones similares: algunos cambios no se pueden deshacer, así que primero haz una copia de seguridad de los archivos importantes.",
+     "Cuando una eliminación puede afectar varios archivos o no pasa por la papelera de reciclaje, la tarjeta de aprobación te recuerda hacer antes una copia de seguridad.",
+     "Las descargas del reconocimiento de voz y de la voz local cambian de fuente cuando una es lenta o se corta, y continúan donde se quedaron."
     ],
     "top": [
      [
-      "會議記錄可以暫停",
-      "接著記還是同一份。"
+      "Pausa las notas de reunión",
+      "Al reanudar, sigues en el mismo registro."
      ]
     ]
    },
-   "size": {
-    "win": 244204104
-   },
-   "zhDate": "2026-12-22",
    "ja": {
     "summary": "会議の記録を一時停止できるようになりました。会議中に高速モデルの無料枠がなくなってもAIが使えます。また、新しい利用規約への同意が必要になりました。",
     "items": [
@@ -4028,22 +4243,22 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Las notas de reunión se pueden pausar, las reuniones ya no se quedan sin IA cuando se agotan los modelos rápidos y hay nuevos términos de uso que aceptar.",
+   "tw": {
+    "summary": "會議記錄可以暫停了；修正部分使用者在會議中連不上 AI 的問題；首次使用需要同意使用條款。",
     "items": [
-     "Las notas de reunión tienen un botón Pausar. Apaga el micrófono, y Reanudar continúa en el mismo registro. También puedes decirle al asistente “pausa la grabación” o “reanuda la grabación”.",
-     "Recibes un recordatorio tras 15 minutos en pausa. Después de 3 horas, la grabación termina y se redactan las notas.",
-     "Corrección: algunas reuniones no podían conectarse con la IA. Ahora, cuando se agota la cuota gratuita de los modelos rápidos, siguen otros modelos que todavía tienen cuota.",
-     "Si el modelo rápido que se usa en las reuniones falla o no responde, se usa el modelo de la pantalla principal.",
-     "Nuevos términos de uso. Aparecen una vez después de actualizar; acéptalos para continuar.",
-     "Explicaciones más claras en “Permitir todo” y opciones similares: algunos cambios no se pueden deshacer, así que primero haz una copia de seguridad de los archivos importantes.",
-     "Cuando una eliminación puede afectar varios archivos o no pasa por la papelera de reciclaje, la tarjeta de aprobación te recuerda hacer antes una copia de seguridad.",
-     "Las descargas del reconocimiento de voz y de la voz local cambian de fuente cuando una es lenta o se corta, y continúan donde se quedaron."
+     "會議記錄新增「暫停」：暫停時關閉麥克風，點「繼續記錄」接著記，還是同一份記錄。也可以對助理說「暫停記錄」「繼續記錄」。",
+     "暫停 15 分鐘會提醒一次，超過 3 小時自動結束並產生摘要。",
+     "修正會議中連不上 AI：幾個快模型的免費額度用完後，自動換用其他還有額度的模型。",
+     "會議用的快模型出錯或沒有回應時，自動改用主介面的模型。",
+     "新增使用條款。更新後會顯示一次，同意後即可繼續使用。",
+     "「全部允許」等處的說明改得更準確：部分改動可能無法復原，重要檔案請先備份。",
+     "確認刪除時，如果可能涉及多個檔案，或者刪除後不進資源回收筒，會提醒你先備份。",
+     "中國大陸下載語音辨識和本機語音的模型不再先等連不上的網站；太慢或中斷時自動換下載來源，接著已下載的部分繼續。"
     ],
     "top": [
      [
-      "Pausa las notas de reunión",
-      "Al reanudar, sigues en el mismo registro."
+      "會議記錄可以暫停",
+      "接著記還是同一份。"
      ]
     ]
    },
@@ -4065,7 +4280,11 @@
       "À la reprise, c’est toujours le même enregistrement."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 244204104
+   },
+   "zhDate": "2026-12-22"
   },
   {
    "v": "0.4.2",
@@ -4096,25 +4315,19 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "Windows 安裝程式現在帶數位簽章；會議點名提醒聽錯名字的情況更少。",
+   "es": {
+    "summary": "El instalador para Windows ahora tiene firma digital, y las alertas de las reuniones confunden menos los nombres.",
     "items": [
-     "Windows 安裝程式現在帶數位簽章，安裝時顯示發行者，不再是「未知發行者」。",
-     "會議裡被叫到名字的提醒：聽錯的名字一次改對，例如 Zach 不會再變成 Zackk。"
+     "El instalador para Windows ahora tiene firma digital: al instalar se muestra el editor en lugar de “Editor desconocido”.",
+     "Las alertas de nombre en las reuniones corrigen de una sola vez un nombre mal entendido, así que Zach ya no se convierte en Zackk."
     ],
     "top": [
      [
-      "Windows 安裝檔有了數位簽章",
-      "安裝時會顯示發行者。"
+      "Instalador firmado para Windows",
+      "Ahora Windows muestra el editor."
      ]
     ]
    },
-   "size": {
-    "win": 244186584,
-    "mac": 312557120,
-    "macDir": "notarized/"
-   },
-   "zhDate": "2026-12-18",
    "ja": {
     "summary": "Windows版のインストーラーにデジタル署名が付きました。会議で名前を呼ばれたときの通知では、名前の聞き間違いが減りました。",
     "items": [
@@ -4141,16 +4354,16 @@
      ]
     ]
    },
-   "es": {
-    "summary": "El instalador para Windows ahora tiene firma digital, y las alertas de las reuniones confunden menos los nombres.",
+   "tw": {
+    "summary": "Windows 安裝程式現在帶數位簽章；會議點名提醒聽錯名字的情況更少。",
     "items": [
-     "El instalador para Windows ahora tiene firma digital: al instalar se muestra el editor en lugar de “Editor desconocido”.",
-     "Las alertas de nombre en las reuniones corrigen de una sola vez un nombre mal entendido, así que Zach ya no se convierte en Zackk."
+     "Windows 安裝程式現在帶數位簽章，安裝時顯示發行者，不再是「未知發行者」。",
+     "會議裡被叫到名字的提醒：聽錯的名字一次改對，例如 Zach 不會再變成 Zackk。"
     ],
     "top": [
      [
-      "Instalador firmado para Windows",
-      "Ahora Windows muestra el editor."
+      "Windows 安裝檔有了數位簽章",
+      "安裝時會顯示發行者。"
      ]
     ]
    },
@@ -4166,7 +4379,13 @@
       "Windows affiche maintenant l’éditeur."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 244186584,
+    "mac": 312557120,
+    "macDir": "notarized/"
+   },
+   "zhDate": "2026-12-18"
   },
   {
    "v": "0.4.1",
@@ -4183,17 +4402,12 @@
      "Every button under Tools on the home screen now shows a short description when you hover over it."
     ]
    },
-   "tw": {
-    "summary": "主介面「工具」裡的每個按鈕，滑鼠停一下會顯示它是做什麼的。",
+   "es": {
+    "summary": "Pasa el mouse sobre cualquier botón de Herramientas en la pantalla principal para ver qué hace.",
     "items": [
-     "主介面「工具」裡的每個按鈕，滑鼠停一下會顯示一句簡短說明。"
+     "Cada botón de Herramientas en la pantalla principal ahora muestra una descripción breve al pasar el mouse por encima."
     ]
    },
-   "size": {
-    "win": 244141893,
-    "mac": 312524528
-   },
-   "zhDate": "2026-12-18",
    "ja": {
     "summary": "ホーム画面の「ツール」にあるボタンにマウスを重ねると、何をするボタンかが表示されます。",
     "items": [
@@ -4206,10 +4420,10 @@
      "홈 화면의 '도구'에 있는 모든 버튼에 마우스를 올리면 짧은 설명이 표시됩니다."
     ]
    },
-   "es": {
-    "summary": "Pasa el mouse sobre cualquier botón de Herramientas en la pantalla principal para ver qué hace.",
+   "tw": {
+    "summary": "主介面「工具」裡的每個按鈕，滑鼠停一下會顯示它是做什麼的。",
     "items": [
-     "Cada botón de Herramientas en la pantalla principal ahora muestra una descripción breve al pasar el mouse por encima."
+     "主介面「工具」裡的每個按鈕，滑鼠停一下會顯示一句簡短說明。"
     ]
    },
    "fr": {
@@ -4217,7 +4431,12 @@
     "items": [
      "Chaque bouton de la section « Tools » de l’écran d’accueil affiche maintenant une courte description au passage de la souris."
     ]
-   }
+   },
+   "size": {
+    "win": 244141893,
+    "mac": 312524528
+   },
+   "zhDate": "2026-12-18"
   },
   {
    "v": "0.4.0",
@@ -4266,33 +4485,28 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "會議記錄：修好了會上「提問」報錯，可以填這次講什麼，軟體重新啟動後自動接著記。",
+   "es": {
+    "summary": "Notas de reunión: las preguntas vuelven a funcionar, puedes indicar el tema y la grabación continúa sola después de un reinicio.",
     "items": [
-     "修正：從 0.3.7 起，會議記錄裡「提問」每次都報錯，現在能正常用了。",
-     "開會前可以填「這次講什麼」，記錄中和記完後也能改。AI 修正錯字、你關心的提醒、提問和摘要都會參考它。",
-     "開始記錄時先試一次 AI：連上了會顯示「AI 已待命」；連不上會說明哪些照常記、哪些先暫停、之後能補。",
-     "錄音時軟體因為更新或出錯重新啟動，起來後會自動接著記，並標出斷了幾秒。你自己退出的不會自動接。",
-     "錄音時去別的頁面，頂部會顯示「正在記錄會議」和時長，點一下回到記錄；主介面的「正在記錄」也會閃紅點。",
-     "主介面的「工具」一欄在開啟設定或資源時也固定在頂部。",
-     "使用入門的提示改成 5 秒後自動收起，點一下可以留住。"
+     "Corrección: desde la versión 0.3.7, hacer una pregunta durante una reunión siempre fallaba. Ya funciona de nuevo.",
+     "Puedes indicar de qué trata la reunión antes de empezar, y cambiarlo durante o después. Las correcciones, las alertas por tema, las preguntas y el resumen lo tienen en cuenta.",
+     "Al empezar a grabar, se prueba la IA una vez: verás “IA lista” o, si no hay conexión con ella, qué sigue funcionando, qué queda en espera y que podrá ponerse al día más tarde.",
+     "Si la app se reinicia mientras graba (por una actualización o una falla), sigue grabando al volver y marca cuántos segundos se perdieron. Si la cierras tú, no lo hace.",
+     "Mientras grabas, las demás páginas muestran arriba “Grabando una reunión” y el tiempo; tócalo para volver. La tarjeta de la pantalla principal también parpadea en rojo.",
+     "La fila Herramientas de la pantalla principal se queda arriba cuando Configuración o Recursos está abierto.",
+     "Los consejos de “Primeros pasos” ahora se cierran solos después de 5 segundos; toca uno para conservarlo."
     ],
     "top": [
      [
-      "先告訴它這次講什麼",
-      "糾錯、提醒和紀要都會參考。"
+      "Dile de qué trata la reunión",
+      "Lo usan las correcciones, las alertas y las notas."
      ],
      [
-      "重新啟動後自動接著記",
-      "斷了幾秒也會標出來。"
+      "Sigue grabando tras un reinicio",
+      "Y marca cuánto duró la interrupción."
      ]
     ]
    },
-   "size": {
-    "win": 244141369,
-    "mac": 312524236
-   },
-   "zhDate": "2026-12-18",
    "ja": {
     "summary": "会議の記録で、質問が再び使えるようになりました。テーマを設定でき、アプリが再起動しても自動で記録を続けます。",
     "items": [
@@ -4337,25 +4551,25 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Notas de reunión: las preguntas vuelven a funcionar, puedes indicar el tema y la grabación continúa sola después de un reinicio.",
+   "tw": {
+    "summary": "會議記錄：修好了會上「提問」報錯，可以填這次講什麼，軟體重新啟動後自動接著記。",
     "items": [
-     "Corrección: desde la versión 0.3.7, hacer una pregunta durante una reunión siempre fallaba. Ya funciona de nuevo.",
-     "Puedes indicar de qué trata la reunión antes de empezar, y cambiarlo durante o después. Las correcciones, las alertas por tema, las preguntas y el resumen lo tienen en cuenta.",
-     "Al empezar a grabar, se prueba la IA una vez: verás “IA lista” o, si no hay conexión con ella, qué sigue funcionando, qué queda en espera y que podrá ponerse al día más tarde.",
-     "Si la app se reinicia mientras graba (por una actualización o una falla), sigue grabando al volver y marca cuántos segundos se perdieron. Si la cierras tú, no lo hace.",
-     "Mientras grabas, las demás páginas muestran arriba “Grabando una reunión” y el tiempo; tócalo para volver. La tarjeta de la pantalla principal también parpadea en rojo.",
-     "La fila Herramientas de la pantalla principal se queda arriba cuando Configuración o Recursos está abierto.",
-     "Los consejos de “Primeros pasos” ahora se cierran solos después de 5 segundos; toca uno para conservarlo."
+     "修正：從 0.3.7 起，會議記錄裡「提問」每次都報錯，現在能正常用了。",
+     "開會前可以填「這次講什麼」，記錄中和記完後也能改。AI 修正錯字、你關心的提醒、提問和摘要都會參考它。",
+     "開始記錄時先試一次 AI：連上了會顯示「AI 已待命」；連不上會說明哪些照常記、哪些先暫停、之後能補。",
+     "錄音時軟體因為更新或出錯重新啟動，起來後會自動接著記，並標出斷了幾秒。你自己退出的不會自動接。",
+     "錄音時去別的頁面，頂部會顯示「正在記錄會議」和時長，點一下回到記錄；主介面的「正在記錄」也會閃紅點。",
+     "主介面的「工具」一欄在開啟設定或資源時也固定在頂部。",
+     "使用入門的提示改成 5 秒後自動收起，點一下可以留住。"
     ],
     "top": [
      [
-      "Dile de qué trata la reunión",
-      "Lo usan las correcciones, las alertas y las notas."
+      "先告訴它這次講什麼",
+      "糾錯、提醒和紀要都會參考。"
      ],
      [
-      "Sigue grabando tras un reinicio",
-      "Y marca cuánto duró la interrupción."
+      "重新啟動後自動接著記",
+      "斷了幾秒也會標出來。"
      ]
     ]
    },
@@ -4380,7 +4594,12 @@
       "La durée de l’interruption est indiquée."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 244141369,
+    "mac": 312524236
+   },
+   "zhDate": "2026-12-18"
   },
   {
    "v": "0.3.9",
@@ -4397,17 +4616,12 @@
      "With relays and other providers, opening web pages, searching and similar tools no longer fail with \"Input should be a valid string\"."
     ]
    },
-   "tw": {
-    "summary": "修正：用部分中轉服務或其他家的 AI 時，開啟網頁等操作會報錯（422）。",
+   "es": {
+    "summary": "Corrección: con algunos relays de API y otros proveedores, abrir una página web y otras acciones similares fallaba con el error 422.",
     "items": [
-     "用中轉服務或其他家的 AI 時，開啟網頁、搜尋等工具不再報錯「Input should be a valid string」。"
+     "Con relays y otros proveedores, abrir páginas web, buscar y usar herramientas similares ya no falla con “Input should be a valid string”."
     ]
    },
-   "size": {
-    "win": 244136210,
-    "mac": 312519066
-   },
-   "zhDate": "2026-12-18",
    "ja": {
     "summary": "修正：一部の中継サービスやほかのプロバイダーで、Webページを開くなどの操作がエラー422で失敗する問題を修正しました。",
     "items": [
@@ -4420,10 +4634,10 @@
      "중계 서비스나 다른 AI 제공업체를 사용할 때 웹페이지 열기, 검색 등의 도구가 더 이상 'Input should be a valid string' 오류로 실패하지 않습니다."
     ]
    },
-   "es": {
-    "summary": "Corrección: con algunos relays de API y otros proveedores, abrir una página web y otras acciones similares fallaba con el error 422.",
+   "tw": {
+    "summary": "修正：用部分中轉服務或其他家的 AI 時，開啟網頁等操作會報錯（422）。",
     "items": [
-     "Con relays y otros proveedores, abrir páginas web, buscar y usar herramientas similares ya no falla con “Input should be a valid string”."
+     "用中轉服務或其他家的 AI 時，開啟網頁、搜尋等工具不再報錯「Input should be a valid string」。"
     ]
    },
    "fr": {
@@ -4431,7 +4645,12 @@
     "items": [
      "Avec les relais et d’autres fournisseurs, l’ouverture de pages web, la recherche et les outils similaires n’échouent plus avec le message « Input should be a valid string »."
     ]
-   }
+   },
+   "size": {
+    "win": 244136210,
+    "mac": 312519066
+   },
+   "zhDate": "2026-12-18"
   },
   {
    "v": "0.3.8",
@@ -4494,40 +4713,35 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "處理機密檔案更安心：AI 讀之前會先問你，表格可以只給列名和類型；ChatGPT 付費帳戶也能畫圖；AI 沒反應時會告訴你，可以換一家接著做。",
+   "es": {
+    "summary": "Más seguridad con los archivos confidenciales: la IA pregunta antes de leerlos, y de las hojas de cálculo puedes compartir solo los nombres y tipos de columnas. Los planes de pago de ChatGPT pueden crear imágenes y, cuando la IA deja de responder, se te avisa y puedes cambiar a otra.",
     "items": [
-     "AI 要讀看起來敏感或機密的檔案（例如檔名帶「合約」「薪資」「客戶名單」，或者首頁標著「機密」）之前，會先問你，並寫明內容會傳送給哪家 AI。好幾個檔案會一起列出來。拒絕之後你又說可以讀，會再確認一次。",
-     "Excel、CSV、JSON、XML 和 SQLite 資料庫可以選「只給列名和類型」：AI 只看到列名、資料類型和一列打亂過的範例，它寫的處理指令碼在你的電腦上執行，內容不會發出去。",
-     "設定裡新增「只用目前的 AI」：開啟後，額度用完不會換到其他平台，也不會請其他平台畫圖，適合處理敏感檔案。",
-     "選擇 AI 服務時，每家都寫明內容傳送給誰、會不會用於訓練，並附上官方條款連結。第一次附檔案時也會提醒一次。",
-     "畫圖：ChatGPT 付費帳戶（通過 Codex 登入）也能畫圖，和魔搭各有一個開關，一家畫不了會自動換另一家。",
-     "AI 60 秒沒有回應會告訴你，90 秒後可以換一家接著做；沒有回應的免費平台會自動跳過。ChatGPT 繁忙時也可以直接換一家。",
-     "用 Claude 訂閱時，做好的檔案可以每次自動請 Claude Haiku 檢查一遍，在設定裡開關。同一個檔案 30 分鐘內最多檢查一次。",
-     "會議記錄頁的文字更清楚：名字那一欄寫明是「要留意的名字」；還沒聽到你關心的內容時，會寫「還沒聽到」。",
-     "海外使用者可以接 OpenRouter：用 Google 帳戶註冊，不用綁信用卡，每天 50 次免費呼叫，設定裡有圖文引導。",
-     "關機、刪除、移動檔案這類操作只問一次：直接彈確認卡片，卡片上寫明有什麼風險（例如還有沒儲存的檔案），唸出來也帶上這句。Mac 上關機、睡眠、重新啟動也會先問。"
+     "Antes de que la IA lea un archivo que parece delicado o confidencial (con “contrato”, “nómina” o “lista de clientes” en el nombre, o con la primera página marcada como “Confidencial”), se te pregunta y se te dice a qué IA se enviará el contenido. Si son varios archivos, aparecen juntos en una lista. Si dices que no y después dices que está bien, se te pregunta una vez más.",
+     "Los archivos de Excel, CSV, JSON, XML y SQLite se pueden compartir como “Solo nombres y tipos de columnas”: la IA ve los nombres de las columnas, los tipos de datos y una fila de ejemplo con los datos alterados, y el script que escribe se ejecuta en tu computadora, así que el contenido no se envía.",
+     "Nuevo en Configuración: “Usar solo esta IA”. Al activarlo, SacShark no pasa a otro servicio cuando se agota tu cuota ni le pide a otro que cree imágenes. Útil para archivos delicados.",
+     "Al elegir un servicio de IA, cada uno indica a dónde va tu contenido y si se usa para entrenamiento, con un enlace a sus términos. También verás un aviso único la primera vez que adjuntes un archivo.",
+     "Imágenes: los planes de pago de ChatGPT (con sesión iniciada mediante Codex) también pueden crearlas. ModelScope y ChatGPT tienen cada uno su interruptor y, si uno no puede, lo hace el otro.",
+     "Si la IA no responde en 60 segundos, se te avisa, y a los 90 segundos puedes cambiar a otro servicio y continuar. Las plataformas gratuitas que dejan de responder se omiten automáticamente. Cuando ChatGPT está saturado, puedes cambiar de inmediato.",
+     "Con un plan de Claude, Claude Haiku puede revisar cada vez los archivos terminados. Actívalo o desactívalo en Configuración. Un mismo archivo se revisa como máximo una vez cada 30 minutos.",
+     "Página de reuniones más clara: el campo del nombre indica que es el “Nombre que detectar”, y la lista de lo que te interesa dice cuándo aún no se ha escuchado nada.",
+     "Fuera de China puedes agregar OpenRouter: regístrate con Google, sin tarjeta, con 50 solicitudes gratuitas al día y una guía paso a paso en Configuración.",
+     "Apagar la computadora y eliminar o mover archivos se pregunta una sola vez: la tarjeta de aprobación aparece de inmediato e indica qué está en riesgo (como archivos sin guardar), y el aviso de voz también lo dice. En Mac, también se pregunta antes de apagar, suspender y reiniciar."
     ],
     "top": [
      [
-      "讀機密檔案前先問你",
-      "寫明內容會傳給哪家 AI。"
+      "Pregunta antes de leer archivos confidenciales",
+      "Y te dice a qué IA iría el contenido."
      ],
      [
-      "表格只給欄名",
-      "內容留在你的電腦上，不傳出去。"
+      "Comparte solo los nombres de las columnas",
+      "Las filas se quedan en tu computadora."
      ],
      [
-      "AI 沒反應，換一家接著做",
-      "60 秒沒回應就會告訴你。"
+      "¿La IA no responde? Cambia y sigue",
+      "Te avisa tras 60 segundos sin respuesta."
      ]
     ]
    },
-   "size": {
-    "win": 244135854,
-    "mac": 312518811
-   },
-   "zhDate": "2026-12-18",
    "ja": {
     "summary": "機密ファイルをより安心して扱えます。AIが読む前に確認し、表は列名とデータ型だけを渡すこともできます。ChatGPTの有料プランで画像を作成できるようになり、AIが応答しなくなったときはお知らせして、別のAIに切り替えられます。",
     "items": [
@@ -4586,32 +4800,32 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Más seguridad con los archivos confidenciales: la IA pregunta antes de leerlos, y de las hojas de cálculo puedes compartir solo los nombres y tipos de columnas. Los planes de pago de ChatGPT pueden crear imágenes y, cuando la IA deja de responder, se te avisa y puedes cambiar a otra.",
+   "tw": {
+    "summary": "處理機密檔案更安心：AI 讀之前會先問你，表格可以只給列名和類型；ChatGPT 付費帳戶也能畫圖；AI 沒反應時會告訴你，可以換一家接著做。",
     "items": [
-     "Antes de que la IA lea un archivo que parece delicado o confidencial (con “contrato”, “nómina” o “lista de clientes” en el nombre, o con la primera página marcada como “Confidencial”), se te pregunta y se te dice a qué IA se enviará el contenido. Si son varios archivos, aparecen juntos en una lista. Si dices que no y después dices que está bien, se te pregunta una vez más.",
-     "Los archivos de Excel, CSV, JSON, XML y SQLite se pueden compartir como “Solo nombres y tipos de columnas”: la IA ve los nombres de las columnas, los tipos de datos y una fila de ejemplo con los datos alterados, y el script que escribe se ejecuta en tu computadora, así que el contenido no se envía.",
-     "Nuevo en Configuración: “Usar solo esta IA”. Al activarlo, SacShark no pasa a otro servicio cuando se agota tu cuota ni le pide a otro que cree imágenes. Útil para archivos delicados.",
-     "Al elegir un servicio de IA, cada uno indica a dónde va tu contenido y si se usa para entrenamiento, con un enlace a sus términos. También verás un aviso único la primera vez que adjuntes un archivo.",
-     "Imágenes: los planes de pago de ChatGPT (con sesión iniciada mediante Codex) también pueden crearlas. ModelScope y ChatGPT tienen cada uno su interruptor y, si uno no puede, lo hace el otro.",
-     "Si la IA no responde en 60 segundos, se te avisa, y a los 90 segundos puedes cambiar a otro servicio y continuar. Las plataformas gratuitas que dejan de responder se omiten automáticamente. Cuando ChatGPT está saturado, puedes cambiar de inmediato.",
-     "Con un plan de Claude, Claude Haiku puede revisar cada vez los archivos terminados. Actívalo o desactívalo en Configuración. Un mismo archivo se revisa como máximo una vez cada 30 minutos.",
-     "Página de reuniones más clara: el campo del nombre indica que es el “Nombre que detectar”, y la lista de lo que te interesa dice cuándo aún no se ha escuchado nada.",
-     "Fuera de China puedes agregar OpenRouter: regístrate con Google, sin tarjeta, con 50 solicitudes gratuitas al día y una guía paso a paso en Configuración.",
-     "Apagar la computadora y eliminar o mover archivos se pregunta una sola vez: la tarjeta de aprobación aparece de inmediato e indica qué está en riesgo (como archivos sin guardar), y el aviso de voz también lo dice. En Mac, también se pregunta antes de apagar, suspender y reiniciar."
+     "AI 要讀看起來敏感或機密的檔案（例如檔名帶「合約」「薪資」「客戶名單」，或者首頁標著「機密」）之前，會先問你，並寫明內容會傳送給哪家 AI。好幾個檔案會一起列出來。拒絕之後你又說可以讀，會再確認一次。",
+     "Excel、CSV、JSON、XML 和 SQLite 資料庫可以選「只給列名和類型」：AI 只看到列名、資料類型和一列打亂過的範例，它寫的處理指令碼在你的電腦上執行，內容不會發出去。",
+     "設定裡新增「只用目前的 AI」：開啟後，額度用完不會換到其他平台，也不會請其他平台畫圖，適合處理敏感檔案。",
+     "選擇 AI 服務時，每家都寫明內容傳送給誰、會不會用於訓練，並附上官方條款連結。第一次附檔案時也會提醒一次。",
+     "畫圖：ChatGPT 付費帳戶（通過 Codex 登入）也能畫圖，和魔搭各有一個開關，一家畫不了會自動換另一家。",
+     "AI 60 秒沒有回應會告訴你，90 秒後可以換一家接著做；沒有回應的免費平台會自動跳過。ChatGPT 繁忙時也可以直接換一家。",
+     "用 Claude 訂閱時，做好的檔案可以每次自動請 Claude Haiku 檢查一遍，在設定裡開關。同一個檔案 30 分鐘內最多檢查一次。",
+     "會議記錄頁的文字更清楚：名字那一欄寫明是「要留意的名字」；還沒聽到你關心的內容時，會寫「還沒聽到」。",
+     "海外使用者可以接 OpenRouter：用 Google 帳戶註冊，不用綁信用卡，每天 50 次免費呼叫，設定裡有圖文引導。",
+     "關機、刪除、移動檔案這類操作只問一次：直接彈確認卡片，卡片上寫明有什麼風險（例如還有沒儲存的檔案），唸出來也帶上這句。Mac 上關機、睡眠、重新啟動也會先問。"
     ],
     "top": [
      [
-      "Pregunta antes de leer archivos confidenciales",
-      "Y te dice a qué IA iría el contenido."
+      "讀機密檔案前先問你",
+      "寫明內容會傳給哪家 AI。"
      ],
      [
-      "Comparte solo los nombres de las columnas",
-      "Las filas se quedan en tu computadora."
+      "表格只給欄名",
+      "內容留在你的電腦上，不傳出去。"
      ],
      [
-      "¿La IA no responde? Cambia y sigue",
-      "Te avisa tras 60 segundos sin respuesta."
+      "AI 沒反應，換一家接著做",
+      "60 秒沒回應就會告訴你。"
      ]
     ]
    },
@@ -4643,7 +4857,12 @@
       "Vous êtes prévenu après 60 secondes sans réponse."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 244135854,
+    "mac": 312518811
+   },
+   "zhDate": "2026-12-18"
   },
   {
    "v": "0.3.7",
@@ -4714,44 +4933,39 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "新增行事曆，可以匯入課表、加到手機行事曆；上課和開會時講到考試、成績、分給你的活會提醒你；AI 服務出問題時可以直接換一家接著做；做好的檔案能請另一個模型檢查一遍。",
+   "es": {
+    "summary": "Nueva agenda que importa tu horario de clases y funciona con el calendario del teléfono, alertas en clases y reuniones cuando se habla de exámenes, calificaciones o tus tareas, cambio de servicio de IA cuando uno falla y revisión de los archivos terminados con otro modelo.",
     "items": [
-     "行事曆：跟助理說「週四下午 3 點和導師開會」，或把課表截圖傳給它，確認後就會記下來。支援單雙週和臨時調課，提前提醒，課前可以問你要不要開始記錄，也可以加到手機行事曆。",
-     "AI 服務欠費、Key 失效或一直報錯時，不再只顯示一行報錯。你可以換一家 AI，從停下的地方接著做，不用重新傳送。",
-     "AI 服務暫時報錯時，會告訴你正在自動重試、最多約 3 分鐘。不想等，可以馬上換一家繼續。",
-     "做好的檔案旁邊多了「檢查一遍」：另一個模型會對照你的要求重新核對，只查不改。你勾選要改的，再交給 AI 改好。",
-     "上課的摘要會整理老師講的課程規則：成績、考試、作業和聯絡方式。你可以直接問助理「這門課期末佔多少分」。",
-     "會議記錄多了「你關心的」提醒：上課時講到成績比重、考試時間、考試重點、作業和截止，開會時講到分給你的活、截止時間、要你確認的事、改期，會在旁邊列出來並通知你（同一類 10 分鐘內只通知一次）。也可以自己加詞。是上課還是開會會自動判斷，認錯了點一下就能改。",
-     "被叫到名字時，頁面頂上會出現一張卡片，寫明問了你什麼，點一下能跳到原句。第一次開啟會議記錄就能直接填名字。",
-     "主介面的「設定」按鈕寫出了文字，更好找。",
-     "摘要裡的要點、考點和待辦會逐條對照錄音核對。錄音裡沒找到的會註明，方便你自己判斷。",
-     "會議記錄的列表更簡潔：最近三條記錄，加上每個資料夾一行。記錄多時可以搜尋標題和日期。",
-     "設定裡新增「用量」：每天用了多少 Token、用在哪些事情上，以及剩餘額度。資料只儲存在這台電腦上。",
-     "會議記錄和行事曆頁多了「意見回饋」按鈕。傳送前會列出要傳送的內容。",
-     "取得 Key 的引導補充了收費說明：哪些按鈕不收費，哪些開關要自己開啟以免扣費。",
-     "修正：更換 AI 服務後，緊接著的第一件事有時沒有回答就結束了。"
+     "Agenda: dile al asistente “reunión con mi asesor el jueves a las 3 p. m.” o envíale una captura de tu horario de clases, y se guarda cuando lo confirmas. Maneja semanas pares e impares y cambios de un solo día, te avisa con anticipación, puede ofrecerte empezar a grabar antes de la clase y agrega eventos al calendario de tu teléfono.",
+     "Cuando tu servicio de IA se queda sin saldo, la clave deja de funcionar o falla una y otra vez, ya no ves solo un error. Elige otro servicio de IA y continúa desde donde se detuvo, sin volver a enviar tu solicitud.",
+     "Cuando un servicio de IA falla temporalmente, se te avisa que se está reintentando durante un máximo de unos 3 minutos. Si prefieres no esperar, cambia a otro de inmediato.",
+     "Los archivos terminados ahora tienen un botón Revisar: otro modelo los compara con lo que pediste, sin cambiar nada. Marca lo que quieras corregir y la IA lo corrige.",
+     "Las notas de clase ahora reúnen las reglas del curso que menciona tu profesor: calificación, exámenes, tareas y datos de contacto. Puedes preguntarle al asistente, por ejemplo, “¿cuánto vale el examen final en este curso?”.",
+     "Las notas de reunión ahora pueden avisarte de lo que te interesa: en clase, la calificación, las fechas de los exámenes, lo que entra en el examen, las tareas y las fechas de entrega; en reuniones, las tareas para ti, las fechas límite, lo que debes confirmar y los cambios de fecha. Aparecen junto a la transcripción y como notificaciones (como máximo una por tema cada 10 minutos), y puedes agregar tus propias palabras. Se detecta automáticamente si es una clase o una reunión; si no acierta, tócalo para cambiarlo.",
+     "Cuando alguien dice tu nombre, una tarjeta en la parte superior muestra qué te preguntaron, y puedes ir directo a esa línea. Puedes escribir tu nombre la primera vez que abras Notas de reunión.",
+     "El botón Configuración de la pantalla principal ahora muestra su nombre, así es más fácil de encontrar.",
+     "Los puntos clave, los temas de examen y los pendientes de las notas se comparan uno por uno con la grabación. Los que no se encuentran quedan marcados para que lo decidas tú.",
+     "La lista de reuniones es más sencilla: los tres registros más recientes y luego una fila por carpeta. Si tienes muchos registros, puedes buscar por título y fecha.",
+     "Configuración ahora tiene una página Uso: tokens por día, en qué se usaron y cuota restante. Los datos se quedan en esta computadora.",
+     "Notas de reunión y Agenda tienen un botón Comentarios. Antes de enviar, se te muestra qué se va a enviar.",
+     "Las guías para obtener una clave ahora explican los cobros: qué botones son gratuitos y qué opciones debes activar tú para que no te cobren.",
+     "Corrección: después de cambiar de servicio de IA, la siguiente tarea podía terminar sin respuesta."
     ],
     "top": [
      [
-      "日程",
-      "說一句就記下，課表截圖也行。"
+      "Agenda",
+      "Solo dilo o envía una captura de tu horario de clases."
      ],
      [
-      "講到考試和你的任務，馬上提醒",
-      "上課開會都能自動聽出來。"
+      "Alertas de exámenes y de tus tareas",
+      "Se detectan solas en clases y reuniones."
      ],
      [
-      "換一個 AI 檢查做好的檔案",
-      "只查不改，你來決定改哪些。"
+      "Otra IA revisa el trabajo",
+      "Solo señala los problemas. Tú decides qué cambiar."
      ]
     ]
    },
-   "size": {
-    "win": 244089863,
-    "mac": 312423536
-   },
-   "zhDate": "2026-12-17",
    "ja": {
     "summary": "時間割の取り込みやスマートフォンのカレンダーに対応した「予定」を追加しました。授業や会議で試験、成績、自分のタスクの話が出るとお知らせします。AIサービスに問題が起きたときは別のサービスに切り替えられ、完成したファイルを別のモデルにチェックさせることもできます。",
     "items": [
@@ -4818,36 +5032,36 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Nueva agenda que importa tu horario de clases y funciona con el calendario del teléfono, alertas en clases y reuniones cuando se habla de exámenes, calificaciones o tus tareas, cambio de servicio de IA cuando uno falla y revisión de los archivos terminados con otro modelo.",
+   "tw": {
+    "summary": "新增行事曆，可以匯入課表、加到手機行事曆；上課和開會時講到考試、成績、分給你的活會提醒你；AI 服務出問題時可以直接換一家接著做；做好的檔案能請另一個模型檢查一遍。",
     "items": [
-     "Agenda: dile al asistente “reunión con mi asesor el jueves a las 3 p. m.” o envíale una captura de tu horario de clases, y se guarda cuando lo confirmas. Maneja semanas pares e impares y cambios de un solo día, te avisa con anticipación, puede ofrecerte empezar a grabar antes de la clase y agrega eventos al calendario de tu teléfono.",
-     "Cuando tu servicio de IA se queda sin saldo, la clave deja de funcionar o falla una y otra vez, ya no ves solo un error. Elige otro servicio de IA y continúa desde donde se detuvo, sin volver a enviar tu solicitud.",
-     "Cuando un servicio de IA falla temporalmente, se te avisa que se está reintentando durante un máximo de unos 3 minutos. Si prefieres no esperar, cambia a otro de inmediato.",
-     "Los archivos terminados ahora tienen un botón Revisar: otro modelo los compara con lo que pediste, sin cambiar nada. Marca lo que quieras corregir y la IA lo corrige.",
-     "Las notas de clase ahora reúnen las reglas del curso que menciona tu profesor: calificación, exámenes, tareas y datos de contacto. Puedes preguntarle al asistente, por ejemplo, “¿cuánto vale el examen final en este curso?”.",
-     "Las notas de reunión ahora pueden avisarte de lo que te interesa: en clase, la calificación, las fechas de los exámenes, lo que entra en el examen, las tareas y las fechas de entrega; en reuniones, las tareas para ti, las fechas límite, lo que debes confirmar y los cambios de fecha. Aparecen junto a la transcripción y como notificaciones (como máximo una por tema cada 10 minutos), y puedes agregar tus propias palabras. Se detecta automáticamente si es una clase o una reunión; si no acierta, tócalo para cambiarlo.",
-     "Cuando alguien dice tu nombre, una tarjeta en la parte superior muestra qué te preguntaron, y puedes ir directo a esa línea. Puedes escribir tu nombre la primera vez que abras Notas de reunión.",
-     "El botón Configuración de la pantalla principal ahora muestra su nombre, así es más fácil de encontrar.",
-     "Los puntos clave, los temas de examen y los pendientes de las notas se comparan uno por uno con la grabación. Los que no se encuentran quedan marcados para que lo decidas tú.",
-     "La lista de reuniones es más sencilla: los tres registros más recientes y luego una fila por carpeta. Si tienes muchos registros, puedes buscar por título y fecha.",
-     "Configuración ahora tiene una página Uso: tokens por día, en qué se usaron y cuota restante. Los datos se quedan en esta computadora.",
-     "Notas de reunión y Agenda tienen un botón Comentarios. Antes de enviar, se te muestra qué se va a enviar.",
-     "Las guías para obtener una clave ahora explican los cobros: qué botones son gratuitos y qué opciones debes activar tú para que no te cobren.",
-     "Corrección: después de cambiar de servicio de IA, la siguiente tarea podía terminar sin respuesta."
+     "行事曆：跟助理說「週四下午 3 點和導師開會」，或把課表截圖傳給它，確認後就會記下來。支援單雙週和臨時調課，提前提醒，課前可以問你要不要開始記錄，也可以加到手機行事曆。",
+     "AI 服務欠費、Key 失效或一直報錯時，不再只顯示一行報錯。你可以換一家 AI，從停下的地方接著做，不用重新傳送。",
+     "AI 服務暫時報錯時，會告訴你正在自動重試、最多約 3 分鐘。不想等，可以馬上換一家繼續。",
+     "做好的檔案旁邊多了「檢查一遍」：另一個模型會對照你的要求重新核對，只查不改。你勾選要改的，再交給 AI 改好。",
+     "上課的摘要會整理老師講的課程規則：成績、考試、作業和聯絡方式。你可以直接問助理「這門課期末佔多少分」。",
+     "會議記錄多了「你關心的」提醒：上課時講到成績比重、考試時間、考試重點、作業和截止，開會時講到分給你的活、截止時間、要你確認的事、改期，會在旁邊列出來並通知你（同一類 10 分鐘內只通知一次）。也可以自己加詞。是上課還是開會會自動判斷，認錯了點一下就能改。",
+     "被叫到名字時，頁面頂上會出現一張卡片，寫明問了你什麼，點一下能跳到原句。第一次開啟會議記錄就能直接填名字。",
+     "主介面的「設定」按鈕寫出了文字，更好找。",
+     "摘要裡的要點、考點和待辦會逐條對照錄音核對。錄音裡沒找到的會註明，方便你自己判斷。",
+     "會議記錄的列表更簡潔：最近三條記錄，加上每個資料夾一行。記錄多時可以搜尋標題和日期。",
+     "設定裡新增「用量」：每天用了多少 Token、用在哪些事情上，以及剩餘額度。資料只儲存在這台電腦上。",
+     "會議記錄和行事曆頁多了「意見回饋」按鈕。傳送前會列出要傳送的內容。",
+     "取得 Key 的引導補充了收費說明：哪些按鈕不收費，哪些開關要自己開啟以免扣費。",
+     "修正：更換 AI 服務後，緊接著的第一件事有時沒有回答就結束了。"
     ],
     "top": [
      [
-      "Agenda",
-      "Solo dilo o envía una captura de tu horario de clases."
+      "日程",
+      "說一句就記下，課表截圖也行。"
      ],
      [
-      "Alertas de exámenes y de tus tareas",
-      "Se detectan solas en clases y reuniones."
+      "講到考試和你的任務，馬上提醒",
+      "上課開會都能自動聽出來。"
      ],
      [
-      "Otra IA revisa el trabajo",
-      "Solo señala los problemas. Tú decides qué cambiar."
+      "換一個 AI 檢查做好的檔案",
+      "只查不改，你來決定改哪些。"
      ]
     ]
    },
@@ -4883,7 +5097,12 @@
       "Elle signale seulement. C’est vous qui décidez quoi changer."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 244089863,
+    "mac": 312423536
+   },
+   "zhDate": "2026-12-17"
   },
   {
    "v": "0.3.6",
@@ -4921,28 +5140,22 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "會議和上課的資料夾可以放講義，寫摘要時對照；AI 額度用完時照常記錄，恢復後再補修。",
+   "es": {
+    "summary": "Agrega archivos del curso a la carpeta de una reunión y las notas se comparan con ellos. Si se agota tu cuota de IA, la grabación sigue y las correcciones se hacen después.",
     "items": [
-     "會議記錄的資料夾裡可以加入講義，支援 PPT（.pptx）、Word（.docx）和 PDF。寫摘要時，AI 會對照講義把聽錯的專有名詞寫對，並標出對應的頁碼，點一下就能開啟講義。",
-     "每條記錄可以選擇參考哪些講義：自動、選定幾份、整個資料夾（適合複習課），或者不用。自動時只用和這次內容明顯對得上的幾頁。",
-     "摘要只寫課上講過的內容。如果 AI 把講義裡有、但老師沒講的也寫了進去，那一條旁邊會註明「錄音裡沒找到這條，可能來自講義」，方便你核對。",
-     "講義儲存在這台電腦上。寫摘要時，相關幾頁的文字會傳送給你選擇的 AI 服務。掃描版 PDF 和需要密碼才能開啟的檔案暫不支援。作者限制了複製的 PDF 也能讀取，僅供自己學習使用，禁止轉售或二次發布。",
-     "記錄過程中 AI 額度用完或連不上時，文字照常記錄。恢復後點「重試」，會先修正當時沒修的聽錯的字，再重寫摘要。你自己改過的字不會變。",
-     "取得 Key 的引導裡，每一家都配了圖，標出哪些要填、哪些不用動，按鈕名稱也和各家現在的頁面一致。"
+     "Puedes agregar archivos del curso a una carpeta de registros de reuniones: PowerPoint (.pptx), Word (.docx) y PDF. Al redactar las notas, la IA los usa para escribir bien los términos mal entendidos y cita la página. Haz clic en una cita para abrir el archivo.",
+     "En cada registro puedes elegir qué archivos usar: automático, archivos específicos, toda la carpeta (útil para clases de repaso) o ninguno. La opción automática usa solo las páginas que coinciden claramente con lo que se dijo.",
+     "Las notas incluyen solo lo que se dijo. Si la IA agrega algo que está en los archivos del curso pero no se dijo en clase, ese punto se marca con “No se encontró en la grabación; puede venir de los archivos del curso” para que lo revises.",
+     "Los archivos del curso se quedan en esta computadora. Al redactar las notas, el texto de las páginas relacionadas se envía al servicio de IA que elegiste. Todavía no se admiten los PDF escaneados ni los archivos que piden contraseña para abrirse. Los PDF cuyo autor restringió la copia se pueden leer, solo para tu propio estudio; no los revendas ni los redistribuyas.",
+     "Si se agota tu cuota de IA o no hay conexión con la IA mientras grabas, la transcripción continúa. Cuando vuelva, haz clic en Reintentar: primero se corrigen las palabras mal entendidas de ese tramo y luego se vuelven a redactar las notas. Las palabras que corregiste tú nunca se cambian."
     ],
     "top": [
      [
-      "對照講義寫紀要",
-      "聽錯的術語寫對，並標出頁碼。"
+      "Notas comparadas con tus diapositivas",
+      "Términos bien escritos y con número de página."
      ]
     ]
    },
-   "size": {
-    "win": 244004828,
-    "mac": 312337114
-   },
-   "zhDate": "2026-12-17",
    "ja": {
     "summary": "会議のフォルダーに授業資料を追加すると、内容を照らし合わせて議事録を作成します。AIの利用枠がなくなっても記録は続き、修正は後から行います。",
     "items": [
@@ -4975,19 +5188,20 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Agrega archivos del curso a la carpeta de una reunión y las notas se comparan con ellos. Si se agota tu cuota de IA, la grabación sigue y las correcciones se hacen después.",
+   "tw": {
+    "summary": "會議和上課的資料夾可以放講義，寫摘要時對照；AI 額度用完時照常記錄，恢復後再補修。",
     "items": [
-     "Puedes agregar archivos del curso a una carpeta de registros de reuniones: PowerPoint (.pptx), Word (.docx) y PDF. Al redactar las notas, la IA los usa para escribir bien los términos mal entendidos y cita la página. Haz clic en una cita para abrir el archivo.",
-     "En cada registro puedes elegir qué archivos usar: automático, archivos específicos, toda la carpeta (útil para clases de repaso) o ninguno. La opción automática usa solo las páginas que coinciden claramente con lo que se dijo.",
-     "Las notas incluyen solo lo que se dijo. Si la IA agrega algo que está en los archivos del curso pero no se dijo en clase, ese punto se marca con “No se encontró en la grabación; puede venir de los archivos del curso” para que lo revises.",
-     "Los archivos del curso se quedan en esta computadora. Al redactar las notas, el texto de las páginas relacionadas se envía al servicio de IA que elegiste. Todavía no se admiten los PDF escaneados ni los archivos que piden contraseña para abrirse. Los PDF cuyo autor restringió la copia se pueden leer, solo para tu propio estudio; no los revendas ni los redistribuyas.",
-     "Si se agota tu cuota de IA o no hay conexión con la IA mientras grabas, la transcripción continúa. Cuando vuelva, haz clic en Reintentar: primero se corrigen las palabras mal entendidas de ese tramo y luego se vuelven a redactar las notas. Las palabras que corregiste tú nunca se cambian."
+     "會議記錄的資料夾裡可以加入講義，支援 PPT（.pptx）、Word（.docx）和 PDF。寫摘要時，AI 會對照講義把聽錯的專有名詞寫對，並標出對應的頁碼，點一下就能開啟講義。",
+     "每條記錄可以選擇參考哪些講義：自動、選定幾份、整個資料夾（適合複習課），或者不用。自動時只用和這次內容明顯對得上的幾頁。",
+     "摘要只寫課上講過的內容。如果 AI 把講義裡有、但老師沒講的也寫了進去，那一條旁邊會註明「錄音裡沒找到這條，可能來自講義」，方便你核對。",
+     "講義儲存在這台電腦上。寫摘要時，相關幾頁的文字會傳送給你選擇的 AI 服務。掃描版 PDF 和需要密碼才能開啟的檔案暫不支援。作者限制了複製的 PDF 也能讀取，僅供自己學習使用，禁止轉售或二次發布。",
+     "記錄過程中 AI 額度用完或連不上時，文字照常記錄。恢復後點「重試」，會先修正當時沒修的聽錯的字，再重寫摘要。你自己改過的字不會變。",
+     "取得 Key 的引導裡，每一家都配了圖，標出哪些要填、哪些不用動，按鈕名稱也和各家現在的頁面一致。"
     ],
     "top": [
      [
-      "Notas comparadas con tus diapositivas",
-      "Términos bien escritos y con número de página."
+      "對照講義寫紀要",
+      "聽錯的術語寫對，並標出頁碼。"
      ]
     ]
    },
@@ -5006,7 +5220,12 @@
       "Les termes sont bien écrits, avec les numéros de page."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 244004828,
+    "mac": 312337114
+   },
+   "zhDate": "2026-12-17"
   },
   {
    "v": "0.3.5",
@@ -5068,40 +5287,34 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "Mac 版可以記錄線上會議；上課和線下會議聽得更全，中途停過也能接著記；聽錯的字可以自己改。",
+   "es": {
+    "summary": "Notas de reuniones en línea en Mac. Las clases y las reuniones presenciales se captan de forma más completa, puedes continuar un registro después de una interrupción y corregir las palabras mal entendidas.",
     "items": [
-     "Mac 版支援線上會議：除了麥克風，現在還能聽到電腦裡播放的聲音，對方和你說的話分開記錄。點「開始記錄」後會自動辨識線上或線下。",
-     "首次使用時，Mac 會詢問是否允許錄製系統音訊，請點「允許」。只用來轉成文字，不儲存錄音，也不會錄製螢幕。",
-     "記錄線上會議需要 macOS 14.4 或更高版本。更早的系統仍可記錄上課和線下會議。",
-     "修正：離說話人較遠、麥克風收音很輕時，會漏掉大部分內容。現在會先放大再辨識。噪音大的地方仍然可能聽錯。",
-     "說話時會先顯示灰色草稿，一句說完後換成正式文字，不用再等十幾秒。草稿裡聽到你的名字，也會更早提醒。",
-     "聽錯的字可以點「改」自己改。AI 會接著檢查這份記錄裡同一個詞的其他錯法，以後的記錄也會參考。",
-     "在會議頁提問時，記錄裡沒有的也能回答：不懂的詞和概念直接解釋，需要查的會連網搜尋並附上來源。提問和回答會帶著時間儲存在記錄裡。連網時只傳送搜尋關鍵字，不傳送會議內容。",
-     "會議記錄中途停了，3 小時內可以點「接著記」，續在同一條裡，中斷處會標出來。中斷那段可以寫下記得的內容，讓 AI 補充，補的內容會註明。忘了接著記，也可以事後合併兩條記錄。",
-     "會議記錄可以放進資料夾。寫摘要時會參考同一資料夾裡上一次的內容；自動選的資料夾不合適時，AI 會移到合適的資料夾並告訴你，你自己選的不會動。",
-     "記錄過程中，即時文字和要點各自捲動，提問框始終可見。",
-     "切換到其他 AI 服務後，會附上此視窗最近的對話，不再從頭開始。",
-     "設定裡可以隨時「重新啟動並更新」。有工作或會議時，可以選擇等它們結束後自動更新。從下一次更新起，重新啟動後視窗位置和沒發出去的字都會保留。",
-     "修正：Windows 使用者名是中文時，會議記錄刪不掉。",
-     "取得 Key 的引導裡，掃 QR Code 步驟的圖容易被當成真的 QR Code，現在改為提示掃描網頁裡的 QR Code；騰訊雲建立 Key 時怎麼填名稱，也一併寫在同一步裡。"
+     "Reuniones en línea en Mac: además del micrófono, SacShark ahora escucha el sonido que se reproduce en tu computadora y separa lo que dicen los demás de lo que dices tú. Haz clic en Empezar a grabar y detecta si la reunión es en línea o presencial.",
+     "La primera vez, tu Mac te pide permiso para grabar el audio del sistema. Haz clic en “Permitir”. El sonido solo se convierte en texto: no se guarda audio y nunca se graba tu pantalla.",
+     "Las reuniones en línea requieren macOS 14.4 o posterior. En versiones anteriores siguen funcionando las clases y las reuniones presenciales.",
+     "Corrección: cuando la persona que hablaba estaba lejos y el micrófono captaba muy poco, se perdía casi todo lo que decía. Ahora el sonido bajo se amplifica antes de reconocerlo. En lugares ruidosos todavía puede haber errores.",
+     "Mientras alguien habla, primero aparece un borrador en gris que se reemplaza al terminar la frase, así que ya no esperas diez segundos o más. Si tu nombre aparece en el borrador, la alerta te llega antes.",
+     "Haz clic en Editar para corregir una palabra mal entendida. Luego la IA busca en el resto del registro otras versiones erróneas de la misma palabra, y las próximas grabaciones también usan tu corrección.",
+     "Las preguntas en la página de reuniones ahora van más allá del registro: se explican términos y conceptos, y lo que haga falta consultar se busca en internet, con las fuentes. Las preguntas y respuestas se guardan en el registro, con la hora. Solo se envían las palabras de búsqueda, nunca el contenido de la reunión.",
+     "¿Se detuvo a la mitad? Tienes 3 horas para continuar el último registro. Sigue siendo uno solo, con la interrupción marcada. Escribe lo que recuerdes de la parte que falta y la IA la completa, indicando que fue agregada. También puedes combinar dos registros más tarde.",
+     "Los registros de reuniones se pueden organizar en carpetas. Las notas tienen en cuenta el registro anterior de la misma carpeta. Si la carpeta elegida automáticamente no es la adecuada, la IA mueve el registro y te avisa; la que elegiste tú nunca se cambia.",
+     "Mientras grabas, la transcripción y los puntos clave ahora se desplazan por separado, y el cuadro para preguntar siempre queda a la vista.",
+     "Al cambiar a otro servicio de IA, se le pasa la conversación reciente de la ventana en lugar de empezar de cero.",
+     "Puedes reiniciar y actualizar en cualquier momento desde Configuración. Si hay una tarea o una reunión en curso, puedes hacer que la actualización espere a que termine. A partir de la próxima actualización, la posición de la ventana y el texto sin enviar se conservan después de reiniciar.",
+     "Corrección: no se podían eliminar los registros de reuniones si el nombre de usuario de Windows tenía caracteres chinos."
     ],
     "top": [
      [
-      "Mac 支援線上會議",
-      "對方和你說的話分開記錄。"
+      "Reuniones en línea en Mac",
+      "Lo que dicen los demás queda separado de lo que dices tú."
      ],
      [
-      "中斷了可以接著記",
-      "3 小時內續在同一則裡。"
+      "Continúa donde te detuviste",
+      "Durante las 3 horas siguientes, en el mismo registro."
      ]
     ]
    },
-   "size": {
-    "win": 243982913,
-    "mac": 312303804
-   },
-   "zhDate": "2026-12-17",
    "ja": {
     "summary": "Macでオンライン会議を記録できるようになりました。授業や対面の会議での聞き漏らしが減り、途中で止まった記録の続きから再開したり、聞き間違いを自分で直したりできます。",
     "items": [
@@ -5158,31 +5371,32 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Notas de reuniones en línea en Mac. Las clases y las reuniones presenciales se captan de forma más completa, puedes continuar un registro después de una interrupción y corregir las palabras mal entendidas.",
+   "tw": {
+    "summary": "Mac 版可以記錄線上會議；上課和線下會議聽得更全，中途停過也能接著記；聽錯的字可以自己改。",
     "items": [
-     "Reuniones en línea en Mac: además del micrófono, SacShark ahora escucha el sonido que se reproduce en tu computadora y separa lo que dicen los demás de lo que dices tú. Haz clic en Empezar a grabar y detecta si la reunión es en línea o presencial.",
-     "La primera vez, tu Mac te pide permiso para grabar el audio del sistema. Haz clic en “Permitir”. El sonido solo se convierte en texto: no se guarda audio y nunca se graba tu pantalla.",
-     "Las reuniones en línea requieren macOS 14.4 o posterior. En versiones anteriores siguen funcionando las clases y las reuniones presenciales.",
-     "Corrección: cuando la persona que hablaba estaba lejos y el micrófono captaba muy poco, se perdía casi todo lo que decía. Ahora el sonido bajo se amplifica antes de reconocerlo. En lugares ruidosos todavía puede haber errores.",
-     "Mientras alguien habla, primero aparece un borrador en gris que se reemplaza al terminar la frase, así que ya no esperas diez segundos o más. Si tu nombre aparece en el borrador, la alerta te llega antes.",
-     "Haz clic en Editar para corregir una palabra mal entendida. Luego la IA busca en el resto del registro otras versiones erróneas de la misma palabra, y las próximas grabaciones también usan tu corrección.",
-     "Las preguntas en la página de reuniones ahora van más allá del registro: se explican términos y conceptos, y lo que haga falta consultar se busca en internet, con las fuentes. Las preguntas y respuestas se guardan en el registro, con la hora. Solo se envían las palabras de búsqueda, nunca el contenido de la reunión.",
-     "¿Se detuvo a la mitad? Tienes 3 horas para continuar el último registro. Sigue siendo uno solo, con la interrupción marcada. Escribe lo que recuerdes de la parte que falta y la IA la completa, indicando que fue agregada. También puedes combinar dos registros más tarde.",
-     "Los registros de reuniones se pueden organizar en carpetas. Las notas tienen en cuenta el registro anterior de la misma carpeta. Si la carpeta elegida automáticamente no es la adecuada, la IA mueve el registro y te avisa; la que elegiste tú nunca se cambia.",
-     "Mientras grabas, la transcripción y los puntos clave ahora se desplazan por separado, y el cuadro para preguntar siempre queda a la vista.",
-     "Al cambiar a otro servicio de IA, se le pasa la conversación reciente de la ventana en lugar de empezar de cero.",
-     "Puedes reiniciar y actualizar en cualquier momento desde Configuración. Si hay una tarea o una reunión en curso, puedes hacer que la actualización espere a que termine. A partir de la próxima actualización, la posición de la ventana y el texto sin enviar se conservan después de reiniciar.",
-     "Corrección: no se podían eliminar los registros de reuniones si el nombre de usuario de Windows tenía caracteres chinos."
+     "Mac 版支援線上會議：除了麥克風，現在還能聽到電腦裡播放的聲音，對方和你說的話分開記錄。點「開始記錄」後會自動辨識線上或線下。",
+     "首次使用時，Mac 會詢問是否允許錄製系統音訊，請點「允許」。只用來轉成文字，不儲存錄音，也不會錄製螢幕。",
+     "記錄線上會議需要 macOS 14.4 或更高版本。更早的系統仍可記錄上課和線下會議。",
+     "修正：離說話人較遠、麥克風收音很輕時，會漏掉大部分內容。現在會先放大再辨識。噪音大的地方仍然可能聽錯。",
+     "說話時會先顯示灰色草稿，一句說完後換成正式文字，不用再等十幾秒。草稿裡聽到你的名字，也會更早提醒。",
+     "聽錯的字可以點「改」自己改。AI 會接著檢查這份記錄裡同一個詞的其他錯法，以後的記錄也會參考。",
+     "在會議頁提問時，記錄裡沒有的也能回答：不懂的詞和概念直接解釋，需要查的會連網搜尋並附上來源。提問和回答會帶著時間儲存在記錄裡。連網時只傳送搜尋關鍵字，不傳送會議內容。",
+     "會議記錄中途停了，3 小時內可以點「接著記」，續在同一條裡，中斷處會標出來。中斷那段可以寫下記得的內容，讓 AI 補充，補的內容會註明。忘了接著記，也可以事後合併兩條記錄。",
+     "會議記錄可以放進資料夾。寫摘要時會參考同一資料夾裡上一次的內容；自動選的資料夾不合適時，AI 會移到合適的資料夾並告訴你，你自己選的不會動。",
+     "記錄過程中，即時文字和要點各自捲動，提問框始終可見。",
+     "切換到其他 AI 服務後，會附上此視窗最近的對話，不再從頭開始。",
+     "設定裡可以隨時「重新啟動並更新」。有工作或會議時，可以選擇等它們結束後自動更新。從下一次更新起，重新啟動後視窗位置和沒發出去的字都會保留。",
+     "修正：Windows 使用者名是中文時，會議記錄刪不掉。",
+     "取得 Key 的引導裡，掃 QR Code 步驟的圖容易被當成真的 QR Code，現在改為提示掃描網頁裡的 QR Code；騰訊雲建立 Key 時怎麼填名稱，也一併寫在同一步裡。"
     ],
     "top": [
      [
-      "Reuniones en línea en Mac",
-      "Lo que dicen los demás queda separado de lo que dices tú."
+      "Mac 支援線上會議",
+      "對方和你說的話分開記錄。"
      ],
      [
-      "Continúa donde te detuviste",
-      "Durante las 3 horas siguientes, en el mismo registro."
+      "中斷了可以接著記",
+      "3 小時內續在同一則裡。"
      ]
     ]
    },
@@ -5213,7 +5427,12 @@
       "Dans les 3 heures, dans le même enregistrement."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 243982913,
+    "mac": 312303804
+   },
+   "zhDate": "2026-12-17"
   },
   {
    "v": "0.3.4",
@@ -5248,26 +5467,21 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "Mac 版現在可以記錄上課和線下會議，有人提到你的名字時會提醒你。",
+   "es": {
+    "summary": "En Mac, SacShark ahora puede tomar notas en clases y reuniones presenciales, y avisarte cuando se menciona tu nombre.",
     "items": [
-     "Mac 版新增會議記錄：開啟「會議記錄」，點「開始記錄」，或者對助理說「開始記會議」。聽到的話會轉成文字，結束後整理出摘要和待辦。",
-     "Mac 版目前只記錄麥克風，適合上課和線下會議，暫不支援線上會議。首次使用時，請允許 SacShark 使用麥克風。",
-     "修正：有些中文系統的 Mac 會按英文辨識語音，漏掉很多字。如果仍然不準，請在「設定 → 語音」裡把辨識語言設為中文。",
-     "本機語音唸「SacShark」時更連貫。"
+     "Nuevo en Mac: notas de reunión. Abre Notas de reunión y haz clic en Empezar a grabar, o dile al asistente “toma notas de la reunión”. Lo que se dice se convierte en texto y, al final, recibes un resumen y una lista de pendientes.",
+     "Por ahora, la versión para Mac solo graba el micrófono, así que es adecuada para clases y reuniones presenciales. Todavía no admite reuniones en línea. La primera vez, permite que SacShark use el micrófono.",
+     "Corrección: en algunas Mac con un idioma distinto al inglés, la voz se reconocía como inglés y se perdían muchas palabras. Si sigue fallando, elige el idioma de reconocimiento en Configuración → Voz.",
+     "La voz local ahora dice “SacShark” con más fluidez."
     ],
     "top": [
      [
-      "Mac 也能記會議",
-      "結束後整理出紀要和待辦。"
+      "Notas de reunión en Mac",
+      "Con resumen y pendientes al final."
      ]
     ]
    },
-   "size": {
-    "win": 243853872,
-    "mac": 312192179
-   },
-   "zhDate": "2026-12-17",
    "ja": {
     "summary": "Macで授業や対面の会議を記録し、名前が出たときにお知らせできるようになりました。",
     "items": [
@@ -5298,18 +5512,18 @@
      ]
     ]
    },
-   "es": {
-    "summary": "En Mac, SacShark ahora puede tomar notas en clases y reuniones presenciales, y avisarte cuando se menciona tu nombre.",
+   "tw": {
+    "summary": "Mac 版現在可以記錄上課和線下會議，有人提到你的名字時會提醒你。",
     "items": [
-     "Nuevo en Mac: notas de reunión. Abre Notas de reunión y haz clic en Empezar a grabar, o dile al asistente “toma notas de la reunión”. Lo que se dice se convierte en texto y, al final, recibes un resumen y una lista de pendientes.",
-     "Por ahora, la versión para Mac solo graba el micrófono, así que es adecuada para clases y reuniones presenciales. Todavía no admite reuniones en línea. La primera vez, permite que SacShark use el micrófono.",
-     "Corrección: en algunas Mac con un idioma distinto al inglés, la voz se reconocía como inglés y se perdían muchas palabras. Si sigue fallando, elige el idioma de reconocimiento en Configuración → Voz.",
-     "La voz local ahora dice “SacShark” con más fluidez."
+     "Mac 版新增會議記錄：開啟「會議記錄」，點「開始記錄」，或者對助理說「開始記會議」。聽到的話會轉成文字，結束後整理出摘要和待辦。",
+     "Mac 版目前只記錄麥克風，適合上課和線下會議，暫不支援線上會議。首次使用時，請允許 SacShark 使用麥克風。",
+     "修正：有些中文系統的 Mac 會按英文辨識語音，漏掉很多字。如果仍然不準，請在「設定 → 語音」裡把辨識語言設為中文。",
+     "本機語音唸「SacShark」時更連貫。"
     ],
     "top": [
      [
-      "Notas de reunión en Mac",
-      "Con resumen y pendientes al final."
+      "Mac 也能記會議",
+      "結束後整理出紀要和待辦。"
      ]
     ]
    },
@@ -5327,7 +5541,12 @@
       "Avec un résumé et les tâches à la fin."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 243853872,
+    "mac": 312192179
+   },
+   "zhDate": "2026-12-17"
   },
   {
    "v": "0.3.3",
@@ -5376,33 +5595,28 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "開會被叫到名字時，提醒來得更快，也更少漏掉。接好魔搭後，AI 可以直接畫圖。",
+   "es": {
+    "summary": "Cuando se menciona tu nombre en una reunión, las alertas ahora llegan más rápido y se pierden menos. Con una clave de ModelScope, la IA también puede crear imágenes.",
     "items": [
-     "開會時有人提到你的名字，會馬上跳出提醒，附上剛才在說什麼，隨後在同一條提醒裡補上「問你什麼」。（Windows）",
-     "名字後面停頓了一下，或者被聽成相近的字，現在大多也能認出來。",
-     "關鍵字是你的名字時，總結和待辦會把它當作你本人。例如會上說「小鯊，預算表你明天中午前給我」，待辦會記在你名下，並寫好截止時間。",
-     "剛填好關鍵字後，約需 1 分鐘準備同音字，建議開會前先填好。",
-     "新增畫圖：在「AI 服務」裡加入魔搭的 Key 後，可以直接讓 AI 畫圖示、插畫或網頁背景，做網頁和小遊戲需要圖片時也會自己畫。每張約 10 秒，用的是魔搭每天贈送的額度。使用 Codex 時暫不支援。",
-     "助理畫的圖會顯示在聊天裡，存到「圖片」資料夾；專案裡畫的圖存到專案的 images 資料夾，不會覆蓋已有檔案。",
-     "畫圖時，畫圖的描述會傳送給魔搭，不傳送聊天記錄和檔案。可以在設定裡關閉。"
+     "Cuando alguien dice tu nombre en una reunión, aparece de inmediato una alerta con lo que se acaba de decir, y luego la misma alerta agrega qué te preguntaron. (Windows)",
+     "SacShark ahora detecta tu nombre más a menudo cuando hay una pausa después. En chino, también detecta más nombres que se entendieron como una palabra parecida.",
+     "Si una palabra clave es tu nombre, el resumen y los pendientes entienden que se trata de ti. Por ejemplo, “Kevin, envíame el presupuesto mañana antes del mediodía” se convierte en un pendiente tuyo, con la hora límite incluida.",
+     "Después de agregar una palabra clave, SacShark necesita cerca de un minuto para preparar las grafías que suenan parecido, así que agrégala antes de que empiece la reunión.",
+     "Nuevo: crear imágenes. Agrega una clave de ModelScope en Servicio de IA y pídele a la IA un ícono, una ilustración o un fondo para una página. También puede crear las imágenes que necesite al hacer una página web o un juego. Cada una tarda unos 10 segundos y usa tus créditos diarios gratuitos de ModelScope. Todavía no está disponible con Codex.",
+     "Las imágenes que crea el asistente aparecen en el chat y se guardan en tu carpeta Imágenes. Las que se crean en un proyecto se guardan en su carpeta images. Nunca se sobrescriben los archivos existentes.",
+     "A ModelScope solo se envía la descripción de la imagen, no tus chats ni tus archivos. Puedes desactivar la creación de imágenes en Configuración."
     ],
     "top": [
      [
-      "有人叫你名字，馬上提醒",
-      "還會補上問了你什麼（Windows）。"
+      "Entérate cuando te nombran",
+      "Y de qué te preguntaron (Windows)."
      ],
      [
-      "AI 畫圖",
-      "接好魔搭就能畫圖示、插畫和網頁背景，每張約 10 秒。"
+      "Imágenes con IA",
+      "Íconos, ilustraciones y fondos web en unos 10 segundos, con una clave de ModelScope."
      ]
     ]
    },
-   "size": {
-    "win": 243847805,
-    "mac": 312166581
-   },
-   "zhDate": "2026-12-17",
    "ja": {
     "summary": "会議で名前が出たときのお知らせが早くなり、聞き逃しも減りました。ModelScopeのAPIキーがあれば、AIに画像を作成してもらうこともできます。",
     "items": [
@@ -5447,25 +5661,25 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Cuando se menciona tu nombre en una reunión, las alertas ahora llegan más rápido y se pierden menos. Con una clave de ModelScope, la IA también puede crear imágenes.",
+   "tw": {
+    "summary": "開會被叫到名字時，提醒來得更快，也更少漏掉。接好魔搭後，AI 可以直接畫圖。",
     "items": [
-     "Cuando alguien dice tu nombre en una reunión, aparece de inmediato una alerta con lo que se acaba de decir, y luego la misma alerta agrega qué te preguntaron. (Windows)",
-     "SacShark ahora detecta tu nombre más a menudo cuando hay una pausa después. En chino, también detecta más nombres que se entendieron como una palabra parecida.",
-     "Si una palabra clave es tu nombre, el resumen y los pendientes entienden que se trata de ti. Por ejemplo, “Kevin, envíame el presupuesto mañana antes del mediodía” se convierte en un pendiente tuyo, con la hora límite incluida.",
-     "Después de agregar una palabra clave, SacShark necesita cerca de un minuto para preparar las grafías que suenan parecido, así que agrégala antes de que empiece la reunión.",
-     "Nuevo: crear imágenes. Agrega una clave de ModelScope en Servicio de IA y pídele a la IA un ícono, una ilustración o un fondo para una página. También puede crear las imágenes que necesite al hacer una página web o un juego. Cada una tarda unos 10 segundos y usa tus créditos diarios gratuitos de ModelScope. Todavía no está disponible con Codex.",
-     "Las imágenes que crea el asistente aparecen en el chat y se guardan en tu carpeta Imágenes. Las que se crean en un proyecto se guardan en su carpeta images. Nunca se sobrescriben los archivos existentes.",
-     "A ModelScope solo se envía la descripción de la imagen, no tus chats ni tus archivos. Puedes desactivar la creación de imágenes en Configuración."
+     "開會時有人提到你的名字，會馬上跳出提醒，附上剛才在說什麼，隨後在同一條提醒裡補上「問你什麼」。（Windows）",
+     "名字後面停頓了一下，或者被聽成相近的字，現在大多也能認出來。",
+     "關鍵字是你的名字時，總結和待辦會把它當作你本人。例如會上說「小鯊，預算表你明天中午前給我」，待辦會記在你名下，並寫好截止時間。",
+     "剛填好關鍵字後，約需 1 分鐘準備同音字，建議開會前先填好。",
+     "新增畫圖：在「AI 服務」裡加入魔搭的 Key 後，可以直接讓 AI 畫圖示、插畫或網頁背景，做網頁和小遊戲需要圖片時也會自己畫。每張約 10 秒，用的是魔搭每天贈送的額度。使用 Codex 時暫不支援。",
+     "助理畫的圖會顯示在聊天裡，存到「圖片」資料夾；專案裡畫的圖存到專案的 images 資料夾，不會覆蓋已有檔案。",
+     "畫圖時，畫圖的描述會傳送給魔搭，不傳送聊天記錄和檔案。可以在設定裡關閉。"
     ],
     "top": [
      [
-      "Entérate cuando te nombran",
-      "Y de qué te preguntaron (Windows)."
+      "有人叫你名字，馬上提醒",
+      "還會補上問了你什麼（Windows）。"
      ],
      [
-      "Imágenes con IA",
-      "Íconos, ilustraciones y fondos web en unos 10 segundos, con una clave de ModelScope."
+      "AI 畫圖",
+      "接好魔搭就能畫圖示、插畫和網頁背景，每張約 10 秒。"
      ]
     ]
    },
@@ -5490,7 +5704,12 @@
       "Icônes, illustrations et arrière-plans web en 10 secondes environ, avec une clé ModelScope."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 243847805,
+    "mac": 312166581
+   },
+   "zhDate": "2026-12-17"
   },
   {
    "v": "0.3.2",
@@ -5541,34 +5760,29 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "ChatGPT 或 Claude 的額度用完時，可以改用免費平台接著做，恢復後自動換回。Iris 和 SacShark 現在各有各的聲音。",
+   "es": {
+    "summary": "Cuando se agota tu límite de ChatGPT o Claude, puedes continuar con un proveedor de respaldo y volver cuando se restablezca. Iris y SacShark ahora tienen cada uno su propia voz.",
     "items": [
-     "ChatGPT 或 Claude 的額度用完、工作停在一半時，會詢問是否改用已接好的免費平台（騰訊雲、魔搭或百煉）接著做。同意後，之前的對話會一起交給它，額度恢復後自動換回。",
-     "不想每次都確認，可以在設定 →「AI 服務」裡改為自動切換。",
-     "還沒有接免費平台，或只接了一家時，主介面和設定會建議再接一家，點一下就開始引導。正在使用的 AI 服務不會改變。",
-     "所有免費額度都用完時，可以直接從提示裡再開通一家，開通後接著做剛才的工作。",
-     "Iris 和 SacShark 各用各的本機語音。已經下載過本機語音的，會自動補下載約 8 MB。",
-     "本機語音唸「SacShark」更連貫，不再中間停頓。",
-     "使用 Fable 時，頭像外環、頭像邊緣和「正在執行」換成了流動的金色。",
-     "修正：視窗較窄時，頭像外環略微偏離中心。"
+     "Si tu límite de ChatGPT o Claude se agota a mitad de una tarea, SacShark te pregunta si quieres continuar con un proveedor gratuito del que tengas una clave (TokenHub, ModelScope o Model Studio). Se le pasa la conversación anterior, y SacShark vuelve al de antes cuando se restablece tu límite.",
+     "Para que no te pregunte cada vez, activa el cambio automático en Configuración → Servicio de IA.",
+     "En la interfaz en chino, la pantalla principal y Configuración sugieren agregar otro proveedor gratuito cuando tienes uno o ninguno. El servicio de IA que usas no cambia.",
+     "En la interfaz en chino, cuando se agota toda la cuota gratuita, puedes configurar otro proveedor gratuito desde el mensaje y continuar la tarea.",
+     "Iris y SacShark ahora usan voces locales distintas. Si ya habías descargado la voz local, se descargan automáticamente unos 8 MB más.",
+     "La voz local ahora dice “SacShark” de corrido, sin una pausa en medio.",
+     "Con Fable, el anillo, el borde del avatar y el texto que indica que está trabajando ahora tienen un acabado dorado en movimiento.",
+     "Corrección: el anillo alrededor del avatar quedaba un poco descentrado en ventanas estrechas."
     ],
     "top": [
      [
-      "額度用完，換一家接著做",
-      "換到你接好的另一家，對話一起帶過去，恢復後換回。"
+      "¿Sin cuota? Otra IA toma el relevo",
+      "Un proveedor que ya conectaste recibe la conversación hasta que se restablezca tu límite."
      ],
      [
-      "Iris 和 SacShark 各有各的聲音",
-      "都在你的電腦上合成。"
+      "Iris y SacShark, cada uno con su voz",
+      "Ambas se generan en tu computadora."
      ]
     ]
    },
-   "size": {
-    "win": 243836863,
-    "mac": 312159154
-   },
-   "zhDate": "2026-12-17",
    "ja": {
     "summary": "ChatGPTやClaudeの上限に達しても、予備のプロバイダーで続けられ、リセット後に元へ戻せます。IrisとSacSharkが、それぞれ自分の声で話すようになりました。",
     "items": [
@@ -5615,26 +5829,26 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Cuando se agota tu límite de ChatGPT o Claude, puedes continuar con un proveedor de respaldo y volver cuando se restablezca. Iris y SacShark ahora tienen cada uno su propia voz.",
+   "tw": {
+    "summary": "ChatGPT 或 Claude 的額度用完時，可以改用免費平台接著做，恢復後自動換回。Iris 和 SacShark 現在各有各的聲音。",
     "items": [
-     "Si tu límite de ChatGPT o Claude se agota a mitad de una tarea, SacShark te pregunta si quieres continuar con un proveedor gratuito del que tengas una clave (TokenHub, ModelScope o Model Studio). Se le pasa la conversación anterior, y SacShark vuelve al de antes cuando se restablece tu límite.",
-     "Para que no te pregunte cada vez, activa el cambio automático en Configuración → Servicio de IA.",
-     "En la interfaz en chino, la pantalla principal y Configuración sugieren agregar otro proveedor gratuito cuando tienes uno o ninguno. El servicio de IA que usas no cambia.",
-     "En la interfaz en chino, cuando se agota toda la cuota gratuita, puedes configurar otro proveedor gratuito desde el mensaje y continuar la tarea.",
-     "Iris y SacShark ahora usan voces locales distintas. Si ya habías descargado la voz local, se descargan automáticamente unos 8 MB más.",
-     "La voz local ahora dice “SacShark” de corrido, sin una pausa en medio.",
-     "Con Fable, el anillo, el borde del avatar y el texto que indica que está trabajando ahora tienen un acabado dorado en movimiento.",
-     "Corrección: el anillo alrededor del avatar quedaba un poco descentrado en ventanas estrechas."
+     "ChatGPT 或 Claude 的額度用完、工作停在一半時，會詢問是否改用已接好的免費平台（騰訊雲、魔搭或百煉）接著做。同意後，之前的對話會一起交給它，額度恢復後自動換回。",
+     "不想每次都確認，可以在設定 →「AI 服務」裡改為自動切換。",
+     "還沒有接免費平台，或只接了一家時，主介面和設定會建議再接一家，點一下就開始引導。正在使用的 AI 服務不會改變。",
+     "所有免費額度都用完時，可以直接從提示裡再開通一家，開通後接著做剛才的工作。",
+     "Iris 和 SacShark 各用各的本機語音。已經下載過本機語音的，會自動補下載約 8 MB。",
+     "本機語音唸「SacShark」更連貫，不再中間停頓。",
+     "使用 Fable 時，頭像外環、頭像邊緣和「正在執行」換成了流動的金色。",
+     "修正：視窗較窄時，頭像外環略微偏離中心。"
     ],
     "top": [
      [
-      "¿Sin cuota? Otra IA toma el relevo",
-      "Un proveedor que ya conectaste recibe la conversación hasta que se restablezca tu límite."
+      "額度用完，換一家接著做",
+      "換到你接好的另一家，對話一起帶過去，恢復後換回。"
      ],
      [
-      "Iris y SacShark, cada uno con su voz",
-      "Ambas se generan en tu computadora."
+      "Iris 和 SacShark 各有各的聲音",
+      "都在你的電腦上合成。"
      ]
     ]
    },
@@ -5660,7 +5874,12 @@
       "Toutes deux générées sur votre ordinateur."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 243836863,
+    "mac": 312159154
+   },
+   "zhDate": "2026-12-17"
   },
   {
    "v": "0.3.1",
@@ -5711,34 +5930,29 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "重做了首次使用的引導：一步步選好助理、執行方式和聲音，連接 AI 後還有可以直接試的例子。各頁面的文字更簡潔，朗讀只唸要點。",
+   "es": {
+    "summary": "Una nueva guía de inicio: elige paso a paso tu asistente, cómo se ejecutan las tareas y una voz, y prueba algunos ejemplos listos cuando la IA esté conectada. Los textos de toda la app son más cortos, y Leer en voz alta ahora solo dice lo principal.",
     "items": [
-     "首次使用時，會依次選擇語言、助理、執行方式和是否開啟語音，每一步都可以之後再改。",
-     "還沒連接 AI 就發訊息時，會帶你去連接，寫好的內容留在輸入框裡，連好後點傳送即可。連接後會給出幾個可以直接試的例子。",
-     "設定重新分成五類，每項只留一句說明，其餘內容點「詳情」查看。選擇 AI 服務時，按已有帳戶、免費額度和按量付費分組，已儲存 Key 的會標出來。",
-     "朗讀只唸一兩句要點，不再唸整段；較長的回覆下方會寫出要唸的那句。回覆旁的「聽」改名為「朗讀」，沒開語音時也能點。開著語音時，工作做完也會說一聲。",
-     "回覆裡的加粗、列表、表格、程式碼和連結會按格式顯示。",
-     "下載本機語音和語音辨識模型時，頂部會顯示進度。本機語音可以暫停、繼續，沒下載完會說明原因。",
-     "手機開啟時如果連不上電腦，會顯示原因和處理辦法，連上後自動開啟，不再反覆載入。",
-     "會話頁、選擇助理等頁面和主介面統一了樣式。Windows 上的英文和程式碼換了更清晰的字型。",
-     "記憶、資源、使用入門等處補充了說明，提示可以一條一條關閉。",
-     "衛星雲圖補齊了太平洋中部缺少的一塊，切換也更快。",
-     "首次使用的預設音量調低到 55。以前開著語音的，音量不變。",
-     "沒有上傳頭像的助理，會用名字的第一個字作頭像。"
+     "La primera vez que abres SacShark, eliges el idioma, el asistente, cómo se ejecutan las tareas y si quieres activar la voz. Puedes cambiar cada opción más adelante.",
+     "Si envías un mensaje antes de conectar un servicio de IA, SacShark te lleva a conectar uno y conserva tu texto en el cuadro de mensaje. Una vez conectado, verás algunos ejemplos para probar.",
+     "Configuración ahora tiene cinco grupos, con una línea por opción; selecciona Detalles para ver más. Los servicios de IA se agrupan en cuenta existente, cuota gratuita y pago por uso, y los que tienen una clave guardada aparecen marcados.",
+     "La lectura en voz alta ahora dice una o dos frases con lo principal en lugar de toda la respuesta. Las respuestas más largas muestran la frase que se va a leer. El botón Escuchar ahora se llama Leer en voz alta y funciona aunque la voz esté desactivada. Con la voz activada, también oyes una frase corta cuando termina una tarea.",
+     "Las negritas, listas, tablas, código y enlaces de las respuestas ahora se muestran con formato.",
+     "El progreso de descarga de la voz local y del modelo de reconocimiento de voz se muestra en la parte superior. Puedes pausar y reanudar la voz local, y si una descarga no termina, verás el motivo.",
+     "Si tu teléfono no puede conectarse con la computadora, ahora muestra por qué y qué hacer, y se abre solo cuando hay conexión, en lugar de cargar una y otra vez.",
+     "La página de sesiones y el selector de asistente ahora tienen el mismo estilo que la pantalla principal. El texto en inglés y el código se leen mejor en Windows.",
+     "Memoria, Recursos y Primeros pasos ahora explican para qué sirven, y los consejos se pueden cerrar uno por uno.",
+     "El mapa de nubes por satélite ya no tiene un hueco en el Pacífico central, y cambiar de vista es más rápido.",
+     "El volumen predeterminado para usuarios nuevos ahora es 55. Si ya tenías la voz activada, tu volumen no cambia.",
+     "Los asistentes sin imagen ahora muestran la primera letra de su nombre."
     ],
     "top": [
      [
-      "新的首次使用引導",
-      "一步一步選好，連上 AI 就能試。"
+      "Una nueva guía de inicio",
+      "Elige paso a paso y pruébalo cuando la IA esté conectada."
      ]
     ]
    },
-   "size": {
-    "win": 243291905,
-    "mac": 311604777
-   },
-   "zhDate": "2026-12-17",
    "ja": {
     "summary": "初回の案内を新しくしました。アシスタント、タスクの進め方、声を順番に選び、AIを接続したら用意された例をすぐに試せます。アプリ全体の文章を短くし、読み上げは要点だけになりました。",
     "items": [
@@ -5785,26 +5999,26 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Una nueva guía de inicio: elige paso a paso tu asistente, cómo se ejecutan las tareas y una voz, y prueba algunos ejemplos listos cuando la IA esté conectada. Los textos de toda la app son más cortos, y Leer en voz alta ahora solo dice lo principal.",
+   "tw": {
+    "summary": "重做了首次使用的引導：一步步選好助理、執行方式和聲音，連接 AI 後還有可以直接試的例子。各頁面的文字更簡潔，朗讀只唸要點。",
     "items": [
-     "La primera vez que abres SacShark, eliges el idioma, el asistente, cómo se ejecutan las tareas y si quieres activar la voz. Puedes cambiar cada opción más adelante.",
-     "Si envías un mensaje antes de conectar un servicio de IA, SacShark te lleva a conectar uno y conserva tu texto en el cuadro de mensaje. Una vez conectado, verás algunos ejemplos para probar.",
-     "Configuración ahora tiene cinco grupos, con una línea por opción; selecciona Detalles para ver más. Los servicios de IA se agrupan en cuenta existente, cuota gratuita y pago por uso, y los que tienen una clave guardada aparecen marcados.",
-     "La lectura en voz alta ahora dice una o dos frases con lo principal en lugar de toda la respuesta. Las respuestas más largas muestran la frase que se va a leer. El botón Escuchar ahora se llama Leer en voz alta y funciona aunque la voz esté desactivada. Con la voz activada, también oyes una frase corta cuando termina una tarea.",
-     "Las negritas, listas, tablas, código y enlaces de las respuestas ahora se muestran con formato.",
-     "El progreso de descarga de la voz local y del modelo de reconocimiento de voz se muestra en la parte superior. Puedes pausar y reanudar la voz local, y si una descarga no termina, verás el motivo.",
-     "Si tu teléfono no puede conectarse con la computadora, ahora muestra por qué y qué hacer, y se abre solo cuando hay conexión, en lugar de cargar una y otra vez.",
-     "La página de sesiones y el selector de asistente ahora tienen el mismo estilo que la pantalla principal. El texto en inglés y el código se leen mejor en Windows.",
-     "Memoria, Recursos y Primeros pasos ahora explican para qué sirven, y los consejos se pueden cerrar uno por uno.",
-     "El mapa de nubes por satélite ya no tiene un hueco en el Pacífico central, y cambiar de vista es más rápido.",
-     "El volumen predeterminado para usuarios nuevos ahora es 55. Si ya tenías la voz activada, tu volumen no cambia.",
-     "Los asistentes sin imagen ahora muestran la primera letra de su nombre."
+     "首次使用時，會依次選擇語言、助理、執行方式和是否開啟語音，每一步都可以之後再改。",
+     "還沒連接 AI 就發訊息時，會帶你去連接，寫好的內容留在輸入框裡，連好後點傳送即可。連接後會給出幾個可以直接試的例子。",
+     "設定重新分成五類，每項只留一句說明，其餘內容點「詳情」查看。選擇 AI 服務時，按已有帳戶、免費額度和按量付費分組，已儲存 Key 的會標出來。",
+     "朗讀只唸一兩句要點，不再唸整段；較長的回覆下方會寫出要唸的那句。回覆旁的「聽」改名為「朗讀」，沒開語音時也能點。開著語音時，工作做完也會說一聲。",
+     "回覆裡的加粗、列表、表格、程式碼和連結會按格式顯示。",
+     "下載本機語音和語音辨識模型時，頂部會顯示進度。本機語音可以暫停、繼續，沒下載完會說明原因。",
+     "手機開啟時如果連不上電腦，會顯示原因和處理辦法，連上後自動開啟，不再反覆載入。",
+     "會話頁、選擇助理等頁面和主介面統一了樣式。Windows 上的英文和程式碼換了更清晰的字型。",
+     "記憶、資源、使用入門等處補充了說明，提示可以一條一條關閉。",
+     "衛星雲圖補齊了太平洋中部缺少的一塊，切換也更快。",
+     "首次使用的預設音量調低到 55。以前開著語音的，音量不變。",
+     "沒有上傳頭像的助理，會用名字的第一個字作頭像。"
     ],
     "top": [
      [
-      "Una nueva guía de inicio",
-      "Elige paso a paso y pruébalo cuando la IA esté conectada."
+      "新的首次使用引導",
+      "一步一步選好，連上 AI 就能試。"
      ]
     ]
    },
@@ -5830,7 +6044,12 @@
       "Choisissez pas à pas, puis essayez dès que l’IA est connectée."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 243291905,
+    "mac": 311604777
+   },
+   "zhDate": "2026-12-17"
   },
   {
    "v": "0.3.0",
@@ -5885,36 +6104,31 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "新增本機語音：SacShark 用自己的聲音在你的電腦上說話，不用連網。還可以重聽最近 7 天的回覆，也可以設成說完放開就傳送。",
+   "es": {
+    "summary": "Nueva voz local: SacShark habla con su propia voz, generada en tu computadora y sin internet. También puedes volver a escuchar las respuestas de los últimos 7 días y elegir que tu mensaje se envíe en cuanto sueltas “Mantén presionado para hablar”.",
     "items": [
-     "新增本機語音：SacShark 有了自己的聲音，直接在你的電腦上合成，下載好以後不需要連網。只有本機語音出錯，或電腦正忙時你自己點了「聽」，才會臨時改用線上語音，把要唸的文字傳給微軟。需要另外下載約 1.3 GB，說話時占用 2–4 GB 記憶體，幾分鐘沒出聲就會退出並讓出記憶體。也可以繼續用線上語音。內建聲音的角色不受影響。",
-     "第一次開啟語音時，會先讓你試聽並調好音量，再選擇聲音。",
-     "電腦忙的時候（玩遊戲、跑圖、訓練），本機語音會自動讓位，只放一句錄好的短提示音並發通知。定好的提醒會趁空閒提前做好聲音，到點照樣能唸出來。也可以在設定裡選「忙時也用」。",
-     "每條回覆旁邊多了「聽」，最近 7 天的回覆都可以隨時重聽。聲音只存在你的電腦上，清空對話時一起刪除。",
-     "只在你正在用的裝置上唸。手機問完就鎖屏的話，先等 20 秒，再換到正在用的電腦；都沒人在用時，回覆只發通知，不會在沒人的房間裡出聲；你自己定的提醒照常在電腦上唸。記會議時不出聲；關掉顯示器後也不出聲，只有叫你起床的提醒例外。",
-     "新設定「按住說話，放開後」：可以選「直接傳送」，不用再點一下，上滑再放手可以取消。預設仍然是填入輸入框。",
-     "新設定「邊說邊準備」（預設開啟）：放開直接傳送，或在電腦上按住按鍵說話時，你一停頓就先判斷要做什麼，放開後回應更快。放開前不會動手做任何事。會多用一點 AI 額度；如果最後取消，說過的文字可能已經傳給了你選擇的 AI 服務。",
-     "新增可選的「蜂群思考動畫」，在「設定 → 介面與語言」裡可以預覽和開啟。淺色外觀下的思考動畫也更清楚。",
-     "充滿提醒：Windows 上的羅技無線裝置（開著 G HUB、線還插著時），以及 Mac 上的 AirPods 充電盒，充滿時提醒一次。Mac 上AirPods 不在旁邊、只收到充電盒時，也會顯示充電盒電量。",
-     "「陪伴提醒」改名為「日常提醒」，提醒的措辭更簡潔。"
+     "Voz local: SacShark ahora tiene su propia voz, generada en tu computadora. Una vez descargada, funciona sin conexión. La voz en línea, que envía a Microsoft el texto que se va a leer, solo se usa si la voz local falla o si presionas Escuchar mientras tu computadora está ocupada. Es una descarga aparte de alrededor de 1.3 GB, usa 2–4 GB de memoria al hablar y la libera tras unos minutos en silencio. La voz en línea sigue disponible, y los personajes con voz propia no cambian.",
+     "La primera vez que activas la voz, puedes ajustar un volumen cómodo y escuchar las voces antes de elegir.",
+     "Cuando tu computadora está ocupada (juegos, generación de imágenes, entrenamiento), la voz local cede el paso: recibes una frase corta pregrabada y una notificación. Los recordatorios se preparan con anticipación, así que se pueden leer completos. También puedes elegir usarla aunque la computadora esté ocupada.",
+     "Las respuestas ahora tienen un botón Escuchar para volver a oír cualquiera de los últimos 7 días. El audio se queda en tu computadora y se elimina cuando borras la conversación.",
+     "Las respuestas se leen solo en el dispositivo que estás usando. Si preguntas desde el teléfono y lo bloqueas, SacShark espera 20 segundos y pasa a la computadora que estés usando. Si no hay nadie, las respuestas solo envían una notificación, pero los recordatorios que programaste sí se leen en la computadora. No suena mientras graba una reunión ni después de que le pides apagar la pantalla, salvo los recordatorios para despertarte.",
+     "Nueva opción, “Al soltar Mantén presionado para hablar”: elige Enviar para ahorrarte un toque, y desliza hacia arriba antes de soltar para cancelar. De forma predeterminada, el texto se sigue colocando en el cuadro.",
+     "Nueva opción, “Comprensión anticipada” (activada de forma predeterminada): si tus palabras se envían al soltar, o si mantienes presionada la tecla para hablar en la computadora, basta una pausa para que empiece a interpretar lo que quieres, así la respuesta llega antes. No hace nada hasta que sueltas. Consume un poco más de tu cuota de IA, y lo que canceles después puede haber llegado ya a tu proveedor de IA.",
+     "Animación de enjambre opcional al pensar: mírala y actívala en Configuración → Pantalla e idioma. La animación al pensar también se ve mejor en el tema claro.",
+     "Avisos de carga completa: se te avisa una vez cuando un dispositivo inalámbrico Logitech (en Windows, con G HUB abierto y el cable aún conectado) o el estuche de tus AirPods (en Mac) está cargado. En Mac, la batería del estuche también se muestra cuando los audífonos no están cerca.",
+     "La opción “Cuida de mí” ahora se llama “Recordatorios diarios”, con textos más cortos y sencillos."
     ],
     "top": [
      [
-      "SacShark 開口說話了",
-      "聲音在你的電腦上合成，不用連網。"
+      "SacShark tiene voz",
+      "Generada en tu computadora, sin internet."
      ],
      [
-      "回覆可以重聽",
-      "最近 7 天的都在。"
+      "Vuelve a escuchar",
+      "Las respuestas de los últimos 7 días."
      ]
     ]
    },
-   "size": {
-    "win": 243277036,
-    "mac": 311593994
-   },
-   "zhDate": "2026-12-17",
    "ja": {
     "summary": "ローカル音声を追加しました。SacSharkが自分の声で話します。音声はパソコン上で作られ、インターネットは不要です。直近7日間の返信を聞き直せるほか、「長押しで話す」を離すとすぐに送信する設定も選べます。",
     "items": [
@@ -5965,28 +6179,28 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Nueva voz local: SacShark habla con su propia voz, generada en tu computadora y sin internet. También puedes volver a escuchar las respuestas de los últimos 7 días y elegir que tu mensaje se envíe en cuanto sueltas “Mantén presionado para hablar”.",
+   "tw": {
+    "summary": "新增本機語音：SacShark 用自己的聲音在你的電腦上說話，不用連網。還可以重聽最近 7 天的回覆，也可以設成說完放開就傳送。",
     "items": [
-     "Voz local: SacShark ahora tiene su propia voz, generada en tu computadora. Una vez descargada, funciona sin conexión. La voz en línea, que envía a Microsoft el texto que se va a leer, solo se usa si la voz local falla o si presionas Escuchar mientras tu computadora está ocupada. Es una descarga aparte de alrededor de 1.3 GB, usa 2–4 GB de memoria al hablar y la libera tras unos minutos en silencio. La voz en línea sigue disponible, y los personajes con voz propia no cambian.",
-     "La primera vez que activas la voz, puedes ajustar un volumen cómodo y escuchar las voces antes de elegir.",
-     "Cuando tu computadora está ocupada (juegos, generación de imágenes, entrenamiento), la voz local cede el paso: recibes una frase corta pregrabada y una notificación. Los recordatorios se preparan con anticipación, así que se pueden leer completos. También puedes elegir usarla aunque la computadora esté ocupada.",
-     "Las respuestas ahora tienen un botón Escuchar para volver a oír cualquiera de los últimos 7 días. El audio se queda en tu computadora y se elimina cuando borras la conversación.",
-     "Las respuestas se leen solo en el dispositivo que estás usando. Si preguntas desde el teléfono y lo bloqueas, SacShark espera 20 segundos y pasa a la computadora que estés usando. Si no hay nadie, las respuestas solo envían una notificación, pero los recordatorios que programaste sí se leen en la computadora. No suena mientras graba una reunión ni después de que le pides apagar la pantalla, salvo los recordatorios para despertarte.",
-     "Nueva opción, “Al soltar Mantén presionado para hablar”: elige Enviar para ahorrarte un toque, y desliza hacia arriba antes de soltar para cancelar. De forma predeterminada, el texto se sigue colocando en el cuadro.",
-     "Nueva opción, “Comprensión anticipada” (activada de forma predeterminada): si tus palabras se envían al soltar, o si mantienes presionada la tecla para hablar en la computadora, basta una pausa para que empiece a interpretar lo que quieres, así la respuesta llega antes. No hace nada hasta que sueltas. Consume un poco más de tu cuota de IA, y lo que canceles después puede haber llegado ya a tu proveedor de IA.",
-     "Animación de enjambre opcional al pensar: mírala y actívala en Configuración → Pantalla e idioma. La animación al pensar también se ve mejor en el tema claro.",
-     "Avisos de carga completa: se te avisa una vez cuando un dispositivo inalámbrico Logitech (en Windows, con G HUB abierto y el cable aún conectado) o el estuche de tus AirPods (en Mac) está cargado. En Mac, la batería del estuche también se muestra cuando los audífonos no están cerca.",
-     "La opción “Cuida de mí” ahora se llama “Recordatorios diarios”, con textos más cortos y sencillos."
+     "新增本機語音：SacShark 有了自己的聲音，直接在你的電腦上合成，下載好以後不需要連網。只有本機語音出錯，或電腦正忙時你自己點了「聽」，才會臨時改用線上語音，把要唸的文字傳給微軟。需要另外下載約 1.3 GB，說話時占用 2–4 GB 記憶體，幾分鐘沒出聲就會退出並讓出記憶體。也可以繼續用線上語音。內建聲音的角色不受影響。",
+     "第一次開啟語音時，會先讓你試聽並調好音量，再選擇聲音。",
+     "電腦忙的時候（玩遊戲、跑圖、訓練），本機語音會自動讓位，只放一句錄好的短提示音並發通知。定好的提醒會趁空閒提前做好聲音，到點照樣能唸出來。也可以在設定裡選「忙時也用」。",
+     "每條回覆旁邊多了「聽」，最近 7 天的回覆都可以隨時重聽。聲音只存在你的電腦上，清空對話時一起刪除。",
+     "只在你正在用的裝置上唸。手機問完就鎖屏的話，先等 20 秒，再換到正在用的電腦；都沒人在用時，回覆只發通知，不會在沒人的房間裡出聲；你自己定的提醒照常在電腦上唸。記會議時不出聲；關掉顯示器後也不出聲，只有叫你起床的提醒例外。",
+     "新設定「按住說話，放開後」：可以選「直接傳送」，不用再點一下，上滑再放手可以取消。預設仍然是填入輸入框。",
+     "新設定「邊說邊準備」（預設開啟）：放開直接傳送，或在電腦上按住按鍵說話時，你一停頓就先判斷要做什麼，放開後回應更快。放開前不會動手做任何事。會多用一點 AI 額度；如果最後取消，說過的文字可能已經傳給了你選擇的 AI 服務。",
+     "新增可選的「蜂群思考動畫」，在「設定 → 介面與語言」裡可以預覽和開啟。淺色外觀下的思考動畫也更清楚。",
+     "充滿提醒：Windows 上的羅技無線裝置（開著 G HUB、線還插著時），以及 Mac 上的 AirPods 充電盒，充滿時提醒一次。Mac 上AirPods 不在旁邊、只收到充電盒時，也會顯示充電盒電量。",
+     "「陪伴提醒」改名為「日常提醒」，提醒的措辭更簡潔。"
     ],
     "top": [
      [
-      "SacShark tiene voz",
-      "Generada en tu computadora, sin internet."
+      "SacShark 開口說話了",
+      "聲音在你的電腦上合成，不用連網。"
      ],
      [
-      "Vuelve a escuchar",
-      "Las respuestas de los últimos 7 días."
+      "回覆可以重聽",
+      "最近 7 天的都在。"
      ]
     ]
    },
@@ -6014,7 +6228,12 @@
       "Les réponses des 7 derniers jours."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 243277036,
+    "mac": 311593994
+   },
+   "zhDate": "2026-12-17"
   },
   {
    "v": "0.2.9",
@@ -6070,37 +6289,31 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "新增會議和課堂記錄：邊聽邊轉成文字，結束後整理出摘要和待辦。手機存取全程加密，打不開時可以換一個網址。",
+   "es": {
+    "summary": "Nuevo: notas de reuniones y clases, con transcripción en vivo y, al final, un resumen con pendientes. El acceso desde el teléfono ahora tiene cifrado de extremo a extremo, y puedes cambiar a otra dirección si no abre.",
     "items": [
-     "新增會議和課堂記錄（Windows）：在「工作 → 記會議 / 聽課」裡點開始，或者說「開始記會議」「幫我聽課」，就會把說的話即時轉成文字，並隨時整理要點。結束後自動寫好摘要和待辦。",
-     "線上會議會同時記錄電腦裡的聲音和你的麥克風，分成「對方」和「我」；線下會議和上課只記錄麥克風聽到的內容。是哪一種會自動判斷，分不清時會問你。",
-     "可以設定提醒詞，例如你的名字或「考試」。有人提到時會彈通知、推送到手機，並告訴你剛才在講什麼。記錄中或結束後，都可以直接問助理會上說了什麼。",
-     "會議記錄只儲存文字，不儲存錄音；整理要點時，文字會傳給你選擇的 AI 服務。語音辨識會有錯字，名字和數字請核對。開始前請先告訴在場的人。",
-     "手機存取全程加密：通過公共通道連接時，手機和電腦之間的聊天、語音、圖片和檔案都是端對端加密的，負責轉發的服務看不到內容。升級後，用 Cloudflare 網址連接的手機需要重新掃一次碼。",
-     "手機打不開網址時，可以點「手機打不開？換一個網址」改用備用通道 srv.us。備用網址固定不變，電腦重新啟動後也不用重新掃 QR Code。",
-     "QR Code 會等網址確認能開啟後再顯示，不會再掃到一個還沒生效的網址。",
-     "Mac 可以顯示附近 AirPods 的電量。充電盒剩餘電量不夠把耳機充滿時會提醒你。",
-     "網路較慢時，從手機傳大檔案不會再因為超過 5 分鐘而中斷；從手機播放電腦上的影片時可以拖曳進度。",
-     "中文版名稱更新為「SacShark 口袋鯊魚」，視窗標題、系統匣圖示和 Windows 系統通知都會這樣顯示。",
-     "修正開啟手機存取時，異常的網路請求可能讓軟體意外退出的問題；解除所有已配對裝置後，正在連接的手機現在會立即斷開。"
+     "Notas de reuniones y clases (Windows): empieza desde Tareas → Notas de reunión, o di “toma notas de la reunión” o “graba esta clase”. Lo que se dice se transcribe en vivo, con puntos clave sobre la marcha, y al terminar recibes un resumen y los pendientes.",
+     "En las reuniones en línea se graban el sonido de tu computadora y tu micrófono, identificados como “Otros” y “Yo”. En las reuniones presenciales y las clases, solo se graba lo que capta el micrófono. Detecta de cuál se trata y te pregunta si no está claro.",
+     "Define palabras de alerta, como tu nombre o “examen”. Cuando alguien dice una, recibes una notificación en la computadora y el teléfono con lo que se estaba hablando. Puedes preguntarle al asistente qué se dijo en cualquier momento, durante la reunión o después.",
+     "Solo se guarda texto, nunca audio. Para extraer los puntos clave, el texto se envía al servicio de IA que elegiste. El reconocimiento de voz comete errores, así que revisa los nombres y los números. Avisa a todos los presentes antes de empezar.",
+     "El acceso desde el teléfono tiene cifrado de extremo a extremo: cuando se usa el relay público, el servicio que retransmite los datos no puede leer los chats, la voz, las imágenes ni los archivos entre tu teléfono y tu computadora. Después de actualizar, los teléfonos que se conectan mediante Cloudflare deben escanear el código QR una vez más.",
+     "Si la dirección no abre en tu teléfono, usa “¿No abre en tu teléfono? Prueba otra dirección” para cambiar a un relay de respaldo, srv.us. Su dirección nunca cambia, así que no hay que volver a escanear después de reiniciar.",
+     "El código QR ahora aparece solo cuando se confirma que la dirección abre, así no escaneas una que todavía no funciona.",
+     "En Mac se muestra la batería de los AirPods cercanos, con un aviso cuando al estuche no le queda carga suficiente para llenar los audífonos.",
+     "Las subidas grandes desde el teléfono ya no se detienen a los 5 minutos en redes lentas, y puedes adelantar o retroceder en los videos que reproduces desde tu computadora.",
+     "Corrección: algunas solicitudes de red con formato incorrecto podían cerrar la app mientras el acceso desde el teléfono estaba activado. Además, al desvincular todos los dispositivos ahora también se desconectan los teléfonos conectados en ese momento."
     ],
     "top": [
      [
-      "會議和課堂記錄",
-      "邊說邊出文字，結束後寫好紀要和待辦（Windows）。"
+      "Notas de reuniones y clases",
+      "Transcripción en vivo y luego notas y pendientes (Windows)."
      ],
      [
-      "手機存取全程加密",
-      "負責轉發的服務看不到內容。"
+      "Acceso cifrado desde el teléfono",
+      "De extremo a extremo: el relay no puede leer lo que pasa por él."
      ]
     ]
    },
-   "size": {
-    "win": 242728749,
-    "mac": 311036242
-   },
-   "zhDate": "2026-12-17",
    "ja": {
     "summary": "新機能：会議と授業の記録。リアルタイムで文字に起こし、終了後にまとめとToDoを作成します。スマートフォンからのアクセスはエンドツーエンドで暗号化され、開けないときは別のアドレスに切り替えられます。",
     "items": [
@@ -6151,28 +6364,29 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Nuevo: notas de reuniones y clases, con transcripción en vivo y, al final, un resumen con pendientes. El acceso desde el teléfono ahora tiene cifrado de extremo a extremo, y puedes cambiar a otra dirección si no abre.",
+   "tw": {
+    "summary": "新增會議和課堂記錄：邊聽邊轉成文字，結束後整理出摘要和待辦。手機存取全程加密，打不開時可以換一個網址。",
     "items": [
-     "Notas de reuniones y clases (Windows): empieza desde Tareas → Notas de reunión, o di “toma notas de la reunión” o “graba esta clase”. Lo que se dice se transcribe en vivo, con puntos clave sobre la marcha, y al terminar recibes un resumen y los pendientes.",
-     "En las reuniones en línea se graban el sonido de tu computadora y tu micrófono, identificados como “Otros” y “Yo”. En las reuniones presenciales y las clases, solo se graba lo que capta el micrófono. Detecta de cuál se trata y te pregunta si no está claro.",
-     "Define palabras de alerta, como tu nombre o “examen”. Cuando alguien dice una, recibes una notificación en la computadora y el teléfono con lo que se estaba hablando. Puedes preguntarle al asistente qué se dijo en cualquier momento, durante la reunión o después.",
-     "Solo se guarda texto, nunca audio. Para extraer los puntos clave, el texto se envía al servicio de IA que elegiste. El reconocimiento de voz comete errores, así que revisa los nombres y los números. Avisa a todos los presentes antes de empezar.",
-     "El acceso desde el teléfono tiene cifrado de extremo a extremo: cuando se usa el relay público, el servicio que retransmite los datos no puede leer los chats, la voz, las imágenes ni los archivos entre tu teléfono y tu computadora. Después de actualizar, los teléfonos que se conectan mediante Cloudflare deben escanear el código QR una vez más.",
-     "Si la dirección no abre en tu teléfono, usa “¿No abre en tu teléfono? Prueba otra dirección” para cambiar a un relay de respaldo, srv.us. Su dirección nunca cambia, así que no hay que volver a escanear después de reiniciar.",
-     "El código QR ahora aparece solo cuando se confirma que la dirección abre, así no escaneas una que todavía no funciona.",
-     "En Mac se muestra la batería de los AirPods cercanos, con un aviso cuando al estuche no le queda carga suficiente para llenar los audífonos.",
-     "Las subidas grandes desde el teléfono ya no se detienen a los 5 minutos en redes lentas, y puedes adelantar o retroceder en los videos que reproduces desde tu computadora.",
-     "Corrección: algunas solicitudes de red con formato incorrecto podían cerrar la app mientras el acceso desde el teléfono estaba activado. Además, al desvincular todos los dispositivos ahora también se desconectan los teléfonos conectados en ese momento."
+     "新增會議和課堂記錄（Windows）：在「工作 → 記會議 / 聽課」裡點開始，或者說「開始記會議」「幫我聽課」，就會把說的話即時轉成文字，並隨時整理要點。結束後自動寫好摘要和待辦。",
+     "線上會議會同時記錄電腦裡的聲音和你的麥克風，分成「對方」和「我」；線下會議和上課只記錄麥克風聽到的內容。是哪一種會自動判斷，分不清時會問你。",
+     "可以設定提醒詞，例如你的名字或「考試」。有人提到時會彈通知、推送到手機，並告訴你剛才在講什麼。記錄中或結束後，都可以直接問助理會上說了什麼。",
+     "會議記錄只儲存文字，不儲存錄音；整理要點時，文字會傳給你選擇的 AI 服務。語音辨識會有錯字，名字和數字請核對。開始前請先告訴在場的人。",
+     "手機存取全程加密：通過公共通道連接時，手機和電腦之間的聊天、語音、圖片和檔案都是端對端加密的，負責轉發的服務看不到內容。升級後，用 Cloudflare 網址連接的手機需要重新掃一次碼。",
+     "手機打不開網址時，可以點「手機打不開？換一個網址」改用備用通道 srv.us。備用網址固定不變，電腦重新啟動後也不用重新掃 QR Code。",
+     "QR Code 會等網址確認能開啟後再顯示，不會再掃到一個還沒生效的網址。",
+     "Mac 可以顯示附近 AirPods 的電量。充電盒剩餘電量不夠把耳機充滿時會提醒你。",
+     "網路較慢時，從手機傳大檔案不會再因為超過 5 分鐘而中斷；從手機播放電腦上的影片時可以拖曳進度。",
+     "中文版名稱更新為「SacShark 口袋鯊魚」，視窗標題、系統匣圖示和 Windows 系統通知都會這樣顯示。",
+     "修正開啟手機存取時，異常的網路請求可能讓軟體意外退出的問題；解除所有已配對裝置後，正在連接的手機現在會立即斷開。"
     ],
     "top": [
      [
-      "Notas de reuniones y clases",
-      "Transcripción en vivo y luego notas y pendientes (Windows)."
+      "會議和課堂記錄",
+      "邊說邊出文字，結束後寫好紀要和待辦（Windows）。"
      ],
      [
-      "Acceso cifrado desde el teléfono",
-      "De extremo a extremo: el relay no puede leer lo que pasa por él."
+      "手機存取全程加密",
+      "負責轉發的服務看不到內容。"
      ]
     ]
    },
@@ -6200,7 +6414,12 @@
       "Le relais ne peut pas lire ce qui transite."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 242728749,
+    "mac": 311036242
+   },
+   "zhDate": "2026-12-17"
   },
   {
    "v": "0.2.8",
@@ -6256,37 +6475,31 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "讓助理修改軟體本身更放心了：改完自動重新啟動，出錯自動恢復；軟體更新時，你的改動會自動保留。",
+   "es": {
+    "summary": "Personalizar la propia app ahora es más seguro: se reinicia sola, se recupera si algo falla y conserva tus cambios al actualizar.",
     "items": [
-     "助理修改軟體的程式碼後，軟體會自動重新啟動並啟用改動，不用手動重開。改動後的程式如果無法啟動，會自動換回上一份能用的版本，並在主介面說明原因。",
-     "軟體更新時，你對程式的改動會自動加到新版。如果新版修改了同樣的位置、無法自動合併，會先使用官方原版並完整儲存你的改動，可以一鍵讓助理按記錄重做。",
-     "自訂過的主介面、選單和記憶頁，更新時也會自動合併新版的改動，不再只能在新版和自己的版本之間二選一。",
-     "「設定 → 版本」會顯示你改動過的檔案數量，可隨時切換到官方原版或重新啟用改動。介面無法開啟時，也可以從系統匣圖示的右鍵選單切換。",
-     "首次使用時，騰訊雲（一次性大額度）和魔搭（每天贈送）並列推薦，可任選一家或都開通，額度會自動配合使用。",
-     "新增阿里雲百煉的開通引導，其中單獨一步帶你一鍵開啟「免費額度用完即停」，確認後才會連接，避免額度用完後扣費。DeepSeek、Kimi 和智譜也有了取得 Key 的引導，並註明需要充值。",
-     "百煉的用量由軟體自行統計，某個模型快用到 100 萬 Token 時會提前更換。以後新增的模型，需要你確認開關已開啟才會啟用。額度用完後仍想繼續使用的，可在設定裡選擇按量付費。",
-     "同時儲存了魔搭和其他平台的 Key 時，簡單工作會優先使用魔搭當天贈送的額度，把一次性的額度留給較難的工作。",
-     "更新更安全：新版本要核對作者的數位簽章，簽署不對就不會安裝，正在用的版本不受影響。",
-     "改善 API Key 的儲存。換到新電腦後需要重新填一次。",
-     "自動模式下，碰到更多存放密碼和登入資訊的檔案會先問你，包括本軟體自己存 Key 的檔案。"
+     "Cuando el asistente cambia el código de la app, esta se reinicia sola y aplica los cambios. Si el programa modificado no puede iniciarse, vuelve a la última copia que funcionaba y explica el motivo en la pantalla principal.",
+     "Las actualizaciones ahora trasladan a la versión nueva los cambios que hiciste en el programa. Si la versión nueva modificó las mismas partes y no se pueden combinar automáticamente, recibes la versión oficial, tus cambios se guardan completos y con un clic le pides al asistente que los rehaga.",
+     "Los archivos personalizados de la pantalla principal, el menú y la página Memoria también incorporan automáticamente los cambios de la versión nueva, así que ya no tienes que elegir entre la versión nueva y la tuya.",
+     "Configuración → Versión muestra cuántos archivos cambiaste y te permite pasar a la versión oficial o volver a activar tus cambios. Si la interfaz no abre, puedes cambiar desde el menú del ícono de la bandeja, con clic derecho.",
+     "La lista de proveedores de IA ahora agrupa aparte los servicios pensados para usuarios en China y explica por qué, para que quede claro en cuáles puedes registrarte.",
+     "Alibaba Cloud Model Studio es más seguro de usar con su cuota gratuita: se registra el uso de cada modelo y se cambia por otro antes de llegar a 1M de tokens. Los modelos que se agreguen después quedan desactivados hasta que confirmes que “Detener al agotarse la cuota gratuita” está activado, o puedes elegir seguir y pagar.",
+     "Si guardaste claves de ModelScope y de otro proveedor, las tareas sencillas usan primero los créditos diarios de ModelScope.",
+     "Actualizaciones más seguras: las versiones nuevas deben llevar la firma digital del autor. Si no coincide, no se instala nada y tu versión actual no se ve afectada.",
+     "Se mejoró la forma de guardar las claves de API. En una computadora nueva tendrás que ingresarlas otra vez.",
+     "En el modo automático, la app ahora pregunta antes de tocar más archivos que contienen contraseñas o inicios de sesión, incluidos los que usa para guardar tus claves."
     ],
     "top": [
      [
-      "改壞了，自己恢復",
-      "助理改完軟體會自動重新啟動，啟動不了就換回上一版。"
+      "¿Algo falla? Se recupera",
+      "Cuando el asistente cambia la app, se reinicia y, si no puede iniciarse, vuelve atrás."
      ],
      [
-      "你的改動不會丟",
-      "軟體更新時自動帶到新版。"
+      "Conservas tus cambios al actualizar",
+      "Pasan a la versión nueva."
      ]
     ]
    },
-   "size": {
-    "win": 242660465,
-    "mac": 310954031
-   },
-   "zhDate": "2026-12-16",
    "ja": {
     "summary": "アプリ自体のカスタマイズが、より安全になりました。自動で再起動し、問題が起きても復旧し、アップデート後も変更が残ります。",
     "items": [
@@ -6337,28 +6550,29 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Personalizar la propia app ahora es más seguro: se reinicia sola, se recupera si algo falla y conserva tus cambios al actualizar.",
+   "tw": {
+    "summary": "讓助理修改軟體本身更放心了：改完自動重新啟動，出錯自動恢復；軟體更新時，你的改動會自動保留。",
     "items": [
-     "Cuando el asistente cambia el código de la app, esta se reinicia sola y aplica los cambios. Si el programa modificado no puede iniciarse, vuelve a la última copia que funcionaba y explica el motivo en la pantalla principal.",
-     "Las actualizaciones ahora trasladan a la versión nueva los cambios que hiciste en el programa. Si la versión nueva modificó las mismas partes y no se pueden combinar automáticamente, recibes la versión oficial, tus cambios se guardan completos y con un clic le pides al asistente que los rehaga.",
-     "Los archivos personalizados de la pantalla principal, el menú y la página Memoria también incorporan automáticamente los cambios de la versión nueva, así que ya no tienes que elegir entre la versión nueva y la tuya.",
-     "Configuración → Versión muestra cuántos archivos cambiaste y te permite pasar a la versión oficial o volver a activar tus cambios. Si la interfaz no abre, puedes cambiar desde el menú del ícono de la bandeja, con clic derecho.",
-     "La lista de proveedores de IA ahora agrupa aparte los servicios pensados para usuarios en China y explica por qué, para que quede claro en cuáles puedes registrarte.",
-     "Alibaba Cloud Model Studio es más seguro de usar con su cuota gratuita: se registra el uso de cada modelo y se cambia por otro antes de llegar a 1M de tokens. Los modelos que se agreguen después quedan desactivados hasta que confirmes que “Detener al agotarse la cuota gratuita” está activado, o puedes elegir seguir y pagar.",
-     "Si guardaste claves de ModelScope y de otro proveedor, las tareas sencillas usan primero los créditos diarios de ModelScope.",
-     "Actualizaciones más seguras: las versiones nuevas deben llevar la firma digital del autor. Si no coincide, no se instala nada y tu versión actual no se ve afectada.",
-     "Se mejoró la forma de guardar las claves de API. En una computadora nueva tendrás que ingresarlas otra vez.",
-     "En el modo automático, la app ahora pregunta antes de tocar más archivos que contienen contraseñas o inicios de sesión, incluidos los que usa para guardar tus claves."
+     "助理修改軟體的程式碼後，軟體會自動重新啟動並啟用改動，不用手動重開。改動後的程式如果無法啟動，會自動換回上一份能用的版本，並在主介面說明原因。",
+     "軟體更新時，你對程式的改動會自動加到新版。如果新版修改了同樣的位置、無法自動合併，會先使用官方原版並完整儲存你的改動，可以一鍵讓助理按記錄重做。",
+     "自訂過的主介面、選單和記憶頁，更新時也會自動合併新版的改動，不再只能在新版和自己的版本之間二選一。",
+     "「設定 → 版本」會顯示你改動過的檔案數量，可隨時切換到官方原版或重新啟用改動。介面無法開啟時，也可以從系統匣圖示的右鍵選單切換。",
+     "首次使用時，騰訊雲（一次性大額度）和魔搭（每天贈送）並列推薦，可任選一家或都開通，額度會自動配合使用。",
+     "新增阿里雲百煉的開通引導，其中單獨一步帶你一鍵開啟「免費額度用完即停」，確認後才會連接，避免額度用完後扣費。DeepSeek、Kimi 和智譜也有了取得 Key 的引導，並註明需要充值。",
+     "百煉的用量由軟體自行統計，某個模型快用到 100 萬 Token 時會提前更換。以後新增的模型，需要你確認開關已開啟才會啟用。額度用完後仍想繼續使用的，可在設定裡選擇按量付費。",
+     "同時儲存了魔搭和其他平台的 Key 時，簡單工作會優先使用魔搭當天贈送的額度，把一次性的額度留給較難的工作。",
+     "更新更安全：新版本要核對作者的數位簽章，簽署不對就不會安裝，正在用的版本不受影響。",
+     "改善 API Key 的儲存。換到新電腦後需要重新填一次。",
+     "自動模式下，碰到更多存放密碼和登入資訊的檔案會先問你，包括本軟體自己存 Key 的檔案。"
     ],
     "top": [
      [
-      "¿Algo falla? Se recupera",
-      "Cuando el asistente cambia la app, se reinicia y, si no puede iniciarse, vuelve atrás."
+      "改壞了，自己恢復",
+      "助理改完軟體會自動重新啟動，啟動不了就換回上一版。"
      ],
      [
-      "Conservas tus cambios al actualizar",
-      "Pasan a la versión nueva."
+      "你的改動不會丟",
+      "軟體更新時自動帶到新版。"
      ]
     ]
    },
@@ -6386,7 +6600,12 @@
       "Elles sont reportées dans la nouvelle version."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 242660465,
+    "mac": 310954031
+   },
+   "zhDate": "2026-12-16"
   },
   {
    "v": "0.2.7",
@@ -6493,62 +6712,57 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "她會提醒你了：到點叫你、快下雨、坐太久、太晚沒睡。第一次用也更簡單：用 ChatGPT 登入，或按引導開通中國大陸免費額度。",
+   "es": {
+    "summary": "Ahora tu asistente está pendiente de ti: recordatorios con hora, avisos de lluvia y un toque de atención cuando llevas demasiado tiempo sin levantarte o te desvelas. Empezar también es más fácil: solo inicia sesión con ChatGPT.",
     "items": [
-     "用 Kimi、百煉、魔搭、騰訊雲時，現在能上網搜尋和讀網頁了，不用註冊也不用填 Key。搜尋由 Exa 和 Parallel 提供，搜尋詞會傳給它們；不想用可以在設定裡關掉。",
-     "會話頁輸入框下面新增狀態行：模型和思考強度、上下文占用、5 小時和每週額度（含重置時間）、Fable 剩餘額度，點一下看文字說明。額度只有用 Claude Code 或 Codex 訂閱時才有。",
-     "免費平台重新排序：魔搭第 1（每天都送），騰訊雲第 2（效果最好），百煉第 3（90 天有效，要自己開「用完即停」），說明也更短更清楚。魔搭的額度當天登入過網頁才會發；登入後軟體會自動發現並接著用。",
-     "新增淺色介面：在「設定 → 外觀」選「淺色」或「跟隨系統」，每台裝置分別設定。預設還是深色。手機頂部的按鈕收進右上角選單，音量條留在外面，隨手就能調；工作步驟改成打勾清單，正在做的那一步會轉圈，檔案卡片更清楚。",
-     "程式圖示換成白底，和官網一致。自動更新不會換圖示，想看到新圖示要重新下載安裝檔安裝一次。",
-     "設定和占用更好退出：右上角有 ✕，手機上左右滑或用返回手勢，電腦上按 Esc。「分享給朋友」在設定裡單獨一行。",
-     "在 ChatGPT 支援的地區，第一次開啟不用配置：點「用 ChatGPT 登入」就行，免費帳戶也能用。電腦上沒有 Codex 的會自動從 OpenAI 官方下載並核對簽署。",
-     "首次使用新增開通引導：點「按引導免費開通」，旁邊的小窗會逐步說明如何在騰訊雲或魔搭取得免費額度，複製 Key 後自動填入並驗證。",
-     "跟她打招呼、說說心情，她會好好接話，不再回一句「收到，我去查」。",
-     "定時提醒：直接說「20 分鐘後提醒我關火」「每個工作日 10 點提醒我站起來走走」，到點彈通知、唸出來，也推到手機。還能定時讓她去辦事：「每天早上 8 點幫我查天氣」。錯過的開機後會補上。",
-     "陪伴提醒（預設關，會先問你）：坐太久、比你平時晚很多還沒睡、程式閃退時說一聲，一天最多幾次。她會慢慢了解你平時幾點開始用電腦；只看程式名，不看視窗標題和內容，記錄存在你自己的電腦上，隨時能看、能清空。",
-     "快下雨、下雪時提前幾小時告訴你（用天氣格子裡設的位置，只在你醒著的時段說）；系統磁碟快滿時也會提醒。都可以在「設定 → 陪伴提醒」裡單獨關。",
-     "單機遊戲太難？跟她說「幫我調簡單點」，她會先備份存檔再改，一句話就能換回去。帶反作弊、線上對戰或要連網驗證的遊戲一律不碰。",
-     "iPhone、iPad 從主螢幕開啟時，從最上面往下拉就能重新整理。連點按鈕不再放大頁面。",
-     "新增「魔搭社區」：每天送額度，按呼叫次數扣。需要綁定已實名的阿里雲帳戶。",
-     "新增「騰訊雲 TokenHub」：每個語言模型各送 100 萬 Token。沒有開啟「後付費」就不會扣費。",
-     "免費額度可以接力：把百煉、魔搭、騰訊雲的 Key 都存上，一家用完或太忙時自動換下一家，優先用同款模型，正在做的工作不會中斷。全部用完會先問你，同意後才用付費平台。",
-     "使用這三家時，可以選「自動選模型」：按工作難度挑合適的模型。會話裡會顯示實際在用的平台和模型。",
-     "使用這三家時，可以說「讓另一個模型檢查一遍」：會換一個模型獨立核對結果，再告訴你哪裡對、哪裡錯。",
-     "可以用旗艦模型 Fable 了：對助理說「用 Fable 做……」，只管那一件事，做完自動換回；也可以在會話的模型選單裡選。執行時介面會變成金色。它更耗額度，所以助理不會自己用。",
-     "多件事同時做時，不會再改到同一個檔案：一件正在改，另一件會等它改完，或先做別的部分。",
-     "一件事改完後，會自動給等著改同一個檔案的那件事留便條，說明改了什麼；兩件事的要求互相矛盾時，會停下來問你要哪個。",
-     "等太久、沒輪到改的部分，會在檔案空出來後自動接著做，不用再說一遍；也可以隨時取消。",
-     "復原只退回這一步自己改過的檔案，不再影響同時進行的其他工作；如果檔案後來又被改過，會先詢問。",
-     "需要你批準時，改用一句話說清要做什麼、影響哪些檔案，例如「新建收據彙總表，並把 3 個重複檔案移到資源回收筒」。原始命令仍可在「詳情」中查看。",
-     "助理刪除檔案時預設移到資源回收筒（Mac 為廢紙簍），可以找回；只有你明確要求時才會永久刪除。",
-     "工作進行中會逐步顯示正在做的事；連續讀取多個檔案合併為一行，點按可展開。",
-     "設定的「角色」一欄新增目前角色的頭像。",
-     "修正對助理說「早上好」「你好嗎」等問候時，被當成工作去查的問題，現在會直接回應。",
-     "修正英文介面下，工作步驟偶爾顯示為中文的問題。",
-     "修正工作資料夾為空時，自動備份失敗的問題。",
-     "「思考中」偶爾會變成「鯊鯊思考中」「目標已鎖定」之類的話；高檔思考（紅光）時是「正在狩獵」。不喜歡可以在設定裡關掉「趣味狀態文字」。"
+     "La búsqueda en internet ahora funciona con Kimi, Model Studio, ModelScope y TokenHub, sin registro ni clave. Las búsquedas pasan por Exa y Parallel, que reciben lo que buscas. Puedes desactivarla en Configuración.",
+     "Interfaz en chino: una guía paso a paso que ayuda a quienes usan la app por primera vez en China continental a obtener una clave gratuita y la completa automáticamente.",
+     "Saluda a tu asistente o cuéntale cómo te fue y conversará contigo de verdad, en lugar de responder “Entendido, lo voy a revisar”.",
+     "Iniciar sesión con ChatGPT: donde ChatGPT está disponible, solo haz clic en el botón la primera vez que abras SacShark. Funciona con cuentas gratuitas. Si Codex no está en tu computadora, se descarga de OpenAI y se comprueba su firma.",
+     "Una línea de estado debajo del cuadro de mensaje en Sesiones: modelo y nivel de razonamiento, contexto usado, límites de 5 horas y semanales con la hora en que se restablecen, y lo que queda de Fable. Haz clic para ver los detalles. Los límites solo aparecen si usas una suscripción de Claude Code o Codex.",
+     "ModelScope otorga sus créditos diarios solo después de que inicias sesión en su sitio. Si lo haces más tarde ese día, SacShark ahora lo detecta y empieza a usarlos.",
+     "Nuevo aspecto claro: elige Claro o Según el sistema en Configuración → Apariencia, por separado en cada dispositivo. El oscuro sigue siendo el predeterminado. En el teléfono, los botones de arriba pasan a un menú en la esquina superior derecha y el control de volumen queda afuera; los pasos de las tareas ahora son una lista con un indicador giratorio en el actual, y las tarjetas de archivos se leen mejor.",
+     "Nuevo ícono de la app sobre fondo blanco, igual que en el sitio web. Las actualizaciones automáticas no cambian el ícono; para verlo, descarga y ejecuta el instalador una vez.",
+     "Es más fácil salir de Configuración y Uso: una ✕ arriba a la derecha, un deslizamiento lateral o el gesto de volver en el teléfono, o Esc en la computadora. “Compartir con un amigo” ahora tiene su propia fila en Configuración.",
+     "Recordatorios con hora: solo di “recuérdame en 20 minutos apagar la estufa” o “recuérdame caminar un poco todos los días hábiles a las 10”. Recibes una notificación, un recordatorio hablado y un aviso en el teléfono. También puedes programar tareas: “revisa el clima todos los días a las 8”. Los que se perdieron se anuncian cuando la computadora vuelve a encenderse.",
+     "Compañía (desactivada de forma predeterminada; primero te pregunta): unas palabras cuando llevas demasiado tiempo sin levantarte, te desvelas mucho más de lo habitual o un programa falla, unas pocas veces al día como máximo. Poco a poco aprende a qué hora sueles empezar a usar la computadora. Solo ve los nombres de los programas, nunca los títulos ni el contenido de las ventanas, y los registros se quedan en tu propia computadora, donde puedes verlos o borrarlos.",
+     "Un aviso unas horas antes de que llueva o nieve (con la ubicación de la tarjeta del clima y solo a las horas en que sueles estar despierto), y otro cuando el disco del sistema está casi lleno. Puedes desactivar cada uno en Configuración → Compañía.",
+     "¿Un juego de un jugador es demasiado difícil? Di “hazlo más fácil”: se hace una copia de tu partida antes de cambiar nada, y con una frase vuelve a como estaba. Nunca se tocan los juegos con sistema antitrampas, competitivos en línea o con verificación en línea.",
+     "En iPhone y iPad, desliza hacia abajo desde la parte superior para recargar cuando lo abres desde la pantalla de inicio. Tocar un botón varias veces seguidas ya no amplía la página.",
+     "Se agregó ModelScope: créditos diarios gratuitos que se descuentan por solicitud. Requiere una cuenta de Alibaba Cloud vinculada y con identidad verificada.",
+     "Se agregó Tencent Cloud TokenHub: cada modelo de lenguaje incluye 1 millón de tokens gratuitos. No se cobra nada a menos que actives el pago por uso.",
+     "Ahora puedes combinar la cuota gratuita: guarda claves de Model Studio, ModelScope y TokenHub y, cuando una se agota o está saturada, sigue la siguiente, con el mismo modelo si es posible y sin interrumpir tu tarea. Cuando se agotan todas, se te pregunta antes de usar un proveedor de pago.",
+     "Con estos tres proveedores puedes elegir “Automático”, que selecciona un modelo según la dificultad de la tarea. Sesiones muestra el proveedor y el modelo que se están usando.",
+     "Con estos tres proveedores, di “que otro modelo lo revise” y un modelo distinto comprueba el resultado de forma independiente y te dice qué está bien y qué está mal.",
+     "Ya puedes usar Fable, el modelo más avanzado: dile al asistente “usa Fable para…” y se usa solo para esa tarea, o elígelo en el menú de modelos de una sesión. La interfaz se vuelve dorada mientras trabaja. Consume tus límites más rápido, así que el asistente nunca lo usa por su cuenta.",
+     "Las tareas que se ejecutan al mismo tiempo ya no editan el mismo archivo a la vez: una espera a que la otra termine o avanza primero con otra cosa.",
+     "Cuando una tarea termina, deja automáticamente una nota sobre sus cambios para las tareas que esperan editar el mismo archivo. Si las dos solicitudes se contradicen, se te pregunta cuál quieres.",
+     "Si una tarea esperó demasiado y no pudo hacer su cambio, continúa automáticamente cuando el archivo queda libre, así que no tienes que pedirlo otra vez. Puedes cancelarlo en cualquier momento.",
+     "Deshacer ahora restaura solo los archivos que cambió ese paso, sin afectar otras tareas en curso. Si un archivo se volvió a modificar después, primero se te pregunta.",
+     "Las solicitudes de aprobación ahora dicen en una frase qué va a pasar y qué archivos se ven afectados, como “Crear un resumen de recibos y mover 3 archivos duplicados a la papelera de reciclaje”. El comando original sigue en Detalles.",
+     "El asistente ahora mueve los archivos eliminados a la papelera de reciclaje (la Papelera en Mac) para que puedas restaurarlos, y solo los elimina de forma permanente si se lo pides.",
+     "Mientras se ejecuta una tarea, cada paso ahora dice qué está haciendo. La lectura de muchos archivos seguidos se muestra en una sola línea; tócala para verlos todos.",
+     "La fila Personaje de Configuración ahora muestra la imagen de tu personaje actual.",
+     "Corrección: saludos como “Buenos días” o “¿Cómo estás?” se trataban como una tarea por investigar. Ahora el asistente simplemente responde.",
+     "Corrección: los pasos de las tareas a veces aparecían en chino al usar la app en inglés.",
+     "Corrección: la copia de seguridad automática fallaba cuando la carpeta de trabajo estaba vacía.",
+     "De vez en cuando, “Pensando” se convierte en “Modo tiburón” u “Objetivo a la vista”. Con razonamiento alto (luz roja) dice “De cacería”. Puedes desactivarlo con “Estados divertidos” en Configuración."
     ],
     "top": [
      [
-      "快下雨了，提前告訴你",
-      "下雪也會，提前幾小時說。"
+      "¿Viene lluvia? Te avisa antes",
+      "También si va a nevar, con horas de anticipación."
      ],
      [
-      "坐太久，提醒你起來走走",
-      "熬夜也會說一聲，一天最多幾次。預設關閉。"
+      "Te recuerda que te levantes",
+      "Si llevas demasiado tiempo sin moverte o te desvelas. Unas pocas veces al día como máximo; desactivado de forma predeterminada."
      ],
      [
-      "用 ChatGPT 帳戶直接登入",
-      "免費帳戶也能用（看地區）。"
+      "Solo inicia sesión con ChatGPT",
+      "También con cuentas gratuitas, donde esté disponible."
      ]
     ]
    },
-   "size": {
-    "win": 243056239,
-    "mac": 311242753
-   },
-   "zhDate": "2026-12-16",
    "ja": {
     "summary": "アシスタントがあなたを見守ります。時刻を決めたリマインダー、雨のお知らせに加え、座りっぱなしや夜ふかしのときに声をかけます。使い始めるのも簡単になり、ChatGPTでサインインするだけです。",
     "items": [
@@ -6651,54 +6865,54 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Ahora tu asistente está pendiente de ti: recordatorios con hora, avisos de lluvia y un toque de atención cuando llevas demasiado tiempo sin levantarte o te desvelas. Empezar también es más fácil: solo inicia sesión con ChatGPT.",
+   "tw": {
+    "summary": "她會提醒你了：到點叫你、快下雨、坐太久、太晚沒睡。第一次用也更簡單：用 ChatGPT 登入，或按引導開通中國大陸免費額度。",
     "items": [
-     "La búsqueda en internet ahora funciona con Kimi, Model Studio, ModelScope y TokenHub, sin registro ni clave. Las búsquedas pasan por Exa y Parallel, que reciben lo que buscas. Puedes desactivarla en Configuración.",
-     "Interfaz en chino: una guía paso a paso que ayuda a quienes usan la app por primera vez en China continental a obtener una clave gratuita y la completa automáticamente.",
-     "Saluda a tu asistente o cuéntale cómo te fue y conversará contigo de verdad, en lugar de responder “Entendido, lo voy a revisar”.",
-     "Iniciar sesión con ChatGPT: donde ChatGPT está disponible, solo haz clic en el botón la primera vez que abras SacShark. Funciona con cuentas gratuitas. Si Codex no está en tu computadora, se descarga de OpenAI y se comprueba su firma.",
-     "Una línea de estado debajo del cuadro de mensaje en Sesiones: modelo y nivel de razonamiento, contexto usado, límites de 5 horas y semanales con la hora en que se restablecen, y lo que queda de Fable. Haz clic para ver los detalles. Los límites solo aparecen si usas una suscripción de Claude Code o Codex.",
-     "ModelScope otorga sus créditos diarios solo después de que inicias sesión en su sitio. Si lo haces más tarde ese día, SacShark ahora lo detecta y empieza a usarlos.",
-     "Nuevo aspecto claro: elige Claro o Según el sistema en Configuración → Apariencia, por separado en cada dispositivo. El oscuro sigue siendo el predeterminado. En el teléfono, los botones de arriba pasan a un menú en la esquina superior derecha y el control de volumen queda afuera; los pasos de las tareas ahora son una lista con un indicador giratorio en el actual, y las tarjetas de archivos se leen mejor.",
-     "Nuevo ícono de la app sobre fondo blanco, igual que en el sitio web. Las actualizaciones automáticas no cambian el ícono; para verlo, descarga y ejecuta el instalador una vez.",
-     "Es más fácil salir de Configuración y Uso: una ✕ arriba a la derecha, un deslizamiento lateral o el gesto de volver en el teléfono, o Esc en la computadora. “Compartir con un amigo” ahora tiene su propia fila en Configuración.",
-     "Recordatorios con hora: solo di “recuérdame en 20 minutos apagar la estufa” o “recuérdame caminar un poco todos los días hábiles a las 10”. Recibes una notificación, un recordatorio hablado y un aviso en el teléfono. También puedes programar tareas: “revisa el clima todos los días a las 8”. Los que se perdieron se anuncian cuando la computadora vuelve a encenderse.",
-     "Compañía (desactivada de forma predeterminada; primero te pregunta): unas palabras cuando llevas demasiado tiempo sin levantarte, te desvelas mucho más de lo habitual o un programa falla, unas pocas veces al día como máximo. Poco a poco aprende a qué hora sueles empezar a usar la computadora. Solo ve los nombres de los programas, nunca los títulos ni el contenido de las ventanas, y los registros se quedan en tu propia computadora, donde puedes verlos o borrarlos.",
-     "Un aviso unas horas antes de que llueva o nieve (con la ubicación de la tarjeta del clima y solo a las horas en que sueles estar despierto), y otro cuando el disco del sistema está casi lleno. Puedes desactivar cada uno en Configuración → Compañía.",
-     "¿Un juego de un jugador es demasiado difícil? Di “hazlo más fácil”: se hace una copia de tu partida antes de cambiar nada, y con una frase vuelve a como estaba. Nunca se tocan los juegos con sistema antitrampas, competitivos en línea o con verificación en línea.",
-     "En iPhone y iPad, desliza hacia abajo desde la parte superior para recargar cuando lo abres desde la pantalla de inicio. Tocar un botón varias veces seguidas ya no amplía la página.",
-     "Se agregó ModelScope: créditos diarios gratuitos que se descuentan por solicitud. Requiere una cuenta de Alibaba Cloud vinculada y con identidad verificada.",
-     "Se agregó Tencent Cloud TokenHub: cada modelo de lenguaje incluye 1 millón de tokens gratuitos. No se cobra nada a menos que actives el pago por uso.",
-     "Ahora puedes combinar la cuota gratuita: guarda claves de Model Studio, ModelScope y TokenHub y, cuando una se agota o está saturada, sigue la siguiente, con el mismo modelo si es posible y sin interrumpir tu tarea. Cuando se agotan todas, se te pregunta antes de usar un proveedor de pago.",
-     "Con estos tres proveedores puedes elegir “Automático”, que selecciona un modelo según la dificultad de la tarea. Sesiones muestra el proveedor y el modelo que se están usando.",
-     "Con estos tres proveedores, di “que otro modelo lo revise” y un modelo distinto comprueba el resultado de forma independiente y te dice qué está bien y qué está mal.",
-     "Ya puedes usar Fable, el modelo más avanzado: dile al asistente “usa Fable para…” y se usa solo para esa tarea, o elígelo en el menú de modelos de una sesión. La interfaz se vuelve dorada mientras trabaja. Consume tus límites más rápido, así que el asistente nunca lo usa por su cuenta.",
-     "Las tareas que se ejecutan al mismo tiempo ya no editan el mismo archivo a la vez: una espera a que la otra termine o avanza primero con otra cosa.",
-     "Cuando una tarea termina, deja automáticamente una nota sobre sus cambios para las tareas que esperan editar el mismo archivo. Si las dos solicitudes se contradicen, se te pregunta cuál quieres.",
-     "Si una tarea esperó demasiado y no pudo hacer su cambio, continúa automáticamente cuando el archivo queda libre, así que no tienes que pedirlo otra vez. Puedes cancelarlo en cualquier momento.",
-     "Deshacer ahora restaura solo los archivos que cambió ese paso, sin afectar otras tareas en curso. Si un archivo se volvió a modificar después, primero se te pregunta.",
-     "Las solicitudes de aprobación ahora dicen en una frase qué va a pasar y qué archivos se ven afectados, como “Crear un resumen de recibos y mover 3 archivos duplicados a la papelera de reciclaje”. El comando original sigue en Detalles.",
-     "El asistente ahora mueve los archivos eliminados a la papelera de reciclaje (la Papelera en Mac) para que puedas restaurarlos, y solo los elimina de forma permanente si se lo pides.",
-     "Mientras se ejecuta una tarea, cada paso ahora dice qué está haciendo. La lectura de muchos archivos seguidos se muestra en una sola línea; tócala para verlos todos.",
-     "La fila Personaje de Configuración ahora muestra la imagen de tu personaje actual.",
-     "Corrección: saludos como “Buenos días” o “¿Cómo estás?” se trataban como una tarea por investigar. Ahora el asistente simplemente responde.",
-     "Corrección: los pasos de las tareas a veces aparecían en chino al usar la app en inglés.",
-     "Corrección: la copia de seguridad automática fallaba cuando la carpeta de trabajo estaba vacía.",
-     "De vez en cuando, “Pensando” se convierte en “Modo tiburón” u “Objetivo a la vista”. Con razonamiento alto (luz roja) dice “De cacería”. Puedes desactivarlo con “Estados divertidos” en Configuración."
+     "用 Kimi、百煉、魔搭、騰訊雲時，現在能上網搜尋和讀網頁了，不用註冊也不用填 Key。搜尋由 Exa 和 Parallel 提供，搜尋詞會傳給它們；不想用可以在設定裡關掉。",
+     "會話頁輸入框下面新增狀態行：模型和思考強度、上下文占用、5 小時和每週額度（含重置時間）、Fable 剩餘額度，點一下看文字說明。額度只有用 Claude Code 或 Codex 訂閱時才有。",
+     "免費平台重新排序：魔搭第 1（每天都送），騰訊雲第 2（效果最好），百煉第 3（90 天有效，要自己開「用完即停」），說明也更短更清楚。魔搭的額度當天登入過網頁才會發；登入後軟體會自動發現並接著用。",
+     "新增淺色介面：在「設定 → 外觀」選「淺色」或「跟隨系統」，每台裝置分別設定。預設還是深色。手機頂部的按鈕收進右上角選單，音量條留在外面，隨手就能調；工作步驟改成打勾清單，正在做的那一步會轉圈，檔案卡片更清楚。",
+     "程式圖示換成白底，和官網一致。自動更新不會換圖示，想看到新圖示要重新下載安裝檔安裝一次。",
+     "設定和占用更好退出：右上角有 ✕，手機上左右滑或用返回手勢，電腦上按 Esc。「分享給朋友」在設定裡單獨一行。",
+     "在 ChatGPT 支援的地區，第一次開啟不用配置：點「用 ChatGPT 登入」就行，免費帳戶也能用。電腦上沒有 Codex 的會自動從 OpenAI 官方下載並核對簽署。",
+     "首次使用新增開通引導：點「按引導免費開通」，旁邊的小窗會逐步說明如何在騰訊雲或魔搭取得免費額度，複製 Key 後自動填入並驗證。",
+     "跟她打招呼、說說心情，她會好好接話，不再回一句「收到，我去查」。",
+     "定時提醒：直接說「20 分鐘後提醒我關火」「每個工作日 10 點提醒我站起來走走」，到點彈通知、唸出來，也推到手機。還能定時讓她去辦事：「每天早上 8 點幫我查天氣」。錯過的開機後會補上。",
+     "陪伴提醒（預設關，會先問你）：坐太久、比你平時晚很多還沒睡、程式閃退時說一聲，一天最多幾次。她會慢慢了解你平時幾點開始用電腦；只看程式名，不看視窗標題和內容，記錄存在你自己的電腦上，隨時能看、能清空。",
+     "快下雨、下雪時提前幾小時告訴你（用天氣格子裡設的位置，只在你醒著的時段說）；系統磁碟快滿時也會提醒。都可以在「設定 → 陪伴提醒」裡單獨關。",
+     "單機遊戲太難？跟她說「幫我調簡單點」，她會先備份存檔再改，一句話就能換回去。帶反作弊、線上對戰或要連網驗證的遊戲一律不碰。",
+     "iPhone、iPad 從主螢幕開啟時，從最上面往下拉就能重新整理。連點按鈕不再放大頁面。",
+     "新增「魔搭社區」：每天送額度，按呼叫次數扣。需要綁定已實名的阿里雲帳戶。",
+     "新增「騰訊雲 TokenHub」：每個語言模型各送 100 萬 Token。沒有開啟「後付費」就不會扣費。",
+     "免費額度可以接力：把百煉、魔搭、騰訊雲的 Key 都存上，一家用完或太忙時自動換下一家，優先用同款模型，正在做的工作不會中斷。全部用完會先問你，同意後才用付費平台。",
+     "使用這三家時，可以選「自動選模型」：按工作難度挑合適的模型。會話裡會顯示實際在用的平台和模型。",
+     "使用這三家時，可以說「讓另一個模型檢查一遍」：會換一個模型獨立核對結果，再告訴你哪裡對、哪裡錯。",
+     "可以用旗艦模型 Fable 了：對助理說「用 Fable 做……」，只管那一件事，做完自動換回；也可以在會話的模型選單裡選。執行時介面會變成金色。它更耗額度，所以助理不會自己用。",
+     "多件事同時做時，不會再改到同一個檔案：一件正在改，另一件會等它改完，或先做別的部分。",
+     "一件事改完後，會自動給等著改同一個檔案的那件事留便條，說明改了什麼；兩件事的要求互相矛盾時，會停下來問你要哪個。",
+     "等太久、沒輪到改的部分，會在檔案空出來後自動接著做，不用再說一遍；也可以隨時取消。",
+     "復原只退回這一步自己改過的檔案，不再影響同時進行的其他工作；如果檔案後來又被改過，會先詢問。",
+     "需要你批準時，改用一句話說清要做什麼、影響哪些檔案，例如「新建收據彙總表，並把 3 個重複檔案移到資源回收筒」。原始命令仍可在「詳情」中查看。",
+     "助理刪除檔案時預設移到資源回收筒（Mac 為廢紙簍），可以找回；只有你明確要求時才會永久刪除。",
+     "工作進行中會逐步顯示正在做的事；連續讀取多個檔案合併為一行，點按可展開。",
+     "設定的「角色」一欄新增目前角色的頭像。",
+     "修正對助理說「早上好」「你好嗎」等問候時，被當成工作去查的問題，現在會直接回應。",
+     "修正英文介面下，工作步驟偶爾顯示為中文的問題。",
+     "修正工作資料夾為空時，自動備份失敗的問題。",
+     "「思考中」偶爾會變成「鯊鯊思考中」「目標已鎖定」之類的話；高檔思考（紅光）時是「正在狩獵」。不喜歡可以在設定裡關掉「趣味狀態文字」。"
     ],
     "top": [
      [
-      "¿Viene lluvia? Te avisa antes",
-      "También si va a nevar, con horas de anticipación."
+      "快下雨了，提前告訴你",
+      "下雪也會，提前幾小時說。"
      ],
      [
-      "Te recuerda que te levantes",
-      "Si llevas demasiado tiempo sin moverte o te desvelas. Unas pocas veces al día como máximo; desactivado de forma predeterminada."
+      "坐太久，提醒你起來走走",
+      "熬夜也會說一聲，一天最多幾次。預設關閉。"
      ],
      [
-      "Solo inicia sesión con ChatGPT",
-      "También con cuentas gratuitas, donde esté disponible."
+      "用 ChatGPT 帳戶直接登入",
+      "免費帳戶也能用（看地區）。"
      ]
     ]
    },
@@ -6752,7 +6966,12 @@
       "Même avec un compte gratuit, là où le service est disponible."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 243056239,
+    "mac": 311242753
+   },
+   "zhDate": "2026-12-16"
   },
   {
    "v": "0.2.6",
@@ -6801,33 +7020,28 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "軟體裡可以直接給開發者發意見回饋；搜尋、改名、寫意見回饋等輸入框都能用語音輸入；工作完成會跳出電腦通知；無線裝置快沒電時會提醒。",
+   "es": {
+    "summary": "Envía comentarios al desarrollador desde la app, usa la voz en los cuadros de búsqueda, nombres y comentarios, recibe notificaciones de escritorio cuando terminan las tareas y un aviso cuando un dispositivo inalámbrico tiene poca batería.",
     "items": [
-     "設定裡新增「寫意見回饋」：寫完直接傳給開發者，留了聯絡方式就能收到回覆。沒發出去時內容會保留，也可以改用電子郵件傳送。",
-     "意見回饋視窗裡新增「分享」：喜歡的話，分享給朋友；討厭的話，分享給你討厭的人。",
-     "搜尋、起名字、改記憶、新建專案、寫意見回饋等輸入框旁邊新增麥克風按鈕：按住說話，或點一下開始、再點一下結束。",
-     "光標在這些輸入框裡時，電腦上按住說話鍵（預設 End）或主介面的「按住說話」，會把內容填進目前輸入框，不再傳給助理。",
-     "Windows：正在使用的藍牙裝置和羅技無線裝置（需執行 G HUB）電量降到 10% 時提醒一次，充到 20% 以上後重新計算。玩遊戲或全螢幕時不打擾，也可以對某台裝置選擇「不再提醒」。",
-     "新增「電腦通知」：視窗不在前台時，工作完成、待確認和出錯會跳出系統通知，點按可開啟視窗。不需要連接外網，可在「設定 → 語音與通知」中關閉。",
-     "手機存取：QR Code 產生後直接顯示在主介面，不用守著卡片等；手機連上後自動收起。",
-     "手機存取、天氣和雲圖：沒連上時自動重試，不再第一次就報錯；檢測到中國大陸網路時，會提示多等一會兒。首次下載隧道程式會顯示進度，斷開後接著下載。",
-     "修正自己建立角色時，光環預覽裡的頭像顯示為裂圖的問題。",
-     "修正自動更新後，主介面連續顯示兩張相同的更新說明的問題。",
-     "升級前的自動備份不再包含程式檔案，只備份你的資料，更快也更省空間。"
+     "Nueva ventana “Comentarios” en Configuración: lo que escribes llega directo al desarrollador, y puedes dejar tus datos de contacto para recibir respuesta. Si el envío falla, tu texto se conserva y puedes mandarlo por correo.",
+     "Nuevo botón “Compartir” en la ventana Comentarios: ¿te encanta? Compártelo con un amigo. ¿Lo odias? Compártelo con alguien que no soportas.",
+     "Un botón de micrófono junto a los cuadros de búsqueda, nombres, memoria, proyecto nuevo y comentarios: mantenlo presionado para hablar, o haz clic para empezar y otra vez para terminar.",
+     "Cuando el cursor está en uno de estos cuadros, la tecla para hablar de la computadora (Fin de forma predeterminada) y el botón “Mantén presionado para hablar” escriben en ese cuadro en lugar de hablarle al asistente.",
+     "Windows: un solo aviso cuando un dispositivo Bluetooth conectado o un dispositivo inalámbrico Logitech (requiere G HUB abierto) baja al 10% de batería. Se restablece cuando la carga supera el 20%, no molesta durante juegos ni apps a pantalla completa y se puede desactivar por dispositivo.",
+     "Nuevas notificaciones de escritorio. Cuando la ventana no está al frente, recibes una notificación del sistema por tareas terminadas, solicitudes de aprobación y errores; haz clic en ella para abrir la ventana. Funciona sin acceso a internet. Desactívalas en Configuración → Voz y notificaciones.",
+     "Acceso desde el teléfono: el código QR ahora aparece en la pantalla principal en cuanto está listo, así no tienes que dejar la tarjeta abierta. Desaparece cuando tu teléfono se conecta.",
+     "El acceso desde el teléfono, el clima y el mapa de nubes ahora reintentan automáticamente en lugar de mostrar un error al primer intento, y te piden esperar un poco más en redes de China continental. La primera descarga del túnel muestra el progreso y continúa si se interrumpe.",
+     "Corrección: la imagen del avatar no se veía en la vista previa del anillo al crear tu propio personaje.",
+     "Corrección: la pantalla principal mostraba dos veces las mismas novedades después de una actualización automática.",
+     "La copia de seguridad automática antes de cada actualización ya no incluye los archivos del programa, solo tus datos, así que es más rápida y ocupa menos."
     ],
     "top": [
      [
-      "裝置快沒電，提前提醒",
-      "滑鼠、耳機等無線裝置。"
+      "Avisos de batería baja",
+      "Para dispositivos inalámbricos compatibles."
      ]
     ]
    },
-   "size": {
-    "win": 242631270,
-    "mac": 312073638
-   },
-   "zhDate": "2026-12-16",
    "ja": {
     "summary": "アプリから開発者に直接フィードバックを送れるようになりました。検索、名前、フィードバックの入力欄で音声入力が使え、タスクの完了をデスクトップ通知でお知らせします。ワイヤレス機器のバッテリーが少なくなったときもお知らせします。",
     "items": [
@@ -6872,25 +7086,25 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Envía comentarios al desarrollador desde la app, usa la voz en los cuadros de búsqueda, nombres y comentarios, recibe notificaciones de escritorio cuando terminan las tareas y un aviso cuando un dispositivo inalámbrico tiene poca batería.",
+   "tw": {
+    "summary": "軟體裡可以直接給開發者發意見回饋；搜尋、改名、寫意見回饋等輸入框都能用語音輸入；工作完成會跳出電腦通知；無線裝置快沒電時會提醒。",
     "items": [
-     "Nueva ventana “Comentarios” en Configuración: lo que escribes llega directo al desarrollador, y puedes dejar tus datos de contacto para recibir respuesta. Si el envío falla, tu texto se conserva y puedes mandarlo por correo.",
-     "Nuevo botón “Compartir” en la ventana Comentarios: ¿te encanta? Compártelo con un amigo. ¿Lo odias? Compártelo con alguien que no soportas.",
-     "Un botón de micrófono junto a los cuadros de búsqueda, nombres, memoria, proyecto nuevo y comentarios: mantenlo presionado para hablar, o haz clic para empezar y otra vez para terminar.",
-     "Cuando el cursor está en uno de estos cuadros, la tecla para hablar de la computadora (Fin de forma predeterminada) y el botón “Mantén presionado para hablar” escriben en ese cuadro en lugar de hablarle al asistente.",
-     "Windows: un solo aviso cuando un dispositivo Bluetooth conectado o un dispositivo inalámbrico Logitech (requiere G HUB abierto) baja al 10% de batería. Se restablece cuando la carga supera el 20%, no molesta durante juegos ni apps a pantalla completa y se puede desactivar por dispositivo.",
-     "Nuevas notificaciones de escritorio. Cuando la ventana no está al frente, recibes una notificación del sistema por tareas terminadas, solicitudes de aprobación y errores; haz clic en ella para abrir la ventana. Funciona sin acceso a internet. Desactívalas en Configuración → Voz y notificaciones.",
-     "Acceso desde el teléfono: el código QR ahora aparece en la pantalla principal en cuanto está listo, así no tienes que dejar la tarjeta abierta. Desaparece cuando tu teléfono se conecta.",
-     "El acceso desde el teléfono, el clima y el mapa de nubes ahora reintentan automáticamente en lugar de mostrar un error al primer intento, y te piden esperar un poco más en redes de China continental. La primera descarga del túnel muestra el progreso y continúa si se interrumpe.",
-     "Corrección: la imagen del avatar no se veía en la vista previa del anillo al crear tu propio personaje.",
-     "Corrección: la pantalla principal mostraba dos veces las mismas novedades después de una actualización automática.",
-     "La copia de seguridad automática antes de cada actualización ya no incluye los archivos del programa, solo tus datos, así que es más rápida y ocupa menos."
+     "設定裡新增「寫意見回饋」：寫完直接傳給開發者，留了聯絡方式就能收到回覆。沒發出去時內容會保留，也可以改用電子郵件傳送。",
+     "意見回饋視窗裡新增「分享」：喜歡的話，分享給朋友；討厭的話，分享給你討厭的人。",
+     "搜尋、起名字、改記憶、新建專案、寫意見回饋等輸入框旁邊新增麥克風按鈕：按住說話，或點一下開始、再點一下結束。",
+     "光標在這些輸入框裡時，電腦上按住說話鍵（預設 End）或主介面的「按住說話」，會把內容填進目前輸入框，不再傳給助理。",
+     "Windows：正在使用的藍牙裝置和羅技無線裝置（需執行 G HUB）電量降到 10% 時提醒一次，充到 20% 以上後重新計算。玩遊戲或全螢幕時不打擾，也可以對某台裝置選擇「不再提醒」。",
+     "新增「電腦通知」：視窗不在前台時，工作完成、待確認和出錯會跳出系統通知，點按可開啟視窗。不需要連接外網，可在「設定 → 語音與通知」中關閉。",
+     "手機存取：QR Code 產生後直接顯示在主介面，不用守著卡片等；手機連上後自動收起。",
+     "手機存取、天氣和雲圖：沒連上時自動重試，不再第一次就報錯；檢測到中國大陸網路時，會提示多等一會兒。首次下載隧道程式會顯示進度，斷開後接著下載。",
+     "修正自己建立角色時，光環預覽裡的頭像顯示為裂圖的問題。",
+     "修正自動更新後，主介面連續顯示兩張相同的更新說明的問題。",
+     "升級前的自動備份不再包含程式檔案，只備份你的資料，更快也更省空間。"
     ],
     "top": [
      [
-      "Avisos de batería baja",
-      "Para dispositivos inalámbricos compatibles."
+      "裝置快沒電，提前提醒",
+      "滑鼠、耳機等無線裝置。"
      ]
     ]
    },
@@ -6915,7 +7129,12 @@
       "Pour les appareils sans fil pris en charge."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 242631270,
+    "mac": 312073638
+   },
+   "zhDate": "2026-12-16"
   },
   {
    "v": "0.2.5",
@@ -6962,32 +7181,27 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "以後連程式框架的大更新也能自動安裝；更新後會告訴你改了什麼；修正 Windows 上「關閉顯示器」沒有反應。",
+   "es": {
+    "summary": "Las actualizaciones importantes ahora también se instalan solas, puedes ver qué cambió después de cada una y “Apagar pantalla” ya funciona en Windows.",
     "items": [
-     "新增大版本更新：程式框架有變化時，不用再手動下載和執行安裝程式。點一下「下載更新」，下載好後自動安裝並重新啟動，大約 1 分鐘；裝不成會自動還原到原來的版本。",
-     "第三方組件有變化的更新，現在也能在背景只下載變化的部分。",
-     "更新完成後，主介面會顯示這次更新的簡述；詳細內容預設收起，點「查看更新內容」展開。跨多個版本更新時按版本分組列出。",
-     "「新版本已就緒」的提示同樣先顯示簡述，詳細內容預設收起。",
-     "頂部選單，以及窄視窗下的右上角按鈕，可以用滑鼠滾輪橫向捲動；滾到頭後滾輪交還給頁面。",
-     "設定中下載新版本時，狀態會自動重新整理，下載完成後無需重新開啟設定。",
-     "直接從原始碼執行的開發版，版本一欄顯示「開發版，不自動更新」，不再提示下載安裝檔。",
-     "「選擇 AI 服務提供商」頁面文字精簡，去掉重複說明；思考檔位、響應速度和背景模型合併為一行。「取消」改為「關閉頁面」，右上角新增 ×；修正從主介面開啟時關閉按鈕偶爾不顯示的問題。",
-     "會話頁左上角返回主介面的按鈕加大，更容易找到；專案頁和專案詳情頁下方也有「返回主介面」按鈕，還沒有專案資料夾時這個按鈕更醒目。",
-     "修正 Windows 上點「關閉顯示器」沒有反應的問題；如果沒關成，按鈕會顯示「失敗」，不再誤報「已關閉」。按鈕旁註明：動滑鼠或鍵盤可重新喚醒。"
+     "Nuevas actualizaciones importantes: cuando cambia la base de la app, ya no necesitas descargar y ejecutar un instalador. Toca “Descargar actualización” y se instala y reinicia sola en cerca de un minuto. Si no se puede instalar, se restaura la versión anterior.",
+     "Las actualizaciones que cambian componentes de terceros ahora también descargan en segundo plano solo las partes modificadas.",
+     "Después de una actualización, la pantalla principal muestra en una línea qué cambió. Toca “Novedades” para ver la lista completa; si saltaste versiones, los cambios se agrupan por versión.",
+     "El aviso “La nueva versión está lista” también muestra primero un resumen breve, con los detalles contraídos.",
+     "El menú superior y los botones de arriba a la derecha en ventanas estrechas se desplazan hacia los lados con la rueda del mouse. Al llegar a un extremo, la rueda vuelve a desplazar la página.",
+     "Mientras se descarga una versión nueva, su estado en Configuración se actualiza solo; no hace falta volver a abrir Configuración.",
+     "Las versiones de desarrollo que se ejecutan desde el código fuente ahora dicen “Versión de desarrollo, sin actualizaciones automáticas” en lugar de ofrecer un instalador.",
+     "La página “Elegir proveedor de IA” es más corta, sin notas repetidas y con los niveles de razonamiento, el tiempo de respuesta y el modelo para tareas en una sola línea. “Cancelar” ahora es “Cerrar”, hay una × arriba a la derecha y los botones para cerrar ya no desaparecen al abrirla desde la pantalla principal.",
+     "El botón para volver al inicio, arriba a la izquierda en la página Sesiones, es más grande y fácil de ver. La página Proyectos y la de cada proyecto ahora también tienen un botón “Volver al inicio” debajo de la lista, que se destaca más cuando todavía no tienes carpetas de proyectos.",
+     "Corrección: “Apagar pantalla” no hacía nada en Windows. Si no puede apagar la pantalla, el botón ahora dice “Error” en lugar de mostrar por equivocación que está apagada. Una nota junto al botón explica cómo volver a encenderla: mueve el mouse o presiona una tecla."
     ],
     "top": [
      [
-      "大版本也能自動更新",
-      "約一分鐘裝好，不用再下載安裝檔。"
+      "Las actualizaciones importantes se instalan solas",
+      "En cerca de un minuto, sin instalador."
      ]
     ]
    },
-   "size": {
-    "win": 242604939,
-    "mac": 312045778
-   },
-   "zhDate": "2026-12-16",
    "ja": {
     "summary": "大きなアップデートも自動でインストールできるようになりました。アップデートのたびに変更点を確認できます。Windowsの「ディスプレイをオフ」が動かない問題も修正しました。",
     "items": [
@@ -7030,24 +7244,24 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Las actualizaciones importantes ahora también se instalan solas, puedes ver qué cambió después de cada una y “Apagar pantalla” ya funciona en Windows.",
+   "tw": {
+    "summary": "以後連程式框架的大更新也能自動安裝；更新後會告訴你改了什麼；修正 Windows 上「關閉顯示器」沒有反應。",
     "items": [
-     "Nuevas actualizaciones importantes: cuando cambia la base de la app, ya no necesitas descargar y ejecutar un instalador. Toca “Descargar actualización” y se instala y reinicia sola en cerca de un minuto. Si no se puede instalar, se restaura la versión anterior.",
-     "Las actualizaciones que cambian componentes de terceros ahora también descargan en segundo plano solo las partes modificadas.",
-     "Después de una actualización, la pantalla principal muestra en una línea qué cambió. Toca “Novedades” para ver la lista completa; si saltaste versiones, los cambios se agrupan por versión.",
-     "El aviso “La nueva versión está lista” también muestra primero un resumen breve, con los detalles contraídos.",
-     "El menú superior y los botones de arriba a la derecha en ventanas estrechas se desplazan hacia los lados con la rueda del mouse. Al llegar a un extremo, la rueda vuelve a desplazar la página.",
-     "Mientras se descarga una versión nueva, su estado en Configuración se actualiza solo; no hace falta volver a abrir Configuración.",
-     "Las versiones de desarrollo que se ejecutan desde el código fuente ahora dicen “Versión de desarrollo, sin actualizaciones automáticas” en lugar de ofrecer un instalador.",
-     "La página “Elegir proveedor de IA” es más corta, sin notas repetidas y con los niveles de razonamiento, el tiempo de respuesta y el modelo para tareas en una sola línea. “Cancelar” ahora es “Cerrar”, hay una × arriba a la derecha y los botones para cerrar ya no desaparecen al abrirla desde la pantalla principal.",
-     "El botón para volver al inicio, arriba a la izquierda en la página Sesiones, es más grande y fácil de ver. La página Proyectos y la de cada proyecto ahora también tienen un botón “Volver al inicio” debajo de la lista, que se destaca más cuando todavía no tienes carpetas de proyectos.",
-     "Corrección: “Apagar pantalla” no hacía nada en Windows. Si no puede apagar la pantalla, el botón ahora dice “Error” en lugar de mostrar por equivocación que está apagada. Una nota junto al botón explica cómo volver a encenderla: mueve el mouse o presiona una tecla."
+     "新增大版本更新：程式框架有變化時，不用再手動下載和執行安裝程式。點一下「下載更新」，下載好後自動安裝並重新啟動，大約 1 分鐘；裝不成會自動還原到原來的版本。",
+     "第三方組件有變化的更新，現在也能在背景只下載變化的部分。",
+     "更新完成後，主介面會顯示這次更新的簡述；詳細內容預設收起，點「查看更新內容」展開。跨多個版本更新時按版本分組列出。",
+     "「新版本已就緒」的提示同樣先顯示簡述，詳細內容預設收起。",
+     "頂部選單，以及窄視窗下的右上角按鈕，可以用滑鼠滾輪橫向捲動；滾到頭後滾輪交還給頁面。",
+     "設定中下載新版本時，狀態會自動重新整理，下載完成後無需重新開啟設定。",
+     "直接從原始碼執行的開發版，版本一欄顯示「開發版，不自動更新」，不再提示下載安裝檔。",
+     "「選擇 AI 服務提供商」頁面文字精簡，去掉重複說明；思考檔位、響應速度和背景模型合併為一行。「取消」改為「關閉頁面」，右上角新增 ×；修正從主介面開啟時關閉按鈕偶爾不顯示的問題。",
+     "會話頁左上角返回主介面的按鈕加大，更容易找到；專案頁和專案詳情頁下方也有「返回主介面」按鈕，還沒有專案資料夾時這個按鈕更醒目。",
+     "修正 Windows 上點「關閉顯示器」沒有反應的問題；如果沒關成，按鈕會顯示「失敗」，不再誤報「已關閉」。按鈕旁註明：動滑鼠或鍵盤可重新喚醒。"
     ],
     "top": [
      [
-      "Las actualizaciones importantes se instalan solas",
-      "En cerca de un minuto, sin instalador."
+      "大版本也能自動更新",
+      "約一分鐘裝好，不用再下載安裝檔。"
      ]
     ]
    },
@@ -7071,7 +7285,12 @@
       "En une minute environ, sans programme d’installation."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 242604939,
+    "mac": 312045778
+   },
+   "zhDate": "2026-12-16"
   },
   {
    "v": "0.2.4",
@@ -7108,27 +7327,22 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "新的思考動畫：一個會鎖定的 HDR 小光點，顏色和速度隨思考檔位變化。",
+   "es": {
+    "summary": "Una nueva animación al pensar: una luz HDR que se fija en su objetivo y cuyo color y velocidad siguen el nivel de razonamiento.",
     "items": [
-     "「思考中」改為一個小光點：從下方升起，一路不規則閃爍、逐漸亮起，到頂後熄滅片刻再常亮，並以外圍光暈的擴散來呼吸。",
-     "光點顏色和升起速度隨思考檔位變化：低檔藍、中檔蒂芙尼藍、高檔紅；檔位越高升得越快，高檔光暈更大。",
-     "在支援 HDR 的螢幕上，光點中心比普通白色更亮；不支援的裝置自動使用普通效果。",
-     "光點穩定後才顯示「思考中…」，文字顏色和掃光速度隨檔位變化。",
-     "會話頁不再顯示每輪費用估算：該數值按 Claude 官方價格計算，使用 DeepSeek、Kimi 等服務時偏差較大。"
+     "“Pensando” ahora es una pequeña luz que sube con un parpadeo irregular mientras se enciende, se apaga un momento y luego queda fija, con un halo exterior que parece respirar.",
+     "El color y la velocidad de subida siguen el nivel de razonamiento: azul, azul Tiffany y rojo. Los niveles más altos suben más rápido, y el nivel alto tiene un halo más amplio.",
+     "En pantallas HDR, el centro brilla más que el blanco; las demás pantallas muestran el aspecto estándar.",
+     "El texto “Pensando…” aparece cuando la luz queda fija, con el color y la velocidad del brillo según el nivel.",
+     "La página de sesiones ya no muestra el costo estimado por turno. Calculaba todos los modelos con las tarifas de Claude y se alejaba mucho de la realidad con DeepSeek, Kimi y otros."
     ],
     "top": [
      [
-      "新的思考動畫",
-      "顏色和快慢跟著思考強度變，HDR 螢幕上更亮。"
+      "Una nueva animación al pensar",
+      "El color y la velocidad siguen el nivel de razonamiento, y brilla en pantallas HDR."
      ]
     ]
    },
-   "size": {
-    "win": 242586308,
-    "mac": 312021356
-   },
-   "zhDate": "2026-12-15",
    "ja": {
     "summary": "新しい思考アニメーション：狙いを定めるようにロックオンするHDRの光です。色と速さは思考レベルに合わせて変わります。",
     "items": [
@@ -7161,19 +7375,19 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Una nueva animación al pensar: una luz HDR que se fija en su objetivo y cuyo color y velocidad siguen el nivel de razonamiento.",
+   "tw": {
+    "summary": "新的思考動畫：一個會鎖定的 HDR 小光點，顏色和速度隨思考檔位變化。",
     "items": [
-     "“Pensando” ahora es una pequeña luz que sube con un parpadeo irregular mientras se enciende, se apaga un momento y luego queda fija, con un halo exterior que parece respirar.",
-     "El color y la velocidad de subida siguen el nivel de razonamiento: azul, azul Tiffany y rojo. Los niveles más altos suben más rápido, y el nivel alto tiene un halo más amplio.",
-     "En pantallas HDR, el centro brilla más que el blanco; las demás pantallas muestran el aspecto estándar.",
-     "El texto “Pensando…” aparece cuando la luz queda fija, con el color y la velocidad del brillo según el nivel.",
-     "La página de sesiones ya no muestra el costo estimado por turno. Calculaba todos los modelos con las tarifas de Claude y se alejaba mucho de la realidad con DeepSeek, Kimi y otros."
+     "「思考中」改為一個小光點：從下方升起，一路不規則閃爍、逐漸亮起，到頂後熄滅片刻再常亮，並以外圍光暈的擴散來呼吸。",
+     "光點顏色和升起速度隨思考檔位變化：低檔藍、中檔蒂芙尼藍、高檔紅；檔位越高升得越快，高檔光暈更大。",
+     "在支援 HDR 的螢幕上，光點中心比普通白色更亮；不支援的裝置自動使用普通效果。",
+     "光點穩定後才顯示「思考中…」，文字顏色和掃光速度隨檔位變化。",
+     "會話頁不再顯示每輪費用估算：該數值按 Claude 官方價格計算，使用 DeepSeek、Kimi 等服務時偏差較大。"
     ],
     "top": [
      [
-      "Una nueva animación al pensar",
-      "El color y la velocidad siguen el nivel de razonamiento, y brilla en pantallas HDR."
+      "新的思考動畫",
+      "顏色和快慢跟著思考強度變，HDR 螢幕上更亮。"
      ]
     ]
    },
@@ -7192,7 +7406,12 @@
       "Sa couleur et sa vitesse suivent le niveau d’effort, et elle brille sur les écrans HDR."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 242586308,
+    "mac": 312021356
+   },
+   "zhDate": "2026-12-15"
   },
   {
    "v": "0.2.3",
@@ -7200,11 +7419,11 @@
    "label": {
     "zh": "从这个版本开始支持自动更新",
     "en": "Automatic updates start with this version",
-    "tw": "從這個版本開始支援自動更新",
     "ja": "このバージョンから自動アップデートに対応",
     "ko": "이 버전부터 자동 업데이트 지원",
     "es": "Las actualizaciones automáticas empiezan con esta versión",
-    "fr": "Les mises à jour automatiques commencent avec cette version"
+    "fr": "Les mises à jour automatiques commencent avec cette version",
+    "tw": "從這個版本開始支援自動更新"
    },
    "zh": {
     "summary": "支持自动更新：只下载变化的文件，空闲时自动换上，可随时回滚。",
@@ -7236,26 +7455,21 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "支援自動更新：只下載變化的檔案，空閒時自動換上，可隨時回滾。",
+   "es": {
+    "summary": "Actualizaciones automáticas: solo se descargan los archivos que cambiaron, se instalan cuando no estás y puedes volver atrás en cualquier momento.",
     "items": [
-     "新版本在背景自動下載，且只下載有變化的檔案，通常只有幾 MB。",
-     "沒有工作進行、離開電腦一會兒時自動換上；也可以在提示中點「立即更新」。有工作進行時會先提醒，確認後才更新。",
-     "舊版本完整保留，可在「設定 → 版本」隨時回滾；新版本無法啟動時自動退回上一個可用版本。",
-     "安裝程式和更新改由 sacshark.com 提供，中國大陸也更容易存取；GitHub 作為備用。"
+     "Las versiones nuevas se descargan en segundo plano, y solo los archivos que cambiaron, normalmente unos pocos MB.",
+     "Se instalan cuando no hay nada en ejecución y te alejaste de la computadora, o de inmediato desde el aviso. Si hay una tarea en curso, primero se te pregunta.",
+     "Las versiones anteriores se conservan para que puedas volver a ellas en Configuración → Versión; si una versión no puede iniciarse, se vuelve automáticamente a la anterior.",
+     "Los instaladores y las actualizaciones ahora se descargan desde sacshark.com, con GitHub como respaldo."
     ],
     "top": [
      [
-      "自動更新",
-      "只下載變化的部分，隨時能退回上一版。"
+      "Actualizaciones automáticas",
+      "Solo se descarga lo que cambió, y puedes volver atrás cuando quieras."
      ]
     ]
    },
-   "size": {
-    "win": 242583827,
-    "mac": 312047151
-   },
-   "zhDate": "2026-12-15",
    "ja": {
     "summary": "自動アップデートに対応しました。変更されたファイルだけをダウンロードし、席を外している間にインストールします。いつでも以前のバージョンに戻せます。",
     "items": [
@@ -7286,18 +7500,18 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Actualizaciones automáticas: solo se descargan los archivos que cambiaron, se instalan cuando no estás y puedes volver atrás en cualquier momento.",
+   "tw": {
+    "summary": "支援自動更新：只下載變化的檔案，空閒時自動換上，可隨時回滾。",
     "items": [
-     "Las versiones nuevas se descargan en segundo plano, y solo los archivos que cambiaron, normalmente unos pocos MB.",
-     "Se instalan cuando no hay nada en ejecución y te alejaste de la computadora, o de inmediato desde el aviso. Si hay una tarea en curso, primero se te pregunta.",
-     "Las versiones anteriores se conservan para que puedas volver a ellas en Configuración → Versión; si una versión no puede iniciarse, se vuelve automáticamente a la anterior.",
-     "Los instaladores y las actualizaciones ahora se descargan desde sacshark.com, con GitHub como respaldo."
+     "新版本在背景自動下載，且只下載有變化的檔案，通常只有幾 MB。",
+     "沒有工作進行、離開電腦一會兒時自動換上；也可以在提示中點「立即更新」。有工作進行時會先提醒，確認後才更新。",
+     "舊版本完整保留，可在「設定 → 版本」隨時回滾；新版本無法啟動時自動退回上一個可用版本。",
+     "安裝程式和更新改由 sacshark.com 提供，中國大陸也更容易存取；GitHub 作為備用。"
     ],
     "top": [
      [
-      "Actualizaciones automáticas",
-      "Solo se descarga lo que cambió, y puedes volver atrás cuando quieras."
+      "自動更新",
+      "只下載變化的部分，隨時能退回上一版。"
      ]
     ]
    },
@@ -7315,7 +7529,12 @@
       "Seuls les fichiers modifiés sont téléchargés, et vous pouvez revenir en arrière à tout moment."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 242583827,
+    "mac": 312047151
+   },
+   "zhDate": "2026-12-15"
   },
   {
    "v": "0.2.2",
@@ -7323,11 +7542,11 @@
    "label": {
     "zh": "不含自动更新，升级要自己下载新的安装包",
     "en": "No automatic updates: to upgrade, download a newer installer yourself",
-    "tw": "不含自動更新，升級要自己下載新的安裝程式",
     "ja": "自動アップデート非対応：更新するには、新しいインストーラーをご自身でダウンロードしてください",
     "ko": "자동 업데이트 미지원: 업그레이드하려면 새 설치 파일을 직접 다운로드하세요",
     "es": "Sin actualizaciones automáticas: para actualizar, descarga manualmente un instalador más reciente",
-    "fr": "Sans mises à jour automatiques : pour mettre à niveau, téléchargez vous-même un programme d’installation plus récent"
+    "fr": "Sans mises à jour automatiques : pour mettre à niveau, téléchargez vous-même un programme d’installation plus récent",
+    "tw": "不含自動更新，升級要自己下載新的安裝程式"
    },
    "zh": {
     "summary": "更省额度；关闭窗口不再断开手机连接；可以接着以前的会话继续做。",
@@ -7369,31 +7588,26 @@
      ]
     ]
    },
-   "tw": {
-    "summary": "更省額度；關閉視窗不再斷開手機連接；可以接著以前的會話繼續做。",
+   "es": {
+    "summary": "Consume menos de tu cuota, mantiene conectado tu teléfono al cerrar la ventana y te permite retomar sesiones anteriores.",
     "items": [
-     "背景每次請求的 Token 少了約三成：精簡了提示詞和工具說明，過長的命令輸出會截短。",
-     "不相干的工作不再堆在同一段對話裡：閑置 30 分鐘或對話太長時，下一件事自動開新對話，並附上最近幾句。",
-     "通義千問只用有免費額度的模型，一個模型的額度用完會自動換下一個。",
-     "關閉視窗只是收到右下角系統匣，手機連接不會斷開；右鍵點擊系統匣圖示才能退出。",
-     "選擇 AI 服務提供商時，Key 輸入框、說明和按鈕都在選中的卡片下面，每家都有取得 Key 的步驟和「貼上」按鈕。",
-     "會話頁改成按專案資料夾顯示，可以接著以前的會話繼續做。會話執行時，主介面會顯示小浮窗，可以分屏查看。",
-     "設定重新排版；點擊訊息可以看到傳送時間；換了新圖示。",
-     "更換角色或介面語言後立即生效。",
-     "選用 Claude Code 前會提示網路合規，倒數 5 秒後才能確認。"
+     "Las solicitudes en segundo plano usan alrededor de un 30% menos de tokens, con instrucciones y descripciones de herramientas más cortas, y se recortan los resultados de comandos muy largos.",
+     "Las tareas sin relación ya no se acumulan en una sola conversación: tras 30 minutos de inactividad, o cuando una conversación se alarga demasiado, la siguiente tarea empieza una nueva con los últimos mensajes adjuntos.",
+     "Qwen solo usa modelos con cuota gratuita y pasa al siguiente cuando uno se agota.",
+     "Al cerrar la ventana, la app se oculta en la bandeja y tu teléfono sigue conectado. Haz clic derecho en el ícono de la bandeja para salir.",
+     "Al elegir un proveedor de IA, el campo de la clave, las instrucciones y los botones aparecen debajo de la tarjeta seleccionada, con los pasos para obtener una clave y un botón Pegar para cada proveedor.",
+     "Las sesiones se agrupan por carpeta de proyecto y puedes continuar las anteriores. Mientras una sesión está en curso, la pantalla principal muestra un pequeño panel flotante que puedes abrir al lado.",
+     "Configuración tiene un nuevo diseño, al hacer clic en un mensaje se ve cuándo se envió y la app tiene un ícono nuevo.",
+     "Cambiar el personaje o el idioma de la interfaz surte efecto de inmediato.",
+     "Antes de elegir Claude Code aparece un aviso sobre el cumplimiento de las normas de red, con una cuenta regresiva de 5 segundos."
     ],
     "top": [
      [
-      "更省額度",
-      "背景請求少用約 30%。"
+      "Consume menos de tu cuota",
+      "Alrededor de un 30% menos de tokens en las solicitudes en segundo plano."
      ]
     ]
    },
-   "size": {
-    "win": 242570610,
-    "mac": 311995346
-   },
-   "zhDate": "2026-12-15",
    "ja": {
     "summary": "利用枠の消費を抑え、ウィンドウを閉じてもスマートフォンとの接続が続き、以前のセッションを再開できるようになりました。",
     "items": [
@@ -7434,23 +7648,23 @@
      ]
     ]
    },
-   "es": {
-    "summary": "Consume menos de tu cuota, mantiene conectado tu teléfono al cerrar la ventana y te permite retomar sesiones anteriores.",
+   "tw": {
+    "summary": "更省額度；關閉視窗不再斷開手機連接；可以接著以前的會話繼續做。",
     "items": [
-     "Las solicitudes en segundo plano usan alrededor de un 30% menos de tokens, con instrucciones y descripciones de herramientas más cortas, y se recortan los resultados de comandos muy largos.",
-     "Las tareas sin relación ya no se acumulan en una sola conversación: tras 30 minutos de inactividad, o cuando una conversación se alarga demasiado, la siguiente tarea empieza una nueva con los últimos mensajes adjuntos.",
-     "Qwen solo usa modelos con cuota gratuita y pasa al siguiente cuando uno se agota.",
-     "Al cerrar la ventana, la app se oculta en la bandeja y tu teléfono sigue conectado. Haz clic derecho en el ícono de la bandeja para salir.",
-     "Al elegir un proveedor de IA, el campo de la clave, las instrucciones y los botones aparecen debajo de la tarjeta seleccionada, con los pasos para obtener una clave y un botón Pegar para cada proveedor.",
-     "Las sesiones se agrupan por carpeta de proyecto y puedes continuar las anteriores. Mientras una sesión está en curso, la pantalla principal muestra un pequeño panel flotante que puedes abrir al lado.",
-     "Configuración tiene un nuevo diseño, al hacer clic en un mensaje se ve cuándo se envió y la app tiene un ícono nuevo.",
-     "Cambiar el personaje o el idioma de la interfaz surte efecto de inmediato.",
-     "Antes de elegir Claude Code aparece un aviso sobre el cumplimiento de las normas de red, con una cuenta regresiva de 5 segundos."
+     "背景每次請求的 Token 少了約三成：精簡了提示詞和工具說明，過長的命令輸出會截短。",
+     "不相干的工作不再堆在同一段對話裡：閑置 30 分鐘或對話太長時，下一件事自動開新對話，並附上最近幾句。",
+     "通義千問只用有免費額度的模型，一個模型的額度用完會自動換下一個。",
+     "關閉視窗只是收到右下角系統匣，手機連接不會斷開；右鍵點擊系統匣圖示才能退出。",
+     "選擇 AI 服務提供商時，Key 輸入框、說明和按鈕都在選中的卡片下面，每家都有取得 Key 的步驟和「貼上」按鈕。",
+     "會話頁改成按專案資料夾顯示，可以接著以前的會話繼續做。會話執行時，主介面會顯示小浮窗，可以分屏查看。",
+     "設定重新排版；點擊訊息可以看到傳送時間；換了新圖示。",
+     "更換角色或介面語言後立即生效。",
+     "選用 Claude Code 前會提示網路合規，倒數 5 秒後才能確認。"
     ],
     "top": [
      [
-      "Consume menos de tu cuota",
-      "Alrededor de un 30% menos de tokens en las solicitudes en segundo plano."
+      "更省額度",
+      "背景請求少用約 30%。"
      ]
     ]
    },
@@ -7473,7 +7687,12 @@
       "Environ 30 % de jetons en moins pour les requêtes en arrière-plan."
      ]
     ]
-   }
+   },
+   "size": {
+    "win": 242570610,
+    "mac": 311995346
+   },
+   "zhDate": "2026-12-15"
   }
  ]
 }
