@@ -111,6 +111,7 @@ SacShark 为独立项目，与 Anthropic、OpenAI 及其他服务商无任何关
 ## 致谢
 
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)：为 Windows、macOS 和 Linux 版提供本机语音识别。
+- [SenseVoiceSmall](https://huggingface.co/FunAudioLLM/SenseVoiceSmall)：在本机运行的语音识别模型，作者为阿里巴巴集团 FunAudioLLM / FunASR 团队（[模型许可](https://github.com/QwenAudio/SenseVoice/blob/main/MODEL_LICENSE.md)）。
 
 ## 支持与反馈
 

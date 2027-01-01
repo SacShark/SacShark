@@ -112,6 +112,7 @@ Open **📱 Phone access** from the **Tasks** menu in the top-right corner and s
 ## Acknowledgements
 
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) powers on-device speech recognition on Windows, macOS and Linux.
+- [SenseVoiceSmall](https://huggingface.co/FunAudioLLM/SenseVoiceSmall) by FunAudioLLM / FunASR, Alibaba Group, is the speech recognition model SacShark runs on your device ([model license](https://github.com/QwenAudio/SenseVoice/blob/main/MODEL_LICENSE.md)).
 
 ## Support
 
