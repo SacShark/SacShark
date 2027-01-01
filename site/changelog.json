@@ -11,6 +11,16 @@
      "新增：用 ChatGPT 账号时，可以用你在 ChatGPT 里连接的应用（如 GitHub、Gmail）。读取和改动前都会先问你。",
      "优化：Claude 意外关闭时，会用一句话说明任务中断了，不再显示一串技术信息。",
      "修复：会议要用另一种语言的识别模型时，正在用的语言可能排不上下载。"
+    ],
+    "top": [
+     [
+      "连接邮箱",
+      "让助手找邮件、读邮件、整理邮件。它不能替你发，也不能彻底删除。"
+     ],
+     [
+      "每日新闻",
+      "每天在你定的时间说几条重要的，没有就不打扰。默认关闭。"
+     ]
     ]
    },
    "en": {
@@ -21,6 +31,16 @@
      "New: with a ChatGPT account, the assistant can use apps you connected in ChatGPT, such as GitHub or Gmail. It asks before reading or changing anything.",
      "Improved: when Claude closes unexpectedly, you see one plain sentence saying the task was interrupted, not a string of technical details.",
      "Fixed: When a meeting required a speech recognition model for another language, the model for the language you were using might not get queued for download."
+    ],
+    "top": [
+     [
+      "Connect your mailbox",
+      "The assistant can find, read and organize your email. It can't send or permanently delete any."
+     ],
+     [
+      "Daily news",
+      "A few important stories at a time you choose, or nothing if there's nothing. Off by default."
+     ]
     ]
    },
    "es": {
@@ -97,6 +117,20 @@
      "修复：Mac 上说「把这个存下来」，现在能存整个网页、图片和网址了。",
      "修复：按住说话键时又按了 Shift 或点了鼠标，会误开始通话（Mac）。",
      "修复：「首批鲨鱼」徽章转到侧面时，钻石会变黑或缺一块。"
+    ],
+    "top": [
+     [
+      "说「打开 YouTube」就打开",
+      "软件、网站、文件夹都行，不用等 AI（Windows）。"
+     ],
+     [
+      "查外国的事，看当地的网站",
+      "比如查首尔的餐馆，会去看韩语网站再汇总。"
+     ],
+     [
+      "英文界面自带小声音",
+      "只有约 4.5 MB，不联网也能念。"
+     ]
     ]
    },
    "en": {
@@ -114,6 +148,20 @@
      "Fixed: on Mac, \"save this\" can now save whole web pages, pictures and web addresses.",
      "Fixed: pressing Shift or clicking the mouse while holding the talk key could start a call by mistake (Mac).",
      "Fixed: the diamond on the First 100 badge turned dark or lost a piece when the badge was seen from the side."
+    ],
+    "top": [
+     [
+      "Say \"open YouTube\" and it opens",
+      "Apps, websites and folders, without waiting for the AI (Windows)."
+     ],
+     [
+      "Searches local-language websites",
+      "Looking for restaurants in Seoul? It checks Korean sites and sums them up."
+     ],
+     [
+      "A tiny built-in English voice",
+      "About 4.5 MB, and it works offline."
+     ]
     ]
    },
    "es": {
@@ -328,6 +376,20 @@
      "优化：Mac 上有反作弊的游戏在运行时，操作电脑、滚动、截屏和按键说话会先暂停，关掉游戏后恢复。",
      "修复：锁屏后会核对是否真的锁上了。",
      "修复：听到一长串笑声或语气词时，软件可能会卡住。"
+    ],
+    "top": [
+     [
+      "新助手「麻薯」",
+      "用猫叫回应你，头像跟着它在做的事变。"
+     ],
+     [
+      "像打电话一样一直聊",
+      "点一下电话按钮，不用每句都按。"
+     ],
+     [
+      "一句话记账、画图表、存网页",
+      "「午饭 20」「画成图表」「把这个存下来」。"
+     ]
     ]
    },
    "en": {
@@ -355,6 +417,20 @@
      "Improved: on Mac, while a game with anti-cheat is running, computer control, scrolling, screenshots and push to talk pause, and resume when you close the game.",
      "Fixed: after locking the screen, SacShark now checks that it's really locked.",
      "Fixed: a long run of laughter or filler sounds could make the app stop responding."
+    ],
+    "top": [
+     [
+      "Meet Mochi",
+      "An assistant who answers in meows, with a picture that changes as it works."
+     ],
+     [
+      "Stay on a call",
+      "Tap the phone button and keep talking, no click for each sentence."
+     ],
+     [
+      "Log, chart and save by asking",
+      "\"Lunch, 20.\" \"Make a chart.\" \"Save this.\""
+     ]
     ]
    },
    "es": {
@@ -518,6 +594,16 @@
      "修复：「可是」「没问题吧」这类话，有时会被当成同意。",
      "修复：语音唤醒后说的话，有时没有反应。",
      "修复：夏令时切换或换了时区后，重复提醒的时间会变。"
+    ],
+    "top": [
+     [
+      "删除和关机，单独问你",
+      "卡片上列出会删哪些文件、能不能找回来。"
+     ],
+     [
+      "断线时发的话不会丢",
+      "连上后自动发出去。"
+     ]
     ]
    },
    "en": {
@@ -537,6 +623,16 @@
      "Fixed: phrases such as \"is it OK?\" were sometimes taken as a yes.",
      "Fixed: what you said after waking SacShark by voice sometimes got no response.",
      "Fixed: repeating reminders could shift to a different time after a clock change or a move to another time zone."
+    ],
+    "top": [
+     [
+      "Deleting and shutting down ask separately",
+      "The card lists the files and says whether they can be restored."
+     ],
+     [
+      "Messages survive a disconnect",
+      "They go out once you're back online."
+     ]
     ]
    },
    "es": {
@@ -656,6 +752,12 @@
      "修复：在手机 App 里打开电脑界面时，无法正常显示。",
      "修复：停止会议记录时刚好断网，最后几句里听错的字没有修正。",
      "修复：窗口较窄时，徽章的曲名会挡住徽章。"
+    ],
+    "top": [
+     [
+      "朗读可以换成猫叫",
+      "不用下载，点一下就换。"
+     ]
     ]
    },
    "en": {
@@ -671,6 +773,12 @@
      "Fixed: your computer's screen didn't display correctly in the phone app.",
      "Fixed: if the network dropped just as you stopped a meeting recording, misheard words in the last few lines were not fixed.",
      "Fixed: in a narrow window, the music title could cover the badge."
+    ],
+    "top": [
+     [
+      "A cat voice",
+      "Nothing to download. Switch with one click."
+     ]
     ]
    },
    "es": {
@@ -771,6 +879,16 @@
      "优化：较长的会议标题会换行显示；窗口较窄时，顶部按钮不再挤在一起。",
      "修复：点「修正文字并重写纪要」后，听错的字可能仍未修正。现在会换用写纪要的模型继续修正，仍不成功时会说明原因。",
      "修复：西班牙语、日语和韩语界面里，确认操作的卡片会出现英文说明。"
+    ],
+    "top": [
+     [
+      "断网后自动接着写纪要",
+      "文字都已保存，重新打开软件也会继续。"
+     ],
+     [
+      "纪要就在电脑的文件夹里",
+      "自动存成 Word，改名、移动都会同步。"
+     ]
     ]
    },
    "en": {
@@ -787,6 +905,16 @@
      "Improved: long meeting titles wrap, and the top buttons no longer crowd together in a narrow window.",
      "Fixed: \"Fix and rewrite notes\" could leave misheard words unfixed. SacShark now continues with the model that writes your notes, and tells you why if it still can't finish.",
      "Fixed: confirmation cards could show English text in the Spanish, Japanese and Korean interfaces."
+    ],
+    "top": [
+     [
+      "Meeting notes resume by themselves",
+      "Your transcript is saved, and writing continues once you're back online."
+     ],
+     [
+      "Notes live in a real folder",
+      "Saved as Word files. Rename or move them and the app follows."
+     ]
     ]
    },
    "es": {
@@ -889,6 +1017,16 @@
      "优化：下载语音模型时，进度会实时更新。",
      "优化：设置、配置引导和空白页面加入了小鲨鱼插图。",
      "修复：按住说话时间较长时，识别可能中断、内容丢失。"
+    ],
+    "top": [
+     [
+      "支持西班牙语",
+      "界面、语音输入和会议记录都可以用（测试版）。"
+     ],
+     [
+      "两步就能用上",
+      "第一次使用从五步减到两步。"
+     ]
     ]
    },
    "en": {
@@ -902,6 +1040,16 @@
      "Improved: progress updates live while speech models download.",
      "Improved: shark illustrations in Settings, the setup guide and empty pages.",
      "Fixed: holding to talk for a long time could stop recognition and lose what you said."
+    ],
+    "top": [
+     [
+      "Spanish is here",
+      "For the interface, voice typing and meeting notes (beta)."
+     ],
+     [
+      "Set up in two steps",
+      "Down from five."
+     ]
     ]
    },
    "es": {
@@ -1067,6 +1215,12 @@
      "优化：深色模式改为深蓝配色，设置页更简洁。",
      "优化：按周几、月底设置的提醒，日期更准确。",
      "修复：闲置整理对话期间发来的消息，整理完成后会自动处理。"
+    ],
+    "top": [
+     [
+      "鲨鱼号和收藏品",
+      "领取专属编号，收集徽章和 2027 跨年金币。"
+     ]
     ]
    },
    "en": {
@@ -1079,6 +1233,12 @@
      "Improved: dark mode now uses deep blue, and Settings has a cleaner layout.",
      "Improved: reminders set for a weekday or the end of a month use more accurate dates.",
      "Fixed: messages sent while an idle conversation is being summarized are now handled automatically once it finishes."
+    ],
+    "top": [
+     [
+      "Shark ID and collection",
+      "Get your own number, badges and a New Year 2027 coin."
+     ]
     ]
    },
    "es": {
@@ -1247,6 +1407,16 @@
      "修复：撤销和手机的同步时，30 天前的聊天没有恢复。",
      "修复：文件名很长的附件无法保存。",
      "更新后需要做一次：用浏览器打开 SacShark 时点一次允许；以前让助手改过界面或程序的，点一次「启用」；快捷指令在「快捷指令」页点一次「保留」。"
+    ],
+    "top": [
+     [
+      "改界面，先看再换",
+      "助手会先列出改了什么，你点「启用」才换上，随时能换回。"
+     ],
+     [
+      "换到免费 AI 前先问你",
+      "先说明内容会发给哪家，同意后才发送。"
+     ]
     ]
    },
    "en": {
@@ -1265,6 +1435,16 @@
      "Fixed: undoing sync with a phone didn't bring back chats older than 30 days.",
      "Fixed: attachments with very long file names couldn't be saved.",
      "Once after updating: if you open SacShark in a browser, allow it once. If the assistant changed the interface or program before, choose Use it once. Choose Keep once for your shortcuts on the Shortcuts page."
+    ],
+    "top": [
+     [
+      "See changes before you use them",
+      "When the assistant changes the app, you see what's different first, and can switch back anytime."
+     ],
+     [
+      "Asks before moving to a free AI",
+      "It names who your content will go to, and waits for your OK."
+     ]
     ]
    },
    "es": {
@@ -1408,6 +1588,20 @@
      "修复：会议纪要把「作业」「考试」这类分类名误标成没讲过。",
      "修复：新任务开始时，任务条还显示上一个任务的最后一步。",
      "修复：Linux 的 AppImage 版更新后没有自动重新打开。"
+    ],
+    "top": [
+     [
+      "临时聊天",
+      "不进记录、不同步、不记忆，结束就清掉。"
+     ],
+     [
+      "支持日语和韩语",
+      "说话的口令也能听懂（测试版）。"
+     ],
+     [
+      "说「停」就停",
+      "AI 繁忙或断网时也有效。"
+     ]
     ]
    },
    "en": {
@@ -1425,6 +1619,20 @@
      "Fixed: meeting notes flagged category labels such as “Homework” and “Exam” as never mentioned.",
      "Fixed: a new task briefly showed the last step of the previous task.",
      "Fixed: on Linux, the AppImage didn't reopen by itself after an update."
+    ],
+    "top": [
+     [
+      "Temporary chat",
+      "Not saved, synced or remembered. Gone when you press End."
+     ],
+     [
+      "Japanese and Korean",
+      "Voice commands work too (beta)."
+     ],
+     [
+      "Say \"stop\" and it stops",
+      "Even when the AI is busy or you're offline."
+     ]
     ]
    },
    "es": {
@@ -1572,6 +1780,20 @@
      "AI 出错时说得更准：分得清请求太快、额度用完和 Key 没有权限。会议里连不上 AI 时，会写明原因，并自动换成能用的模型；可能更贵的会先问你。",
      "修复：腾讯云的 Key 只勾选部分模型时，可能存不进去。",
      "修复：手机离线超过 10 分钟，不再一直显示在顶部。"
+    ],
+    "top": [
+     [
+      "开会时拖进课件和图片",
+      "纠正听错的词，还能标出在第几页。"
+     ],
+     [
+      "说「把这个存下来」",
+      "框出你正在看的那一段，存进备忘录。"
+     ],
+     [
+      "和手机同步",
+      "聊天、备忘、提醒和日程在两边保持一致。"
+     ]
     ]
    },
    "en": {
@@ -1591,6 +1813,20 @@
      "Clearer AI errors: SacShark now tells apart sending too fast, running out of quota, and a key without permission. In meetings, it says why the AI can't be reached and moves to a model that works, asking first if it may cost more.",
      "Fixed: a Tencent Cloud key limited to some models might not save.",
      "Fixed: phones that have been offline for more than 10 minutes no longer stay at the top."
+    ],
+    "top": [
+     [
+      "Drop slides into a meeting",
+      "They help fix misheard words, and answers cite the page."
+     ],
+     [
+      "\"Save this\"",
+      "It picks out what you're reading and keeps it in your notes."
+     ],
+     [
+      "Syncs with your phone",
+      "Chats, notes, reminders and schedule stay the same on both."
+     ]
     ]
    },
    "es": {
@@ -1733,6 +1969,12 @@
      "「往下往下」「放大放大」这样连着说两遍，现在也听得懂。",
      "修复：电脑上装了好几份 Codex 时，可能选中旧的那份，导致使用 ChatGPT 账号的任务每次都出错。",
      "选的模型当前账号用不了时，会说明原因和怎么解决。"
+    ],
+    "top": [
+     [
+      "Mac 也能动口看网页",
+      "说「往下滚」「放大」，不用碰鼠标。"
+     ]
     ]
    },
    "en": {
@@ -1743,6 +1985,12 @@
      "Saying a command twice in a row, like “scroll down, scroll down”, now works.",
      "Fixed: with more than one copy of Codex installed, SacShark could pick an old one, and every task using a ChatGPT account failed.",
      "If your account can't use the selected model, the message now explains why and what to do."
+    ],
+    "top": [
+     [
+      "Hands-free reading on Mac",
+      "Say \"scroll down\" or \"zoom in\", no mouse needed."
+     ]
     ]
    },
    "es": {
@@ -1804,6 +2052,20 @@
      "聊天文字默认调小一点，可以在「设置 → 显示与语言」里改。",
      "使用 ChatGPT 账号时，快速回复和检查不再出现在 Codex 的对话列表里。",
      "注明各家 AI 服务对使用年龄有各自的要求；补全英文界面里没翻译的几处文字。"
+    ],
+    "top": [
+     [
+      "叫一声「Iris」就能说话",
+      "不用按键，没叫名字的话只在本机判断、马上丢弃。默认关闭。"
+     ],
+     [
+      "动口看网页",
+      "「往下滚」「停」「放大」（Windows）。"
+     ],
+     [
+      "备忘录",
+      "说「记一下」就记，带时间的会到点提醒。"
+     ]
     ]
    },
    "en": {
@@ -1817,6 +2079,20 @@
      "Chat text is a little smaller by default. You can change it in Settings → Display & language.",
      "With a ChatGPT account, quick replies and checks no longer show up in your Codex chat list.",
      "Added a note that AI services have their own age requirements, and translated a few missing parts of the English interface."
+    ],
+    "top": [
+     [
+      "Say \"Iris\" and start talking",
+      "No key needed. Anything said without the name is discarded on your computer. Off by default."
+     ],
+     [
+      "Read hands-free",
+      "\"Scroll down.\" \"Stop.\" \"Zoom in.\" (Windows)"
+     ],
+     [
+      "Notes by voice",
+      "Just say it. Notes with a time remind you."
+     ]
     ]
    },
    "es": {
@@ -1888,6 +2164,12 @@
      "优化 API Key 的保存。如果电脑的系统加密用不了，会提示你：重新打开软件后需要再填一次，也可以选择仍然保存。",
      "Mac 菜单栏换成单色的鲨鱼鳍图标，会跟随菜单栏深浅变色。",
      "修复：第一次打开软件时，自动选用的 AI 可能替换掉你刚选好的 AI。"
+    ],
+    "top": [
+     [
+      "替你操作电脑上的软件",
+      "发送、付款、删除前会先问你，随时能停。默认关闭。"
+     ]
     ]
    },
    "en": {
@@ -1899,6 +2181,12 @@
      "Improved how API keys are saved. If system encryption isn't available, you'll be told: enter them again after reopening the app, or choose to save them anyway.",
      "On Mac, the menu bar icon is now a single-color shark fin that follows light and dark menu bars.",
      "Fixed: the first time you opened the app, the AI picked automatically could replace the one you had just chosen."
+    ],
+    "top": [
+     [
+      "Uses apps on your computer",
+      "It asks before sending, paying or deleting, and you can stop it anytime. Off by default."
+     ]
     ]
    },
    "es": {
@@ -1965,6 +2253,16 @@
      "Mac 第一次关闭窗口时，会提示软件仍在后台运行、从哪里打开。",
      "修复：英语识别把“between one hundred and fifty and two hundred”这类范围的数字写错。",
      "修复：Mac 刚打开软件就自动更新时，可能弹出「启动失败」而停住。重新下载安装后生效。"
+    ],
+    "top": [
+     [
+      "明天下雨，今晚就告诉你",
+      "雨雪、大风、降温都会提前说。"
+     ],
+     [
+      "开机自动启动",
+      "手机随时能连上电脑。默认关闭。"
+     ]
     ]
    },
    "en": {
@@ -1978,6 +2276,16 @@
      "On Mac, the first time you close the window, you're told that SacShark is still running and where to open it.",
      "Fixed: English speech recognition got the numbers wrong in ranges like “between one hundred and fifty and two hundred”.",
      "Fixed: on Mac, an update right after opening the app could stop at “Failed to start”. Takes effect after you download and install the app again."
+    ],
+    "top": [
+     [
+      "Rain tomorrow? You'll know tonight",
+      "Also snow, strong wind and sudden cold."
+     ],
+     [
+      "Opens at login",
+      "So your phone can always connect. Off by default."
+     ]
     ]
    },
    "tw": {
@@ -2015,6 +2323,16 @@
      "修复：同时收到几个同名文件时，可能互相覆盖。",
      "修复：会议提醒里，听错的英文名字有时没有改过来。",
      "修复：英文界面里有几处文字没有翻译。"
+    ],
+    "top": [
+     [
+      "听错的字自动改正",
+      "不满意点「还原」。"
+     ],
+     [
+      "最后一个字不再漏掉",
+      "松手后多录 0.3 秒。"
+     ]
     ]
    },
    "en": {
@@ -2031,6 +2349,16 @@
      "Fixed: files with the same name received at the same time could overwrite each other.",
      "Fixed: misheard English names were sometimes left uncorrected in meeting alerts.",
      "Fixed: a few untranslated labels in the English interface."
+    ],
+    "top": [
+     [
+      "Misheard words fix themselves",
+      "Press \"Undo\" to bring back the original."
+     ],
+     [
+      "No more cut-off last words",
+      "Recording continues for 0.3 seconds after you let go."
+     ]
     ]
    },
    "tw": {
@@ -2123,6 +2451,20 @@
      "会议纪要可以下载成 Word 文档：待办排成表格，全文另起一页。以前的记录也能下载，.md 仍然保留。",
      "SacShark 这个角色说中文有了新版声音，更利落。用 SacShark 时第一次下载本机语音，会自动装上；已经装过的，先选 SacShark，再到「设置 → 语音 → 本机语音」里点「改用新版」，下载约 80 MB。原版会保留，随时可以换回。",
      "修复：Windows 用户名或数据文件夹里有中文时，本机语音无法启动。"
+    ],
+    "top": [
+     [
+      "圣诞装扮",
+      "彩灯、小雪和圣诞帽，节日自动挂上。"
+     ],
+     [
+      "说「放烟花」",
+      "跨年零点也会自动放一场。"
+     ],
+     [
+      "会议纪要下载成 Word",
+      "待办排成表格，全文另起一页。"
+     ]
     ]
    },
    "en": {
@@ -2136,6 +2478,20 @@
      "Meeting notes can be downloaded as a Word document, with to-dos in a table and the transcript on its own page. This works for past records too, and .md is still available.",
      "The SacShark assistant has a new, crisper voice in Chinese. It installs by itself if SacShark is selected when you first download the on-device voice. If you already have the on-device voice, choose SacShark, then select \"Use the new one\" under Settings → Voice → On-device voice (about 80 MB). The original stays, and you can switch back any time.",
      "Fixed: the on-device voice couldn't start when the Windows user name or data folder contained Chinese characters."
+    ],
+    "top": [
+     [
+      "Dressed for the holidays",
+      "String lights, light snow and a Santa hat."
+     ],
+     [
+      "\"Show me fireworks\"",
+      "They also go off at midnight on New Year's Eve."
+     ],
+     [
+      "Meeting notes as Word files",
+      "With to-dos in a table."
+     ]
     ]
    },
    "tw": {
@@ -2166,6 +2522,12 @@
      "也可以在手机页面上传录音。大文件会分段上传，显示进度，可以取消；网络中断后接着传。单个文件最大 2 GB。",
      "识别完成后，SacShark 会删除自己复制的那份录音，只保存文字；你原来的文件不会改动。",
      "条款里的邮箱链接现在可以点开。"
+    ],
+    "top": [
+     [
+      "导入录音",
+      "1 小时的录音，约 3 分钟转成文字，再写好纪要。"
+     ]
     ]
    },
    "en": {
@@ -2175,6 +2537,12 @@
      "You can upload recordings from your phone too. Large files are sent in parts, with progress and cancel, and continue after a dropped connection. Up to 2 GB per file.",
      "When it's done, SacShark deletes its own copy of the recording and keeps only the text. Your original file is not changed.",
      "The email link in the terms now opens."
+    ],
+    "top": [
+     [
+      "Import recordings",
+      "An hour of audio becomes text in about 3 minutes, then notes."
+     ]
     ]
    },
    "tw": {
@@ -2237,6 +2605,12 @@
      "「全部允许」等处的说明改得更准确：部分改动可能无法撤销，重要文件请先备份。",
      "确认删除时，如果可能涉及多个文件，或者删除后不进回收站，会提醒你先备份。",
      "国内下载语音识别和本机语音的模型不再先等连不上的网站；太慢或中断时自动换下载源，接着已下载的部分继续。"
+    ],
+    "top": [
+     [
+      "会议记录可以暂停",
+      "接着记还是同一份。"
+     ]
     ]
    },
    "en": {
@@ -2250,6 +2624,12 @@
      "Clearer wording for \"Allow everything\" and similar settings: some changes can't be undone, so back up important files first.",
      "When a deletion may involve several files or skips the Recycle Bin, the approval card reminds you to back up first.",
      "Speech recognition and on-device voice downloads switch to another source when one is slow or drops, and pick up where they left off."
+    ],
+    "top": [
+     [
+      "Pause meeting notes",
+      "Resume and it's still the same record."
+     ]
     ]
    },
    "tw": {
@@ -2278,6 +2658,12 @@
     "items": [
      "Windows 安装包现在带数字签名，安装时显示发布者，不再是「未知发布者」。",
      "会议里被叫到名字的提醒：听错的名字一次改对，比如 Zach 不会再变成 Zackk。"
+    ],
+    "top": [
+     [
+      "Windows 安装包有了数字签名",
+      "安装时会显示发布者。"
+     ]
     ]
    },
    "en": {
@@ -2285,6 +2671,12 @@
     "items": [
      "The Windows installer is now digitally signed: installing shows the publisher instead of \"Unknown publisher\".",
      "Meeting name alerts fix a misheard name in one go, so Zach no longer turns into Zackk."
+    ],
+    "top": [
+     [
+      "Signed Windows installer",
+      "Windows now shows the publisher."
+     ]
     ]
    },
    "tw": {
@@ -2341,6 +2733,16 @@
      "录音时去别的页面，顶部会显示「正在记录会议」和时长，点一下回到记录；主界面的「正在记录」也会闪红点。",
      "主界面的「工具」一栏在打开设置或资源时也固定在顶部。",
      "使用入门的提示改成 5 秒后自动收起，点一下可以留住。"
+    ],
+    "top": [
+     [
+      "先告诉它这次讲什么",
+      "纠错、提醒和纪要都会参考。"
+     ],
+     [
+      "重启后自动接着记",
+      "断了几秒也会标出来。"
+     ]
     ]
    },
    "en": {
@@ -2353,6 +2755,16 @@
      "While recording, other pages show \"Recording a meeting\" and the time at the top; tap it to go back. The home screen tile blinks red too.",
      "The Tools row on the home screen stays at the top when Settings or Resources is open.",
      "Getting started tips now close by themselves after 5 seconds; tap one to keep it."
+    ],
+    "top": [
+     [
+      "Tell it what the meeting is about",
+      "Corrections, alerts and notes all use it."
+     ],
+     [
+      "Keeps recording after a restart",
+      "It marks how long the gap was."
+     ]
     ]
    },
    "tw": {
@@ -2416,6 +2828,20 @@
      "会议记录页的文字更清楚：名字那一栏写明是「要留意的名字」；还没听到你关心的内容时，会写「还没听到」。",
      "海外用户可以接 OpenRouter：用谷歌账号注册，不用绑卡，每天 50 次免费调用，设置里有图文引导。",
      "关机、删除、移动文件这类操作只问一次：直接弹确认卡片，卡片上写明有什么风险（比如还有没保存的文件），念出来也带上这句。Mac 上关机、睡眠、重启也会先问。"
+    ],
+    "top": [
+     [
+      "读机密文件前先问你",
+      "写明内容会发给哪家 AI。"
+     ],
+     [
+      "表格只给列名",
+      "内容留在你的电脑上，不发出去。"
+     ],
+     [
+      "AI 没反应，换一家接着做",
+      "60 秒没回应就会告诉你。"
+     ]
     ]
    },
    "en": {
@@ -2431,6 +2857,20 @@
      "Clearer meeting page: the name field says it is the name to listen for, and the \"things you care about\" list says when nothing has been heard yet.",
      "Outside China you can add OpenRouter: sign up with Google, no card needed, 50 free requests a day, with a step-by-step guide in Settings.",
      "Shutting down, deleting or moving files is asked only once: the approval card pops up straight away and says what is at risk (such as unsaved files), and the spoken prompt says it too. On a Mac, shutting down, sleeping and restarting also ask first."
+    ],
+    "top": [
+     [
+      "Asks before reading confidential files",
+      "And names the AI the content would go to."
+     ],
+     [
+      "Share only column names",
+      "The rows stay on your computer."
+     ],
+     [
+      "AI stuck? Switch and carry on",
+      "You're told after 60 seconds without a reply."
+     ]
     ]
    },
    "tw": {
@@ -2474,6 +2914,20 @@
      "会议记录和日程页多了「反馈」按钮。发送前会列出要发送的内容。",
      "获取 Key 的引导补充了收费说明：哪些按钮不收费，哪些开关要自己打开以免扣费。",
      "修复：更换 AI 服务后，紧接着的第一件事有时没有回答就结束了。"
+    ],
+    "top": [
+     [
+      "日程",
+      "说一句就记下，课程表截图也行。"
+     ],
+     [
+      "讲到考试和你的任务，马上提醒",
+      "上课开会都能自动听出来。"
+     ],
+     [
+      "换一个 AI 检查做好的文件",
+      "只查不改，你来决定改哪些。"
+     ]
     ]
    },
    "en": {
@@ -2493,6 +2947,20 @@
      "Meeting notes and Schedule have a Feedback button. What will be sent is shown before you send it.",
      "The guides for getting a key now explain charges: which buttons are free, and which settings to turn on yourself so you aren't billed.",
      "Fixed: after switching AI services, the next task could end without an answer."
+    ],
+    "top": [
+     [
+      "Schedule",
+      "Just say it, or send a screenshot of your timetable."
+     ],
+     [
+      "Alerts for exams and your tasks",
+      "Picked up automatically in class and meetings."
+     ],
+     [
+      "A second AI checks the work",
+      "It only points things out. You decide what to change."
+     ]
     ]
    },
    "tw": {
@@ -2532,6 +3000,12 @@
      "课件保存在这台电脑上。写纪要时，相关几页的文字会发送给你选择的 AI 服务。扫描版 PDF 和需要密码才能打开的文件暂不支持。作者限制了复制的 PDF 也能读取，仅供自己学习使用，禁止转售或二次发布。",
      "记录过程中 AI 额度用完或连不上时，文字照常记录。恢复后点「重试」，会先修正当时没修的听错的字，再重写纪要。你自己改过的字不会变。",
      "获取 Key 的引导里，每一家都配了图，标出哪些要填、哪些不用动，按钮名称也和各家现在的页面一致。"
+    ],
+    "top": [
+     [
+      "对照课件写纪要",
+      "听错的术语写对，并标出页码。"
+     ]
     ]
    },
    "en": {
@@ -2542,6 +3016,12 @@
      "The notes cover only what was said. If the AI puts in something that's in the course files but wasn't said in class, that point is marked \"Not found in the recording; may come from the course files\" so you can check it.",
      "Course files stay on this computer. When notes are written, text from the relevant pages is sent to the AI service you chose. Scanned PDFs and files that need a password to open aren't supported yet. PDFs whose author restricted copying can be read, for your own study only; do not resell or redistribute them.",
      "If your AI quota runs out or the AI can't be reached while recording, the transcript carries on. Once it's back, click Try again: misheard words from that stretch are corrected first, then the notes are rewritten. Words you corrected yourself are never changed."
+    ],
+    "top": [
+     [
+      "Notes checked against your slides",
+      "Terms spelled right, with page numbers."
+     ]
     ]
    },
    "tw": {
@@ -2581,6 +3061,16 @@
      "设置里可以随时「重启并更新」。有任务或会议时，可以选择等它们结束后自动更新。从下一次更新起，重启后窗口位置和没发出去的字都会保留。",
      "修复：Windows 用户名是中文时，会议记录删不掉。",
      "获取 Key 的引导里，扫码步骤的图容易被当成真的二维码，现在改为提示扫描网页里的二维码；腾讯云创建 Key 时怎么填名称，也一并写在同一步里。"
+    ],
+    "top": [
+     [
+      "Mac 支持线上会议",
+      "对方和你说的话分开记录。"
+     ],
+     [
+      "中断了可以接着记",
+      "3 小时内续在同一条里。"
+     ]
     ]
    },
    "en": {
@@ -2599,6 +3089,16 @@
      "After switching to another AI service, the recent conversation in the window is passed on instead of starting over.",
      "Restart to update at any time from Settings. If a task or meeting is running, you can have the update wait until it ends. Starting with the next update, your window position and any unsent text are kept after the restart.",
      "Fixed: meeting records couldn't be deleted when the Windows user name contained Chinese characters."
+    ],
+    "top": [
+     [
+      "Online meetings on Mac",
+      "What others say is kept apart from what you say."
+     ],
+     [
+      "Pick up where you stopped",
+      "Within 3 hours, in the same record."
+     ]
     ]
    },
    "tw": {
@@ -2636,6 +3136,12 @@
      "Mac 版目前只记录麦克风，适合上课和线下会议，暂不支持线上会议。首次使用时，请允许 SacShark 使用麦克风。",
      "修复：有些中文系统的 Mac 会按英文识别语音，漏掉很多字。如果仍然不准，请在「设置 → 语音」里把识别语言设为中文。",
      "本机语音念「SacShark」时更连贯。"
+    ],
+    "top": [
+     [
+      "Mac 也能记会议",
+      "结束后整理出纪要和待办。"
+     ]
     ]
    },
    "en": {
@@ -2645,6 +3151,12 @@
      "The Mac version records only the microphone for now, so it suits classes and in-person meetings. Online meetings aren't supported yet. The first time, allow SacShark to use the microphone.",
      "Fixed: on some Macs not set to English, speech was recognized as English and many words were lost. If it's still off, set the recognition language in Settings → Voice.",
      "The on-device voice now says \"SacShark\" more smoothly."
+    ],
+    "top": [
+     [
+      "Meeting notes on Mac",
+      "With a summary and to-dos at the end."
+     ]
     ]
    },
    "tw": {
@@ -2675,6 +3187,16 @@
      "新增画图：在「AI 服务」里添加魔搭的 Key 后，可以直接让 AI 画图标、插画或网页背景，做网页和小游戏需要图片时也会自己画。每张约 10 秒，用的是魔搭每天赠送的额度。使用 Codex 时暂不支持。",
      "助手画的图会显示在聊天里，存到「图片」文件夹；项目里画的图存到项目的 images 文件夹，不会覆盖已有文件。",
      "画图时，画图的描述会发送给魔搭，不发送聊天记录和文件。可以在设置里关闭。"
+    ],
+    "top": [
+     [
+      "有人叫你名字，马上提醒",
+      "还会补上问了你什么（Windows）。"
+     ],
+     [
+      "AI 画图",
+      "接好魔搭就能画图标、插画和网页背景，每张约 10 秒。"
+     ]
     ]
    },
    "en": {
@@ -2687,6 +3209,16 @@
      "New: drawing. Add a ModelScope key in AI service, then ask the AI for an icon, illustration, or page background. It can also draw pictures it needs while building a web page or game. Each one takes about 10 seconds and uses your free daily ModelScope credits. Not available with Codex yet.",
      "Pictures drawn by the assistant appear in the chat and are saved in your Pictures folder. Pictures drawn in a project are saved in its images folder. Existing files are never overwritten.",
      "Only the picture description is sent to ModelScope, not your chats or files. You can turn drawing off in Settings."
+    ],
+    "top": [
+     [
+      "Know when your name comes up",
+      "And what you were asked (Windows)."
+     ],
+     [
+      "AI drawing",
+      "Icons, illustrations and web backgrounds in about 10 seconds, with a ModelScope key."
+     ]
     ]
    },
    "tw": {
@@ -2721,6 +3253,16 @@
      "本机语音念「SacShark」更连贯，不再中间停顿。",
      "使用 Fable 时，头像外环、头像边缘和「正在执行」换成了流动的金色。",
      "修复：窗口较窄时，头像外环略微偏离中心。"
+    ],
+    "top": [
+     [
+      "额度用完，换一家接着做",
+      "换到你接好的另一家，对话一起带过去，恢复后换回。"
+     ],
+     [
+      "Iris 和 SacShark 各有各的声音",
+      "都在你的电脑上合成。"
+     ]
     ]
    },
    "en": {
@@ -2734,6 +3276,16 @@
      "The on-device voice now says \"SacShark\" smoothly, without a pause in the middle.",
      "With Fable, the ring, avatar edge, and \"working\" text now have a flowing gold finish.",
      "Fixed: the ring around the avatar was slightly off-center in narrow windows."
+    ],
+    "top": [
+     [
+      "Out of quota? Another AI takes over",
+      "A provider you've connected gets the conversation so far, until your limit resets."
+     ],
+     [
+      "Iris and SacShark each have a voice",
+      "Both made on your computer."
+     ]
     ]
    },
    "tw": {
@@ -2773,6 +3325,12 @@
      "卫星云图补齐了太平洋中部缺少的一块，切换也更快。",
      "首次使用的默认音量调低到 55。以前开着语音的，音量不变。",
      "没有上传头像的助手，会用名字的第一个字作头像。"
+    ],
+    "top": [
+     [
+      "新的首次使用引导",
+      "一步一步选好，连上 AI 就能试。"
+     ]
     ]
    },
    "en": {
@@ -2790,6 +3348,12 @@
      "The satellite cloud map no longer has a gap over the central Pacific, and switching views is faster.",
      "The default volume for new users is now 55. If you already had voice on, your volume stays the same.",
      "Assistants without a picture now show the first letter of their name."
+    ],
+    "top": [
+     [
+      "A new first-run guide",
+      "Choose step by step, then try it once AI is connected."
+     ]
     ]
    },
    "tw": {
@@ -2831,6 +3395,16 @@
      "新增可选的「蜂群思考动画」，在「设置 → 界面与语言」里可以预览和开启。浅色外观下的思考动画也更清楚。",
      "充满提醒：Windows 上的罗技无线设备（开着 G HUB、线还插着时），以及 Mac 上的 AirPods 充电盒，充满时提醒一次。Mac 上AirPods 不在旁边、只收到充电盒时，也会显示充电盒电量。",
      "「陪伴提醒」改名为「日常提醒」，提醒的措辞更简洁。"
+    ],
+    "top": [
+     [
+      "SacShark 开口说话了",
+      "声音在你的电脑上合成，不用联网。"
+     ],
+     [
+      "回复可以重听",
+      "最近 7 天的都在。"
+     ]
     ]
    },
    "en": {
@@ -2846,6 +3420,16 @@
      "Optional swarm thinking animation: preview it and turn it on under Settings, Display and language. The thinking animation is also clearer in the light theme.",
      "Fully charged reminders: you're told once when a Logitech wireless device (on Windows, with G HUB running and the cable still in) or your AirPods case (on Mac) is full. On Mac, the case's battery level is also shown when the earbuds aren't nearby.",
      "The \"Look out for me\" switch is now called \"Daily reminders\", with shorter, plainer wording."
+    ],
+    "top": [
+     [
+      "SacShark has a voice",
+      "Made on your computer, no internet needed."
+     ],
+     [
+      "Listen again",
+      "Replies from the last 7 days."
+     ]
     ]
    },
    "tw": {
@@ -2886,6 +3470,16 @@
      "网络较慢时，从手机传大文件不会再因为超过 5 分钟而中断；从手机播放电脑上的视频时可以拖动进度。",
      "中文版名称更新为「SacShark 口袋鲨鱼」，窗口标题、托盘图标和 Windows 系统通知都会这样显示。",
      "修复开启手机访问时，异常的网络请求可能让软件意外退出的问题；解除所有已配对设备后，正在连接的手机现在会立即断开。"
+    ],
+    "top": [
+     [
+      "会议和课堂记录",
+      "边说边出文字，结束后写好纪要和待办（Windows）。"
+     ],
+     [
+      "手机访问全程加密",
+      "负责转发的服务看不到内容。"
+     ]
     ]
    },
    "en": {
@@ -2901,6 +3495,16 @@
      "On Mac, nearby AirPods battery levels are shown, with a reminder when the case doesn't have enough charge left to fill the earbuds.",
      "Large uploads from your phone no longer stop after 5 minutes on slow networks, and you can skip around in videos played from your computer.",
      "Fixed an issue where malformed network requests could make the app quit while phone access was on. Unpairing all devices now also disconnects phones that are currently connected."
+    ],
+    "top": [
+     [
+      "Meeting and class notes",
+      "A live transcript, then notes and to-dos (Windows)."
+     ],
+     [
+      "End-to-end encrypted phone access",
+      "The relay can't read what passes through."
+     ]
     ]
    },
    "tw": {
@@ -2942,6 +3546,16 @@
      "更新更安全：新版本要核对作者的数字签名，签名不对就不会安装，正在用的版本不受影响。",
      "优化 API Key 的保存。换到新电脑后需要重新填一次。",
      "自动模式下，碰到更多存放密码和登录信息的文件会先问你，包括本软件自己存 Key 的文件。"
+    ],
+    "top": [
+     [
+      "改坏了，自己恢复",
+      "助手改完软件会自动重启，启动不了就换回上一版。"
+     ],
+     [
+      "你的改动不会丢",
+      "软件更新时自动带到新版。"
+     ]
     ]
    },
    "en": {
@@ -2957,6 +3571,16 @@
      "Safer updates: new versions must carry the author's digital signature. If it doesn't match, nothing is installed and your current version isn't affected.",
      "Improved how API keys are saved. On a new computer you'll need to enter them again.",
      "In auto mode, the app now asks before touching more files that hold passwords or sign-ins, including the ones where it stores your keys."
+    ],
+    "top": [
+     [
+      "Breaks something? It recovers",
+      "After the assistant changes the app, it restarts, and goes back if it can't start."
+     ],
+     [
+      "Your changes survive updates",
+      "They carry over to the new version."
+     ]
     ]
    },
    "tw": {
@@ -3019,6 +3643,20 @@
      "修复英文界面下，任务步骤偶尔显示为中文的问题。",
      "修复工作文件夹为空时，自动备份失败的问题。",
      "「思考中」偶尔会变成「鲨鲨思考中」「目标已锁定」之类的话；高档思考（红光）时是「正在狩猎」。不喜欢可以在设置里关掉「趣味状态文字」。"
+    ],
+    "top": [
+     [
+      "快下雨了，提前告诉你",
+      "下雪也会，提前几小时说。"
+     ],
+     [
+      "坐太久，提醒你起来走走",
+      "熬夜也会说一声，一天最多几次。默认关闭。"
+     ],
+     [
+      "用 ChatGPT 账号直接登录",
+      "免费账号也能用（看地区）。"
+     ]
     ]
    },
    "en": {
@@ -3056,6 +3694,20 @@
      "Fixed task steps sometimes appearing in Chinese when you use the app in English.",
      "Fixed automatic backup failing when the working folder is empty.",
      "Now and then, \"Thinking\" turns into \"Sharking\" or \"Target locked\". At high effort (red light) it says \"Hunting\". You can turn this off with Playful status text in Settings."
+    ],
+    "top": [
+     [
+      "Rain is coming? You'll hear first",
+      "Snow too, hours ahead."
+     ],
+     [
+      "A nudge when you've sat too long",
+      "Or stayed up too late. A few times a day at most, off by default."
+     ],
+     [
+      "Just sign in with ChatGPT",
+      "Free accounts work too, where available."
+     ]
     ]
    },
    "tw": {
@@ -3118,6 +3770,12 @@
      "修复自己创建角色时，光环预览里的头像显示为裂图的问题。",
      "修复自动更新后，主界面连续显示两张相同的更新说明的问题。",
      "升级前的自动备份不再包含程序文件，只备份你的数据，更快也更省空间。"
+    ],
+    "top": [
+     [
+      "设备快没电，提前提醒",
+      "鼠标、耳机等无线设备。"
+     ]
     ]
    },
    "en": {
@@ -3134,6 +3792,12 @@
      "Fixed the broken avatar image in the ring preview when creating your own character.",
      "Fixed the home screen showing the same update notes twice after an automatic update.",
      "The automatic backup before each upgrade no longer includes program files, only your data, so it's faster and smaller."
+    ],
+    "top": [
+     [
+      "Low battery reminders",
+      "For supported wireless devices."
+     ]
     ]
    },
    "tw": {
@@ -3174,6 +3838,12 @@
      "「选择 AI 服务提供商」页面文字精简，去掉重复说明；思考档位、响应速度和后台模型合并为一行。「取消」改为「关闭页面」，右上角新增 ×；修复从主界面打开时关闭按钮偶尔不显示的问题。",
      "会话页左上角返回主界面的按钮加大，更容易找到；项目页和项目详情页下方也有「返回主界面」按钮，还没有项目文件夹时这个按钮更醒目。",
      "修复 Windows 上点「关闭显示器」没有反应的问题；如果没关成，按钮会显示「失败」，不再误报「已关闭」。按钮旁注明：动鼠标或键盘可重新唤醒。"
+    ],
+    "top": [
+     [
+      "大版本也能自动更新",
+      "约一分钟装好，不用再下载安装包。"
+     ]
     ]
    },
    "en": {
@@ -3189,6 +3859,12 @@
      "The \"Choose AI provider\" page is shorter, with repeated notes removed and thinking levels, response time and task model on one line. \"Cancel\" is now \"Close\", there's a × at the top right, and the close buttons no longer go missing when opened from the home screen.",
      "The back-to-home button at the top left of the Sessions page is bigger and easier to spot, and the Projects and project pages now also have a \"Back to home\" button below the list, made more prominent when you have no project folders yet.",
      "Fixed \"Turn off display\" doing nothing on Windows. If it can't turn the display off, the button now says \"Failed\" instead of wrongly showing \"Off\". A note next to the button says how to wake it: move the mouse or press a key."
+    ],
+    "top": [
+     [
+      "Major updates install themselves",
+      "In about a minute, no installer needed."
+     ]
     ]
    },
    "tw": {
@@ -3223,6 +3899,12 @@
      "在支持 HDR 的屏幕上，光点中心比普通白色更亮；不支持的设备自动使用普通效果。",
      "光点稳定后才显示「思考中…」，文字颜色和扫光速度随档位变化。",
      "会话页不再显示每轮费用估算：该数值按 Claude 官方价格计算，使用 DeepSeek、Kimi 等服务时偏差较大。"
+    ],
+    "top": [
+     [
+      "新的思考动画",
+      "颜色和快慢跟着思考强度变，HDR 屏幕上更亮。"
+     ]
     ]
    },
    "en": {
@@ -3233,6 +3915,12 @@
      "On HDR screens the core glows brighter than white; other screens get the standard look.",
      "The \"Thinking…\" label appears once the light is steady, with color and shimmer speed matching the level.",
      "The session page no longer shows a per-turn cost estimate. It priced every model at Claude rates and was far off for DeepSeek, Kimi and others."
+    ],
+    "top": [
+     [
+      "A new thinking animation",
+      "Color and speed follow the effort level, and it glows on HDR screens."
+     ]
     ]
    },
    "tw": {
@@ -3266,6 +3954,12 @@
      "没有任务进行、离开电脑一会儿时自动换上；也可以在提示中点「立即更新」。有任务进行时会先提醒，确认后才更新。",
      "旧版本完整保留，可在「设置 → 版本」随时回滚；新版本无法启动时自动退回上一个可用版本。",
      "安装包和更新改由 sacshark.com 提供，中国大陆也更容易访问；GitHub 作为备用。"
+    ],
+    "top": [
+     [
+      "自动更新",
+      "只下载变化的部分，随时能退回上一版。"
+     ]
     ]
    },
    "en": {
@@ -3275,6 +3969,12 @@
      "They install when nothing is running and you've stepped away, or right away from the tip. If a task is running you're asked first.",
      "Previous versions are kept so you can roll back in Settings → Version; a version that fails to start is rolled back automatically.",
      "Installers and updates are now served from sacshark.com, with GitHub as a fallback."
+    ],
+    "top": [
+     [
+      "Automatic updates",
+      "Only changed files are downloaded, and you can roll back anytime."
+     ]
     ]
    },
    "tw": {
@@ -3312,6 +4012,12 @@
      "设置重新排版；点击消息可以看到发送时间；换了新图标。",
      "更换角色或界面语言后立即生效。",
      "选用 Claude Code 前会提示网络合规，倒数 5 秒后才能确认。"
+    ],
+    "top": [
+     [
+      "更省额度",
+      "后台请求少用约 30%。"
+     ]
     ]
    },
    "en": {
@@ -3326,6 +4032,12 @@
      "Settings have a new layout, clicking a message shows when it was sent, and the app has a new icon.",
      "Changing the character or interface language takes effect right away.",
      "A network compliance notice with a 5-second countdown appears before you choose Claude Code."
+    ],
+    "top": [
+     [
+      "Uses less of your quota",
+      "About 30% fewer tokens for background requests."
+     ]
     ]
    },
    "tw": {
