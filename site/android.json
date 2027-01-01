@@ -1,13 +1,13 @@
 {
- "code": 28,
- "version": "0.8.0",
- "size": 134334538,
- "sha256": "591550a2eb3c7d4cdc42215cd11908c21f2837bc5e8e90953816988f9c95b463",
+ "code": 29,
+ "version": "0.8.3",
+ "size": 134715434,
+ "sha256": "af364fbd819088a2b8ff9a144e2b571f20e4962a594ce75a418da3c7035732ae",
  "notes": {
-  "zh": "新助手麻薯；说一句就能记账；电脑上的进度和设备电量，在手机上也能看。",
-  "en": "Meet Mochi, log expenses in one line, and check your computer's progress and device batteries from your phone.",
-  "ja": "新しいアシスタント「もち」が登場。ひと言で支出を記録でき、パソコンの進み具合や機器のバッテリー残量もスマートフォンで確認できます。",
-  "ko": "새 어시스턴트 모찌, 한마디로 기록하는 지출, 휴대폰에서 보는 컴퓨터 진행 상황과 기기 배터리.",
-  "es": "Llega Mochi, registra gastos con una frase y consulta en el teléfono el progreso de tu computadora y la batería de sus dispositivos."
+  "zh": "连接电脑后，在手机上就能看电脑的资源占用；文字大小跟随系统。",
+  "en": "Check your computer's resource usage from your phone. Text now follows your device's text size.",
+  "ja": "パソコンの負荷をスマホから確認できます。文字サイズは端末の設定に合わせて変わります。",
+  "ko": "휴대폰에서 컴퓨터의 리소스 사용량을 확인할 수 있습니다. 글자 크기도 기기 설정을 따릅니다.",
+  "es": "Consulta el uso de recursos de tu computadora desde el teléfono. El texto ahora sigue el tamaño que elegiste en el dispositivo."
  }
 }
