@@ -1,6 +1,220 @@
 {
  "versions": [
   {
+   "v": "0.8.3",
+   "android": "2026-12-31",
+   "zh": {
+    "items": [
+     "新增：连接电脑后，「资源」直接显示电脑的处理器、显卡、内存和各程序占用，也可以结束占用较多的程序。连了几台电脑时，可以在顶部切换。",
+     "新增：SacShark 的内置浏览器。聊天和备忘里的网页可以直接打开，并用语音控制：滚动、放大、返回、搜索、打开链接，或把内容存进备忘。",
+     "新增：文字大小跟随系统设置，最大放大到两倍。聊天文字也可以在「设置 → 显示与语言」里单独调。",
+     "新增：当地搜索。查外国的事时，需要的话会多看当地语言的网站再汇总，比如查首尔的餐馆时看韩语网站。会多用一点时间和额度，可以在设置里关闭。",
+     {
+      "os": "ios",
+      "t": "优化：使用 VoiceOver 时，新回复会自动念出，需要批准的操作会及时提醒。"
+     },
+     {
+      "os": "android",
+      "t": "优化：使用 TalkBack 时，新回复会自动念出，需要批准的操作会及时提醒。"
+     },
+     "优化：切换页面更流畅，画面不再跳动。",
+     "优化：「资源」里不再出现多余的「连接手机」。",
+     "优化：「进度」换了更好认的图标。",
+     "优化：换界面语言后，会问你语音识别要不要一起换；缺识别模型时直接给下载按钮。",
+     {
+      "os": "ios",
+      "t": "优化：没选「在线语音」时，要念的文字不会再发给微软；念不了时用提示音或手机自带的声音代替。"
+     },
+     "优化：设置里可以查看用到的开源组件和许可。",
+     {
+      "os": "ios",
+      "t": "修复：部分 iPhone 和 iPad 上，点输入框后画面变黑、无法打字。"
+     },
+     "修复：个别情况下打开网上内容时，App 会意外退出。"
+    ]
+   },
+   "en": {
+    "items": [
+     "New: Once connected, Resources shows your computer's processor, graphics, memory and usage by app, and lets you end heavy apps. If you've connected several computers, switch between them at the top.",
+     "New: SacShark's built-in browser. Open web pages from chats and notes and control them by voice: scroll, zoom, go back, search, open links, or save content to Notes.",
+     "New: Text follows your device's text size, up to twice the normal size. You can also set chat text separately in Settings → Display and language.",
+     "New: Local search. When you ask about another country, SacShark can also check websites in the local language and combine the results, such as Korean sites for restaurants in Seoul. It uses a little more time and quota, and you can turn it off in Settings.",
+     {
+      "os": "ios",
+      "t": "Improved: With VoiceOver on, new replies are read aloud automatically and you hear right away when something needs your approval."
+     },
+     {
+      "os": "android",
+      "t": "Improved: With TalkBack on, new replies are read aloud automatically and you hear right away when something needs your approval."
+     },
+     "Improved: Switching between pages is smoother and no longer jumps.",
+     "Improved: Removed an unneeded “Connect a phone” button from Resources.",
+     "Improved: Progress has a clearer icon.",
+     "Improved: After you change the app language, you're asked whether to change speech recognition too. If a speech model is missing, a download button appears right away.",
+     {
+      "os": "ios",
+      "t": "Improved: Unless you chose the online voice, text to be read aloud is no longer sent to Microsoft. A short sound or your device's own voice is used instead."
+     },
+     "Improved: See the open-source components and licenses in Settings.",
+     {
+      "os": "ios",
+      "t": "Fixed: On some iPhones and iPads, tapping a text field turned the screen black and you couldn't type."
+     },
+     "Fixed: The app could quit unexpectedly when loading some online content."
+    ]
+   },
+   "es": {
+    "items": [
+     "Nuevo: con la computadora conectada, Recursos muestra su procesador, gráficos, memoria y el uso de cada aplicación, y te permite cerrar las que más consumen. Si conectaste varias computadoras, cambia entre ellas en la parte superior.",
+     "Nuevo: el navegador integrado de SacShark. Abre páginas web desde los chats y las notas y contrólalas con la voz: desplazarte, ampliar, volver, buscar, abrir enlaces o guardar contenido en Notas.",
+     "Nuevo: el texto sigue el tamaño elegido en el dispositivo, hasta el doble de lo normal. También puedes ajustar el texto del chat por separado en Configuración → Pantalla e idioma.",
+     "Nuevo: búsqueda local. Cuando preguntas por otro país, SacShark también puede consultar sitios en el idioma local y reunir los resultados, por ejemplo sitios en coreano para restaurantes de Seúl. Usa un poco más de tiempo y cuota, y puedes desactivarlo en Configuración.",
+     {
+      "os": "ios",
+      "t": "Mejora: con VoiceOver activado, las respuestas nuevas se leen automáticamente y se te avisa enseguida cuando algo necesita tu aprobación."
+     },
+     {
+      "os": "android",
+      "t": "Mejora: con TalkBack activado, las respuestas nuevas se leen automáticamente y se te avisa enseguida cuando algo necesita tu aprobación."
+     },
+     "Mejora: el cambio entre páginas es más fluido y ya no da saltos.",
+     "Mejora: se quitó de Recursos un botón «Conectar un teléfono» que no hacía falta.",
+     "Mejora: Progreso tiene un icono más claro.",
+     "Mejora: al cambiar el idioma de la app, se te pregunta si también quieres cambiar el del reconocimiento de voz. Si falta un modelo de voz, aparece enseguida un botón para descargarlo.",
+     {
+      "os": "ios",
+      "t": "Mejora: si no elegiste la voz en línea, el texto que se lee en voz alta ya no se envía a Microsoft. En su lugar se usa un sonido breve o la voz del dispositivo."
+     },
+     "Mejora: consulta en Configuración los componentes de código abierto y sus licencias.",
+     {
+      "os": "ios",
+      "t": "Corregido: en algunos iPhone y iPad, al tocar un campo de texto la pantalla se quedaba en negro y no se podía escribir."
+     },
+     "Corregido: la app podía cerrarse de forma inesperada al cargar algunos contenidos en línea."
+    ]
+   },
+   "ja": {
+    "items": [
+     "新機能：パソコンと接続すると、「リソース」にパソコンのプロセッサ、グラフィックス、メモリ、アプリごとの使用量が表示され、負荷の高いアプリを終了できます。複数台を接続している場合は、上部で切り替えられます。",
+     "新機能：SacSharkの内蔵ブラウザ。チャットやメモのWebページをそのまま開き、声で操作できます。スクロール、拡大、戻る、検索、リンクを開く、メモへの保存に対応しています。",
+     "新機能：文字サイズが端末の設定に合わせて変わります（最大 2 倍）。チャットの文字は「設定」→「表示と言語」で個別に調整できます。",
+     "新機能：現地語での検索。海外のことを調べるとき、必要に応じて現地語のサイトも確認してまとめます。たとえばソウルの飲食店なら韓国語のサイトも調べます。時間と利用枠を少し多く使います。設定でオフにできます。",
+     {
+      "os": "ios",
+      "t": "改善：VoiceOver の使用中、新しい返信が自動で読み上げられ、承認が必要な操作もすぐに知らせます。"
+     },
+     {
+      "os": "android",
+      "t": "改善：TalkBack の使用中、新しい返信が自動で読み上げられ、承認が必要な操作もすぐに知らせます。"
+     },
+     "改善：画面の切り替えがなめらかになり、表示がずれなくなりました。",
+     "改善：「リソース」に表示されていた不要な「スマートフォンを接続」ボタンをなくしました。",
+     "改善：「進行状況」のアイコンを見分けやすくしました。",
+     "改善：表示言語を変更すると、音声認識の言語も変更するか確認します。認識モデルがない場合は、すぐにダウンロードボタンを表示します。",
+     {
+      "os": "ios",
+      "t": "改善：「オンライン音声」を選んでいない場合、読み上げる文字を Microsoft に送信しなくなりました。代わりに通知音か端末の音声を使います。"
+     },
+     "改善：使用しているオープンソースのコンポーネントとライセンスを設定で確認できます。",
+     {
+      "os": "ios",
+      "t": "修正：一部の iPhone と iPad で、入力欄をタップすると画面が真っ暗になり、文字を入力できない問題を修正しました。"
+     },
+     "修正：一部のオンラインコンテンツを読み込むとき、アプリが予期せず終了することがある問題を修正しました。"
+    ]
+   },
+   "ko": {
+    "items": [
+     "신규: 컴퓨터를 연결하면 \"리소스\"에 컴퓨터의 프로세서, 그래픽, 메모리와 앱별 사용량이 표시되고, 많이 쓰는 앱을 종료할 수 있습니다. 여러 대를 연결했다면 위쪽에서 전환하세요.",
+     "신규: SacShark 내장 브라우저. 채팅과 메모의 웹페이지를 바로 열고 음성으로 제어할 수 있습니다. 스크롤, 확대, 뒤로 가기, 검색, 링크 열기, 메모 저장을 지원합니다.",
+     "신규: 글자 크기가 기기 설정을 따르며 최대 2배까지 커집니다. 채팅 글자는 \"설정\" → \"화면 및 언어\"에서 따로 조절할 수 있습니다.",
+     "신규: 현지어 검색. 다른 나라에 대해 물으면 필요할 때 현지어 사이트도 확인해 정리합니다. 예를 들어 서울 음식점은 한국어 사이트도 찾아봅니다. 시간과 사용량이 조금 더 들며, 설정에서 끌 수 있습니다.",
+     {
+      "os": "ios",
+      "t": "개선: VoiceOver 사용 중에는 새 답변을 자동으로 읽어 주고, 승인이 필요한 작업도 바로 알려 줍니다."
+     },
+     {
+      "os": "android",
+      "t": "개선: TalkBack 사용 중에는 새 답변을 자동으로 읽어 주고, 승인이 필요한 작업도 바로 알려 줍니다."
+     },
+     "개선: 화면 전환이 더 부드러워지고 화면이 튀지 않습니다.",
+     "개선: \"리소스\"에 나오던 불필요한 \"휴대폰 연결\" 버튼을 없앴습니다.",
+     "개선: \"진행률\" 아이콘을 알아보기 쉽게 바꿨습니다.",
+     "개선: 화면 언어를 바꾸면 음성 인식 언어도 바꿀지 물어봅니다. 인식 모델이 없으면 다운로드 버튼이 바로 나타납니다.",
+     {
+      "os": "ios",
+      "t": "개선: \"온라인 음성\"을 선택하지 않았다면 읽을 글을 더 이상 Microsoft로 보내지 않습니다. 대신 알림음이나 기기 음성을 사용합니다."
+     },
+     "개선: 사용 중인 오픈 소스 구성 요소와 라이선스를 설정에서 볼 수 있습니다.",
+     {
+      "os": "ios",
+      "t": "수정: 일부 iPhone과 iPad에서 입력란을 탭하면 화면이 검게 변하고 글자를 입력할 수 없던 문제를 해결했습니다."
+     },
+     "수정: 일부 온라인 콘텐츠를 불러올 때 앱이 예기치 않게 종료될 수 있던 문제를 해결했습니다."
+    ]
+   },
+   "tw": {
+    "items": [
+     "新增：連接電腦後，「資源」直接顯示電腦的處理器、顯示卡、記憶體和各程式的用量，也可以結束用量較高的程式。連了幾台電腦時，可以在頂部切換。",
+     "新增：SacShark 的內建瀏覽器。聊天和備忘裡的網頁可以直接打開，並用語音控制：捲動、放大、返回、搜尋、打開連結，或把內容存進備忘。",
+     "新增：文字大小跟隨系統設定，最大放大到兩倍。聊天文字也可以在「設定 → 顯示與語言」裡單獨調整。",
+     "新增：當地搜尋。查國外的事時，需要的話會多看當地語言的網站再彙整，比如查首爾的餐廳時看韓文網站。會多用一點時間和額度，可以在設定裡關閉。",
+     {
+      "os": "ios",
+      "t": "優化：使用 VoiceOver 時，新回覆會自動唸出，需要批准的操作會及時提醒。"
+     },
+     {
+      "os": "android",
+      "t": "優化：使用 TalkBack 時，新回覆會自動唸出，需要批准的操作會及時提醒。"
+     },
+     "優化：切換頁面更流暢，畫面不再跳動。",
+     "優化：「資源」裡不再出現多餘的「連接手機」。",
+     "優化：「進度」換了更好認的圖示。",
+     "優化：換介面語言後，會問你語音辨識要不要一起換；缺辨識模型時直接給下載按鈕。",
+     {
+      "os": "ios",
+      "t": "優化：沒選「線上語音」時，要唸的文字不會再傳給微軟；唸不了時用提示音或手機內建的聲音代替。"
+     },
+     "優化：設定裡可以查看用到的開源元件和授權條款。",
+     {
+      "os": "ios",
+      "t": "修復：部分 iPhone 和 iPad 上，點輸入框後畫面變黑、無法打字。"
+     },
+     "修復：少數情況下打開網路內容時，App 會意外關閉。"
+    ]
+   },
+   "fr": {
+    "items": [
+     "Nouveau : une fois l’ordinateur connecté, « Resources » affiche l’utilisation de son processeur, de sa carte graphique et de sa mémoire, ainsi que celle de chaque application, et permet de fermer les plus gourmandes. Si vous avez connecté plusieurs ordinateurs, passez de l’un à l’autre en haut de la page.",
+     "Nouveau : le navigateur intégré de SacShark. Ouvrez les pages web depuis les chats et les notes, et pilotez-les à la voix : défiler, zoomer, revenir en arrière, chercher, ouvrir un lien ou enregistrer du contenu dans les notes.",
+     "Nouveau : le texte suit la taille choisie sur votre appareil, jusqu’à deux fois la taille normale. Le texte des chats se règle aussi à part dans Settings → Display and language.",
+     "Nouveau : la recherche locale. Quand vous vous renseignez sur un autre pays, SacShark peut aussi consulter des sites dans la langue locale et réunir les résultats, par exemple des sites coréens pour les restaurants de Séoul. Cela prend un peu plus de temps et de quota, et se désactive dans Settings.",
+     {
+      "os": "ios",
+      "t": "Amélioré : avec VoiceOver, les nouvelles réponses sont lues automatiquement et vous êtes prévenu dès qu’une action demande votre accord."
+     },
+     {
+      "os": "android",
+      "t": "Amélioré : avec TalkBack, les nouvelles réponses sont lues automatiquement et vous êtes prévenu dès qu’une action demande votre accord."
+     },
+     "Amélioré : le passage d’une page à l’autre est plus fluide, sans saut d’affichage.",
+     "Amélioré : un bouton « Connect a phone » inutile a été retiré de « Resources ».",
+     "Amélioré : « Progress » a une icône plus claire.",
+     "Amélioré : quand vous changez la langue de l’application, elle vous demande si la reconnaissance vocale doit changer aussi. S’il manque un modèle vocal, un bouton de téléchargement s’affiche aussitôt.",
+     {
+      "os": "ios",
+      "t": "Amélioré : si vous n’avez pas choisi la voix en ligne, le texte à lire n’est plus envoyé à Microsoft. Un son bref ou la voix de votre appareil est utilisé à la place."
+     },
+     "Amélioré : les composants open source utilisés et leurs licences sont visibles dans Settings.",
+     {
+      "os": "ios",
+      "t": "Corrigé : sur certains iPhone et iPad, l’écran devenait noir quand vous touchiez un champ de texte, et la saisie était impossible."
+     },
+     "Corrigé : l’application pouvait se fermer de façon inattendue au chargement de certains contenus en ligne."
+    ]
+   }
+  },
+  {
    "v": "0.8.0",
    "ios": "2026-12-31",
    "android": "2026-12-30",
