@@ -54,6 +54,17 @@
   .new { color:var(--acc-text); font-size:14px; font-weight:600; }
   .label { margin:8px 0 0; width:fit-content; background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
   .sum { margin:8px 0 0; }
+  .hot { list-style:none; margin:16px 0 0; padding:0; display:grid; gap:14px; }
+  .hot li { margin:0; color:var(--dim); font-size:15px; }
+  .hot b { display:block; color:var(--fg); font-size:18px; line-height:1.4; font-weight:650; }
+  .latest .hot b { font-size:21px; }
+  .minor { padding:18px 0; }
+  .minor h2 { font-size:17px; }
+  .minor .sum { color:var(--dim); font-size:15px; }
+  .top .get { margin:0 0 0 auto; gap:14px; }
+  .top .get a { border:0; padding:0; font-size:13.5px; font-weight:400; color:var(--dim); text-decoration:underline; text-decoration-color:var(--pill); text-underline-offset:3px; }
+  .top .get a:hover { color:var(--acc-text); }
+  .top .get small { display:none; }
   details { margin-top:10px; }
   summary { cursor:pointer; color:var(--acc-text); width:fit-content; padding:4px 0; }
   ul { margin:8px 0 0; padding-left:20px; }
@@ -74,7 +85,7 @@
   // 这页由 scripts/site-lang.mjs 生成，别直接改
   (function(){ document.documentElement.className = 'en fr'; var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
 </script>
-<script>window.SITE_LANG='fr';window.SITE_T={"Android · Google Play test":"Android · test Google Play","iPhone only":"iPhone uniquement","Android only":"Android uniquement","Close":"Fermer","Feedback":"Commentaires","Trouble installing, something broken, or a feature you want? Just say it.":"Un souci d’installation, quelque chose qui ne marche pas ou une fonction que vous aimeriez avoir ? Dites-le-nous.","Your feedback":"Votre commentaire","Write here. If you saw an error, please include what it said":"Écrivez ici. Si une erreur s’est affichée, indiquez son message","Contact":"Contact","Email or other contact (optional)":"Adresse e-mail ou autre contact (facultatif)","Send":"Envoyer","Include your system and browser to help track down problems: ":"Joindre votre système et votre navigateur pour nous aider à trouver le problème : ",", ":", ","English":"Français","Please write something first":"Écrivez d’abord quelque chose","Sending…":"Envoi…","✓ Sent. Thank you!":"✓ Envoyé. Merci !","Too many messages. Try again in a minute":"Trop de messages. Réessayez dans une minute","Couldn't send. ":"Échec de l’envoi. ","SacShark feedback":"Commentaire sur SacShark","Email it instead":"Envoyer par e-mail","Click to skip the countdown":"Touchez pour passer le compte à rebours","Click to close":"Touchez pour fermer","Sound on":"Son activé","Sound off":"Son coupé","New Year countdown":"Compte à rebours du Nouvel An","Happy New Year":"Bonne année","Fireworks":"Feu d’artifice","Send fireworks":"Offrir","Turn off":"Retirer le décor","Holiday look":"Décor de fête","Windows":"Windows","Mac":"Mac","Latest":"Dernière version","The installer for this version is no longer available.":"Le programme d’installation de cette version n’est plus disponible.","What's new ({0})":"Nouveautés ({0})","The release notes didn't load. Please refresh and try again.":"Les notes de version ne se sont pas chargées. Actualisez la page et réessayez."}</script>
+<script>window.SITE_LANG='fr';window.SITE_T={"Android · Google Play test":"Android · test Google Play","iPhone only":"iPhone uniquement","Android only":"Android uniquement","Close":"Fermer","Feedback":"Commentaires","Trouble installing, something broken, or a feature you want? Just say it.":"Un souci d’installation, quelque chose qui ne marche pas ou une fonction que vous aimeriez avoir ? Dites-le-nous.","Your feedback":"Votre commentaire","Write here. If you saw an error, please include what it said":"Écrivez ici. Si une erreur s’est affichée, indiquez son message","Contact":"Contact","Email or other contact (optional)":"Adresse e-mail ou autre contact (facultatif)","Send":"Envoyer","Include your system and browser to help track down problems: ":"Joindre votre système et votre navigateur pour nous aider à trouver le problème : ",", ":", ","English":"Français","Please write something first":"Écrivez d’abord quelque chose","Sending…":"Envoi…","✓ Sent. Thank you!":"✓ Envoyé. Merci !","Too many messages. Try again in a minute":"Trop de messages. Réessayez dans une minute","Couldn't send. ":"Échec de l’envoi. ","SacShark feedback":"Commentaire sur SacShark","Email it instead":"Envoyer par e-mail","Click to skip the countdown":"Touchez pour passer le compte à rebours","Click to close":"Touchez pour fermer","Sound on":"Son activé","Sound off":"Son coupé","New Year countdown":"Compte à rebours du Nouvel An","Happy New Year":"Bonne année","Fireworks":"Feu d’artifice","Send fireworks":"Offrir","Turn off":"Retirer le décor","Holiday look":"Décor de fête","Windows":"Windows","Mac":"Mac","Latest":"Dernière version","The installer for this version is no longer available.":"Le programme d’installation de cette version n’est plus disponible.","All changes ({0})":"Tous les changements ({0})","What's new ({0})":"Nouveautés ({0})","The release notes didn't load. Please refresh and try again.":"Les notes de version ne se sont pas chargées. Actualisez la page et réessayez."}</script>
 </head>
 <body>
 <div class="langsw"><button class="theme" id="themeBtn"></button></div>
@@ -113,16 +124,18 @@
     function link(v, name, file, size){ var a = el('a', '', L('下载 ' + name, name)); a.href = 'https://dl.sacshark.com/releases/v' + v + '/' + file; a.appendChild(el('small', '', Math.round(size / 1e6) + ' MB')); return a; }
     fetch('/changelog.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
       j.versions.forEach(function(x, i){
-        var t = zh ? x.zh : (own && x[own]) || x.en, a = el('article', i ? '' : 'latest'), top = el('div', 'top'), day = zh && x.zhDate || x.date, d = new Date(day + 'T12:00:00'); a.id = 'v' + x.v;
+        var t = zh ? x.zh : (own && x[own]) || x.en, hot = t.top || [], a = el('article', !i ? 'latest' : x.zh.top ? '' : 'minor'), top = el('div', 'top'), day = zh && x.zhDate || x.date, d = new Date(day + 'T12:00:00'); a.id = 'v' + x.v;
         top.appendChild(el('h2', '', 'v' + x.v)); var time = el('time', '', d.toLocaleDateString(zh ? 'zh-CN' : own ? document.documentElement.lang : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })); time.dateTime = day; top.appendChild(time);
         if (!i) top.appendChild(el('span', 'new', L('最新版', 'Latest')));
-        a.appendChild(top); if (x.label) a.appendChild(el('p', 'label', zh ? x.label.zh : (own && x.label[own]) || x.label.en)); a.appendChild(el('p', 'sum', t.summary));
+        a.appendChild(top); if (x.label) a.appendChild(el('p', 'label', zh ? x.label.zh : (own && x.label[own]) || x.label.en));
+        // 有重点的先列重点（最多三条），没有的（小版本、还没翻译的语言）用一句简述
+        if (hot.length) { var hl = el('ul', 'hot'); hot.forEach(function(q){ var li = el('li'); li.appendChild(el('b', '', q[0])); li.appendChild(document.createTextNode(q[1])); hl.appendChild(li); }); a.appendChild(hl); } else a.appendChild(el('p', 'sum', t.summary));
         var s = x.size || {}, g = el('div', 'get');
         if (s.win) g.appendChild(link(x.v, L('Windows 版', 'Windows'), 'SacShark-Setup-' + x.v + '.exe', s.win));
         if (s.mac) g.appendChild(link(x.v, L('Mac 版', 'Mac'), (s.macDir || '') + 'SacShark-' + x.v + '-arm64.dmg', s.mac));
-        a.appendChild(g.children.length ? g : el('p', 'gone', L('这个版本已不提供安装包。', 'The installer for this version is no longer available.')));
-        var de = el('details'), ul = el('ul'); de.appendChild(el('summary', '', L('更新内容（{0} 项）', "What's new ({0})").replace('{0}', t.items.length)));
-        t.items.forEach(function(s){ ul.appendChild(el('li', '', s)); }); de.appendChild(ul); if (!i || location.hash === '#v' + x.v) de.open = true; a.appendChild(de);
+        if (i && g.children.length) top.appendChild(g); else a.appendChild(g.children.length ? g : el('p', 'gone', L('这个版本已不提供安装包。', 'The installer for this version is no longer available.')));
+        var de = el('details'), ul = el('ul'); de.appendChild(el('summary', '', hot.length ? L('全部更新（{0} 项）', 'All changes ({0})').replace('{0}', t.items.length) : L('更新内容（{0} 项）', "What's new ({0})").replace('{0}', t.items.length)));
+        t.items.forEach(function(s){ ul.appendChild(el('li', '', s)); }); de.appendChild(ul); if (location.hash === '#v' + x.v || !i && !hot.length) de.open = true; a.appendChild(de);
         box.appendChild(a);
       });
       var at = /^#v[\d.]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView();

@@ -54,6 +54,17 @@
   .new { color:var(--acc-text); font-size:14px; font-weight:600; }
   .label { margin:8px 0 0; width:fit-content; background:var(--acc-soft); color:var(--acc-text); border-radius:8px; padding:3px 10px; font-size:14px; font-weight:600; }
   .sum { margin:8px 0 0; }
+  .hot { list-style:none; margin:16px 0 0; padding:0; display:grid; gap:14px; }
+  .hot li { margin:0; color:var(--dim); font-size:15px; }
+  .hot b { display:block; color:var(--fg); font-size:18px; line-height:1.4; font-weight:650; }
+  .latest .hot b { font-size:21px; }
+  .minor { padding:18px 0; }
+  .minor h2 { font-size:17px; }
+  .minor .sum { color:var(--dim); font-size:15px; }
+  .top .get { margin:0 0 0 auto; gap:14px; }
+  .top .get a { border:0; padding:0; font-size:13.5px; font-weight:400; color:var(--dim); text-decoration:underline; text-decoration-color:var(--pill); text-underline-offset:3px; }
+  .top .get a:hover { color:var(--acc-text); }
+  .top .get small { display:none; }
   details { margin-top:10px; }
   summary { cursor:pointer; color:var(--acc-text); width:fit-content; padding:4px 0; }
   ul { margin:8px 0 0; padding-left:20px; }
@@ -74,7 +85,7 @@
   // 这页由 scripts/site-lang.mjs 生成，别直接改
   (function(){ document.documentElement.className = 'en ko'; var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();
 </script>
-<script>window.SITE_LANG='ko';window.SITE_T={"Android · Google Play test":"Android · Google Play 테스트","iPhone only":"iPhone 전용","Android only":"Android 전용","Close":"닫기","Feedback":"의견 보내기","Trouble installing, something broken, or a feature you want? Just say it.":"설치가 안 되거나, 문제가 생겼거나, 필요한 기능이 있다면 편하게 알려 주세요.","Your feedback":"의견 내용","Write here. If you saw an error, please include what it said":"여기에 적어 주세요. 오류가 나타났다면 메시지 내용도 함께 적어 주세요","Contact":"연락처","Email or other contact (optional)":"이메일 또는 기타 연락처(선택)","Send":"보내기","Include your system and browser to help track down problems: ":"문제의 원인을 파악하기 위해 시스템 및 브라우저 정보 함께 보내기: ",", ":", ","English":"한국어","Please write something first":"먼저 내용을 입력하세요","Sending…":"보내는 중…","✓ Sent. Thank you!":"✓ 보냈습니다. 감사합니다!","Too many messages. Try again in a minute":"메시지를 너무 많이 보냈습니다. 1분 후 다시 시도하세요","Couldn't send. ":"보내지 못했습니다. ","SacShark feedback":"SacShark에 대한 의견","Email it instead":"이메일로 보내기","Click to skip the countdown":"클릭하면 카운트다운을 건너뜁니다","Click to close":"클릭하면 닫힙니다","Sound on":"소리 켜짐","Sound off":"소리 꺼짐","New Year countdown":"새해 카운트다운","Happy New Year":"새해 복 많이 받으세요","Fireworks":"불꽃놀이","Send fireworks":"불꽃놀이 선물","Turn off":"장식 끄기","Holiday look":"연말연시 장식","Windows":"Windows용","Mac":"Mac용","Latest":"최신","The installer for this version is no longer available.":"이 버전의 설치 파일은 더 이상 제공하지 않습니다.","What's new ({0})":"변경 사항({0}개)","The release notes didn't load. Please refresh and try again.":"업데이트 내역을 불러오지 못했습니다. 페이지를 새로 고친 후 다시 시도하세요."}</script>
+<script>window.SITE_LANG='ko';window.SITE_T={"Android · Google Play test":"Android · Google Play 테스트","iPhone only":"iPhone 전용","Android only":"Android 전용","Close":"닫기","Feedback":"의견 보내기","Trouble installing, something broken, or a feature you want? Just say it.":"설치가 안 되거나, 문제가 생겼거나, 필요한 기능이 있다면 편하게 알려 주세요.","Your feedback":"의견 내용","Write here. If you saw an error, please include what it said":"여기에 적어 주세요. 오류가 나타났다면 메시지 내용도 함께 적어 주세요","Contact":"연락처","Email or other contact (optional)":"이메일 또는 기타 연락처(선택)","Send":"보내기","Include your system and browser to help track down problems: ":"문제의 원인을 파악하기 위해 시스템 및 브라우저 정보 함께 보내기: ",", ":", ","English":"한국어","Please write something first":"먼저 내용을 입력하세요","Sending…":"보내는 중…","✓ Sent. Thank you!":"✓ 보냈습니다. 감사합니다!","Too many messages. Try again in a minute":"메시지를 너무 많이 보냈습니다. 1분 후 다시 시도하세요","Couldn't send. ":"보내지 못했습니다. ","SacShark feedback":"SacShark에 대한 의견","Email it instead":"이메일로 보내기","Click to skip the countdown":"클릭하면 카운트다운을 건너뜁니다","Click to close":"클릭하면 닫힙니다","Sound on":"소리 켜짐","Sound off":"소리 꺼짐","New Year countdown":"새해 카운트다운","Happy New Year":"새해 복 많이 받으세요","Fireworks":"불꽃놀이","Send fireworks":"불꽃놀이 선물","Turn off":"장식 끄기","Holiday look":"연말연시 장식","Windows":"Windows용","Mac":"Mac용","Latest":"최신","The installer for this version is no longer available.":"이 버전의 설치 파일은 더 이상 제공하지 않습니다.","All changes ({0})":"전체 변경 사항({0}개)","What's new ({0})":"변경 사항({0}개)","The release notes didn't load. Please refresh and try again.":"업데이트 내역을 불러오지 못했습니다. 페이지를 새로 고친 후 다시 시도하세요."}</script>
 </head>
 <body>
 <div class="langsw"><button class="theme" id="themeBtn"></button></div>
@@ -113,16 +124,18 @@
     function link(v, name, file, size){ var a = el('a', '', L('下载 ' + name, name)); a.href = 'https://dl.sacshark.com/releases/v' + v + '/' + file; a.appendChild(el('small', '', Math.round(size / 1e6) + ' MB')); return a; }
     fetch('/changelog.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
       j.versions.forEach(function(x, i){
-        var t = zh ? x.zh : (own && x[own]) || x.en, a = el('article', i ? '' : 'latest'), top = el('div', 'top'), day = zh && x.zhDate || x.date, d = new Date(day + 'T12:00:00'); a.id = 'v' + x.v;
+        var t = zh ? x.zh : (own && x[own]) || x.en, hot = t.top || [], a = el('article', !i ? 'latest' : x.zh.top ? '' : 'minor'), top = el('div', 'top'), day = zh && x.zhDate || x.date, d = new Date(day + 'T12:00:00'); a.id = 'v' + x.v;
         top.appendChild(el('h2', '', 'v' + x.v)); var time = el('time', '', d.toLocaleDateString(zh ? 'zh-CN' : own ? document.documentElement.lang : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })); time.dateTime = day; top.appendChild(time);
         if (!i) top.appendChild(el('span', 'new', L('最新版', 'Latest')));
-        a.appendChild(top); if (x.label) a.appendChild(el('p', 'label', zh ? x.label.zh : (own && x.label[own]) || x.label.en)); a.appendChild(el('p', 'sum', t.summary));
+        a.appendChild(top); if (x.label) a.appendChild(el('p', 'label', zh ? x.label.zh : (own && x.label[own]) || x.label.en));
+        // 有重点的先列重点（最多三条），没有的（小版本、还没翻译的语言）用一句简述
+        if (hot.length) { var hl = el('ul', 'hot'); hot.forEach(function(q){ var li = el('li'); li.appendChild(el('b', '', q[0])); li.appendChild(document.createTextNode(q[1])); hl.appendChild(li); }); a.appendChild(hl); } else a.appendChild(el('p', 'sum', t.summary));
         var s = x.size || {}, g = el('div', 'get');
         if (s.win) g.appendChild(link(x.v, L('Windows 版', 'Windows'), 'SacShark-Setup-' + x.v + '.exe', s.win));
         if (s.mac) g.appendChild(link(x.v, L('Mac 版', 'Mac'), (s.macDir || '') + 'SacShark-' + x.v + '-arm64.dmg', s.mac));
-        a.appendChild(g.children.length ? g : el('p', 'gone', L('这个版本已不提供安装包。', 'The installer for this version is no longer available.')));
-        var de = el('details'), ul = el('ul'); de.appendChild(el('summary', '', L('更新内容（{0} 项）', "What's new ({0})").replace('{0}', t.items.length)));
-        t.items.forEach(function(s){ ul.appendChild(el('li', '', s)); }); de.appendChild(ul); if (!i || location.hash === '#v' + x.v) de.open = true; a.appendChild(de);
+        if (i && g.children.length) top.appendChild(g); else a.appendChild(g.children.length ? g : el('p', 'gone', L('这个版本已不提供安装包。', 'The installer for this version is no longer available.')));
+        var de = el('details'), ul = el('ul'); de.appendChild(el('summary', '', hot.length ? L('全部更新（{0} 项）', 'All changes ({0})').replace('{0}', t.items.length) : L('更新内容（{0} 项）', "What's new ({0})").replace('{0}', t.items.length)));
+        t.items.forEach(function(s){ ul.appendChild(el('li', '', s)); }); de.appendChild(ul); if (location.hash === '#v' + x.v || !i && !hot.length) de.open = true; a.appendChild(de);
         box.appendChild(a);
       });
       var at = /^#v[\d.]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView();
