@@ -119,9 +119,9 @@
   },
   "next": {
     "page": "https://sacshark.com/",
-    "version": "0.8.2",
+    "version": "0.8.3",
     "date": "2026-12-31",
-    "notes_url": "https://sacshark.com/changelog#v0.8.2",
+    "notes_url": "https://sacshark.com/changelog#v0.8.3",
     "downloads": {
       "win-x64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-Setup-0.7.2.exe",
       "mac-arm64": "https://dl.sacshark.com/releases/v0.7.2/SacShark-0.7.2-arm64.dmg",
@@ -129,150 +129,115 @@
     },
     "app": {
       "win-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.8.2-win-x64.json",
-        "manifestSha": "df0524b4d93b82d30b923a8c96f4fb1f70738bb39536bd3dfff04fcf48d12ecc",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.8.3-win-x64.json",
+        "manifestSha": "61bff5b35e9665274f072d0b46848b03aa41d6dcbfd2b462a3bcddaad4e15bbf",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.8.2/SacShark-Setup-0.8.2.exe",
-          "sha256": "25f69dd73c2c11077be79207596b0be176caf6f81b88d442b6b0fd1846427175",
-          "size": 278815432
+          "url": "https://dl.sacshark.com/releases/v0.8.3/SacShark-Setup-0.8.3.exe",
+          "sha256": "a2d4ef1ca553a3566b1a73f0f3eeb8a483f692086e310d8cacdc68b0009844fc",
+          "size": 278926560
         }
       },
       "mac-arm64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.8.2-mac-arm64.json",
-        "manifestSha": "d6f8bfdc0dea2d9fd5de0d40193f998c4b92ad4595706c0645505a8a1da2e515",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.8.3-mac-arm64.json",
+        "manifestSha": "bac06c36b4c1e52d10fb1ec78f12a874bc1b6998b3f306e2c861330eb100016a",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "installer": {
-          "url": "https://dl.sacshark.com/releases/v0.8.2/SacShark-0.8.2-arm64.dmg",
-          "sha256": "6a616c806900f31d22bb314fc5b933c08f3d02a04797bd4f01c2fb8497a1956f",
-          "size": 337282519
+          "url": "https://dl.sacshark.com/releases/v0.8.3/SacShark-0.8.3-arm64.dmg",
+          "sha256": "a5d332914197d522c41475c309dab103b37507089d945b6e3eab4abc67855d42",
+          "size": 337464911
         }
       },
       "linux-x64": {
-        "manifest": "https://dl.sacshark.com/app/manifests/0.8.2-linux-x64.json",
-        "manifestSha": "44dcfe6f05645ccf469827f673a0d37946c89510ef10de8c4d889295fffd8bc7",
+        "manifest": "https://dl.sacshark.com/app/manifests/0.8.3-linux-x64.json",
+        "manifestSha": "d1f520042866c5c0f68eb64880fab93dd0172de558a56d3598ffddb53002ad76",
         "compat": "4a2c2096ce2f12a7",
         "electron": "45.8.2",
         "appimage": {
-          "url": "https://dl.sacshark.com/releases/v0.8.2/SacShark-0.8.2-x86_64.AppImage",
-          "sha256": "1de3fdf5bcb338db7365e6b79b690a830f9afb6bd8036ac330cfc22f225eed85",
-          "size": 334383657
+          "url": "https://dl.sacshark.com/releases/v0.8.3/SacShark-0.8.3-x86_64.AppImage",
+          "sha256": "650a1dd8bd493634b2060804dcef6f54b65868d83804e0eb0d92cbe456a74979",
+          "size": 334506725
         }
       }
     },
     "notes": {
-      "zh": "说一声就能打开软件和网站；查外国的事会多看当地语言的网站；英文界面自带一个离线声音。",
-      "en": "Open apps and websites just by asking. Questions about other countries draw on more local-language websites. The English interface now has a built-in offline voice."
+      "zh": "可以连上邮箱，让助手查邮件、整理邮件；还能每天定时说几条重要的新闻。",
+      "en": "Connect your mailbox and let the assistant find and organize email. You can also get a few important news stories each day at a time you choose."
     },
     "patch": {
       "zh": {
-        "summary": "说一声就能打开软件和网站；查外国的事会多看当地语言的网站；英文界面自带一个离线声音。",
+        "summary": "可以连上邮箱，让助手查邮件、整理邮件；还能每天定时说几条重要的新闻。",
         "groups": [
           {
-            "v": "0.8.2",
+            "v": "0.8.3",
             "items": [
-              "新增：说「打开微信」「打开 YouTube」「打开下载文件夹」，会马上打开，不用等 AI 判断（Windows）。",
-              "新增：当地搜索。查外国的事时，需要的话会多看当地语言的网站再汇总，比如查首尔的餐馆时看韩语网站。会多用一点时间和额度，可以在设置里关闭。",
-              "新增：英文界面的默认声音，从微软在线语音换成了自带的小声音。它基于开源项目 Tiny Voca，只占约 4.5 MB，不联网、不用显卡，在电脑上直接就能念，反应很快。如果你已经在用微软语音，更新后不会变。",
-              "新增：「进度」页能看到 ComfyUI 的全部排队任务；装了 Queue Manager 扩展的，还能暂停和继续。",
-              "优化：换界面语言后，会问你语音识别要不要一起换；缺识别模型时直接给下载按钮。",
-              "优化：没选「在线语音」时，要念的文字不会再发给微软；念不了时用提示音代替。原来就在用在线语音的不受影响。",
-              "优化：用 OpenRouter 免费模型办事时，优先用 GLM。",
-              "优化：「资源」面板显示显卡占用的变化（Mac）。",
-              "优化：设置里可以查看用到的开源组件和许可。",
-              "修复：Mac 上说「把这个存下来」，现在能存整个网页、图片和网址了。",
-              "修复：按住说话键时又按了 Shift 或点了鼠标，会误开始通话（Mac）。",
-              "修复：「首批鲨鱼」徽章转到侧面时，钻石会变黑或缺一块。"
+              "新增：连接邮箱。支持 Gmail、iCloud、QQ、网易、Yahoo 等，可以连接多个，跟着小窗一步步连好，就能让助手找邮件、读邮件和整理邮件。要移到垃圾箱的，会先列出每一封让你勾选，之后也能放回去。助手不能发邮件，也不能彻底删除。在「设置 → AI 与助手 → 邮箱」里打开。",
+              "新增：每日新闻。每天在你定的时间说一次，最多 5 条，没有重要的就不说。可以加上感兴趣的话题，也可以说「以后别说娱乐新闻」。想看本地新闻，可以选择共享城市。默认关闭，在「设置 → 通知与提醒」里打开。",
+              "新增：用 ChatGPT 账号时，可以用你在 ChatGPT 里连接的应用（如 GitHub、Gmail）。读取和改动前都会先问你。",
+              "优化：Claude 意外关闭时，会用一句话说明任务中断了，不再显示一串技术信息。",
+              "修复：会议要用另一种语言的识别模型时，正在用的语言可能排不上下载。"
             ]
           }
         ]
       },
       "en": {
-        "summary": "Open apps and websites just by asking. Questions about other countries draw on more local-language websites. The English interface now has a built-in offline voice.",
+        "summary": "Connect your mailbox and let the assistant find and organize email. You can also get a few important news stories each day at a time you choose.",
         "groups": [
           {
-            "v": "0.8.2",
+            "v": "0.8.3",
             "items": [
-              "New: say \"open Calculator\", \"open YouTube\" or \"open my Downloads folder\" and it opens right away, without waiting for the AI (Windows).",
-              "New: Local-language search. When you ask about another country, SacShark also looks at websites in the local language if that helps, and sums up what it finds. For restaurants in Seoul, for example, it checks Korean websites. It uses a little more time and quota, and you can turn it off in Settings.",
-              "New: the default voice in the English interface is now a small built-in one instead of Microsoft's online voice. It's based on the open-source project Tiny Voca, takes up only about 4.5 MB, and speaks right on your computer, quickly, with no internet or graphics card needed. If you already use the Microsoft voice, it stays the same.",
-              "New: the Progress page shows every job in the ComfyUI queue. With the Queue Manager extension installed, you can also pause and resume.",
-              "Improved: after you change the interface language, SacShark asks whether to switch speech recognition too. If a speech model is missing, you get a download button right away.",
-              "Improved: if you haven't chosen Online voice, the text to be read aloud is no longer sent to Microsoft. When something can't be read, you hear a short sound instead. If you already use the online voice, nothing changes.",
-              "Improved: tasks that use OpenRouter's free models now try GLM first.",
-              "Improved: the Resources panel shows how GPU use changes over time (Mac).",
-              "Improved: Settings now lists the open-source components SacShark uses, with their licenses.",
-              "Fixed: on Mac, \"save this\" can now save whole web pages, pictures and web addresses.",
-              "Fixed: pressing Shift or clicking the mouse while holding the talk key could start a call by mistake (Mac).",
-              "Fixed: the diamond on the First 100 badge turned dark or lost a piece when the badge was seen from the side."
+              "New: Connect your mailbox. Gmail, iCloud, QQ, NetEase, Yahoo, and other providers are supported. You can connect multiple mailboxes. A small window guides you through each step. Once you're connected, the assistant can find, read, and organize your email. Before moving any messages to the trash, the assistant lists them individually so you can check the ones you want to move. You can restore them later. The assistant can't send email or permanently delete messages. Turn it on in Settings → AI and assistant → Email.",
+              "New: Daily news. Get up to 5 stories once a day at a time you choose. If there's no important news, the assistant skips the briefing. Add topics you're interested in, or say \"no more celebrity news.\" For local news, you can choose to share your city. Off by default. Turn it on in Settings → Notifications.",
+              "New: with a ChatGPT account, the assistant can use apps you connected in ChatGPT, such as GitHub or Gmail. It asks before reading or changing anything.",
+              "Improved: when Claude closes unexpectedly, you see one plain sentence saying the task was interrupted, not a string of technical details.",
+              "Fixed: When a meeting required a speech recognition model for another language, the model for the language you were using might not get queued for download."
             ]
           }
         ]
       },
       "es": {
-        "summary": "Abre aplicaciones y sitios web con solo pedirlo. Al preguntar por otros países, SacShark consulta más sitios en el idioma local. La interfaz en inglés ya incluye una voz sin conexión.",
+        "summary": "Puedes conectar tu correo para que el asistente busque y organice tus mensajes. También puede contarte algunas noticias importantes cada día a la hora que elijas.",
         "groups": [
           {
-            "v": "0.8.2",
+            "v": "0.8.3",
             "items": [
-              "Novedad: di “abre la calculadora”, “abre YouTube” o “abre la carpeta de descargas” y se abre al momento, sin esperar a la IA (Windows).",
-              "Novedad: Búsqueda en idiomas locales. Cuando preguntas por otro país, SacShark también consulta sitios en el idioma local si hace falta y te resume lo que encuentra. Por ejemplo, para restaurantes en Seúl mira sitios en coreano. Consume algo más de tiempo y cuota, y puedes desactivarla en Configuración.",
-              "Novedad: la voz predeterminada de la interfaz en inglés ya no es la voz en línea de Microsoft, sino una pequeña voz incluida. Se basa en el proyecto de código abierto Tiny Voca, ocupa solo unos 4.5 MB y lee directamente en tu computadora, con rapidez, sin internet ni tarjeta gráfica. Si ya usas la voz de Microsoft, no cambia nada.",
-              "Novedad: la página Progreso muestra todos los trabajos en cola de ComfyUI. Si tienes instalada la extensión Queue Manager, también puedes pausarlos y reanudarlos.",
-              "Mejora: al cambiar el idioma de la interfaz, SacShark te pregunta si quieres cambiar también el del reconocimiento de voz. Si falta un modelo de reconocimiento, aparece directamente el botón para descargarlo.",
-              "Mejora: si no has elegido Voz en línea, el texto que se va a leer ya no se envía a Microsoft. Cuando algo no se puede leer, suena un aviso corto en su lugar. Si ya usas la voz en línea, no cambia nada.",
-              "Mejora: las tareas que usan los modelos gratuitos de OpenRouter ahora prueban primero con GLM.",
-              "Mejora: el panel Recursos muestra cómo cambia el uso de la GPU (Mac).",
-              "Mejora: en Configuración puedes ver los componentes de código abierto que usa SacShark y sus licencias.",
-              "Corrección: en Mac, “guarda esto” ya puede guardar páginas web completas, imágenes y direcciones web.",
-              "Corrección: pulsar Mayús o hacer clic con el ratón mientras mantenías la tecla para hablar podía iniciar una llamada por error (Mac).",
-              "Corrección: el diamante de la insignia Primeros 100 se veía negro o incompleto al girarla de lado."
+              "Novedad: conecta tu correo. Funciona con Gmail, iCloud, QQ, NetEase, Yahoo y otros servicios de correo. Puedes conectar varias cuentas. Una ventana pequeña te guía paso a paso y, una vez que termines, el asistente podrá buscar, leer y organizar tus correos. Antes de mover correos a la papelera, te muestra una lista para que marques los que quieres mover. Después puedes restaurarlos. El asistente no puede enviar correos ni eliminarlos de forma permanente. Activa esta función en Configuración → IA y asistente → Correo.",
+              "Novedad: noticias diarias. Una vez al día, a la hora que elijas, el asistente te cuenta hasta 5 noticias. Si no hay nada importante, no te cuenta ninguna. Puedes añadir temas que te interesen o decirle “no más noticias de famosos”. Para ver noticias locales, puedes elegir compartir tu ciudad. Esta función está desactivada de forma predeterminada. Actívala en Configuración → Notificaciones.",
+              "Novedad: con una cuenta de ChatGPT, el asistente puede usar las apps que conectaste en ChatGPT, como GitHub o Gmail. Te pregunta antes de leer o cambiar algo.",
+              "Mejora: cuando Claude se cierra de forma inesperada, ahora se te avisa en una sola frase que la tarea se interrumpió y ya no se muestra una serie de datos técnicos.",
+              "Corrección: cuando una reunión requería un modelo de reconocimiento de voz para otro idioma, era posible que el modelo del idioma que estabas usando no se agregara a la cola de descargas."
             ]
           }
         ]
       },
       "ja": {
-        "summary": "ひと言でアプリやウェブサイトを開けます。海外についての質問では、現地の言語のサイトも調べます。英語の画面には、オフラインで使える音声を内蔵しました。",
+        "summary": "メールアカウントを接続して、アシスタントにメールの検索や整理を任せられます。毎日決まった時刻に、重要なニュースをいくつかお知らせすることもできます。",
         "groups": [
           {
-            "v": "0.8.2",
+            "v": "0.8.3",
             "items": [
-              "新機能：「電卓を開いて」「YouTube を開いて」「ダウンロードフォルダーを開いて」と言うと、AI の判断を待たずにすぐ開きます（Windows）。",
-              "新機能：現地検索。海外について調べるとき、必要に応じて現地の言語のサイトも調べてまとめます。たとえばソウルのレストランなら、韓国語のサイトも確認します。時間と利用枠を少し多く使います。設定でオフにできます。",
-              "新機能：英語の画面の標準の音声を、Microsoftのオンライン音声から、内蔵の小さな音声に変えました。オープンソースの「Tiny Voca」をもとにしたもので、サイズは約4.5 MBです。インターネットもグラフィックボードも使わず、パソコン上ですばやく読み上げます。すでにMicrosoftの音声をお使いの場合は、そのまま変わりません。",
-              "新機能：「進行状況」ページで、ComfyUI の待機中のジョブをすべて確認できます。拡張機能 Queue Manager を入れている場合は、一時停止と再開もできます。",
-              "改善：表示言語を変えると、音声認識の言語も一緒に変えるかどうかを確認します。認識モデルがないときは、すぐにダウンロードボタンを表示します。",
-              "改善：「オンライン音声」を選んでいない場合、読み上げる文章が Microsoft に送信されなくなりました。読み上げられないときは、代わりに短い音でお知らせします。すでにオンライン音声を使っている場合は、これまでどおりです。",
-              "改善：OpenRouter の無料モデルで作業するとき、GLM を優先して使うようにしました。",
-              "改善：「リソース」パネルに、GPU 使用率の変化を表示します（Mac）。",
-              "改善：使用しているオープンソースコンポーネントとライセンスを、設定で確認できます。",
-              "修正：Mac で「これを保存して」と言うと、ウェブページ全体、画像、URL も保存できるようになりました。",
-              "修正：話すキーを押しながら Shift を押したりマウスをクリックしたりすると、誤って通話が始まることがある問題を修正しました（Mac）。",
-              "修正：「ファースト100」バッジを横から見ると、ダイヤモンドが黒くなったり一部が欠けたりする問題を修正しました。"
+              "新機能：メールアカウントの接続。Gmail、iCloud、QQ、NetEase、Yahooなどに対応し、複数のアカウントを接続できます。小さなウィンドウの案内に沿って接続すると、アシスタントがメールを探したり、読んだり、整理したりできます。ゴミ箱に移す前に候補のメールが一覧で表示されるので、移したいメールに1通ずつチェックを入れてください。後から元に戻すこともできます。アシスタントがメールを送信したり、完全に削除したりすることはできません。「設定 → AIとアシスタント → メール」でオンにできます。",
+              "新機能：毎日のニュース。指定した時刻に1日1回、最大5件のニュースをお知らせします。重要なニュースがない日はお知らせしません。関心のある話題を追加したり、「芸能ニュースはもういらない」と伝えたりできます。地域のニュースを見たい場合は、都市を共有できます。初期設定ではオフです。「設定 → 通知」でオンにできます。",
+              "新機能：ChatGPTアカウントを使っている場合、ChatGPTで接続したアプリ（GitHubやGmailなど）を利用できます。読み取りや変更の前に毎回確認します。",
+              "改善：Claudeが予期せず終了したとき、技術的な情報を並べる代わりに、作業が中断したことを一文でお知らせします。",
+              "修正：会議で別の言語の認識モデルが必要になると、使用中の言語のモデルがダウンロード待ちのキューに追加されないことがある問題を修正しました。"
             ]
           }
         ]
       },
       "ko": {
-        "summary": "말 한마디로 앱과 웹사이트를 열 수 있습니다. 해외에 관한 질문에는 현지 언어 웹사이트도 더 찾아봅니다. 영어 화면에는 오프라인 음성이 기본으로 들어 있습니다.",
+        "summary": "이메일을 연결하면 비서가 메일을 찾고 정리해 줍니다. 매일 정한 시간에 중요한 뉴스 몇 가지를 알려 줄 수도 있습니다.",
         "groups": [
           {
-            "v": "0.8.2",
+            "v": "0.8.3",
             "items": [
-              "새 기능: '계산기 열어 줘', '유튜브 열어 줘', '다운로드 폴더 열어 줘'라고 하면 AI의 판단을 기다리지 않고 바로 엽니다(Windows).",
-              "새 기능: 현지 검색. 해외에 관한 내용을 찾을 때 필요하면 현지 언어 웹사이트도 살펴보고 정리해 줍니다. 예를 들어 도쿄의 식당을 찾을 때는 일본어 웹사이트도 확인합니다. 시간과 사용량이 조금 더 들며, 설정에서 끌 수 있습니다.",
-              "새 기능: 영어 화면의 기본 음성이 Microsoft 온라인 음성에서 작은 내장 음성으로 바뀌었습니다. 오픈 소스 프로젝트 Tiny Voca를 바탕으로 만들었으며, 크기는 약 4.5MB입니다. 인터넷이나 그래픽 카드 없이 컴퓨터에서 바로 빠르게 읽어 줍니다. 이미 Microsoft 음성을 쓰고 있다면 그대로 유지됩니다.",
-              "새 기능: '진행률' 페이지에서 ComfyUI 대기열의 모든 작업을 볼 수 있습니다. Queue Manager 확장이 설치되어 있으면 일시 중지와 재개도 할 수 있습니다.",
-              "개선: 표시 언어를 바꾸면 음성 인식 언어도 함께 바꿀지 물어봅니다. 인식 모델이 없으면 바로 다운로드 버튼을 보여 줍니다.",
-              "개선: '온라인 음성'을 선택하지 않았다면 읽어 줄 텍스트를 더 이상 Microsoft로 보내지 않습니다. 읽을 수 없을 때는 짧은 알림음으로 대신합니다. 이미 온라인 음성을 쓰고 있다면 그대로 유지됩니다.",
-              "개선: OpenRouter 무료 모델로 작업할 때 GLM을 먼저 사용합니다.",
-              "개선: '리소스' 패널에서 GPU 사용률의 변화를 보여 줍니다(Mac).",
-              "개선: SacShark가 사용하는 오픈소스 구성 요소와 라이선스를 설정에서 볼 수 있습니다.",
-              "수정: Mac에서 '이거 저장해 줘'라고 하면 이제 웹페이지 전체, 그림, 웹 주소도 저장할 수 있습니다.",
-              "수정: 말하기 키를 누른 채 Shift를 누르거나 마우스를 클릭하면 통화가 잘못 시작될 수 있던 문제를 고쳤습니다(Mac).",
-              "수정: '퍼스트 100' 배지를 옆에서 보면 다이아몬드가 검게 변하거나 일부가 잘려 보이던 문제를 고쳤습니다."
+              "새 기능: 이메일 연결. Gmail, iCloud, QQ, NetEase, Yahoo 등을 지원하며 여러 이메일 계정을 연결할 수 있습니다. 작은 창의 안내에 따라 연결하면 비서가 이메일을 찾고, 읽고, 정리할 수 있습니다. 휴지통으로 옮길 이메일은 먼저 목록으로 보여 주므로 하나씩 선택할 수 있으며, 나중에 복원할 수도 있습니다. 비서는 이메일을 보내거나 영구 삭제할 수 없습니다. '설정 → AI 및 비서 → 이메일'에서 켤 수 있습니다.",
+              "새 기능: 매일 뉴스. 정한 시간에 하루 한 번, 최대 5개의 소식을 알려 줍니다. 중요한 소식이 없으면 알리지 않습니다. 관심 있는 주제를 추가하거나 '연예 뉴스는 그만'이라고 말할 수 있습니다. 지역 뉴스를 보려면 도시를 공유하면 됩니다. 기본적으로 꺼져 있으며, '설정 → 알림'에서 켤 수 있습니다.",
+              "새 기능: ChatGPT 계정을 사용하면 ChatGPT에 연결한 앱(GitHub, Gmail 등)을 이용할 수 있습니다. 읽거나 변경하기 전에 먼저 물어봅니다.",
+              "개선: Claude가 예기치 않게 종료되면 기술 정보를 길게 보여 주는 대신 작업이 중단되었다고 한 문장으로 알려 줍니다.",
+              "수정: 회의에 다른 언어의 인식 모델이 필요할 때 사용 중인 언어의 모델이 다운로드 대기열에 추가되지 않을 수 있던 문제를 고쳤습니다."
             ]
           }
         ]
@@ -286,5 +251,5 @@
       "phoneCode"
     ]
   },
-  "sig": "uxq9UO8STozFbf8TepKd2rF8ezFHYq1tjG9rGnLokKwaiupV7D/DN9ixnDNw6aJDfFo+cNiWivCmEr9xOzW/CQ=="
+  "sig": "5tQ7vC6IBueX9u5dKiXZBMmDxhmXPwAj58hVtE69baYuqk2wxJOGTj1rl4AzHQ+62/gcrfCIgJWrw4jacPoRCg=="
 }

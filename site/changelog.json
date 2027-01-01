@@ -1,6 +1,85 @@
 {
  "versions": [
   {
+   "v": "0.8.3",
+   "date": "2026-12-31",
+   "zh": {
+    "summary": "可以连上邮箱，让助手查邮件、整理邮件；还能每天定时说几条重要的新闻。",
+    "items": [
+     "新增：连接邮箱。支持 Gmail、iCloud、QQ、网易、Yahoo 等，可以连接多个，跟着小窗一步步连好，就能让助手找邮件、读邮件和整理邮件。要移到垃圾箱的，会先列出每一封让你勾选，之后也能放回去。助手不能发邮件，也不能彻底删除。在「设置 → AI 与助手 → 邮箱」里打开。",
+     "新增：每日新闻。每天在你定的时间说一次，最多 5 条，没有重要的就不说。可以加上感兴趣的话题，也可以说「以后别说娱乐新闻」。想看本地新闻，可以选择共享城市。默认关闭，在「设置 → 通知与提醒」里打开。",
+     "新增：用 ChatGPT 账号时，可以用你在 ChatGPT 里连接的应用（如 GitHub、Gmail）。读取和改动前都会先问你。",
+     "优化：Claude 意外关闭时，会用一句话说明任务中断了，不再显示一串技术信息。",
+     "修复：会议要用另一种语言的识别模型时，正在用的语言可能排不上下载。"
+    ]
+   },
+   "en": {
+    "summary": "Connect your mailbox and let the assistant find and organize email. You can also get a few important news stories each day at a time you choose.",
+    "items": [
+     "New: Connect your mailbox. Gmail, iCloud, QQ, NetEase, Yahoo, and other providers are supported. You can connect multiple mailboxes. A small window guides you through each step. Once you're connected, the assistant can find, read, and organize your email. Before moving any messages to the trash, the assistant lists them individually so you can check the ones you want to move. You can restore them later. The assistant can't send email or permanently delete messages. Turn it on in Settings → AI and assistant → Email.",
+     "New: Daily news. Get up to 5 stories once a day at a time you choose. If there's no important news, the assistant skips the briefing. Add topics you're interested in, or say \"no more celebrity news.\" For local news, you can choose to share your city. Off by default. Turn it on in Settings → Notifications.",
+     "New: with a ChatGPT account, the assistant can use apps you connected in ChatGPT, such as GitHub or Gmail. It asks before reading or changing anything.",
+     "Improved: when Claude closes unexpectedly, you see one plain sentence saying the task was interrupted, not a string of technical details.",
+     "Fixed: When a meeting required a speech recognition model for another language, the model for the language you were using might not get queued for download."
+    ]
+   },
+   "es": {
+    "summary": "Puedes conectar tu correo para que el asistente busque y organice tus mensajes. También puede contarte algunas noticias importantes cada día a la hora que elijas.",
+    "items": [
+     "Novedad: conecta tu correo. Funciona con Gmail, iCloud, QQ, NetEase, Yahoo y otros servicios de correo. Puedes conectar varias cuentas. Una ventana pequeña te guía paso a paso y, una vez que termines, el asistente podrá buscar, leer y organizar tus correos. Antes de mover correos a la papelera, te muestra una lista para que marques los que quieres mover. Después puedes restaurarlos. El asistente no puede enviar correos ni eliminarlos de forma permanente. Activa esta función en Configuración → IA y asistente → Correo.",
+     "Novedad: noticias diarias. Una vez al día, a la hora que elijas, el asistente te cuenta hasta 5 noticias. Si no hay nada importante, no te cuenta ninguna. Puedes añadir temas que te interesen o decirle “no más noticias de famosos”. Para ver noticias locales, puedes elegir compartir tu ciudad. Esta función está desactivada de forma predeterminada. Actívala en Configuración → Notificaciones.",
+     "Novedad: con una cuenta de ChatGPT, el asistente puede usar las apps que conectaste en ChatGPT, como GitHub o Gmail. Te pregunta antes de leer o cambiar algo.",
+     "Mejora: cuando Claude se cierra de forma inesperada, ahora se te avisa en una sola frase que la tarea se interrumpió y ya no se muestra una serie de datos técnicos.",
+     "Corrección: cuando una reunión requería un modelo de reconocimiento de voz para otro idioma, era posible que el modelo del idioma que estabas usando no se agregara a la cola de descargas."
+    ]
+   },
+   "ja": {
+    "summary": "メールアカウントを接続して、アシスタントにメールの検索や整理を任せられます。毎日決まった時刻に、重要なニュースをいくつかお知らせすることもできます。",
+    "items": [
+     "新機能：メールアカウントの接続。Gmail、iCloud、QQ、NetEase、Yahooなどに対応し、複数のアカウントを接続できます。小さなウィンドウの案内に沿って接続すると、アシスタントがメールを探したり、読んだり、整理したりできます。ゴミ箱に移す前に候補のメールが一覧で表示されるので、移したいメールに1通ずつチェックを入れてください。後から元に戻すこともできます。アシスタントがメールを送信したり、完全に削除したりすることはできません。「設定 → AIとアシスタント → メール」でオンにできます。",
+     "新機能：毎日のニュース。指定した時刻に1日1回、最大5件のニュースをお知らせします。重要なニュースがない日はお知らせしません。関心のある話題を追加したり、「芸能ニュースはもういらない」と伝えたりできます。地域のニュースを見たい場合は、都市を共有できます。初期設定ではオフです。「設定 → 通知」でオンにできます。",
+     "新機能：ChatGPTアカウントを使っている場合、ChatGPTで接続したアプリ（GitHubやGmailなど）を利用できます。読み取りや変更の前に毎回確認します。",
+     "改善：Claudeが予期せず終了したとき、技術的な情報を並べる代わりに、作業が中断したことを一文でお知らせします。",
+     "修正：会議で別の言語の認識モデルが必要になると、使用中の言語のモデルがダウンロード待ちのキューに追加されないことがある問題を修正しました。"
+    ]
+   },
+   "ko": {
+    "summary": "이메일을 연결하면 비서가 메일을 찾고 정리해 줍니다. 매일 정한 시간에 중요한 뉴스 몇 가지를 알려 줄 수도 있습니다.",
+    "items": [
+     "새 기능: 이메일 연결. Gmail, iCloud, QQ, NetEase, Yahoo 등을 지원하며 여러 이메일 계정을 연결할 수 있습니다. 작은 창의 안내에 따라 연결하면 비서가 이메일을 찾고, 읽고, 정리할 수 있습니다. 휴지통으로 옮길 이메일은 먼저 목록으로 보여 주므로 하나씩 선택할 수 있으며, 나중에 복원할 수도 있습니다. 비서는 이메일을 보내거나 영구 삭제할 수 없습니다. '설정 → AI 및 비서 → 이메일'에서 켤 수 있습니다.",
+     "새 기능: 매일 뉴스. 정한 시간에 하루 한 번, 최대 5개의 소식을 알려 줍니다. 중요한 소식이 없으면 알리지 않습니다. 관심 있는 주제를 추가하거나 '연예 뉴스는 그만'이라고 말할 수 있습니다. 지역 뉴스를 보려면 도시를 공유하면 됩니다. 기본적으로 꺼져 있으며, '설정 → 알림'에서 켤 수 있습니다.",
+     "새 기능: ChatGPT 계정을 사용하면 ChatGPT에 연결한 앱(GitHub, Gmail 등)을 이용할 수 있습니다. 읽거나 변경하기 전에 먼저 물어봅니다.",
+     "개선: Claude가 예기치 않게 종료되면 기술 정보를 길게 보여 주는 대신 작업이 중단되었다고 한 문장으로 알려 줍니다.",
+     "수정: 회의에 다른 언어의 인식 모델이 필요할 때 사용 중인 언어의 모델이 다운로드 대기열에 추가되지 않을 수 있던 문제를 고쳤습니다."
+    ]
+   },
+   "tw": {
+    "summary": "可以連接信箱，讓助手找郵件、整理郵件；還能每天定時說幾則重要的新聞。",
+    "items": [
+     "新增：連接信箱。支援 Gmail、iCloud、Yahoo、QQ、網易等，可以連接多個，跟著小視窗一步步連好，就能讓助手找郵件、讀郵件和整理郵件。要移到垃圾桶的，會先列出每一封讓你勾選，之後也能放回去。助手不能寄信，也不能永久刪除。在「設定 → AI 與助手 → 信箱」裡開啟。",
+     "新增：每日新聞。每天在你定的時間說一次，最多 5 則，沒有重要的就不說。可以加上感興趣的話題，也可以說「以後別說娛樂新聞」。想看本地新聞，可以選擇分享城市。預設關閉，在「設定 → 通知與提醒」裡開啟。",
+     "新增：用 ChatGPT 帳號時，可以用你在 ChatGPT 裡連接的應用程式（如 GitHub、Gmail）。讀取和變更前都會先問你。",
+     "優化：Claude 意外關閉時，會用一句話說明任務中斷了，不再顯示一串技術資訊。",
+     "修復：會議要用另一種語言的辨識模型時，正在用的語言可能排不上下載。"
+    ]
+   },
+   "fr": {
+    "summary": "Connectez votre boîte mail et laissez l’assistant chercher et trier vos e-mails. Vous pouvez aussi recevoir chaque jour, à l’heure de votre choix, quelques actualités importantes.",
+    "items": [
+     "Nouveau : connectez votre boîte mail. L’application prend en charge Gmail, iCloud, QQ, NetEase, Yahoo et d’autres services de messagerie. Vous pouvez connecter plusieurs boîtes mail. Une petite fenêtre vous guide pas à pas, puis l’assistant peut chercher, lire et trier vos e-mails. Avant de déplacer des e-mails vers la corbeille, il vous en présente la liste pour que vous cochiez ceux à déplacer. Vous pouvez ensuite les restaurer. L’assistant ne peut ni envoyer d’e-mails ni les supprimer définitivement. À activer dans Settings → AI and assistant → Email.",
+     "Nouveau : « Daily news », les actualités du jour. Une fois par jour, à l’heure de votre choix, l’assistant vous présente jusqu’à 5 actualités. S’il n’y a rien d’important, il n’envoie rien. Ajoutez les sujets qui vous intéressent ou dites « no more celebrity news ». Pour les actualités locales, vous pouvez choisir de partager votre ville. Cette fonction est désactivée par défaut. À activer dans Settings → Notifications.",
+     "Nouveau : avec un compte ChatGPT, l’assistant peut utiliser les applications que vous avez connectées dans ChatGPT, comme GitHub ou Gmail. Il vous demande votre accord avant de lire ou de modifier quoi que ce soit.",
+     "Amélioré : lorsque Claude se ferme de façon inattendue, une phrase simple indique que la tâche a été interrompue, au lieu d’une suite d’informations techniques.",
+     "Corrigé : lorsqu’une réunion nécessitait un modèle de reconnaissance vocale pour une autre langue, le modèle de la langue en cours d’utilisation pouvait ne pas être ajouté à la file d’attente des téléchargements."
+    ]
+   },
+   "size": {
+    "win": 278926560,
+    "mac": 337464911
+   },
+   "zhDate": "2027-01-01"
+  },
+  {
    "v": "0.8.2",
    "date": "2026-12-31",
    "zh": {
